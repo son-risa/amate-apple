@@ -28,5 +28,5 @@ jobs:
           xcodegen generate
       - name: Build and test the app on the simulator
         run: |
-          xcodebuild test -quiet -project Amate.xcodeproj -scheme Amate \
+          xcodebuild test -project Amate.xcodeproj -scheme Amate \
             -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO
