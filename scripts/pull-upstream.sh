@@ -12,7 +12,7 @@ fi
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-git clone -q --depth 1 --single-branch --no-tags --no-checkout https://github.com/yc-software/qm "$work/qm"
+git clone -q --depth 1 --branch main --single-branch --no-tags --no-checkout https://github.com/yc-software/qm "$work/qm"
 upstream=$(git -C "$work/qm" rev-parse HEAD)
 want=$(git -C "$work/qm" rev-parse 'HEAD:ios')
 git -C "$work/qm" rev-list --objects "$want" | git -C "$work/qm" pack-objects -q --stdout | git unpack-objects -q
