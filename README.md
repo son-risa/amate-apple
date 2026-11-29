@@ -9,9 +9,26 @@ The first version only approves. More screens come later, and a macOS target wil
 
 | Path | What it is |
 |---|---|
-| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. It is not built. Files later copied from it into the app will name their upstream path and commit at the top. |
+| `Amate/` | The iOS app (SwiftUI). |
+| `AmateTests/` | Unit tests for the app target, run on the iOS simulator in CI. |
+| `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests. |
+| `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
+| `Configuration.xcconfig` | Which rust-idp to sign in to: issuer, client ID and redirect URI. |
+| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. It is not built. Files copied from it into the app name their upstream path and commit at the top. |
 | `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
 | `scripts/pull-upstream.sh` | Replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read. |
+
+## Build
+
+CI builds on GitHub Actions (`.github/workflows/ci.yml`). To build on a Mac with Xcode:
+
+```sh
+swift test --package-path Packages/AmateCore
+brew install xcodegen && xcodegen generate
+open Amate.xcodeproj
+```
+
+Signing in needs a client registered with rust-idp. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app.
 
 ## License
 

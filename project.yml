@@ -1,0 +1,64 @@
+name: Amate
+options:
+  bundleIdPrefix: jp.co.sonrisa
+  deploymentTarget:
+    iOS: "18.0"
+configFiles:
+  Debug: Configuration.xcconfig
+  Release: Configuration.xcconfig
+packages:
+  AmateCore:
+    path: Packages/AmateCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: RA5A5W7PJB
+    GENERATE_INFOPLIST_FILE: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  Amate:
+    type: application
+    platform: iOS
+    sources: [Amate]
+    dependencies:
+      - package: AmateCore
+    entitlements:
+      path: Amate/Amate.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - applinks:app.amate.ai
+          - webcredentials:id.amate.ai
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: amate
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    info:
+      path: Amate/Info.plist
+      properties:
+        AmateIssuer: $(AMATE_ISSUER)
+        AmateClientID: $(AMATE_CLIENT_ID)
+        AmateRedirectURI: $(AMATE_REDIRECT_URI)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ja]
+  AmateTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AmateTests]
+    dependencies:
+      - target: Amate
+schemes:
+  Amate:
+    build:
+      targets:
+        Amate: all
+    test:
+      targets: [AmateTests]

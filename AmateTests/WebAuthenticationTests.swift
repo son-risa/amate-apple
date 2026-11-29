@@ -1,0 +1,156 @@
+// Adapted from yc-software/qm ios/QMTests/WebAuthenticationTests.swift at 6aded70 (MIT, see upstream/LICENSE-qm).
+// Changed: https callbacks, and three cases for cancellation timing and off-main completion.
+import AuthenticationServices
+import XCTest
+
+@testable import Amate
+
+@MainActor
+final class WebAuthenticationTests: XCTestCase {
+  private let provider = URL(string: "https://provider.example/authorize")!
+  private let redirect = URL(string: "https://app.example/oauth/ios/callback")!
+  private let callback = URL(string: "https://app.example/oauth/ios/callback?code=test")!
+
+  func testExplicitCancelCompletesWithoutBrowserCallbackAndIgnoresLateCallback() async throws {
+    let started = expectation(description: "Browser started")
+    var completion: WebAuthentication.Completion?
+    var cancellations = 0
+    let authentication = WebAuthentication { _, _, reply in
+      completion = reply
+      return .init(
+        start: {
+          started.fulfill()
+          return true
+        }, cancel: { cancellations += 1 })
+    }
+    let attempt = Task { try await authentication.open(provider, callback: redirect) }
+    await fulfillment(of: [started], timeout: 2)
+    authentication.cancel()
+    do {
+      _ = try await attempt.value
+      XCTFail("Cancelled authorization succeeded")
+    } catch is CancellationError {} catch { XCTFail("Unexpected error: \(error)") }
+    XCTAssertEqual(cancellations, 1)
+    completion?(callback, nil)
+    authentication.cancel()
+    await Task.yield()
+    XCTAssertEqual(cancellations, 1)
+  }
+
+  func testStartFailureAndLateCallbackDoNotSettleNextAttempt() async throws {
+    var callbacks: [WebAuthentication.Completion] = []
+    let secondStarted = expectation(description: "Second browser started")
+    let authentication = WebAuthentication { _, _, reply in
+      callbacks.append(reply)
+      let index = callbacks.count
+      return .init(
+        start: {
+          if index == 2 { secondStarted.fulfill() }
+          return index == 2
+        }, cancel: {})
+    }
+    do {
+      _ = try await authentication.open(provider, callback: redirect)
+      XCTFail("Failed start succeeded")
+    } catch {}
+    let second = Task { try await authentication.open(provider, callback: redirect) }
+    await fulfillment(of: [secondStarted], timeout: 2)
+    callbacks[0](nil, CancellationError())
+    let expected = URL(string: "https://app.example/oauth/ios/callback?code=second")!
+    callbacks[1](expected, nil)
+    let result = try await second.value
+    XCTAssertEqual(result, expected)
+    callbacks[1](callback, nil)
+    await Task.yield()
+  }
+
+  func testTaskCancellationDismissesBrowserAndCompletesWithoutCallback() async {
+    let started = expectation(description: "Browser started")
+    var cancellations = 0
+    let authentication = WebAuthentication { _, _, _ in
+      .init(
+        start: {
+          started.fulfill()
+          return true
+        }, cancel: { cancellations += 1 })
+    }
+    let attempt = Task { try await authentication.open(provider, callback: redirect) }
+    await fulfillment(of: [started], timeout: 2)
+    attempt.cancel()
+    do {
+      _ = try await attempt.value
+      XCTFail("Cancelled task succeeded")
+    } catch is CancellationError {} catch { XCTFail("Unexpected error: \(error)") }
+    XCTAssertEqual(cancellations, 1)
+  }
+
+  func testSystemCancelIsNormalizedToCancellation() async {
+    let authentication = WebAuthentication { _, _, reply in
+      .init(
+        start: {
+          reply(
+            nil,
+            NSError(
+              domain: ASWebAuthenticationSessionErrorDomain,
+              code: ASWebAuthenticationSessionError.Code.canceledLogin.rawValue))
+          return true
+        }, cancel: {})
+    }
+    do {
+      _ = try await authentication.open(provider, callback: redirect)
+      XCTFail("Cancelled authorization succeeded")
+    } catch is CancellationError {
+    } catch {
+      XCTFail("Unexpected error: \(error)")
+    }
+  }
+
+  func testOpenFromCancelledTaskThrowsWithoutMakingBrowser() async {
+    var made = 0
+    let authentication = WebAuthentication { _, _, _ in
+      made += 1
+      return .init(start: { true }, cancel: {})
+    }
+    let attempt = Task {
+      withUnsafeCurrentTask { $0?.cancel() }
+      return try await authentication.open(provider, callback: redirect)
+    }
+    do {
+      _ = try await attempt.value
+      XCTFail("Cancelled task succeeded")
+    } catch is CancellationError {} catch { XCTFail("Unexpected error: \(error)") }
+    XCTAssertEqual(made, 0)
+  }
+
+  func testTaskCancelledWhileStartingDismissesBrowser() async {
+    final class Box { var task: Task<URL, any Error>? }
+    let box = Box()
+    var cancellations = 0
+    let authentication = WebAuthentication { _, _, _ in
+      .init(
+        start: {
+          box.task?.cancel()
+          return true
+        }, cancel: { cancellations += 1 })
+    }
+    box.task = Task { try await authentication.open(provider, callback: redirect) }
+    do {
+      _ = try await box.task!.value
+      XCTFail("Cancelled task succeeded")
+    } catch is CancellationError {} catch { XCTFail("Unexpected error: \(error)") }
+    XCTAssertEqual(cancellations, 1)
+  }
+
+  func testCompletionFromAnotherThreadReturnsTheURL() async throws {
+    let expected = callback
+    let authentication = WebAuthentication { _, _, reply in
+      .init(
+        start: {
+          DispatchQueue.global().async { reply(expected, nil) }
+          return true
+        }, cancel: {})
+    }
+    let result = try await authentication.open(provider, callback: redirect)
+    XCTAssertEqual(result, expected)
+  }
+}
