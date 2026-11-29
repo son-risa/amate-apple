@@ -28,7 +28,7 @@ brew install xcodegen && xcodegen generate
 open Amate.xcodeproj
 ```
 
-Signing in needs a client registered with rust-idp. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app.
+Signing in uses the public client set in `Configuration.xcconfig`. rust-idp binds its tokens to a DPoP key (RFC 9449), which the app keeps in the keychain with the tokens. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app.
 
 ## License
 

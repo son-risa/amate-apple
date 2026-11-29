@@ -65,7 +65,7 @@ final class AppModel {
       let code = try request.code(from: callback)
       let tokens = try await TokenClient(
         discovery: discovery, clientID: config.clientID, transport: transport
-      ).exchange(code: code, for: request)
+      ).exchange(code: code, for: request, key: DPoPKey())
       guard generation == self.generation else { return }
       try vault.write(tokens)
       phase = .signedIn
