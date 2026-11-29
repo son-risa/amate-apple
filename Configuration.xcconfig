@@ -1,5 +1,5 @@
 // "//" starts a comment in xcconfig, so URLs are written with "/$()/".
 AMATE_ISSUER = https:/$()/id.amate.ai/oidc
 AMATE_REDIRECT_URI = https:/$()/app.amate.ai/oauth/ios/callback
-// Set after the operator registers the app with rust-idp (dynamic client registration).
-AMATE_CLIENT_ID =
+// Registered with rust-idp by dynamic client registration (public client, DPoP-bound).
+AMATE_CLIENT_ID = dcr-39879a1468d84b3c9c5678e3f3683312

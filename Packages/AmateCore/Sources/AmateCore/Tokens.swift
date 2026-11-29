@@ -7,6 +7,8 @@ public struct Tokens: Codable, Sendable, Equatable {
   public let refreshToken: String?
   public let expiresAt: Date
   public let scope: Set<String>
+  /// The key the access and refresh tokens are bound to.
+  public let key: DPoPKey
 
   public var canApprove: Bool { scope.contains(approvalScope) }
 }
@@ -20,6 +22,7 @@ private struct TokenResponse: Decodable {
 }
 
 /// Talks to the token endpoint as a public client (`token_endpoint_auth_method=none`).
+/// rust-idp binds a public client's tokens to a DPoP key, so every request carries a proof.
 public struct TokenClient: Sendable {
   public let discovery: Discovery
   public let clientID: String
@@ -31,9 +34,9 @@ public struct TokenClient: Sendable {
     self.transport = transport
   }
 
-  public func exchange(code: String, for request: AuthorizationRequest, now: Date = .now)
-    async throws -> Tokens
-  {
+  public func exchange(
+    code: String, for request: AuthorizationRequest, key: DPoPKey, now: Date = .now
+  ) async throws -> Tokens {
     try await post(
       [
         ("grant_type", "authorization_code"),
@@ -41,7 +44,7 @@ public struct TokenClient: Sendable {
         ("redirect_uri", request.redirectURI.absoluteString),
         ("client_id", clientID),
         ("code_verifier", request.verifier),
-      ], requestedScope: request.scope, previousRefreshToken: nil, now: now)
+      ], requestedScope: request.scope, previousRefreshToken: nil, key: key, now: now)
   }
 
   public func refresh(_ tokens: Tokens, now: Date = .now) async throws -> Tokens {
@@ -52,16 +55,20 @@ public struct TokenClient: Sendable {
         ("refresh_token", refreshToken),
         ("client_id", clientID),
       ], requestedScope: tokens.scope.sorted().joined(separator: " "),
-      previousRefreshToken: refreshToken, now: now)
+      previousRefreshToken: refreshToken, key: tokens.key, now: now)
   }
 
   private func post(
-    _ fields: [(String, String)], requestedScope: String, previousRefreshToken: String?, now: Date
+    _ fields: [(String, String)], requestedScope: String, previousRefreshToken: String?,
+    key: DPoPKey, now: Date
   ) async throws -> Tokens {
     var request = URLRequest(url: discovery.tokenEndpoint)
     request.httpMethod = "POST"
     request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
     request.setValue("application/json", forHTTPHeaderField: "Accept")
+    request.setValue(
+      try key.proof(method: "POST", url: discovery.tokenEndpoint, now: now),
+      forHTTPHeaderField: "DPoP")
     request.httpBody = formBody(fields)
     let (data, response) = try await transport.send(request)
     try checkStatus(data, response)
@@ -71,8 +78,8 @@ public struct TokenClient: Sendable {
     } catch {
       throw AmateError.invalidResponse
     }
-    // DPoP-bound tokens need a proof on every call, which this client does not send yet.
-    guard body.token_type.lowercased() == "bearer" else {
+    // A Bearer token here would mean the server did not bind it to the key.
+    guard body.token_type.lowercased() == "dpop" else {
       throw AmateError.unsupportedTokenType(body.token_type)
     }
     // RFC 6749 section 5.1: an omitted scope means the requested scope was granted.
@@ -81,7 +88,8 @@ public struct TokenClient: Sendable {
       accessToken: body.access_token,
       refreshToken: body.refresh_token ?? previousRefreshToken,
       expiresAt: now.addingTimeInterval(TimeInterval(body.expires_in ?? 0)),
-      scope: scope)
+      scope: scope,
+      key: key)
     // Refresh cannot add ciba:approve later, so a token without it means signing in again.
     guard tokens.canApprove else { throw AmateError.missingApprovalScope }
     return tokens

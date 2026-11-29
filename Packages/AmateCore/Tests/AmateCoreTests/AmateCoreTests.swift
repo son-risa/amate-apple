@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Testing
 
@@ -157,20 +158,26 @@ func form(_ request: URLRequest) -> [String: String] {
 
 @Suite struct TokenTests {
   let now = Date(timeIntervalSince1970: 1_000_000)
+  let key = DPoPKey()
 
   @Test func exchangesCode() async throws {
     let transport = StubTransport([
-      (200, #"{"access_token":"at","token_type":"Bearer","expires_in":300,"refresh_token":"rt","scope":"openid offline_access ciba:approve"}"#)
+      (200, #"{"access_token":"at","token_type":"DPoP","expires_in":300,"refresh_token":"rt","scope":"openid offline_access ciba:approve"}"#)
     ])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
-    let tokens = try await client.exchange(code: "abc", for: try await request(), now: now)
+    let tokens = try await client.exchange(code: "abc", for: try await request(), key: key, now: now)
     #expect(tokens == Tokens(
       accessToken: "at", refreshToken: "rt", expiresAt: now.addingTimeInterval(300),
-      scope: ["openid", "offline_access", "ciba:approve"]))
+      scope: ["openid", "offline_access", "ciba:approve"], key: key))
     let sent = transport.requests[0]
     #expect(sent.url?.absoluteString == "https://id.example/oidc/token")
     #expect(sent.httpMethod == "POST")
     #expect(sent.value(forHTTPHeaderField: "Authorization") == nil)
+    let proof = try Proof(sent.value(forHTTPHeaderField: "DPoP"))
+    #expect(proof.payload["htm"] as? String == "POST")
+    #expect(proof.payload["htu"] as? String == "https://id.example/oidc/token")
+    #expect(proof.payload["iat"] as? Int == 1_000_000)
+    #expect(proof.publicKey == key.publicKeyForTests)
     #expect(form(sent) == [
       "grant_type": "authorization_code", "code": "abc", "redirect_uri": redirect.absoluteString,
       "client_id": "c1", "code_verifier": "V",
@@ -178,32 +185,32 @@ func form(_ request: URLRequest) -> [String: String] {
   }
 
   @Test func omittedScopeMeansRequested() async throws {
-    let transport = StubTransport([(200, #"{"access_token":"at","token_type":"bearer","expires_in":60}"#)])
+    let transport = StubTransport([(200, #"{"access_token":"at","token_type":"dpop","expires_in":60}"#)])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
-    let tokens = try await client.exchange(code: "abc", for: try await request(), now: now)
+    let tokens = try await client.exchange(code: "abc", for: try await request(), key: key, now: now)
     #expect(tokens.canApprove)
     #expect(tokens.refreshToken == nil)
   }
 
   @Test func refusesTokenWithoutApprovalScope() async throws {
     let transport = StubTransport([
-      (200, #"{"access_token":"at","token_type":"Bearer","expires_in":60,"scope":"openid"}"#)
+      (200, #"{"access_token":"at","token_type":"DPoP","expires_in":60,"scope":"openid"}"#)
     ])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
     let r = try await request()
     await #expect(throws: AmateError.missingApprovalScope) {
-      try await client.exchange(code: "abc", for: r, now: now)
+      try await client.exchange(code: "abc", for: r, key: key, now: now)
     }
   }
 
-  @Test func refusesDPoPToken() async throws {
+  @Test func refusesBearerToken() async throws {
     let transport = StubTransport([
-      (200, #"{"access_token":"at","token_type":"DPoP","expires_in":60,"scope":"ciba:approve"}"#)
+      (200, #"{"access_token":"at","token_type":"Bearer","expires_in":60,"scope":"ciba:approve"}"#)
     ])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
     let r = try await request()
-    await #expect(throws: AmateError.unsupportedTokenType("DPoP")) {
-      try await client.exchange(code: "abc", for: r, now: now)
+    await #expect(throws: AmateError.unsupportedTokenType("Bearer")) {
+      try await client.exchange(code: "abc", for: r, key: key, now: now)
     }
   }
 
@@ -212,19 +219,89 @@ func form(_ request: URLRequest) -> [String: String] {
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
     let r = try await request()
     await #expect(throws: AmateError.badStatus(400, "invalid_grant")) {
-      try await client.exchange(code: "abc", for: r, now: now)
+      try await client.exchange(code: "abc", for: r, key: key, now: now)
     }
   }
 
   @Test func refreshKeepsOldRefreshTokenWhenNotRotated() async throws {
     let transport = StubTransport([
-      (200, #"{"access_token":"at2","token_type":"Bearer","expires_in":60,"scope":"ciba:approve openid"}"#)
+      (200, #"{"access_token":"at2","token_type":"DPoP","expires_in":60,"scope":"ciba:approve openid"}"#)
     ])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
-    let old = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve", "openid"])
+    let old = Tokens(
+      accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve", "openid"],
+      key: key)
     let tokens = try await client.refresh(old, now: now)
     #expect(tokens.accessToken == "at2")
     #expect(tokens.refreshToken == "rt")
+    #expect(tokens.key == key)
+    #expect(try Proof(transport.requests[0].value(forHTTPHeaderField: "DPoP")).publicKey == key.publicKeyForTests)
     #expect(form(transport.requests[0]) == ["grant_type": "refresh_token", "refresh_token": "rt", "client_id": "c1"])
+  }
+}
+
+extension DPoPKey {
+  var publicKeyForTests: Data {
+    let json = try! JSONEncoder().encode(self)
+    let raw = try! JSONDecoder().decode(Data.self, from: json)
+    return try! P256.Signing.PrivateKey(rawRepresentation: raw).publicKey.x963Representation
+  }
+}
+
+func base64URLDecode(_ s: Substring) throws -> Data {
+  var b = s.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+  b += String(repeating: "=", count: (4 - b.count % 4) % 4)
+  guard let data = Data(base64Encoded: b) else { throw AmateError.invalidResponse }
+  return data
+}
+
+/// A DPoP proof checked the way rust-idp checks it: header fields, then the signature with the embedded key.
+struct Proof {
+  let header: [String: Any]
+  let payload: [String: Any]
+  let publicKey: Data
+
+  init(_ compact: String?) throws {
+    let parts = try #require(compact).split(separator: ".", omittingEmptySubsequences: false)
+    try #require(parts.count == 3)
+    header = try #require(JSONSerialization.jsonObject(with: base64URLDecode(parts[0])) as? [String: Any])
+    payload = try #require(JSONSerialization.jsonObject(with: base64URLDecode(parts[1])) as? [String: Any])
+    #expect(header["typ"] as? String == "dpop+jwt")
+    #expect(header["alg"] as? String == "ES256")
+    let jwk = try #require(header["jwk"] as? [String: String])
+    #expect(jwk["kty"] == "EC" && jwk["crv"] == "P-256" && jwk["d"] == nil)
+    let x = try base64URLDecode(Substring(try #require(jwk["x"])))
+    let y = try base64URLDecode(Substring(try #require(jwk["y"])))
+    let key = try P256.Signing.PublicKey(x963Representation: Data([4]) + x + y)
+    let signature = try P256.Signing.ECDSASignature(rawRepresentation: base64URLDecode(parts[2]))
+    #expect(key.isValidSignature(signature, for: Data("\(parts[0]).\(parts[1])".utf8)))
+    publicKey = key.x963Representation
+  }
+}
+
+@Suite struct DPoPTests {
+  let now = Date(timeIntervalSince1970: 1_000_000)
+
+  @Test func proofDropsQueryAndFragmentFromHTU() throws {
+    let proof = try Proof(
+      DPoPKey().proof(method: "GET", url: URL(string: "https://id.example/oidc/ciba/pending?x=1#f")!, now: now))
+    #expect(proof.payload["htm"] as? String == "GET")
+    #expect(proof.payload["htu"] as? String == "https://id.example/oidc/ciba/pending")
+  }
+
+  @Test func eachProofHasItsOwnJTI() throws {
+    let key = DPoPKey()
+    let url = URL(string: "https://id.example/oidc/token")!
+    let a = try Proof(key.proof(method: "POST", url: url, now: now)).payload["jti"] as? String
+    let b = try Proof(key.proof(method: "POST", url: url, now: now)).payload["jti"] as? String
+    #expect(a != nil && a != b)
+  }
+
+  @Test func keySurvivesEncoding() throws {
+    let key = DPoPKey()
+    let tokens = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: key)
+    let decoded = try JSONDecoder().decode(Tokens.self, from: JSONEncoder().encode(tokens))
+    #expect(decoded == tokens)
+    #expect(decoded.key != DPoPKey())
   }
 }
