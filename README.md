@@ -9,7 +9,7 @@ The first version only approves. More screens come later, and a macOS target wil
 
 | Path | What it is |
 |---|---|
-| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), tracked with `git subtree`. It is not built. Files copied from it into the app say so at the top. |
+| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), tracked with `git subtree`. It is not built. Files later copied from it into the app will name their upstream path and commit at the top. |
 | `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
 | `scripts/pull-upstream.sh` | Updates `upstream/qm-ios/` to the latest upstream `main`. |
 
