@@ -49,8 +49,16 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ja]
+  AmateTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AmateTests]
+    dependencies:
+      - target: Amate
 schemes:
   Amate:
     build:
       targets:
         Amate: all
+    test:
+      targets: [AmateTests]

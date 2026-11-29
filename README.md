@@ -10,6 +10,7 @@ The first version only approves. More screens come later, and a macOS target wil
 | Path | What it is |
 |---|---|
 | `Amate/` | The iOS app (SwiftUI). |
+| `AmateTests/` | Unit tests for the app target, run on the iOS simulator in CI. |
 | `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests. |
 | `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
 | `Configuration.xcconfig` | Which rust-idp to sign in to: issuer, client ID and redirect URI. |
