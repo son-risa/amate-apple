@@ -31,5 +31,6 @@ git -c core.hooksPath=/dev/null commit -q --no-verify -m "Update upstream/qm-ios
 test "$(git rev-parse HEAD:upstream/qm-ios)" = "$want"
 # Hooks are off for the commit; still check that nothing outside the copy changed.
 test "$(git rev-parse HEAD^)" = "$before"
-test -z "$(git diff --name-only --ignore-submodules=none "$before" HEAD -- . ':(exclude)upstream/qm-ios')"
+outside=$(git diff --name-only --ignore-submodules=none "$before" HEAD -- . ':(exclude)upstream/qm-ios')
+test -z "$outside"
 echo "Updated upstream/qm-ios to yc-software/qm ${upstream:0:9}."
