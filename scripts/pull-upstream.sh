@@ -26,10 +26,10 @@ if [ "$(git rev-parse HEAD:upstream/qm-ios)" = "$want" ]; then
   echo "upstream/qm-ios is already at yc-software/qm ${upstream:0:9}."
   exit 0
 fi
-git commit -q --no-verify -m "Update upstream/qm-ios to yc-software/qm ${upstream:0:9}" \
+git -c core.hooksPath=/dev/null commit -q --no-verify -m "Update upstream/qm-ios to yc-software/qm ${upstream:0:9}" \
   -m "Upstream: https://github.com/yc-software/qm/tree/$upstream/ios"
 test "$(git rev-parse HEAD:upstream/qm-ios)" = "$want"
-# Nothing outside the copy may change, even through a post-commit hook.
+# Hooks are off for the commit; still check that nothing outside the copy changed.
 test "$(git rev-parse HEAD^)" = "$before"
 test -z "$(git diff --name-only --ignore-submodules=none "$before" HEAD -- . ':(exclude)upstream/qm-ios')"
 echo "Updated upstream/qm-ios to yc-software/qm ${upstream:0:9}."
