@@ -13,9 +13,9 @@ The first version only approves. More screens come later, and a macOS target wil
 | `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests. |
 | `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
 | `Configuration.xcconfig` | Which rust-idp to sign in to: issuer, client ID and redirect URI. |
-| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), tracked with `git subtree`. It is not built. Files later copied from it into the app will name their upstream path and commit at the top. |
+| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. It is not built. Files copied from it into the app name their upstream path and commit at the top. |
 | `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
-| `scripts/pull-upstream.sh` | Updates `upstream/qm-ios/` to the latest upstream `main`. |
+| `scripts/pull-upstream.sh` | Replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read. |
 
 ## Build
 
