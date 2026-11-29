@@ -1,0 +1,69 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "amate" : {
+      "shouldTranslate" : false
+    },
+    "Could not connect. Check your network." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
+      }
+    },
+    "Could not sign in." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインできませんでした。" } }
+      }
+    },
+    "Could not verify the sign-in response." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの応答を確かめられませんでした。" } }
+      }
+    },
+    "Finish the current sign-in first." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのサインインを先に終えてください。" } }
+      }
+    },
+    "Sign in" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインイン" } }
+      }
+    },
+    "Sign in to approve sign-in requests." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "届いたサインインの求めを承認するには、先にサインインしてください。" } }
+      }
+    },
+    "Sign out" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウト" } }
+      }
+    },
+    "Sign-in was declined." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインが断られました。" } }
+      }
+    },
+    "Signed in." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインしました。" } }
+      }
+    },
+    "The sign-in server is temporarily unavailable. Try again later." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインのサーバーが一時的に使えません。しばらくしてから試してください。" } }
+      }
+    },
+    "This account is not allowed to approve requests. Ask your administrator." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントには承認の権限がありません。管理者に問い合わせてください。" } }
+      }
+    },
+    "This build has no sign-in server configured." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、サインインのサーバーが設定されていません。" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

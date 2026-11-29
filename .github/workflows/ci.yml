@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Show Xcode
+        run: xcodebuild -version
+      - name: Test AmateCore
+        run: swift test --package-path Packages/AmateCore
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build the app for the simulator
+        run: |
+          xcodebuild build -quiet -project Amate.xcodeproj -scheme Amate \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
