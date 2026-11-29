@@ -1,0 +1,18 @@
+# amate for Apple platforms
+
+amate is an iPhone app for approving sign-in requests from [rust-idp](https://github.com/son-risa/rust-idp).
+When a service asks rust-idp to sign you in through CIBA, amate shows the request and lets you approve it with a passkey or reject it.
+
+The first version only approves. More screens come later, and a macOS target will join this repository.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), tracked with `git subtree`. It is not built. Files copied from it into the app say so at the top. |
+| `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
+| `scripts/pull-upstream.sh` | Updates `upstream/qm-ios/` to the latest upstream `main`. |
+
+## License
+
+MIT (see `LICENSE`). Code copied from yc-software/qm stays under its MIT license (see `upstream/LICENSE-qm`).
