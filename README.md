@@ -28,6 +28,13 @@ brew install xcodegen && xcodegen generate
 open Amate.xcodeproj
 ```
 
+The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archives the app and uploads it to App Store Connect. It signs with an App Store Connect API key kept as secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` of the `testflight` environment, which holds each run until a reviewer approves it, and numbers each build with the workflow's run number. The app icon in `Amate/Assets.xcassets` is a placeholder.
+
+- The API key needs the Admin role: exporting signs with a cloud-managed distribution certificate.
+- The app record for `jp.co.sonrisa.amate` must exist in App Store Connect.
+- The workflow runs only on main. To retry a failed run, start a new one instead of re-running it: a re-run keeps the run number, and App Store Connect refuses a build number it already has.
+- Each run makes a new Apple Development certificate for the archive, since the runner starts empty. If they pile up under Certificates (made via API), keep one in the environment as a PKCS #12 secret and import it before archiving.
+
 Signing in uses the public client set in `Configuration.xcconfig`. rust-idp binds its tokens to a DPoP key (RFC 9449), which the app keeps in the keychain with the tokens. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app. Approving signs rust-idp's challenge with a passkey for the issuer's host, so that host's `apple-app-site-association` must list the app under `webcredentials`.
 
 ## License
