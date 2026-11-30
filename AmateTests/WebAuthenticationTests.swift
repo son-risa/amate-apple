@@ -84,8 +84,46 @@ final class WebAuthenticationTests: XCTestCase {
     XCTAssertEqual(cancellations, 1)
   }
 
+  /// A clock that reads `start` when the session opens and `end` when it finishes.
+  private func uptime(_ start: TimeInterval, _ end: TimeInterval) -> () -> TimeInterval {
+    var readings = [start, end]
+    return { readings.count > 1 ? readings.removeFirst() : readings[0] }
+  }
+
+  private func systemError(_ code: ASWebAuthenticationSessionError.Code, after seconds: TimeInterval) async -> (any Error)? {
+    let authentication = WebAuthentication(
+      factory: { _, _, reply in
+        .init(
+          start: {
+            reply(nil, NSError(domain: ASWebAuthenticationSessionErrorDomain, code: code.rawValue))
+            return true
+          }, cancel: {})
+      }, uptime: uptime(100, 100 + seconds))
+    do {
+      _ = try await authentication.open(provider, callback: redirect)
+      return nil
+    } catch {
+      return error
+    }
+  }
+
+  func testCancelRightAfterOpeningIsReportedAsNotOpened() async {
+    let error = await systemError(.canceledLogin, after: 0.2)
+    guard case WebAuthenticationError.closedAtOnce = error as? WebAuthenticationError else {
+      return XCTFail("Unexpected error: \(String(describing: error))")
+    }
+  }
+
+  func testOtherSystemErrorsKeepTheirCode() async {
+    let error = await systemError(.presentationContextInvalid, after: 0.2)
+    guard case WebAuthenticationError.failed(let code) = error as? WebAuthenticationError else {
+      return XCTFail("Unexpected error: \(String(describing: error))")
+    }
+    XCTAssertEqual(code, ASWebAuthenticationSessionError.Code.presentationContextInvalid.rawValue)
+  }
+
   func testSystemCancelIsNormalizedToCancellation() async {
-    let authentication = WebAuthentication { _, _, reply in
+    let authentication = WebAuthentication(factory: { _, _, reply in
       .init(
         start: {
           reply(
@@ -95,7 +133,7 @@ final class WebAuthenticationTests: XCTestCase {
               code: ASWebAuthenticationSessionError.Code.canceledLogin.rawValue))
           return true
         }, cancel: {})
-    }
+    }, uptime: uptime(100, 105))
     do {
       _ = try await authentication.open(provider, callback: redirect)
       XCTFail("Cancelled authorization succeeded")

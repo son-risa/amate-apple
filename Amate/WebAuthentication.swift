@@ -7,6 +7,10 @@ enum WebAuthenticationError: Error {
   case busy
   case couldNotOpen
   case noCallback
+  /// The system ended the session as cancelled before anyone could have tapped Cancel.
+  case closedAtOnce
+  /// The system refused the session; the code is shown so the cause can be traced.
+  case failed(code: Int)
 }
 
 @MainActor
@@ -27,11 +31,13 @@ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextP
   }
 
   private let factory: Factory?
+  private let uptime: () -> TimeInterval
   private var pending: Pending?
 
-  /// `factory` replaces the system browser in tests.
-  init(factory: Factory? = nil) {
+  /// `factory` replaces the system browser and `uptime` the clock in tests.
+  init(factory: Factory? = nil, uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }) {
     self.factory = factory
+    self.uptime = uptime
   }
 
   func cancel() {
@@ -46,19 +52,21 @@ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextP
     guard pending == nil else { throw WebAuthenticationError.busy }
     guard callback.host() != nil else { throw WebAuthenticationError.couldNotOpen }
     let id = UUID()
+    let started = uptime()
     let result = try await withTaskCancellationHandler {
       try await withCheckedThrowingContinuation { continuation in
         let completion: Completion = { [weak self] url, error in
           Task { @MainActor in
+            guard let self else { return }
             let result: Result<URL, any Error>
             if let error {
-              result = .failure(Self.normalized(error))
+              result = .failure(Self.normalized(error, after: self.uptime() - started))
             } else if let url {
               result = .success(url)
             } else {
               result = .failure(WebAuthenticationError.noCallback)
             }
-            self?.finish(id, result: result)
+            self.finish(id, result: result)
           }
         }
         let browser = factory?(url, callback, completion) ?? makeBrowser(url, callback: callback, completion: completion)
@@ -84,14 +92,15 @@ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextP
     pending.continuation.resume(with: result)
   }
 
-  private static func normalized(_ error: any Error) -> any Error {
+  private static func normalized(_ error: any Error, after elapsed: TimeInterval) -> any Error {
     let error = error as NSError
-    if error.domain == ASWebAuthenticationSessionErrorDomain,
-      error.code == ASWebAuthenticationSessionError.Code.canceledLogin.rawValue
-    {
-      return CancellationError()
+    guard error.domain == ASWebAuthenticationSessionErrorDomain else { return error }
+    guard error.code == ASWebAuthenticationSessionError.Code.canceledLogin.rawValue else {
+      return WebAuthenticationError.failed(code: error.code)
     }
-    return error
+    // iOS reports some refusals (such as a callback domain it cannot tie to the app) as a cancel
+    // without showing anything; a person cannot cancel within a second.
+    return elapsed < 1 ? WebAuthenticationError.closedAtOnce : CancellationError()
   }
 
   private func makeBrowser(_ url: URL, callback: URL, completion: @escaping Completion) -> Browser {

@@ -220,6 +220,10 @@ final class AppModel {
       "Could not connect. Check your network."
     case WebAuthenticationError.busy:
       "Finish the current sign-in first."
+    case WebAuthenticationError.couldNotOpen, WebAuthenticationError.closedAtOnce:
+      "Could not open the sign-in page."
+    case WebAuthenticationError.failed(let code):
+      "Could not open the sign-in page (code \(code))."
     default:
       otherwise
     }
