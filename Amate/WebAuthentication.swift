@@ -99,7 +99,8 @@ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextP
       return WebAuthenticationError.failed(code: error.code)
     }
     // iOS reports some refusals (such as a callback domain it cannot tie to the app) as a cancel
-    // without showing anything; a person cannot cancel within a second.
+    // without showing anything; a person cannot cancel within a second. A very quick tap on Cancel
+    // in the system's consent alert also lands here, which only shows this message instead.
     return elapsed < 1 ? WebAuthenticationError.closedAtOnce : CancellationError()
   }
 

@@ -91,11 +91,15 @@ final class WebAuthenticationTests: XCTestCase {
   }
 
   private func systemError(_ code: ASWebAuthenticationSessionError.Code, after seconds: TimeInterval) async -> (any Error)? {
+    await failure(NSError(domain: ASWebAuthenticationSessionErrorDomain, code: code.rawValue), after: seconds)
+  }
+
+  private func failure(_ error: NSError, after seconds: TimeInterval) async -> (any Error)? {
     let authentication = WebAuthentication(
       factory: { _, _, reply in
         .init(
           start: {
-            reply(nil, NSError(domain: ASWebAuthenticationSessionErrorDomain, code: code.rawValue))
+            reply(nil, error)
             return true
           }, cancel: {})
       }, uptime: uptime(100, 100 + seconds))
@@ -120,6 +124,12 @@ final class WebAuthenticationTests: XCTestCase {
       return XCTFail("Unexpected error: \(String(describing: error))")
     }
     XCTAssertEqual(code, ASWebAuthenticationSessionError.Code.presentationContextInvalid.rawValue)
+  }
+
+  func testErrorsFromOtherDomainsPassThrough() async {
+    let error = await failure(NSError(domain: "other", code: 1), after: 0.2) as? NSError
+    XCTAssertEqual(error?.domain, "other")
+    XCTAssertEqual(error?.code, 1)
   }
 
   func testSystemCancelIsNormalizedToCancellation() async {
