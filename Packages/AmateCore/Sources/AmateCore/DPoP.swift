@@ -26,7 +26,8 @@ public struct DPoPKey: Sendable, Equatable, Codable {
   }
 
   /// A proof for one request. rust-idp checks `htu` without the query and fragment.
-  public func proof(method: String, url: URL, now: Date = .now) throws -> String {
+  /// `accessToken` is given for requests to a resource, which also check its hash (`ath`).
+  public func proof(method: String, url: URL, accessToken: String? = nil, now: Date = .now) throws -> String {
     guard var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else {
       throw AmateError.invalidResponse
     }
@@ -45,12 +46,15 @@ public struct DPoPKey: Sendable, Equatable, Codable {
         "y": point.subdata(in: 33..<65).base64URL,
       ],
     ]
-    let payload: [String: Any] = [
+    var payload: [String: Any] = [
       "htm": method,
       "htu": htu,
       "iat": Int(now.timeIntervalSince1970),
       "jti": UUID().uuidString,
     ]
+    if let accessToken {
+      payload["ath"] = Data(SHA256.hash(data: Data(accessToken.utf8))).base64URL
+    }
     let input =
       try JSONSerialization.data(withJSONObject: header, options: .sortedKeys).base64URL + "."
       + JSONSerialization.data(withJSONObject: payload, options: .sortedKeys).base64URL

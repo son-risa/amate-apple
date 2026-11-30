@@ -10,6 +10,10 @@ public enum AmateError: Error, Equatable, Sendable {
   case missingApprovalScope
   case unsupportedTokenType(String)
   case randomFailed
+  /// rust-idp has no passkey for this account to approve with.
+  case noPasskey
+  /// rust-idp refused the passkey's answer to an approval.
+  case passkeyRejected
 }
 
 public protocol HTTPTransport: Sendable {

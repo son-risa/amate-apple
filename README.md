@@ -3,7 +3,7 @@
 amate is an iPhone app for approving sign-in requests from [rust-idp](https://github.com/son-risa/rust-idp).
 When a service asks rust-idp to sign you in through CIBA, amate shows the request and lets you approve it with a passkey or reject it.
 
-The first version only approves. More screens come later, and a macOS target will join this repository.
+The first version only approves. It checks for new requests every 5 seconds while the list is on screen; push notifications come later, as do more screens and a macOS target.
 
 ## Layout
 
@@ -11,7 +11,7 @@ The first version only approves. More screens come later, and a macOS target wil
 |---|---|
 | `Amate/` | The iOS app (SwiftUI). |
 | `AmateTests/` | Unit tests for the app target, run on the iOS simulator in CI. |
-| `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests. |
+| `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests and refresh, and rust-idp's approval endpoints. |
 | `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
 | `Configuration.xcconfig` | Which rust-idp to sign in to: issuer, client ID and redirect URI. |
 | `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. It is not built. Files copied from it into the app name their upstream path and commit at the top. |
@@ -28,7 +28,7 @@ brew install xcodegen && xcodegen generate
 open Amate.xcodeproj
 ```
 
-Signing in uses the public client set in `Configuration.xcconfig`. rust-idp binds its tokens to a DPoP key (RFC 9449), which the app keeps in the keychain with the tokens. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app.
+Signing in uses the public client set in `Configuration.xcconfig`. rust-idp binds its tokens to a DPoP key (RFC 9449), which the app keeps in the keychain with the tokens. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app. Approving signs rust-idp's challenge with a passkey for the issuer's host, so that host's `apple-app-site-association` must list the app under `webcredentials`.
 
 ## License
 

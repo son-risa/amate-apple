@@ -177,6 +177,7 @@ func form(_ request: URLRequest) -> [String: String] {
     #expect(proof.payload["htm"] as? String == "POST")
     #expect(proof.payload["htu"] as? String == "https://id.example/oidc/token")
     #expect(proof.payload["iat"] as? Int == 1_000_000)
+    #expect(proof.payload["ath"] == nil)
     #expect(proof.publicKey == key.publicKeyForTests)
     #expect(form(sent) == [
       "grant_type": "authorization_code", "code": "abc", "redirect_uri": redirect.absoluteString,
@@ -304,4 +305,155 @@ struct Proof {
     #expect(decoded == tokens)
     #expect(decoded.key != DPoPKey())
   }
+}
+
+@Suite struct ApprovalTests {
+  let now = Date(timeIntervalSince1970: 1_000_000)
+  let tokens = Tokens(
+    accessToken: "at", refreshToken: "rt", expiresAt: Date(timeIntervalSince1970: 2_000_000),
+    scope: ["ciba:approve"], key: DPoPKey())
+
+  func client(_ responses: [(Int, String)]) async throws -> (ApprovalClient, StubTransport) {
+    let transport = StubTransport(responses)
+    return (ApprovalClient(discovery: try await discovery(), transport: transport), transport)
+  }
+
+  /// The checks rust-idp's `authenticate_token` makes on a DPoP-bound access token.
+  func expectBound(_ request: URLRequest, _ method: String, _ url: String) throws {
+    #expect(request.httpMethod == method)
+    #expect(request.url?.absoluteString == url)
+    #expect(request.value(forHTTPHeaderField: "Authorization") == "DPoP at")
+    let proof = try Proof(request.value(forHTTPHeaderField: "DPoP"))
+    #expect(proof.payload["htm"] as? String == method)
+    #expect(proof.payload["htu"] as? String == url)
+    #expect(proof.payload["ath"] as? String == Data(SHA256.hash(data: Data("at".utf8))).base64URL)
+    #expect(proof.publicKey == tokens.key.publicKeyForTests)
+  }
+
+  @Test func listsPending() async throws {
+    let (client, transport) = try await client([
+      (200, #"[{"auth_req_id":"r-1_a","client_id":"rp","scope":"openid","binding_message":"Sign in to X","authorization_details":null}]"#)
+    ])
+    let items = try await client.pending(tokens, now: now)
+    #expect(items == [PendingApproval(id: "r-1_a", clientID: "rp", scope: "openid", bindingMessage: "Sign in to X")])
+    try expectBound(transport.requests[0], "GET", "https://id.example/oidc/ciba/pending")
+  }
+
+  @Test(arguments: ["a/b", "a.b", "", "__x", "a%2Fb"])
+  func refusesMalformedID(_ id: String) async throws {
+    let (client, _) = try await client([
+      (200, #"[{"auth_req_id":"\#(id)","client_id":"rp","scope":"","binding_message":""}]"#)
+    ])
+    await #expect(throws: AmateError.invalidResponse) { try await client.pending(tokens, now: now) }
+    await #expect(throws: AmateError.invalidResponse) { try await client.reject(id, tokens, now: now) }
+  }
+
+  @Test func readsPasskeyOptions() async throws {
+    let (client, transport) = try await client([
+      (200, #"{"challenge":"AQID","rpId":"id.example","timeout":60000,"userVerification":"required","allowCredentials":[{"type":"public-key","id":"_-8","transports":["internal"]}]}"#)
+    ])
+    let options = try await client.passkeyOptions(for: "r1", tokens, now: now)
+    #expect(options == AssertionOptions(
+      challenge: Data([1, 2, 3]), relyingParty: "id.example", allowedCredentials: [Data([0xff, 0xef])]))
+    try expectBound(transport.requests[0], "POST", "https://id.example/oidc/ciba/r1/passkey-options")
+  }
+
+  @Test func refusesOptionsForAnotherRelyingParty() async throws {
+    let (client, _) = try await client([
+      (200, #"{"challenge":"AQID","rpId":"evil.example","allowCredentials":[]}"#)
+    ])
+    await #expect(throws: AmateError.invalidResponse) { try await client.passkeyOptions(for: "r1", tokens, now: now) }
+  }
+
+  @Test func noPasskey() async throws {
+    let (client, _) = try await client([(400, "no passkey")])
+    await #expect(throws: AmateError.noPasskey) { try await client.passkeyOptions(for: "r1", tokens, now: now) }
+  }
+
+  @Test func approvesWithAssertionOnly() async throws {
+    let (client, transport) = try await client([(200, #"{"ok":true}"#)])
+    try await client.approve("r1", with: PasskeyAssertion(
+      credentialID: Data([0xff, 0xef]), clientDataJSON: Data("{}".utf8), authenticatorData: Data([1]),
+      signature: Data([2]), userID: nil))
+    let sent = transport.requests[0]
+    #expect(sent.httpMethod == "POST")
+    #expect(sent.url?.absoluteString == "https://id.example/oidc/ciba/r1/approve")
+    #expect(sent.value(forHTTPHeaderField: "Authorization") == nil)
+    #expect(sent.value(forHTTPHeaderField: "DPoP") == nil)
+    let body = try #require(JSONSerialization.jsonObject(with: sent.httpBody ?? Data()) as? [String: Any])
+    #expect(body["id"] as? String == "_-8")
+    #expect(body["response"] as? [String: String] == [
+      "clientDataJSON": "e30", "authenticatorData": "AQ", "signature": "Ag",
+    ])
+  }
+
+  @Test(arguments: [400, 401])
+  func refusedPasskey(_ status: Int) async throws {
+    let (client, _) = try await client([(status, "passkey verify failed: x")])
+    await #expect(throws: AmateError.passkeyRejected) {
+      try await client.approve("r1", with: PasskeyAssertion(
+        credentialID: Data([1]), clientDataJSON: Data(), authenticatorData: Data(), signature: Data(), userID: nil))
+    }
+  }
+
+  @Test func alreadyHandled() async throws {
+    let (client, _) = try await client([(409, "already handled")])
+    await #expect(throws: AmateError.badStatus(409, nil)) { try await client.reject("r1", tokens, now: now) }
+  }
+
+  @Test func rejects() async throws {
+    let (client, transport) = try await client([(204, "")])
+    try await client.reject("r1", tokens, now: now)
+    try expectBound(transport.requests[0], "POST", "https://id.example/oidc/ciba/r1/reject")
+  }
+}
+
+@Suite struct TokenSessionTests {
+  let now = Date(timeIntervalSince1970: 1_000_000)
+  let refreshed = #"{"access_token":"at2","token_type":"DPoP","expires_in":300,"refresh_token":"rt2","scope":"openid ciba:approve"}"#
+
+  func session(expiresIn: TimeInterval, _ transport: StubTransport, saved: Saved) async throws -> TokenSession {
+    let tokens = Tokens(
+      accessToken: "at", refreshToken: "rt", expiresAt: now.addingTimeInterval(expiresIn),
+      scope: ["openid", "ciba:approve"], key: DPoPKey())
+    let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
+    return TokenSession(tokens: tokens, client: client, save: { saved.append($0) })
+  }
+
+  @Test func freshTokensAreReturnedAsIs() async throws {
+    let transport = StubTransport([])
+    let saved = Saved()
+    let tokens = try await session(expiresIn: 300, transport, saved: saved).current(now: now)
+    #expect(tokens.accessToken == "at")
+    #expect(transport.requests.isEmpty && saved.all.isEmpty)
+  }
+
+  @Test func expiringTokensAreRefreshedAndSaved() async throws {
+    let transport = StubTransport([(200, refreshed)])
+    let saved = Saved()
+    let session = try await session(expiresIn: 10, transport, saved: saved)
+    let tokens = try await session.current(now: now)
+    #expect(tokens.accessToken == "at2" && tokens.refreshToken == "rt2")
+    #expect(saved.all == [tokens])
+    #expect(form(transport.requests[0])["refresh_token"] == "rt")
+    #expect(try await session.current(now: now) == tokens)
+    #expect(transport.requests.count == 1)
+  }
+
+  @Test func concurrentCallersShareOneRefresh() async throws {
+    let transport = StubTransport([(200, refreshed), (400, #"{"error":"invalid_grant"}"#)])
+    let session = try await session(expiresIn: 10, transport, saved: Saved())
+    async let a = session.current(now: now)
+    async let b = session.current(now: now)
+    let (x, y) = try await (a, b)
+    #expect(x.accessToken == "at2" && y.accessToken == "at2")
+    #expect(transport.requests.count == 1)
+  }
+}
+
+final class Saved: @unchecked Sendable {
+  private let lock = NSLock()
+  private var items: [Tokens] = []
+  var all: [Tokens] { lock.withLock { items } }
+  func append(_ tokens: Tokens) { lock.withLock { items.append(tokens) } }
 }
