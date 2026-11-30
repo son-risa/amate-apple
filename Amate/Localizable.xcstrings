@@ -19,6 +19,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
       }
     },
+    "Could not open the sign-in page." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの頁を開けませんでした。" } }
+      }
+    },
+    "Could not open the sign-in page (code %lld)." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの頁を開けませんでした（コード %lld）。" } }
+      }
+    },
     "Could not sign in." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインできませんでした。" } }

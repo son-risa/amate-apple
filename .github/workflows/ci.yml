@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    # Same image as the TestFlight workflow, so tests run with the SDK that ships.
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -28,5 +29,12 @@ jobs:
           xcodegen generate
       - name: Build and test the app on the simulator
         run: |
+          # Device names change with each image, so take whichever iPhone simulator is there.
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid // empty')
+          if [ -z "$id" ]; then
+            xcrun simctl list
+            echo "No iPhone simulator on this runner" >&2
+            exit 1
+          fi
           xcodebuild test -project Amate.xcodeproj -scheme Amate \
-            -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO
+            -destination "id=$id" CODE_SIGNING_ALLOWED=NO

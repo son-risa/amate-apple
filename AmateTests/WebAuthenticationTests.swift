@@ -84,8 +84,56 @@ final class WebAuthenticationTests: XCTestCase {
     XCTAssertEqual(cancellations, 1)
   }
 
+  /// A clock that reads `start` when the session opens and `end` when it finishes.
+  private func uptime(_ start: TimeInterval, _ end: TimeInterval) -> () -> TimeInterval {
+    var readings = [start, end]
+    return { readings.count > 1 ? readings.removeFirst() : readings[0] }
+  }
+
+  private func systemError(_ code: ASWebAuthenticationSessionError.Code, after seconds: TimeInterval) async -> (any Error)? {
+    await failure(NSError(domain: ASWebAuthenticationSessionErrorDomain, code: code.rawValue), after: seconds)
+  }
+
+  private func failure(_ error: NSError, after seconds: TimeInterval) async -> (any Error)? {
+    let authentication = WebAuthentication(
+      factory: { _, _, reply in
+        .init(
+          start: {
+            reply(nil, error)
+            return true
+          }, cancel: {})
+      }, uptime: uptime(100, 100 + seconds))
+    do {
+      _ = try await authentication.open(provider, callback: redirect)
+      return nil
+    } catch {
+      return error
+    }
+  }
+
+  func testCancelRightAfterOpeningIsReportedAsNotOpened() async {
+    let error = await systemError(.canceledLogin, after: 0.2)
+    guard case WebAuthenticationError.closedAtOnce? = error as? WebAuthenticationError else {
+      return XCTFail("Unexpected error: \(String(describing: error))")
+    }
+  }
+
+  func testOtherSystemErrorsKeepTheirCode() async {
+    let error = await systemError(.presentationContextInvalid, after: 0.2)
+    guard case WebAuthenticationError.failed(let code)? = error as? WebAuthenticationError else {
+      return XCTFail("Unexpected error: \(String(describing: error))")
+    }
+    XCTAssertEqual(code, ASWebAuthenticationSessionError.Code.presentationContextInvalid.rawValue)
+  }
+
+  func testErrorsFromOtherDomainsPassThrough() async {
+    let error = await failure(NSError(domain: "other", code: 1), after: 0.2) as? NSError
+    XCTAssertEqual(error?.domain, "other")
+    XCTAssertEqual(error?.code, 1)
+  }
+
   func testSystemCancelIsNormalizedToCancellation() async {
-    let authentication = WebAuthentication { _, _, reply in
+    let authentication = WebAuthentication(factory: { _, _, reply in
       .init(
         start: {
           reply(
@@ -95,7 +143,7 @@ final class WebAuthenticationTests: XCTestCase {
               code: ASWebAuthenticationSessionError.Code.canceledLogin.rawValue))
           return true
         }, cancel: {})
-    }
+    }, uptime: uptime(100, 105))
     do {
       _ = try await authentication.open(provider, callback: redirect)
       XCTFail("Cancelled authorization succeeded")
