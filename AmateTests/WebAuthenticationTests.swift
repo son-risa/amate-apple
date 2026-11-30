@@ -113,14 +113,14 @@ final class WebAuthenticationTests: XCTestCase {
 
   func testCancelRightAfterOpeningIsReportedAsNotOpened() async {
     let error = await systemError(.canceledLogin, after: 0.2)
-    guard case WebAuthenticationError.closedAtOnce = error as? WebAuthenticationError else {
+    guard case WebAuthenticationError.closedAtOnce? = error as? WebAuthenticationError else {
       return XCTFail("Unexpected error: \(String(describing: error))")
     }
   }
 
   func testOtherSystemErrorsKeepTheirCode() async {
     let error = await systemError(.presentationContextInvalid, after: 0.2)
-    guard case WebAuthenticationError.failed(let code) = error as? WebAuthenticationError else {
+    guard case WebAuthenticationError.failed(let code)? = error as? WebAuthenticationError else {
       return XCTFail("Unexpected error: \(String(describing: error))")
     }
     XCTAssertEqual(code, ASWebAuthenticationSessionError.Code.presentationContextInvalid.rawValue)
