@@ -1,6 +1,6 @@
 name: TestFlight
 
-# Run by hand from the Actions tab. Each run uploads a new build of what is on the chosen branch.
+# Run by hand from the Actions tab on main (the testflight environment allows only main).
 on:
   workflow_dispatch:
 
