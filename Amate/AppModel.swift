@@ -34,12 +34,18 @@ final class AppModel {
 
   private(set) var phase: Phase
   private(set) var message: LocalizedStringResource?
+  private(set) var approvals: [PendingApproval] = []
+  /// The request being approved or rejected; the others wait until it is done.
+  private(set) var answering: String?
 
   private let config: AppConfig?
   private let vault = TokenVault()
   private let authentication = WebAuthentication()
+  private let passkey = Passkey()
   private let transport = URLSessionTransport()
-  /// Bumped by sign-out so a sign-in that finishes afterwards is thrown away.
+  private var discovery: Discovery?
+  private var session: TokenSession?
+  /// Bumped by sign-out so work that finishes afterwards is thrown away.
   private var generation = 0
 
   init() {
@@ -57,7 +63,7 @@ final class AppModel {
     phase = .signingIn
     message = nil
     do {
-      let discovery = try await Discovery.fetch(issuer: config.issuer, transport: transport)
+      let discovery = try await currentDiscovery(config)
       let request = try AuthorizationRequest.make(
         discovery: discovery, clientID: config.clientID, redirectURI: config.redirectURI,
         scope: Self.scope)
@@ -68,6 +74,7 @@ final class AppModel {
       ).exchange(code: code, for: request, key: DPoPKey())
       guard generation == self.generation else { return }
       try vault.write(tokens)
+      session = nil
       phase = .signedIn
     } catch {
       guard generation == self.generation else { return }
@@ -82,14 +89,115 @@ final class AppModel {
     generation += 1
     authentication.cancel()
     vault.delete()
+    session = nil
+    approvals = []
+    answering = nil
     message = nil
     if config != nil {
       phase = .signedOut
     }
   }
 
+  func loadApprovals() async {
+    await run { client, session in
+      let items = try await client.pending(try await session.current())
+      return { self.approvals = items }
+    }
+  }
+
+  func approve(_ item: PendingApproval) async {
+    await answer(item) { client, session in
+      let options = try await client.passkeyOptions(for: item.id, try await session.current())
+      try await client.approve(item.id, with: try await self.passkey.assert(options))
+    }
+  }
+
+  func reject(_ item: PendingApproval) async {
+    await answer(item) { client, session in
+      try await client.reject(item.id, try await session.current())
+    }
+  }
+
+  private func answer(
+    _ item: PendingApproval,
+    _ work: @escaping @MainActor (ApprovalClient, TokenSession) async throws -> Void
+  ) async {
+    guard answering == nil else { return }
+    answering = item.id
+    message = nil
+    let generation = self.generation
+    await run { client, session in
+      try await work(client, session)
+      return {}
+    }
+    guard generation == self.generation else { return }
+    answering = nil
+    await loadApprovals()
+  }
+
+  /// Runs `work` with fresh tokens and applies its result unless the user signed out meanwhile.
+  private func run(
+    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> @MainActor () -> Void
+  ) async {
+    guard let config, phase == .signedIn else { return }
+    let generation = self.generation
+    do {
+      let discovery = try await currentDiscovery(config)
+      let session = try currentSession(config, discovery)
+      let apply = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
+      guard generation == self.generation else { return }
+      apply()
+    } catch {
+      guard generation == self.generation, !(error is CancellationError) else { return }
+      if Self.endsSession(error) {
+        signOut()
+        message = "Your session has ended. Sign in again."
+      } else {
+        message = Self.describe(error, otherwise: "Something went wrong. Try again.")
+      }
+    }
+  }
+
+  private func currentDiscovery(_ config: AppConfig) async throws -> Discovery {
+    if let discovery { return discovery }
+    let fetched = try await Discovery.fetch(issuer: config.issuer, transport: transport)
+    discovery = fetched
+    return fetched
+  }
+
+  private func currentSession(_ config: AppConfig, _ discovery: Discovery) throws -> TokenSession {
+    if let session { return session }
+    guard let tokens = vault.read(), tokens.canApprove else { throw AmateError.badStatus(401, nil) }
+    let generation = self.generation
+    let created = TokenSession(
+      tokens: tokens,
+      client: TokenClient(discovery: discovery, clientID: config.clientID, transport: transport),
+      save: { [weak self] in try await self?.keep($0, from: generation) })
+    session = created
+    return created
+  }
+
+  /// A refresh that finishes after sign-out must not put tokens back in the keychain.
+  private func keep(_ tokens: Tokens, from generation: Int) throws {
+    guard generation == self.generation else { throw CancellationError() }
+    try vault.write(tokens)
+  }
+
+  /// The tokens no longer work: refresh was refused, or the server turned the access token away.
+  static func endsSession(_ error: any Error) -> Bool {
+    switch error {
+    case AmateError.badStatus(401, _), AmateError.badStatus(403, _),
+      AmateError.badStatus(400, "invalid_grant"), AmateError.missingApprovalScope:
+      true
+    default:
+      false
+    }
+  }
+
   /// Server text is never shown as is; each case has its own translated message.
-  static func describe(_ error: any Error) -> LocalizedStringResource {
+  static func describe(
+    _ error: any Error, otherwise: LocalizedStringResource = "Could not sign in."
+  ) -> LocalizedStringResource {
     switch error {
     case AmateError.authorizationDenied:
       "Sign-in was declined."
@@ -97,6 +205,14 @@ final class AppModel {
       "This account is not allowed to approve requests. Ask your administrator."
     case AmateError.badStatus(503, _):
       "The sign-in server is temporarily unavailable. Try again later."
+    case AmateError.badStatus(404, _):
+      "This request has expired."
+    case AmateError.badStatus(409, _):
+      "This request was already handled."
+    case AmateError.noPasskey:
+      "No passkey is registered for this account."
+    case AmateError.passkeyRejected:
+      "The passkey could not be verified."
     case AmateError.invalidCallback, AmateError.invalidDiscovery, AmateError.invalidResponse,
       AmateError.unsupportedTokenType:
       "Could not verify the sign-in response."
@@ -105,7 +221,7 @@ final class AppModel {
     case WebAuthenticationError.busy:
       "Finish the current sign-in first."
     default:
-      "Could not sign in."
+      otherwise
     }
   }
 }

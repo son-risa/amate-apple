@@ -36,7 +36,7 @@ struct ContentView: View {
         .buttonStyle(.borderedProminent)
         .disabled(model.phase == .signingIn)
       case .signedIn:
-        Text("Signed in.")
+        ApprovalsView(model: model)
         Button("Sign out", role: .destructive) { model.signOut() }
       }
       if let message = model.message {
@@ -44,5 +44,40 @@ struct ContentView: View {
       }
     }
     .padding()
+  }
+}
+
+struct ApprovalsView: View {
+  let model: AppModel
+
+  var body: some View {
+    List {
+      if model.approvals.isEmpty {
+        Text("No requests are waiting.").foregroundStyle(.secondary)
+      }
+      ForEach(model.approvals) { item in
+        VStack(alignment: .leading, spacing: 8) {
+          Text(item.bindingMessage.isEmpty ? "(no message)" : item.bindingMessage).font(.headline)
+          Text("From \(item.clientID)").font(.caption).foregroundStyle(.secondary)
+          HStack {
+            Button("Approve") { Task { await model.approve(item) } }
+              .buttonStyle(.borderedProminent)
+            Button("Reject", role: .destructive) { Task { await model.reject(item) } }
+              .buttonStyle(.bordered)
+            if model.answering == item.id { ProgressView() }
+          }
+          .disabled(model.answering != nil)
+        }
+        .padding(.vertical, 4)
+      }
+    }
+    .refreshable { await model.loadApprovals() }
+    // No push yet, so the list is polled while it is on screen.
+    .task {
+      while !Task.isCancelled {
+        await model.loadApprovals()
+        try? await Task.sleep(for: .seconds(5))
+      }
+    }
   }
 }

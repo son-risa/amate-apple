@@ -30,6 +30,8 @@ targets:
       properties:
         com.apple.developer.associated-domains:
           - applinks:app.amate.ai
+          # iOS asks for webcredentials on the host of an https callback of ASWebAuthenticationSession.
+          - webcredentials:app.amate.ai
           - webcredentials:id.amate.ai
     settings:
       base:

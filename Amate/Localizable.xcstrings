@@ -1,8 +1,18 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "(no message)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（説明なし）" } }
+      }
+    },
     "amate" : {
       "shouldTranslate" : false
+    },
+    "Approve" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認する" } }
+      }
     },
     "Could not connect. Check your network." : {
       "localizations" : {
@@ -22,6 +32,26 @@
     "Finish the current sign-in first." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのサインインを先に終えてください。" } }
+      }
+    },
+    "From %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼元: %@" } }
+      }
+    },
+    "No passkey is registered for this account." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントにはパスキーが登録されていません。" } }
+      }
+    },
+    "No requests are waiting." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認を待っている求めはありません。" } }
+      }
+    },
+    "Reject" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否する" } }
       }
     },
     "Sign in" : {
@@ -44,9 +74,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインが断られました。" } }
       }
     },
-    "Signed in." : {
+    "Something went wrong. Try again." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインしました。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "うまくいきませんでした。もう一度お試しください。" } }
+      }
+    },
+    "The passkey could not be verified." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーを確かめられませんでした。" } }
       }
     },
     "The sign-in server is temporarily unavailable. Try again later." : {
@@ -62,6 +97,21 @@
     "This build has no sign-in server configured." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、サインインのサーバーが設定されていません。" } }
+      }
+    },
+    "This request has expired." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。" } }
+      }
+    },
+    "This request was already handled." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは既に処理されています。" } }
+      }
+    },
+    "Your session has ended. Sign in again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの期限が切れました。もう一度サインインしてください。" } }
       }
     }
   },
