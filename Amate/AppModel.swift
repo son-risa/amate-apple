@@ -119,7 +119,8 @@ final class AppModel {
   }
 
   private func answer(
-    _ item: PendingApproval, _ work: @escaping (ApprovalClient, TokenSession) async throws -> Void
+    _ item: PendingApproval,
+    _ work: @escaping @MainActor (ApprovalClient, TokenSession) async throws -> Void
   ) async {
     guard answering == nil else { return }
     answering = item.id
@@ -135,7 +136,9 @@ final class AppModel {
   }
 
   /// Runs `work` with fresh tokens and applies its result unless the user signed out meanwhile.
-  private func run(_ work: (ApprovalClient, TokenSession) async throws -> () -> Void) async {
+  private func run(
+    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> @MainActor () -> Void
+  ) async {
     guard let config, phase == .signedIn else { return }
     let generation = self.generation
     do {
