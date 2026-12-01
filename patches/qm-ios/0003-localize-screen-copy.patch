@@ -59,16 +59,17 @@
      }
      var indices: [String: Int] = [:]
      for conversation in rest where conversation.pinned != true {
-@@ -45,7 +45,7 @@
+@@ -45,7 +45,8 @@
        } else {
          let context = contexts[scope]
          let kind = ScopeKind(scopeId: scope)
 -        let title = context?.title ?? conversation.contextLabel ?? "Personal"
-+        let title = context?.title ?? conversation.contextLabel ?? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil)
++        // The personal scope's name comes from the server in English.
++        let title = kind == .personal ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : context?.title ?? conversation.contextLabel ?? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil)
          let icon =
            context?.icon
            ?? (kind == .channel
-@@ -122,10 +122,10 @@
+@@ -122,10 +123,10 @@
      .accessibilityLabel(
        [
          conversation.label, conversation.surface == "slack" ? "Slack" : nil, context,
@@ -122,6 +123,15 @@
        if view == "open" && model.filtersEmail(loop) {
 --- a/QM/NativeProjects.swift
 +++ b/QM/NativeProjects.swift
+@@ -51,7 +51,7 @@
+     return "Shared spaces"
+   }
+   var title: String {
+-    project?.name ?? name ?? (isPersonal ? "Personal" : "Shared workspace")
++    isPersonal ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : project?.name ?? name ?? "Shared workspace"
+   }
+ }
+ 
 @@ -179,7 +179,7 @@
        ForEach(["Personal", "Projects", "Channels", "Shared spaces"], id: \.self) { section in
          let contexts = visibleContexts.filter { $0.section == section }

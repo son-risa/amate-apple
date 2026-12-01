@@ -26,8 +26,8 @@ LABEL = re.compile(r"(?:label|placeholderValue): '(.*?)'(?=,\s|\s*$)")
 ELEMENT = re.compile(r"^\W*(\w+),")
 JAPANESE = re.compile(r"[぀-ヿ㐀-鿿ｦ-ﾟ]")
 LATIN = re.compile(r"[A-Za-z]")
-# Names shown as they are in Japanese too.
-NAMES = {"AMATE", "Slack", "Gmail", "GitHub", "Notion", "Google Workspace", "ChatGPT", "Claude"}
+# Names and terms shown as they are in Japanese too.
+NAMES = {"AMATE", "Slack", "Gmail", "GitHub", "Notion", "Google Workspace", "ChatGPT", "Claude", "Webhook"}
 SIZE = re.compile(r"^\d+(?:\.\d+)? (?:bytes|KB|MB|GB)$")
 EMAIL = re.compile(r"^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$")
 SEPARATORS = ("、", ", ", " · ")
