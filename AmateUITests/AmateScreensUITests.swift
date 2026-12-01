@@ -158,11 +158,11 @@ final class AmateScreensUITests: XCTestCase {
   private func capture(_ name: String) {
     shown.append(name)
     let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-    shot.name = "\(name).png"
+    shot.name = name
     shot.lifetime = .keepAlways
     add(shot)
     let tree = XCTAttachment(string: app.debugDescription)
-    tree.name = "\(name).txt"
+    tree.name = name
     tree.lifetime = .keepAlways
     add(tree)
   }
@@ -170,7 +170,7 @@ final class AmateScreensUITests: XCTestCase {
   private func finish() {
     let summary = XCTAttachment(
       string: (["shown:"] + shown + ["", "missed:"] + missed).joined(separator: "\n"))
-    summary.name = "summary.txt"
+    summary.name = "summary"
     summary.lifetime = .keepAlways
     add(summary)
   }

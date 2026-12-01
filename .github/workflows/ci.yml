@@ -39,6 +39,8 @@ jobs:
           done
           echo "The fake workspace did not start" >&2
           exit 1
+      # Signed to run locally (no team) rather than unsigned: the UI test saves its session in
+      # the keychain, which the simulator refuses to an unsigned app.
       - name: Build and test the app on the simulator
         run: |
           # Device names change with each image, so take whichever iPhone simulator is there.
@@ -50,7 +52,7 @@ jobs:
           fi
           xcodebuild test -project Amate.xcodeproj -scheme Amate \
             -destination "id=$id" -resultBundlePath "$RUNNER_TEMP/Amate.xcresult" \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
       - name: Collect the UI test screens
         if: always()
         run: |

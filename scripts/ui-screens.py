@@ -12,7 +12,8 @@ import shutil
 import sys
 from pathlib import Path
 
-NAME = re.compile(r"^(.+?\.(?:png|txt))")
+# xcresulttool names a file after the attachment, with "_<n>_<UUID>" and the extension of its type.
+NAME = re.compile(r"^(.+?)(?:\.(?:png|txt))?_\d+_[0-9A-F-]{36}")
 LABEL = re.compile(r"(?:label|placeholderValue): '(.*?)'(?=,\s|\s*$)")
 JAPANESE = re.compile(r"[぀-ヿ㐀-鿿ｦ-ﾟ]")
 LATIN = re.compile(r"[A-Za-z]")
@@ -25,7 +26,8 @@ def main() -> None:
         for item in test.get("attachments", []):
             exported = item["exportedFileName"]
             match = NAME.match(item.get("suggestedHumanReadableName", ""))
-            shutil.copy(source / exported, out / (match.group(1) if match else exported))
+            name = match.group(1) + Path(exported).suffix if match else exported
+            shutil.copy(source / exported, out / name)
 
     rows, details = [], []
     for tree in sorted(out.glob("[0-9]*.txt")):
