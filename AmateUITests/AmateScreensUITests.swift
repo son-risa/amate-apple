@@ -1,0 +1,188 @@
+import XCTest
+
+/// Opens the AMATE tab's main screens in Japanese against scripts/fake-qm-server.py and keeps
+/// a screenshot and the accessibility tree of each. A screen that does not open is written down
+/// and skipped; only a crash fails the test.
+@MainActor
+final class AmateScreensUITests: XCTestCase {
+  private var app: XCUIApplication!
+  private var shown: [String] = []
+  private var missed: [String] = []
+
+  /// The More tiles, in the order upstream lists them. qm's titles are plain strings, so they
+  /// stay English until a patch routes them through the catalog; the Japanese is tried too.
+  private let tiles: [(name: String, labels: [String])] = [
+    ("inbox", ["Inbox", "受信箱"]),
+    ("calendar", ["Calendar", "カレンダー"]),
+    ("projects", ["Projects", "プロジェクト"]),
+    ("files", ["Files", "ファイル"]),
+    ("crons", ["Crons", "定期実行"]),
+    ("webhooks", ["Webhooks", "Webhook"]),
+    ("loops", ["Loops", "ループ"]),
+    ("keychain", ["Keychain", "キーチェーン", "鍵束"]),
+    ("apps", ["Apps", "アプリ"]),
+    ("memory", ["Memory", "メモリ"]),
+    ("skills", ["Skills", "スキル"]),
+    ("settings", ["Settings", "設定"]),
+    // Last: it may ask for the microphone.
+    ("talk", ["Talk to QM", "Talk to AMATE", "AMATE と話す"]),
+  ]
+
+  func testTourAmateScreens() throws {
+    continueAfterFailure = true
+    app = XCUIApplication()
+    app.launchArguments = [
+      "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP",
+      "-workspaceOrigin", "http://localhost:8765",
+      "-AmateUITestSession", "ui-test-session",
+    ]
+    app.launch()
+
+    guard tap(["AMATE"], within: app.tabBars.firstMatch) || tap(["AMATE"]) else {
+      capture("00-launch")
+      missed.append("amate-tab")
+      finish()
+      return
+    }
+    // The bottom nav appears once the workspace has answered `me`.
+    let nav = element(["Conversations", "会話"], timeout: 30)
+    capture("01-amate-start")
+    guard nav != nil else {
+      missed.append("workspace (no bottom nav)")
+      finish()
+      return
+    }
+
+    if tap(["Conversations", "会話"]) {
+      capture("02-conversations")
+      // The first conversation the fake workspace lists.
+      if tap(["Quarterly planning notes"]) {
+        sleep(3)
+        capture("03-conversation")
+      } else {
+        missed.append("conversation")
+      }
+    } else {
+      missed.append("conversations")
+    }
+
+    if tap(["New chat", "新しい会話"]) {
+      sleep(2)
+      capture("04-new-chat")
+    } else {
+      missed.append("new-chat")
+    }
+
+    if tap(["Conversations", "会話"]), tap(["Search", "検索"]) {
+      sleep(2)
+      capture("05-search")
+      goBack()
+    } else {
+      missed.append("search")
+    }
+
+    if tap(["Account and settings", "アカウントと設定"]) {
+      sleep(1)
+      capture("06-account-menu")
+      // Closes the menu without choosing anything.
+      app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.95)).tap()
+    } else {
+      missed.append("account-menu")
+    }
+
+    if tap(["More", "その他"]) {
+      sleep(1)
+      capture("07-more")
+      for (index, tile) in tiles.enumerated() {
+        let name = String(format: "%02d-more-%@", 8 + index, tile.name)
+        if tap(tile.labels, scrolling: true) {
+          sleep(3)
+          capture(name)
+          goBack()
+        } else {
+          missed.append("more-\(tile.name)")
+        }
+      }
+    } else {
+      missed.append("more")
+    }
+    finish()
+  }
+
+  /// An element whose label is one of `labels` (or starts with one, as a tile's does): the
+  /// first hittable one, preferring buttons, since a container can carry the same label.
+  private func element(
+    _ labels: [String], within scope: XCUIElement? = nil, timeout: TimeInterval = 5
+  ) -> XCUIElement? {
+    let root: XCUIElement = scope ?? app
+    let predicate = NSCompoundPredicate(
+      orPredicateWithSubpredicates: labels.flatMap {
+        [
+          NSPredicate(format: "label == %@", $0),
+          NSPredicate(format: "label BEGINSWITH %@", $0 + ","),
+        ]
+      })
+    let any = root.descendants(matching: .any).matching(predicate)
+    guard any.firstMatch.waitForExistence(timeout: timeout) else { return nil }
+    let buttons = root.descendants(matching: .button).matching(predicate).allElementsBoundByIndex
+    let all = any.allElementsBoundByIndex
+    return (buttons + all).first(where: { $0.isHittable }) ?? buttons.first ?? all.first
+  }
+
+  private func tap(_ labels: [String], within scope: XCUIElement? = nil, scrolling: Bool = false)
+    -> Bool
+  {
+    var hit = element(labels, within: scope, timeout: scrolling ? 2 : 5)
+    if scrolling {
+      var swipes = 0
+      while hit.map({ !$0.isHittable }) ?? true, swipes < 4 {
+        app.swipeUp()
+        swipes += 1
+        hit = element(labels, within: scope, timeout: 1)
+      }
+    }
+    guard let hit else { return false }
+    if hit.isHittable {
+      hit.tap()
+      return true
+    }
+    // SwiftUI sometimes reports a visible control as not hittable; tap where it is drawn.
+    let frame = hit.frame
+    guard !frame.isEmpty, app.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) else {
+      return false
+    }
+    hit.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+    return true
+  }
+
+  private func goBack() {
+    let back = app.navigationBars.buttons.element(boundBy: 0)
+    if back.exists, back.isHittable {
+      back.tap()
+    } else {
+      app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+        .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
+    }
+    sleep(1)
+  }
+
+  private func capture(_ name: String) {
+    shown.append(name)
+    let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+    shot.name = name
+    shot.lifetime = .keepAlways
+    add(shot)
+    let tree = XCTAttachment(string: app.debugDescription)
+    tree.name = name
+    tree.lifetime = .keepAlways
+    add(tree)
+  }
+
+  private func finish() {
+    let summary = XCTAttachment(
+      string: (["shown:"] + shown + ["", "missed:"] + missed).joined(separator: "\n") + "\n")
+    summary.name = "summary"
+    summary.lifetime = .keepAlways
+    add(summary)
+  }
+}

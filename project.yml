@@ -86,10 +86,17 @@ targets:
     sources: [AmateTests]
     dependencies:
       - target: Amate
+  # Tours the AMATE tab in Japanese against scripts/fake-qm-server.py (see README).
+  AmateUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AmateUITests]
+    dependencies:
+      - target: Amate
 schemes:
   Amate:
     build:
       targets:
         Amate: all
     test:
-      targets: [AmateTests]
+      targets: [AmateTests, AmateUITests]

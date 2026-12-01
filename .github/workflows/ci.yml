@@ -16,7 +16,7 @@ jobs:
   build:
     # Same image as the TestFlight workflow, so tests run with the SDK that ships.
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Show Xcode
@@ -29,6 +29,18 @@ jobs:
           xcodegen generate
       - name: Check the string catalogs
         run: python3 scripts/check-strings.py
+      - name: Start the fake workspace for the UI tests
+        run: |
+          nohup python3 scripts/fake-qm-server.py --port 8765 --log "$RUNNER_TEMP/fake-qm-server.log" \
+            > /dev/null 2>&1 &
+          for _ in $(seq 1 20); do
+            curl -sf http://localhost:8765/me > /dev/null && exit 0
+            sleep 0.5
+          done
+          echo "The fake workspace did not start" >&2
+          exit 1
+      # Signed to run locally (no team) rather than unsigned: the UI test saves its session in
+      # the keychain, which the simulator refuses to an unsigned app.
       - name: Build and test the app on the simulator
         run: |
           # Device names change with each image, so take whichever iPhone simulator is there.
@@ -39,4 +51,26 @@ jobs:
             exit 1
           fi
           xcodebuild test -project Amate.xcodeproj -scheme Amate \
-            -destination "id=$id" CODE_SIGNING_ALLOWED=NO
+            -destination "id=$id" -resultBundlePath "$RUNNER_TEMP/Amate.xcresult" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+      - name: Collect the UI test screens
+        if: always()
+        run: |
+          mkdir -p ui-screens
+          cp "$RUNNER_TEMP/fake-qm-server.log" ui-screens/ 2>/dev/null || true
+          if [ -d "$RUNNER_TEMP/Amate.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Amate.xcresult" \
+              --output-path "$RUNNER_TEMP/attachments"
+            python3 scripts/ui-screens.py "$RUNNER_TEMP/attachments" ui-screens
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: ui-screens
+          path: ui-screens
+          if-no-files-found: warn
+      # TestFlight archives the Release configuration, where the UI test session code is left out.
+      - name: Build the Release configuration
+        run: |
+          xcodebuild build -project Amate.xcodeproj -scheme Amate -configuration Release \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
