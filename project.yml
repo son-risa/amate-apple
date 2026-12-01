@@ -1,5 +1,7 @@
 name: Amate
 options:
+  # Generated/qm holds the upstream qm sources with patches/qm-ios applied.
+  preGenCommand: scripts/prepare-qm.sh
   bundleIdPrefix: jp.co.sonrisa
   deploymentTarget:
     iOS: "18.0"
@@ -34,10 +36,8 @@ targets:
     platform: iOS
     sources:
       - Amate
-      # qm's client is built from the unmodified upstream copy; Amate/QMRoot.swift stands in for QMApp.swift.
-      - path: upstream/qm-ios/QM
+      - path: Generated/qm/QM
         excludes:
-          - QMApp.swift
           - Info.plist
     dependencies:
       - package: AmateCore

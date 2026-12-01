@@ -1,0 +1,17 @@
+--- a/QM/QMApp.swift
++++ b/QM/QMApp.swift
+@@ -3,14 +3,6 @@
+ extension EnvironmentValues {
+   @Entry var qmIdentity: Identity? = nil
+   @Entry var qmSessionID: String? = nil
+-}
+-
+-@main
+-struct QMApp: App {
+-  @State private var model = AppModel()
+-  var body: some Scene {
+-    WindowGroup { RootView(model: model).tint(QMTheme.ink) }
+-  }
+ }
+ 
+ struct RootView: View {

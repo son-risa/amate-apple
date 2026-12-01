@@ -19,7 +19,8 @@ A macOS target comes later.
 | `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests and refresh, and rust-idp's approval endpoints. |
 | `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
 | `Configuration.xcconfig` | Which rust-idp to sign in to (issuer, client ID and redirect URI), and the AMATE portal for the AMATE tab (`QM_BASE_URL`). |
-| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. The app target builds `upstream/qm-ios/QM/` as it is, except `QMApp.swift` (replaced by `Amate/QMRoot.swift`, without `@main`) and `Info.plist`. Its tests (`QMTests/`) are not built. Files copied from it into the app name their upstream path and commit at the top. |
+| `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. The app target does not build it directly: `scripts/prepare-qm.sh` (run by XcodeGen before it generates the project) copies `upstream/qm-ios/QM/` to `Generated/qm/QM/` and applies `patches/qm-ios/*.patch`; the app builds that copy, except `Info.plist`. Its tests (`QMTests/`) are not built. Files copied from it into the app name their upstream path and commit at the top. |
+| `patches/qm-ios/` | Small changes to the upstream copy: `0001` removes `@main` from `QMApp.swift`; `0002` makes qm's shared parts that take a `String` (the action button label, page heading, loading label and a few others, and `QMError.message`) look their text up in the string catalog. A patch that no longer applies stops the build. |
 | `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
 | `scripts/pull-upstream.sh` | Replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read. |
 
@@ -27,7 +28,13 @@ A macOS target comes later.
 
 The upstream copy is shipped code: it runs in the same app as the Approvals tab and can read the same keychain. Update it on a branch and review the diff before merging, as for any other change.
 
-`Amate/QMRoot.swift` is a copy of `upstream/qm-ios/QM/QMApp.swift` without `@main`. When an update changes `QMApp.swift`, carry the change into `QMRoot.swift` and move the commit named at its top; `scripts/pull-upstream.sh` says so when it happens.
+After committing, `scripts/pull-upstream.sh` applies the patches and runs the string check. When a patch no longer applies, edit the upstream file in a scratch copy and write the patch again with `diff -u a/QM/<file> b/QM/<file>`.
+
+## Translations
+
+The English text is the key, as in AMATE's web app. Japanese goes in `Amate/Localizable.xcstrings` (both tabs) and `Amate/InfoPlist.xcstrings` (permission prompts). Add them with `scripts/add-strings.py <catalog> <additions.json>`, which keeps the layout of the file. The product is called AMATE on screen: a qm string that says "QM" gets an `en` value and a `ja` value that say AMATE instead.
+
+`scripts/check-strings.py` (CI runs it) reads the keys from the Swift sources and fails when the number of translated upstream keys drops below `scripts/strings-floor.txt`, when a "QM" string has no AMATE values, when a Japanese value breaks AMATE's style (full-width brackets, no dash the English lacks, サーバ not サーバー), when placeholders differ from the key, or when a key is used by both tabs. Raise the floor when you add translations. The check finds keys with regular expressions and does not know the type of an interpolation (`%@` or `%lld`), so a translation it counts may still not show; look at the screens in Japanese on a device to be sure. Text that qm builds as a `String` (most of its error messages, and strings put together from parts) stays English unless a patch routes it through the catalog.
 
 ## Build
 
