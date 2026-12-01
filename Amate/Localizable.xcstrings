@@ -9,6 +9,11 @@
     "amate" : {
       "shouldTranslate" : false
     },
+    "Approvals" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認" } }
+      }
+    },
     "Approve" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認する" } }

@@ -22,7 +22,7 @@ struct AppConfig {
 
 @MainActor
 @Observable
-final class AppModel {
+final class ApprovalModel {
   enum Phase: Equatable {
     case notConfigured
     case signedOut
@@ -46,7 +46,7 @@ final class AppModel {
 
   private let config: AppConfig?
   private let vault = TokenVault()
-  private let authentication = WebAuthentication()
+  private let authentication = IdPWebAuthentication()
   private let passkey = Passkey()
   private let transport = URLSessionTransport()
   private var discovery: Discovery?

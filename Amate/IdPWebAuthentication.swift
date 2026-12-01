@@ -14,7 +14,7 @@ enum WebAuthenticationError: Error {
 }
 
 @MainActor
-final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextProviding {
+final class IdPWebAuthentication: NSObject, ASWebAuthenticationPresentationContextProviding {
   struct Browser {
     let start: () -> Bool
     let cancel: () -> Void
