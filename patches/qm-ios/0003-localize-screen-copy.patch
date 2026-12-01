@@ -20,6 +20,17 @@
        }.pickerStyle(.segmented)
        if let error {
          Text(error).foregroundStyle(.red)
+--- a/QM/NativeConnectedApps.swift
++++ b/QM/NativeConnectedApps.swift
+@@ -259,7 +259,7 @@
+         ).font(.caption)
+       }
+       if !model.accounts.isEmpty {
+-        Section("Connected") {
++        Section("Connected accounts") {
+           ForEach(model.accounts) { account in
+             let toolkit = model.toolkit(for: account)
+             NativeConnectionRow(
 --- a/QM/NativeConnectionRow.swift
 +++ b/QM/NativeConnectionRow.swift
 @@ -101,7 +101,7 @@
@@ -59,17 +70,18 @@
      }
      var indices: [String: Int] = [:]
      for conversation in rest where conversation.pinned != true {
-@@ -45,7 +45,8 @@
+@@ -45,7 +45,9 @@
        } else {
          let context = contexts[scope]
          let kind = ScopeKind(scopeId: scope)
 -        let title = context?.title ?? conversation.contextLabel ?? "Personal"
++        let name = context?.title ?? conversation.contextLabel ?? "Personal"
 +        // The personal scope's name comes from the server in English.
-+        let title = kind == .personal ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : context?.title ?? conversation.contextLabel ?? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil)
++        let title = name == "Personal" ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : name
          let icon =
            context?.icon
            ?? (kind == .channel
-@@ -122,10 +123,10 @@
+@@ -122,10 +124,10 @@
      .accessibilityLabel(
        [
          conversation.label, conversation.surface == "slack" ? "Slack" : nil, context,
@@ -110,6 +122,15 @@
          }
        }
        if let error = model.error { Text(error).foregroundStyle(.red) }
+@@ -292,7 +292,7 @@
+             }
+           } label: {
+             Label(
+-              contexts.first { $0.scopeId == scope }?.title ?? "All scopes",
++              contexts.first { $0.scopeId == scope }?.title ?? Bundle.main.localizedString(forKey: "All scopes", value: nil, table: nil),
+               systemImage: "line.3.horizontal.decrease")
+           }
+           .accessibilityValue(scopeLoads > 0 ? "Loading scopes" : "")
 --- a/QM/NativeInbox.swift
 +++ b/QM/NativeInbox.swift
 @@ -276,7 +276,7 @@
@@ -121,18 +142,29 @@
          ForEach(model.selected) { Text("\($0.name) (\(model.openCount($0.id)))").tag($0.id) }
        }
        if view == "open" && model.filtersEmail(loop) {
+@@ -286,7 +286,7 @@
+             get: { model.filter },
+             set: { value in Task { await model.selectFilter(value) } })
+         ) {
+-          ForEach(InboxModel.filters, id: \.id) { Text($0.label).tag($0.id) }
++          ForEach(InboxModel.filters, id: \.id) { Text(Bundle.main.localizedString(forKey: $0.label, value: nil, table: nil)).tag($0.id) }
+         }
+       }
+       if let notice = model.notice { Text(notice).foregroundStyle(QMTheme.warning) }
 --- a/QM/NativeProjects.swift
 +++ b/QM/NativeProjects.swift
-@@ -51,7 +51,7 @@
+@@ -51,7 +51,9 @@
      return "Shared spaces"
    }
    var title: String {
 -    project?.name ?? name ?? (isPersonal ? "Personal" : "Shared workspace")
-+    isPersonal ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : project?.name ?? name ?? "Shared workspace"
++    let title = project?.name ?? name ?? (isPersonal ? "Personal" : "Shared workspace")
++    // The personal scope's name comes from the server in English.
++    return title == "Personal" ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : title
    }
  }
  
-@@ -179,7 +179,7 @@
+@@ -179,7 +181,7 @@
        ForEach(["Personal", "Projects", "Channels", "Shared spaces"], id: \.self) { section in
          let contexts = visibleContexts.filter { $0.section == section }
          if !contexts.isEmpty {
@@ -141,7 +173,7 @@
              ForEach(contexts) { context in
                NavigationLink {
                  ProjectDetailView(model: model, original: context, identity: identity)
-@@ -190,7 +190,9 @@
+@@ -190,7 +192,9 @@
                    VStack(alignment: .leading, spacing: 6) {
                      Text(context.title).font(.headline)
                      Text(

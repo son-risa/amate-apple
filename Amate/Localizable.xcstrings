@@ -117,6 +117,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話のすべての道具" } }
       }
     },
+    "All emails" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのメール" } }
+      }
+    },
     "All files" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのファイル" } }
@@ -148,6 +153,11 @@
     "API key" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "API キー" } }
+      }
+    },
+    "API key connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "API キーでつながっています" } }
       }
     },
     "App appearance" : {
@@ -267,6 +277,17 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいる間、音声は OpenAI へ送られます。仕事は AMATE の中にとどまります。" } }
       }
     },
+    "Audio interrupted. QM tasks continue." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio interrupted. AMATE tasks continue." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が中断されました。AMATE の仕事は続いています。" } }
+      }
+    },
+    "Audio paused. Unmute to continue." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を一時停止しました。続けるには消音を解除してください。" } }
+      }
+    },
     "Authorization code" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "認可コード" } }
@@ -330,6 +351,16 @@
     "Check your connection and try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続を確かめて、もう一度お試しください。" } }
+      }
+    },
+    "Checking voice availability…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が使えるか確かめています…" } }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確かめています…" } }
       }
     },
     "Choose a file from Files." : {
@@ -417,7 +448,13 @@
     },
     "Connected" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいます" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つながっています" } }
+      }
+    },
+    "Connected accounts" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connected" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないだアカウント" } }
       }
     },
     "Connecting…" : {
@@ -458,6 +495,12 @@
     "Conversation controls" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話の操作" } }
+      }
+    },
+    "Conversation ended. QM tasks remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Conversation ended. AMATE tasks remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話を終えました。AMATE の仕事は履歴に残っています。" } }
       }
     },
     "Conversation unavailable" : {
@@ -544,6 +587,12 @@
     "Could not prepare this attachment on the device." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末でこの添付を準備できませんでした。" } }
+      }
+    },
+    "Could not resume audio. QM tasks continue in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not resume audio. AMATE tasks continue in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を再開できませんでした。AMATE の仕事は履歴の中で続いています。" } }
       }
     },
     "Could not securely save your session." : {
@@ -703,6 +752,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終える" } }
       }
     },
+    "Ending voice…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終えています…" } }
+      }
+    },
     "Enter the address your QM workspace uses." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the address your AMATE workspace uses." } },
@@ -793,6 +847,11 @@
     "Handled" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応済み" } }
+      }
+    },
+    "Headphones disconnected. Unmute to continue." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ヘッドフォンが外れました。続けるには消音を解除してください。" } }
       }
     },
     "Images" : {
@@ -1283,7 +1342,7 @@
     },
     "Queue a message" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージを待ち行列に入れる" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "続けて送るメッセージ" } }
       }
     },
     "Read-only agent" : {
@@ -1304,6 +1363,11 @@
     "Reconnect" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぎ直す" } }
+      }
+    },
+    "Reconnect to grant access" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぎ直して利用を許可してください" } }
       }
     },
     "Reconnecting to the response…" : {
@@ -1606,6 +1670,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブスクリプション" } }
       }
     },
+    "Subscription connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブスクリプションでつながっています" } }
+      }
+    },
     "System" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末に合わせる" } }
@@ -1879,14 +1948,42 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントの会話を見る" } }
       }
     },
+    "Voice connection lost. QM tasks already started remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice connection lost. AMATE tasks already started remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりが切れました。始めた AMATE の仕事は履歴に残っています。" } }
+      }
+    },
     "Voice connection timed out. Try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりが時間切れになりました。もう一度お試しください。" } }
       }
     },
+    "Voice could not send an event. Check QM before retrying a task." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice could not send an event. Check AMATE before retrying a task." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声がイベントを送れませんでした。仕事をやり直す前に AMATE を確かめてください。" } }
+      }
+    },
+    "Voice did not connect. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声がつながりませんでした。もう一度お試しください。" } }
+      }
+    },
     "Voice did not produce a connection offer." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりの申し出が作られませんでした。" } }
+      }
+    },
+    "Voice disconnected. QM tasks already started remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice disconnected. AMATE tasks already started remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が切れました。始めた AMATE の仕事は履歴に残っています。" } }
+      }
+    },
+    "Voice ended. Final session confirmation was unavailable." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終えました。セッションの終わりを確認できませんでした。" } }
       }
     },
     "Voice is not enabled for this account." : {
@@ -1897,6 +1994,12 @@
     "Voice received an unreadable event." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声で読めないイベントを受け取りました。" } }
+      }
+    },
+    "Voice reported an error. Check QM before retrying a task." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice reported an error. Check AMATE before retrying a task." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声でエラーが起きました。仕事をやり直す前に AMATE を確かめてください。" } }
       }
     },
     "Waiting for sign-in…" : {
@@ -1998,7 +2101,7 @@
     },
     "Yours" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分の" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分" } }
       }
     },
     "“%@” is not available to your account." : {

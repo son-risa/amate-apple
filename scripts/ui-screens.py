@@ -4,11 +4,12 @@ the ui-screens artifact: <screen>.png, <screen>.txt (the accessibility tree), <s
 (each label once, in order) and english.txt, which counts per screen the labels that are still
 English and the labels that say QM.
 
-A label counts as English when it has Latin letters, no Japanese, and is not data: text that
-scripts/fake-qm-server.py returns, a product or service name, a file size or an email address.
-A label joined from parts (VoiceOver joins them with "、", qm with ", " or " · ") counts when one
-of its parts does. The app's own label and single-word image labels (symbol and asset names, or
-the system's description of a symbol) are left out.
+A label is split into parts where VoiceOver joins them ("、") and where qm does (", ", " · "),
+and counts as English when one of its parts has Latin letters, no Japanese, and is not data:
+text that scripts/fake-qm-server.py returns (unless it is also a key of the string catalog, as
+the server's "Personal" is), a product or service name, a file size or an email address. So
+"Notes, 未読, Needs attention" counts. The app's own label and single-word image labels (symbol
+and asset names, or the system's description of a symbol) are left out.
 
 Usage: scripts/ui-screens.py <exported attachments dir> <output dir>
        scripts/ui-screens.py <output dir>   (counts again from the trees already there)
@@ -32,6 +33,7 @@ SIZE = re.compile(r"^\d+(?:\.\d+)? (?:bytes|KB|MB|GB)$")
 EMAIL = re.compile(r"^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$")
 SEPARATORS = ("、", ", ", " · ")
 FAKE_SERVER = Path(__file__).resolve().parent / "fake-qm-server.py"
+CATALOG = Path(__file__).resolve().parent.parent / "Amate/Localizable.xcstrings"
 
 
 def fake_strings() -> set[str]:
@@ -44,7 +46,9 @@ def fake_strings() -> set[str]:
             for line in node.value.splitlines():
                 found.add(line.strip())
                 found.add(re.sub(r"^(?:\d+\.|[-*>])\s+", "", line.strip()))
-    return {s for s in found if s}
+    # A string the app also translates is copy when it shows in English, not data.
+    keys = set(json.loads(CATALOG.read_text())["strings"])
+    return {s for s in found if s and s not in keys}
 
 
 def english(text: str) -> bool:
@@ -52,15 +56,20 @@ def english(text: str) -> bool:
 
 
 def is_data(text: str, fake: set[str]) -> bool:
-    if text in fake or text in NAMES or SIZE.match(text) or EMAIL.match(text):
-        return True
     # Skills are shown as slash commands.
-    if text.startswith("/") and text[1:] in fake:
-        return True
+    return bool(
+        text in fake or text in NAMES or SIZE.match(text) or EMAIL.match(text)
+        or (text.startswith("/") and text[1:] in fake)
+    )
+
+
+def shows_english(text: str, fake: set[str]) -> bool:
+    if is_data(text, fake):
+        return False
     for sep in SEPARATORS:
         if sep in text:
-            return all(is_data(part, fake) or not english(part) for part in text.split(sep))
-    return False
+            return any(shows_english(part, fake) for part in text.split(sep))
+    return english(text)
 
 
 def labels_of(tree: Path, counted_only: bool) -> list[str]:
@@ -86,7 +95,7 @@ def count(out: Path) -> None:
         screen = tree.stem
         (out / f"{screen}.labels.txt").write_text("\n".join(labels_of(tree, False)) + "\n")
         labels = labels_of(tree, True)
-        shown = [label for label in labels if english(label) and not is_data(label, fake)]
+        shown = [label for label in labels if shows_english(label, fake)]
         qm = [label for label in labels if "QM" in label]
         rows.append(f"{screen}\t{len(shown)}\t{len(qm)}")
         details += [f"## {screen}"] + [f"en\t{label}" for label in shown] + [f"qm\t{label}" for label in qm] + [""]
