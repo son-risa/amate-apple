@@ -243,21 +243,24 @@ func form(_ request: URLRequest) -> [String: String] {
     let client = TokenClient(discovery: try await revocable(), clientID: "c1", transport: transport)
     let tokens = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: key)
     try await client.revoke(tokens)
+    try #require(transport.requests.count == 2)
     #expect(transport.requests.map { $0.url?.absoluteString } == Array(repeating: "https://id.example/oidc/revoke", count: 2))
     #expect(transport.requests.map { $0.httpMethod } == ["POST", "POST"])
     #expect(form(transport.requests[0]) == ["token": "rt", "token_type_hint": "refresh_token", "client_id": "c1"])
     #expect(form(transport.requests[1]) == ["token": "at", "token_type_hint": "access_token", "client_id": "c1"])
   }
 
-  @Test func revokeReportsServerFailure() async throws {
-    let transport = StubTransport([(503, "")])
+  @Test func revokeTriesBothAndReportsServerFailure() async throws {
+    let transport = StubTransport([(503, ""), (200, "")])
     let client = TokenClient(discovery: try await revocable(), clientID: "c1", transport: transport)
     let tokens = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: key)
     await #expect(throws: AmateError.self) { try await client.revoke(tokens) }
+    try #require(transport.requests.count == 2)
+    #expect(form(transport.requests[1])["token"] == "at")
   }
 
   @Test func revokeWithoutEndpointSendsNothing() async throws {
-    let transport = StubTransport([])
+    let transport = StubTransport([(200, "")])
     let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
     let tokens = Tokens(accessToken: "at", refreshToken: nil, expiresAt: now, scope: ["ciba:approve"], key: key)
     try await client.revoke(tokens)
