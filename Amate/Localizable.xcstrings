@@ -39,6 +39,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード" } }
       }
     },
+    "Continue with a passkey" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーではじめる" } }
+      }
+    },
     "Could not connect. Check your network." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
@@ -77,11 +82,6 @@
     "Finish the current login first." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのログインを先に終えてください。" } }
-      }
-    },
-    "Continue with a passkey" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーではじめる" } }
       }
     },
     "Log out" : {
@@ -189,9 +189,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り %@" } }
       }
     },
-    "Your login has ended. Log in again." : {
+    "Your login has ended. Continue with your passkey again." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの期限が切れました。もう一度ログインしてください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの期限が切れました。もう一度パスキーではじめてください。" } }
       }
     }
   },

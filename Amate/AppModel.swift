@@ -216,7 +216,7 @@ final class AppModel {
       guard generation == self.generation, !Self.isCancellation(error) else { return .canceled }
       if Self.endsSession(error) {
         signOut()
-        message = "Your login has ended. Log in again."
+        message = "Your login has ended. Continue with your passkey again."
         return .canceled
       }
       return .failed(error)
