@@ -21,8 +21,9 @@ private struct TokenResponse: Decodable {
   let scope: String?
 }
 
-/// Talks to the token endpoint as a public client (`token_endpoint_auth_method=none`).
-/// rust-idp binds a public client's tokens to a DPoP key, so every request carries a proof.
+/// Talks to the token and revocation endpoints as a public client (`token_endpoint_auth_method=none`).
+/// rust-idp binds a public client's tokens to a DPoP key, so every token request carries a proof;
+/// revocation takes none.
 public struct TokenClient: Sendable {
   public let discovery: Discovery
   public let clientID: String
@@ -56,6 +57,28 @@ public struct TokenClient: Sendable {
         ("client_id", clientID),
       ], requestedScope: tokens.scope.sorted().joined(separator: " "),
       previousRefreshToken: refreshToken, key: tokens.key, now: now)
+  }
+
+  /// Revokes the refresh token and the access token (RFC 7009), so signing out also ends them on
+  /// the server. Tries both even if the first fails, then throws the first failure. Does nothing
+  /// when the server lists no revocation endpoint.
+  public func revoke(_ tokens: Tokens) async throws {
+    guard let endpoint = discovery.revocationEndpoint else { return }
+    let pairs = [(tokens.refreshToken, "refresh_token"), (tokens.accessToken, "access_token")]
+    var failure: (any Error)?
+    for case let (token?, hint) in pairs {
+      var request = URLRequest(url: endpoint)
+      request.httpMethod = "POST"
+      request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+      request.httpBody = formBody([("token", token), ("token_type_hint", hint), ("client_id", clientID)])
+      do {
+        let (data, response) = try await transport.send(request)
+        try checkStatus(data, response)
+      } catch {
+        failure = failure ?? error
+      }
+    }
+    if let failure { throw failure }
   }
 
   private func post(

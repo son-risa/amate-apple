@@ -88,6 +88,13 @@ final class AppModel {
   func signOut() {
     generation += 1
     authentication.cancel()
+    if let config, let tokens = vault.read() {
+      // Best effort: the tokens are gone from this device either way.
+      Task { [transport] in
+        guard let discovery = try? await self.currentDiscovery(config) else { return }
+        try? await TokenClient(discovery: discovery, clientID: config.clientID, transport: transport).revoke(tokens)
+      }
+    }
     vault.delete()
     session = nil
     approvals = []
