@@ -1,17 +1,34 @@
 import Foundation
 
 /// A sign-in request waiting for this user's answer (`GET /ciba/pending`).
-public struct PendingApproval: Decodable, Sendable, Equatable, Identifiable {
+public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
   public let id: String
   public let clientID: String
   public let scope: String
   public let bindingMessage: String
+  /// Seconds left before the request expires, as of the server's answer. Servers older than
+  /// rust-idp #180 do not send it.
+  public let expiresIn: Int?
+
+  public init(id: String, clientID: String, scope: String, bindingMessage: String, expiresIn: Int? = nil) {
+    self.id = id
+    self.clientID = clientID
+    self.scope = scope
+    self.bindingMessage = bindingMessage
+    self.expiresIn = expiresIn
+  }
+
+  /// Counted from when the list arrived, so a wrong device clock does not change the time left.
+  public func deadline(receivedAt: Date) -> Date? {
+    expiresIn.map { receivedAt.addingTimeInterval(TimeInterval($0)) }
+  }
 
   enum CodingKeys: String, CodingKey {
     case id = "auth_req_id"
     case clientID = "client_id"
     case scope
     case bindingMessage = "binding_message"
+    case expiresIn = "expires_in"
   }
 }
 

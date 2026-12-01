@@ -5,6 +5,8 @@ import UIKit
 enum PasskeyError: Error {
   case busy
   case unexpectedCredential
+  /// The person closed the passkey sheet.
+  case canceled
 }
 
 /// Signs rust-idp's approval challenge with a passkey on this device or a nearby one.
@@ -66,7 +68,7 @@ final class Passkey: NSObject, ASAuthorizationControllerDelegate,
     if error.domain == ASAuthorizationErrorDomain,
       error.code == ASAuthorizationError.Code.canceled.rawValue
     {
-      finish(.failure(CancellationError()))
+      finish(.failure(PasskeyError.canceled))
     } else {
       finish(.failure(error))
     }
