@@ -6,16 +6,16 @@ import XCTest
 @testable import Amate
 
 @MainActor
-final class WebAuthenticationTests: XCTestCase {
+final class IdPWebAuthenticationTests: XCTestCase {
   private let provider = URL(string: "https://provider.example/authorize")!
   private let redirect = URL(string: "https://app.example/oauth/ios/callback")!
   private let callback = URL(string: "https://app.example/oauth/ios/callback?code=test")!
 
   func testExplicitCancelCompletesWithoutBrowserCallbackAndIgnoresLateCallback() async throws {
     let started = expectation(description: "Browser started")
-    var completion: WebAuthentication.Completion?
+    var completion: IdPWebAuthentication.Completion?
     var cancellations = 0
-    let authentication = WebAuthentication { _, _, reply in
+    let authentication = IdPWebAuthentication { _, _, reply in
       completion = reply
       return .init(
         start: {
@@ -38,9 +38,9 @@ final class WebAuthenticationTests: XCTestCase {
   }
 
   func testStartFailureAndLateCallbackDoNotSettleNextAttempt() async throws {
-    var callbacks: [WebAuthentication.Completion] = []
+    var callbacks: [IdPWebAuthentication.Completion] = []
     let secondStarted = expectation(description: "Second browser started")
-    let authentication = WebAuthentication { _, _, reply in
+    let authentication = IdPWebAuthentication { _, _, reply in
       callbacks.append(reply)
       let index = callbacks.count
       return .init(
@@ -67,7 +67,7 @@ final class WebAuthenticationTests: XCTestCase {
   func testTaskCancellationDismissesBrowserAndCompletesWithoutCallback() async {
     let started = expectation(description: "Browser started")
     var cancellations = 0
-    let authentication = WebAuthentication { _, _, _ in
+    let authentication = IdPWebAuthentication { _, _, _ in
       .init(
         start: {
           started.fulfill()
@@ -95,7 +95,7 @@ final class WebAuthenticationTests: XCTestCase {
   }
 
   private func failure(_ error: NSError, after seconds: TimeInterval) async -> (any Error)? {
-    let authentication = WebAuthentication(
+    let authentication = IdPWebAuthentication(
       factory: { _, _, reply in
         .init(
           start: {
@@ -133,7 +133,7 @@ final class WebAuthenticationTests: XCTestCase {
   }
 
   func testSystemCancelIsNormalizedToCancellation() async {
-    let authentication = WebAuthentication(factory: { _, _, reply in
+    let authentication = IdPWebAuthentication(factory: { _, _, reply in
       .init(
         start: {
           reply(
@@ -155,7 +155,7 @@ final class WebAuthenticationTests: XCTestCase {
 
   func testOpenFromCancelledTaskThrowsWithoutMakingBrowser() async {
     var made = 0
-    let authentication = WebAuthentication { _, _, _ in
+    let authentication = IdPWebAuthentication { _, _, _ in
       made += 1
       return .init(start: { true }, cancel: {})
     }
@@ -174,7 +174,7 @@ final class WebAuthenticationTests: XCTestCase {
     final class Box { var task: Task<URL, any Error>? }
     let box = Box()
     var cancellations = 0
-    let authentication = WebAuthentication { _, _, _ in
+    let authentication = IdPWebAuthentication { _, _, _ in
       .init(
         start: {
           box.task?.cancel()
@@ -191,7 +191,7 @@ final class WebAuthenticationTests: XCTestCase {
 
   func testCompletionFromAnotherThreadReturnsTheURL() async throws {
     let expected = callback
-    let authentication = WebAuthentication { _, _, reply in
+    let authentication = IdPWebAuthentication { _, _, reply in
       .init(
         start: {
           DispatchQueue.global().async { reply(expected, nil) }

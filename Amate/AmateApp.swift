@@ -3,17 +3,26 @@ import SwiftUI
 
 @main
 struct AmateApp: App {
-  @State private var model = AppModel()
+  @State private var model = ApprovalModel()
+  @State private var workspace = AppModel()
 
   var body: some Scene {
     WindowGroup {
-      ContentView(model: model)
+      TabView {
+        Tab("Approvals", systemImage: "checkmark.shield") {
+          ContentView(model: model)
+        }
+        // qm's client, signed in to the AMATE portal on its own (its session is separate from rust-idp's tokens).
+        Tab("AMATE", systemImage: "bubble.left.and.text.bubble.right") {
+          RootView(model: workspace).tint(QMTheme.ink)
+        }
+      }
     }
   }
 }
 
 struct ContentView: View {
-  let model: AppModel
+  let model: ApprovalModel
 
   var body: some View {
     if model.phase == .signedIn {
@@ -27,7 +36,7 @@ struct ContentView: View {
 }
 
 struct LoginView: View {
-  let model: AppModel
+  let model: ApprovalModel
 
   var body: some View {
     VStack(spacing: 24) {
@@ -63,7 +72,7 @@ struct OpenedRequest: Hashable {
 }
 
 struct ApprovalsView: View {
-  let model: AppModel
+  let model: ApprovalModel
   @Environment(\.scenePhase) private var scenePhase
 
   var body: some View {
@@ -150,7 +159,7 @@ struct TimeLeft: View {
 
 /// Approving happens only here, not in the list, so the code is in front of the person when they decide.
 struct ApprovalDetailView: View {
-  let model: AppModel
+  let model: ApprovalModel
   let opened: OpenedRequest
   @Environment(\.dismiss) private var dismiss
   @State private var result: LocalizedStringResource?
@@ -231,7 +240,7 @@ struct ApprovalDetailView: View {
     .disabled(model.answering != nil)
   }
 
-  private func settle(_ answer: AppModel.Answer, done: LocalizedStringResource) {
+  private func settle(_ answer: ApprovalModel.Answer, done: LocalizedStringResource) {
     switch answer {
     case .done: result = done
     case .gone: gone = true

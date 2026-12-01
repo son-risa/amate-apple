@@ -34,3 +34,6 @@ test "$(git rev-parse HEAD^)" = "$before"
 outside=$(git diff --name-only --ignore-submodules=none "$before" HEAD -- . ':(exclude)upstream/qm-ios')
 test -z "$outside"
 echo "Updated upstream/qm-ios to yc-software/qm ${upstream:0:9}."
+if ! git diff --quiet "$before" HEAD -- upstream/qm-ios/QM/QMApp.swift; then
+  echo "QMApp.swift changed: carry the change into Amate/QMRoot.swift (see README, Updating upstream)." >&2
+fi
