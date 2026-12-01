@@ -1,0 +1,233 @@
+--- a/QM/ChatView.swift
++++ b/QM/ChatView.swift
+@@ -946,7 +946,7 @@
+   }
+ 
+   private var composerTextField: some View {
+-    let placeholder = model.activeRunID == nil ? "Message QM" : "Queue a message"
++    let placeholder = Bundle.main.localizedString(forKey: model.activeRunID == nil ? "Message QM" : "Queue a message", value: nil, table: nil)
+     return ComposerField(
+       text: $model.draft, focused: $composerFocused, placeholder: placeholder,
+       maxLines: verticalSizeClass == .compact ? 1 : dynamicTypeSize.isAccessibilitySize ? 3 : 8,
+--- a/QM/NativeApps.swift
++++ b/QM/NativeApps.swift
+@@ -70,7 +70,7 @@
+   var body: some View {
+     QMList {
+       Picker("Show", selection: $tab) {
+-        ForEach(["Yours", "Shared", "Archived"], id: \.self) { Text($0) }
++        ForEach(["Yours", "Shared", "Archived"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+       }.pickerStyle(.segmented)
+       if let error {
+         Text(error).foregroundStyle(.red)
+--- a/QM/NativeConnectionRow.swift
++++ b/QM/NativeConnectionRow.swift
+@@ -101,7 +101,7 @@
+ 
+ extension NativeServiceLabel where Title == Text {
+   init(title: String, service: String) {
+-    self.init(service: service) { Text(title) }
++    self.init(service: service) { Text(Bundle.main.localizedString(forKey: title, value: nil, table: nil)) }
+   }
+ }
+ 
+@@ -118,7 +118,7 @@
+       NativeServiceLogo(service: service, remote: logo)
+       VStack(alignment: .leading, spacing: 6) {
+         Text(name).font(.headline)
+-        Text(detail).font(.caption)
++        Text(Bundle.main.localizedString(forKey: detail, value: nil, table: nil)).font(.caption)
+           .foregroundStyle(
+             needsAttention ? AnyShapeStyle(QMTheme.warning) : AnyShapeStyle(.secondary)
+           )
+--- a/QM/NativeConversationSidebar.swift
++++ b/QM/NativeConversationSidebar.swift
+@@ -28,14 +28,14 @@
+     if !waiting.isEmpty {
+       sections.append(
+         Self(
+-          id: "waiting", title: "Waiting on you", icon: "clock", conversations: waiting,
++          id: "waiting", title: Bundle.main.localizedString(forKey: "Waiting on you", value: nil, table: nil), icon: "clock", conversations: waiting,
+           crossScope: true))
+     }
+     let rest = conversations.filter { $0.awaitingInput != true }
+     let pinned = rest.filter { $0.pinned == true }
+     if !pinned.isEmpty {
+       sections.append(
+-        Self(id: "pinned", title: "Pinned", icon: "pin", conversations: pinned, crossScope: true))
++        Self(id: "pinned", title: Bundle.main.localizedString(forKey: "Pinned", value: nil, table: nil), icon: "pin", conversations: pinned, crossScope: true))
+     }
+     var indices: [String: Int] = [:]
+     for conversation in rest where conversation.pinned != true {
+@@ -45,7 +45,7 @@
+       } else {
+         let context = contexts[scope]
+         let kind = ScopeKind(scopeId: scope)
+-        let title = context?.title ?? conversation.contextLabel ?? "Personal"
++        let title = context?.title ?? conversation.contextLabel ?? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil)
+         let icon =
+           context?.icon
+           ?? (kind == .channel
+@@ -122,10 +122,10 @@
+     .accessibilityLabel(
+       [
+         conversation.label, conversation.surface == "slack" ? "Slack" : nil, context,
+-        showsUnread ? "Unread" : nil,
+-        conversation.awaitingInput == true ? "Needs attention" : nil,
+-        conversation.working == true ? "Working" : nil,
+-        conversation.status?.text, updating ? "Updating" : nil,
++        showsUnread ? String(localized: "Unread") : nil,
++        conversation.awaitingInput == true ? String(localized: "Needs attention") : nil,
++        conversation.working == true ? String(localized: "Working") : nil,
++        conversation.status?.text, updating ? String(localized: "Updating") : nil,
+       ].compactMap { $0 }.joined(separator: ", ")
+     )
+     .accessibilityAddTraits(selected ? .isSelected : [])
+--- a/QM/NativeCrons.swift
++++ b/QM/NativeCrons.swift
+@@ -140,7 +140,7 @@
+   var body: some View {
+     QMList {
+       Picker("Show", selection: $tab) {
+-        ForEach(["Yours", "Shared", "Archived"], id: \.self) { Text($0) }
++        ForEach(["Yours", "Shared", "Archived"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+       }.pickerStyle(.segmented)
+       if let error = model.error {
+         Text(error).foregroundStyle(.red)
+--- a/QM/NativeFiles.swift
++++ b/QM/NativeFiles.swift
+@@ -163,10 +163,10 @@
+     QMList {
+       Section {
+         Picker("Type", selection: $category) {
+-          ForEach(["All types", "Images", "Documents", "Other"], id: \.self) { Text($0) }
++          ForEach(["All types", "Images", "Documents", "Other"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+         }
+         Picker("Ownership", selection: $ownership) {
+-          ForEach(["All files", "Owned", "Shared"], id: \.self) { Text($0) }
++          ForEach(["All files", "Owned", "Shared"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+         }
+       }
+       if let error = model.error { Text(error).foregroundStyle(.red) }
+--- a/QM/NativeInbox.swift
++++ b/QM/NativeInbox.swift
+@@ -276,7 +276,7 @@
+       }.pickerStyle(.segmented)
+       NavigationLink("Sent mail") { NativeSentMailView(client: model.client, user: user) }
+       Picker("Source", selection: $loop) {
+-        Text(model.loaded ? "All (\(model.openCount("all")))" : "All").tag("all")
++        Text(model.loaded ? "All (\(model.openCount("all")))" as LocalizedStringKey : "All").tag("all")
+         ForEach(model.selected) { Text("\($0.name) (\(model.openCount($0.id)))").tag($0.id) }
+       }
+       if view == "open" && model.filtersEmail(loop) {
+--- a/QM/NativeProjects.swift
++++ b/QM/NativeProjects.swift
+@@ -179,7 +179,7 @@
+       ForEach(["Personal", "Projects", "Channels", "Shared spaces"], id: \.self) { section in
+         let contexts = visibleContexts.filter { $0.section == section }
+         if !contexts.isEmpty {
+-          Section(section) {
++          Section(Bundle.main.localizedString(forKey: section, value: nil, table: nil)) {
+             ForEach(contexts) { context in
+               NavigationLink {
+                 ProjectDetailView(model: model, original: context, identity: identity)
+@@ -190,7 +190,9 @@
+                   VStack(alignment: .leading, spacing: 6) {
+                     Text(context.title).font(.headline)
+                     Text(
+-                      "\(context.sessionCount) \(context.sessionCount == 1 ? "conversation" : "conversations")"
++                      context.sessionCount == 1
++                        ? String(localized: "\(context.sessionCount) conversation")
++                        : String(localized: "\(context.sessionCount) conversations")
+                     ).font(.caption).foregroundStyle(
+                       .secondary)
+                   }
+--- a/QM/NativeSkills.swift
++++ b/QM/NativeSkills.swift
+@@ -119,7 +119,7 @@
+     QMList {
+       Section {
+         Picker("Status", selection: $status) {
+-          ForEach(["Active", "Archived", "All"], id: \.self) { Text($0) }
++          ForEach(["Active", "Archived", "All"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+         }.pickerStyle(.segmented)
+         Picker("Scope", selection: $scope) {
+           Text("All scopes").tag("all")
+@@ -127,7 +127,7 @@
+           ForEach(model.createContexts) { Text($0.title).tag($0.scopeId) }
+         }
+         Picker("Source", selection: $source) {
+-          ForEach(["All sources", "Native", "Packs"], id: \.self) { Text($0) }
++          ForEach(["All sources", "Native", "Packs"], id: \.self) { Text(Bundle.main.localizedString(forKey: $0, value: nil, table: nil)) }
+         }
+       }
+       if let error = model.error {
+--- a/QM/NativeVoice.swift
++++ b/QM/NativeVoice.swift
+@@ -663,7 +663,7 @@
+       if model.transcript.items.isEmpty {
+         VStack(spacing: 18) {
+           NativeVoiceMark(active: model.connected && !model.muted, connecting: model.connecting)
+-          Text(heroTitle)
++          Text(Bundle.main.localizedString(forKey: heroTitle, value: nil, table: nil))
+             .font(.custom("IowanOldStyle-Roman", size: 28, relativeTo: .title))
+             .foregroundStyle(QMTheme.ink)
+             .multilineTextAlignment(.center)
+@@ -672,7 +672,7 @@
+             NativeAudioPermissionNotice(message: model.status, permission: permission)
+               .padding(.horizontal, 24)
+           } else if !model.status.isEmpty {
+-            Text(model.status).font(.subheadline).foregroundStyle(.secondary)
++            Text(Bundle.main.localizedString(forKey: model.status, value: nil, table: nil)).font(.subheadline).foregroundStyle(.secondary)
+               .multilineTextAlignment(.center).padding(.horizontal, 40)
+               .accessibilityAddTraits(.updatesFrequently)
+               .contentTransition(.opacity)
+@@ -727,7 +727,7 @@
+             ],
+             startPoint: .top, endPoint: .bottom))
+         if !model.status.isEmpty {
+-          Text(model.status).font(.footnote).foregroundStyle(.secondary)
++          Text(Bundle.main.localizedString(forKey: model.status, value: nil, table: nil)).font(.footnote).foregroundStyle(.secondary)
+             .padding(.top, 4).contentTransition(.opacity)
+             .animation(.smooth, value: model.status)
+         }
+@@ -846,7 +846,7 @@
+       .opacity(enabled ? 1 : 0.45)
+     }
+     .buttonStyle(NavPressStyle())
+-    .accessibilityLabel(label)
++    .accessibilityLabel(Bundle.main.localizedString(forKey: label, value: nil, table: nil))
+   }
+ 
+   // A square capsule is a circle, so the untinted control reuses the nav's glass.
+--- a/QM/ShellNav.swift
++++ b/QM/ShellNav.swift
+@@ -79,7 +79,7 @@
+     }
+     .buttonStyle(NavPressStyle())
+     .foregroundStyle(QMTheme.ink.opacity(isSelected ? 1 : 0.6))
+-    .accessibilityLabel(label)
++    .accessibilityLabel(Bundle.main.localizedString(forKey: label, value: nil, table: nil))
+     .accessibilityAddTraits(isSelected ? .isSelected : [])
+   }
+ 
+--- a/QM/WorkspaceView.swift
++++ b/QM/WorkspaceView.swift
+@@ -97,7 +97,7 @@
+           Section {
+             ForEach(section.destinations) { tile($0) }
+           } header: {
+-            Text(section.title).font(.subheadline).foregroundStyle(.secondary)
++            Text(Bundle.main.localizedString(forKey: section.title, value: nil, table: nil)).font(.subheadline).foregroundStyle(.secondary)
+               .padding(.top, 12).padding(.leading, 4)
+           }
+         }
+@@ -114,7 +114,7 @@
+       WorkspaceDestinationView(id: destination.id, identity: identity, client: client)
+     } label: {
+       VStack(alignment: .leading, spacing: 0) {
+-        Text(destination.title).font(.title3)
++        Text(Bundle.main.localizedString(forKey: destination.title, value: nil, table: nil)).font(.title3)
+         Spacer(minLength: 20)
+         Image(systemName: destination.icon).font(.system(size: 17, weight: .medium))
+       }
