@@ -55,9 +55,8 @@ final class AmateScreensUITests: XCTestCase {
 
     if tap(["Conversations", "会話"]) {
       capture("02-conversations")
-      let row = app.cells.firstMatch
-      if row.waitForExistence(timeout: 5) {
-        row.tap()
+      // The first conversation the fake workspace lists.
+      if tap(["Quarterly planning notes"]) {
         sleep(3)
         capture("03-conversation")
       } else {
@@ -110,7 +109,8 @@ final class AmateScreensUITests: XCTestCase {
     finish()
   }
 
-  /// The first element whose label is one of `labels` (or starts with one, as a tile's does).
+  /// An element whose label is one of `labels` (or starts with one, as a tile's does): the
+  /// first hittable one, preferring buttons, since a container can carry the same label.
   private func element(
     _ labels: [String], within scope: XCUIElement? = nil, timeout: TimeInterval = 5
   ) -> XCUIElement? {
@@ -122,9 +122,11 @@ final class AmateScreensUITests: XCTestCase {
           NSPredicate(format: "label BEGINSWITH %@", $0 + ","),
         ]
       })
-    let query = root.descendants(matching: .any).matching(predicate)
-    let hit = query.element(boundBy: 0)
-    return hit.waitForExistence(timeout: timeout) ? hit : nil
+    let any = root.descendants(matching: .any).matching(predicate)
+    guard any.firstMatch.waitForExistence(timeout: timeout) else { return nil }
+    let buttons = root.descendants(matching: .button).matching(predicate).allElementsBoundByIndex
+    let all = any.allElementsBoundByIndex
+    return (buttons + all).first(where: { $0.isHittable }) ?? buttons.first ?? all.first
   }
 
   private func tap(_ labels: [String], within scope: XCUIElement? = nil, scrolling: Bool = false)
@@ -139,8 +141,17 @@ final class AmateScreensUITests: XCTestCase {
         hit = element(labels, within: scope, timeout: 1)
       }
     }
-    guard let hit, hit.isHittable else { return false }
-    hit.tap()
+    guard let hit else { return false }
+    if hit.isHittable {
+      hit.tap()
+      return true
+    }
+    // SwiftUI sometimes reports a visible control as not hittable; tap where it is drawn.
+    let frame = hit.frame
+    guard !frame.isEmpty, app.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) else {
+      return false
+    }
+    hit.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     return true
   }
 
@@ -169,7 +180,7 @@ final class AmateScreensUITests: XCTestCase {
 
   private func finish() {
     let summary = XCTAttachment(
-      string: (["shown:"] + shown + ["", "missed:"] + missed).joined(separator: "\n"))
+      string: (["shown:"] + shown + ["", "missed:"] + missed).joined(separator: "\n") + "\n")
     summary.name = "summary"
     summary.lifetime = .keepAlways
     add(summary)
