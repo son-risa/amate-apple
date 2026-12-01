@@ -25,7 +25,7 @@ UPSTREAM = ROOT / "Generated/qm/QM"
 # Instructions to the voice model, not copy shown to people.
 NOT_COPY = {"NativeVoiceProtocol.swift"}
 # Keys used by both tabs with the same meaning.
-SHARED: set[str] = set()
+SHARED = {"Approve"}
 
 CALLS = (
     "Text|Button|Label|Toggle|Section|TextField|SecureField|Picker|Menu|ContentUnavailableView|"
@@ -34,7 +34,13 @@ CALLS = (
 )
 # Arguments of the qm parts that patches/qm-ios/0002 makes look up their text.
 ARGS = "title|busyTitle|subtitle|label|status|placeholder|message"
-START = re.compile(rf'(?:\b(?:{CALLS})\(\s*|\b(?:{ARGS}):\s*|QMError\.message\(\s*)"')
+# A literal passed straight in, or the first branch of `cond ? "A" : "B"` (the second is read after it).
+START = re.compile(
+    rf'(?:\b(?:{CALLS})\(\s*(?:[^"()\n]*\?\s*)?|\b(?:{ARGS}):\s*(?:[^"()\n,]*\?\s*)?|QMError\.message\(\s*)"'
+)
+# These take a String that is looked up whole at run time, so an interpolated literal never matches a key.
+BY_STRING = re.compile(rf'(?:\b(?:{ARGS}):|QMError\.message\()')
+ELSE_BRANCH = re.compile(r'\s*:\s*"')
 HOLE = "⟨⟩"
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?(?:lld|ld|d|@|f|\.\d+f|u|llu)")
 LONG_VOWELS = ["サーバー", "ユーザー", "ブラウザー", "フォルダー", "コンピューター", "パラメーター"]
@@ -73,14 +79,23 @@ def literal_at(s: str, i: int) -> tuple[str, int] | None:
     return None
 
 
-def keys_in(paths, start=START) -> dict[str, str]:
+def keys_in(paths, start=START, unreachable=None) -> dict[str, str]:
+    """Keys the sources look up. Interpolated literals that reach a String lookup go to `unreachable`."""
     found = {}
     for path in paths:
         s = path.read_text()
         for m in start.finditer(s):
+            by_string = BY_STRING.match(m.group(0)) is not None
             lit = literal_at(s, m.end() - 1)
-            if lit and lit[0].strip():
-                found.setdefault(lit[0], path.name)
+            while lit:
+                text, end = lit
+                if text.strip():
+                    if by_string and HOLE in text and unreachable is not None:
+                        unreachable.setdefault(text, path.name)
+                    else:
+                        found.setdefault(text, path.name)
+                branch = ELSE_BRANCH.match(s, end)
+                lit = literal_at(s, branch.end() - 1) if branch else None
     return found
 
 
@@ -96,7 +111,8 @@ def main() -> int:
     by_norm = {norm(k): k for k in strings}
     # amate's own code also passes LocalizedStringResource values, so every literal there counts.
     own = keys_in(sorted((ROOT / "Amate").glob("*.swift")), re.compile('"'))
-    upstream = keys_in(p for p in sorted(UPSTREAM.glob("*.swift")) if p.name not in NOT_COPY)
+    unreachable: dict[str, str] = {}
+    upstream = keys_in((p for p in sorted(UPSTREAM.glob("*.swift")) if p.name not in NOT_COPY), START, unreachable)
     errors = []
 
     def value(key, lang):
@@ -136,6 +152,10 @@ def main() -> int:
             for word in LONG_VOWELS:
                 if word in v:
                     errors.append(f"ja writes {word} (drop the long vowel): {key!r}")
+
+    for k, where in sorted(unreachable.items()):
+        if k in by_norm:
+            errors.append(f"interpolated text reaches a String lookup and never matches its key ({where}): {k!r}")
 
     for k in sorted(set(own) & set(upstream) - SHARED):
         errors.append(f"key used by both amate and upstream qm: {k!r}")

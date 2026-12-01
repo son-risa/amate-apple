@@ -142,7 +142,7 @@
     },
     "Approving…" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "許可しています…" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しています…" } }
       }
     },
     "Archived" : {
@@ -504,7 +504,7 @@
     },
     "Defaults" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定の設定" } }
       }
     },
     "Delegated work will appear here." : {
@@ -957,12 +957,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE" } }
       }
     },
-    "QM could not stop this response (%@)." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "AMATE could not stop this response (%@)." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はこの応答を止められませんでした（%@）。" } }
-      }
-    },
     "QM did not confirm the conversation was detached." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "AMATE did not confirm the conversation was detached." } },
@@ -1184,6 +1178,12 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この欄の会話を表示または非表示" } }
       }
     },
+    "Sign in to QM" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in to AMATE" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE にサインイン" } }
+      }
+    },
     "Sign out" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウト" } }
@@ -1208,12 +1208,6 @@
     "Slack account" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Slack のアカウント" } }
-      }
-    },
-    "Slack authorization was not completed (%@). Your QM account has not been linked." : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Slack authorization was not completed (%@). Your AMATE account has not been linked." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Slack の認可が終わりませんでした（%@）。AMATE のアカウントはつながっていません。" } }
       }
     },
     "Something went wrong. Try again." : {

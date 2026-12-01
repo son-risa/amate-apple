@@ -8,7 +8,7 @@
     },
     "NSMicrophoneUsageDescription" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話した下書きを端末で録音し、AMATE と話すために使います。音声で話している間は、声が送られます。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話して下書きを作るときと、AMATE と音声で話すときにマイクを使います。音声で話している間は、声が送られます。" } }
       }
     },
     "NSSpeechRecognitionUsageDescription" : {

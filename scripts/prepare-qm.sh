@@ -7,7 +7,7 @@ rm -rf Generated/qm
 mkdir -p Generated/qm
 cp -R upstream/qm-ios/QM Generated/qm/QM
 for p in patches/qm-ios/*.patch; do
-  patch -d Generated/qm -p1 -N -F 0 -s -i "$PWD/$p"
+  patch -d Generated/qm -p1 -N -F 0 -V none -s -i "$PWD/$p"
 done
 if find Generated/qm \( -name '*.rej' -o -name '*.orig' \) | grep -q .; then
   echo "A patch left .rej or .orig files in Generated/qm." >&2
