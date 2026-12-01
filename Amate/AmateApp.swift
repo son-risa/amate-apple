@@ -4,7 +4,29 @@ import SwiftUI
 @main
 struct AmateApp: App {
   @State private var model = ApprovalModel()
-  @State private var workspace = AppModel()
+  @State private var workspace: AppModel
+
+  init() {
+    #if DEBUG
+      Self.saveUITestSession()
+    #endif
+    // Made here, after the UI test session is saved: AppModel reads the keychain once.
+    _workspace = State(initialValue: AppModel())
+  }
+
+  #if DEBUG
+    /// The UI tests start signed in to a fake workspace, launched with
+    /// `-workspaceOrigin http://localhost:<port> -AmateUITestSession <token>`.
+    /// The token is only sent back as the portal cookie; the app never inspects it.
+    private static func saveUITestSession() {
+      let defaults = UserDefaults.standard
+      guard let token = defaults.string(forKey: "AmateUITestSession"),
+        let origin = defaults.string(forKey: "workspaceOrigin"),
+        let url = AppModel.workspaceURL(origin)
+      else { return }
+      try? SessionVault(account: url.absoluteString).write(token)
+    }
+  #endif
 
   var body: some Scene {
     WindowGroup {

@@ -16,6 +16,7 @@ A macOS target comes later.
 |---|---|
 | `Amate/` | The iOS app (SwiftUI). |
 | `AmateTests/` | Unit tests for the app target, run on the iOS simulator in CI. |
+| `AmateUITests/` | A UI test that takes screenshots of the AMATE tab in Japanese (see [Screens in Japanese](#screens-in-japanese)). |
 | `Packages/AmateCore/` | Sign-in and API code shared by the app targets: OpenID discovery, authorization code with PKCE, token requests and refresh, and rust-idp's approval endpoints. |
 | `project.yml` | The Xcode project, generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen). `Amate.xcodeproj` is not committed. |
 | `Configuration.xcconfig` | Which rust-idp to sign in to (issuer, client ID and redirect URI), and the AMATE portal for the AMATE tab (`QM_BASE_URL`). |
@@ -54,6 +55,15 @@ The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archiv
 - Each run makes a new Apple Development certificate for the archive, since the runner starts empty. If they pile up under Certificates (made via API), keep one in the environment as a PKCS #12 secret and import it before archiving.
 
 Signing in uses the public client set in `Configuration.xcconfig`. Each sign-in opens a private browser session that keeps no rust-idp session afterwards, so it always asks for a passkey; signing out also revokes the tokens at rust-idp's revocation endpoint. rust-idp binds its tokens to a DPoP key (RFC 9449), which the app keeps in the keychain with the tokens. The redirect URI is a claimed https URL, so its domain must serve an `apple-app-site-association` file listing this app. Approving signs rust-idp's challenge with a passkey for the issuer's host, so that host's `apple-app-site-association` must list the app under `webcredentials`.
+
+### Screens in Japanese
+
+`AmateUITests` launches the app in Japanese, signed in to a fake workspace, and opens the AMATE tab's main screens: the conversation list, a conversation, a new chat, search, the account menu, More and each screen under it. It never touches the Approvals tab or a real sign-in.
+
+- `scripts/fake-qm-server.py` is the fake workspace (Python standard library only). CI starts it on port 8765 before `xcodebuild test`. It answers the portal API with made-up English data and logs every request; a path it does not know gets 404 and a `404 GET /path` line in the log.
+- In Debug builds, `Amate/AmateApp.swift` saves a session for the workspace when launched with `-workspaceOrigin http://localhost:8765 -AmateUITestSession <token>`. Release builds leave that code out.
+- A screen that does not open is written down and skipped, so the test fails only if the app crashes.
+- CI uploads the artifact `ui-screens`: a screenshot (`.png`), the accessibility tree (`.txt`) and its labels (`.labels.txt`) for each screen, `summary.txt` (screens shown and missed), `fake-qm-server.log`, and `english.txt`, which counts per screen the labels with no Japanese but some Latin letters, and those that say QM. The fake data itself is English, so conversation text is counted too. The counts do not fail CI yet.
 
 ## License
 
