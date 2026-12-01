@@ -98,7 +98,7 @@ struct ApprovalsView: View {
         }
       }
     }
-    .navigationTitle("Requests")
+    .navigationTitle("Approval requests")
     .navigationDestination(for: OpenedRequest.self) { opened in
       ApprovalDetailView(model: model, opened: opened)
     }

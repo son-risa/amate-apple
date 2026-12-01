@@ -1,0 +1,21 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を撮って AMATE の会話に添付するときに、カメラを使います。" } }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話した下書きを端末で録音し、AMATE と話すために使います。音声で話している間は、声が送られます。" } }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話したメッセージを、この端末の上で編集できる文字にします。" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
