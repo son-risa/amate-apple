@@ -109,8 +109,9 @@ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextP
       url: url, callback: .https(host: callback.host() ?? "", path: callback.path()),
       completionHandler: completion)
     session.presentationContextProvider = self
-    // Share Safari's cookies so an existing rust-idp session can skip the login form.
-    session.prefersEphemeralWebBrowserSession = false
+    // Keep no rust-idp session between sign-ins, so signing in after signing out asks for a
+    // passkey again instead of reusing the previous person's session.
+    session.prefersEphemeralWebBrowserSession = true
     return Browser(start: { session.start() }, cancel: { session.cancel() })
   }
 

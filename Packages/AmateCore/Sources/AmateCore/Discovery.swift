@@ -5,6 +5,7 @@ public struct Discovery: Decodable, Sendable, Equatable {
   public let issuer: URL
   public let authorizationEndpoint: URL
   public let tokenEndpoint: URL
+  public let revocationEndpoint: URL?
   /// rust-idp's extra endpoints, such as `ciba_pending`, `ciba_history` and `fcm_token`.
   public let customEndpoints: [String: URL]
 
@@ -12,6 +13,7 @@ public struct Discovery: Decodable, Sendable, Equatable {
     case issuer
     case authorizationEndpoint = "authorization_endpoint"
     case tokenEndpoint = "token_endpoint"
+    case revocationEndpoint = "revocation_endpoint"
     case customEndpoints = "custom_endpoints"
   }
 
@@ -20,6 +22,7 @@ public struct Discovery: Decodable, Sendable, Equatable {
     issuer = try c.decode(URL.self, forKey: .issuer)
     authorizationEndpoint = try c.decode(URL.self, forKey: .authorizationEndpoint)
     tokenEndpoint = try c.decode(URL.self, forKey: .tokenEndpoint)
+    revocationEndpoint = try c.decodeIfPresent(URL.self, forKey: .revocationEndpoint)
     customEndpoints = try c.decodeIfPresent([String: URL].self, forKey: .customEndpoints) ?? [:]
   }
 
@@ -36,7 +39,8 @@ public struct Discovery: Decodable, Sendable, Equatable {
     }
     // OpenID Connect Discovery 1.0 section 4.3: the issuer must match the one asked for.
     guard discovery.issuer.absoluteString == issuer.absoluteString,
-      ([discovery.authorizationEndpoint, discovery.tokenEndpoint] + discovery.customEndpoints.values)
+      ([discovery.authorizationEndpoint, discovery.tokenEndpoint] + [discovery.revocationEndpoint].compactMap { $0 }
+        + discovery.customEndpoints.values)
         .allSatisfy({ $0.scheme == "https" })
     else {
       throw AmateError.invalidDiscovery

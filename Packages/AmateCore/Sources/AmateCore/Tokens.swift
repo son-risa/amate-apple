@@ -58,6 +58,21 @@ public struct TokenClient: Sendable {
       previousRefreshToken: refreshToken, key: tokens.key, now: now)
   }
 
+  /// Revokes the refresh token and the access token (RFC 7009), so signing out also ends them on
+  /// the server. Does nothing when the server lists no revocation endpoint.
+  public func revoke(_ tokens: Tokens) async throws {
+    guard let endpoint = discovery.revocationEndpoint else { return }
+    let pairs = [(tokens.refreshToken, "refresh_token"), (tokens.accessToken, "access_token")]
+    for case let (token?, hint) in pairs {
+      var request = URLRequest(url: endpoint)
+      request.httpMethod = "POST"
+      request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+      request.httpBody = formBody([("token", token), ("token_type_hint", hint), ("client_id", clientID)])
+      let (data, response) = try await transport.send(request)
+      try checkStatus(data, response)
+    }
+  }
+
   private func post(
     _ fields: [(String, String)], requestedScope: String, previousRefreshToken: String?,
     key: DPoPKey, now: Date

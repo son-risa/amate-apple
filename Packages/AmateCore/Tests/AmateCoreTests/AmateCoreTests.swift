@@ -77,6 +77,14 @@ func form(_ request: URLRequest) -> [String: String] {
     }
   }
 
+  @Test func rejectsPlainHTTPRevocationEndpoint() async {
+    let json = discoveryJSON.replacingOccurrences(
+      of: #""token_endpoint""#, with: #""revocation_endpoint":"http://id.example/oidc/revoke","token_endpoint""#)
+    await #expect(throws: AmateError.invalidDiscovery) {
+      try await Discovery.fetch(issuer: issuer, transport: StubTransport([(200, json)]))
+    }
+  }
+
   @Test func rejectsPlainHTTPEndpoint() async {
     let json = discoveryJSON.replacingOccurrences(
       of: "https://id.example/oidc/token", with: "http://id.example/oidc/token")
@@ -222,6 +230,38 @@ func form(_ request: URLRequest) -> [String: String] {
     await #expect(throws: AmateError.badStatus(400, "invalid_grant")) {
       try await client.exchange(code: "abc", for: r, key: key, now: now)
     }
+  }
+
+  func revocable() async throws -> Discovery {
+    let json = discoveryJSON.replacingOccurrences(
+      of: #""token_endpoint""#, with: #""revocation_endpoint":"https://id.example/oidc/revoke","token_endpoint""#)
+    return try await Discovery.fetch(issuer: issuer, transport: StubTransport([(200, json)]))
+  }
+
+  @Test func revokesRefreshAndAccessTokens() async throws {
+    let transport = StubTransport([(200, ""), (200, "")])
+    let client = TokenClient(discovery: try await revocable(), clientID: "c1", transport: transport)
+    let tokens = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: key)
+    try await client.revoke(tokens)
+    #expect(transport.requests.map { $0.url?.absoluteString } == Array(repeating: "https://id.example/oidc/revoke", count: 2))
+    #expect(transport.requests.map { $0.httpMethod } == ["POST", "POST"])
+    #expect(form(transport.requests[0]) == ["token": "rt", "token_type_hint": "refresh_token", "client_id": "c1"])
+    #expect(form(transport.requests[1]) == ["token": "at", "token_type_hint": "access_token", "client_id": "c1"])
+  }
+
+  @Test func revokeReportsServerFailure() async throws {
+    let transport = StubTransport([(503, "")])
+    let client = TokenClient(discovery: try await revocable(), clientID: "c1", transport: transport)
+    let tokens = Tokens(accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: key)
+    await #expect(throws: AmateError.self) { try await client.revoke(tokens) }
+  }
+
+  @Test func revokeWithoutEndpointSendsNothing() async throws {
+    let transport = StubTransport([])
+    let client = TokenClient(discovery: try await discovery(), clientID: "c1", transport: transport)
+    let tokens = Tokens(accessToken: "at", refreshToken: nil, expiresAt: now, scope: ["ciba:approve"], key: key)
+    try await client.revoke(tokens)
+    #expect(transport.requests.isEmpty)
   }
 
   @Test func refreshKeepsOldRefreshTokenWhenNotRotated() async throws {
