@@ -382,6 +382,23 @@ struct Proof {
     try expectBound(transport.requests[0], "GET", "https://id.example/oidc/ciba/pending")
   }
 
+  @Test func readsTimeLeft() async throws {
+    let (client, _) = try await client([
+      (200, #"[{"auth_req_id":"r1","client_id":"rp","scope":"openid","binding_message":"","expires_in":287}]"#)
+    ])
+    let item = try #require(try await client.pending(tokens, now: now).first)
+    #expect(item.expiresIn == 287)
+    #expect(item.deadline(receivedAt: now) == now.addingTimeInterval(287))
+  }
+
+  @Test func listsWithoutTimeLeftFromOlderServers() async throws {
+    let (client, _) = try await client([
+      (200, #"[{"auth_req_id":"r1","client_id":"rp","scope":"openid","binding_message":""}]"#)
+    ])
+    let item = try #require(try await client.pending(tokens, now: now).first)
+    #expect(item.deadline(receivedAt: now) == nil)
+  }
+
   @Test(arguments: ["a/b", "a.b", "", "__x", "a%2Fb"])
   func refusesMalformedID(_ id: String) async throws {
     let (client, _) = try await client([

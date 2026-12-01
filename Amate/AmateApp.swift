@@ -1,3 +1,4 @@
+import AmateCore
 import SwiftUI
 
 @main
@@ -15,14 +16,27 @@ struct ContentView: View {
   let model: AppModel
 
   var body: some View {
+    if model.phase == .signedIn {
+      NavigationStack {
+        ApprovalsView(model: model)
+      }
+    } else {
+      LoginView(model: model)
+    }
+  }
+}
+
+struct LoginView: View {
+  let model: AppModel
+
+  var body: some View {
     VStack(spacing: 24) {
       Text("amate").font(.largeTitle.bold())
-      switch model.phase {
-      case .notConfigured:
-        Text("This build has no sign-in server configured.")
+      if model.phase == .notConfigured {
+        Text("This build has no login server configured.")
           .multilineTextAlignment(.center)
-      case .signedOut, .signingIn:
-        Text("Sign in to approve sign-in requests.")
+      } else {
+        Text("Log in to approve requests sent to you.")
           .multilineTextAlignment(.center)
         Button {
           Task { await model.signIn() }
@@ -30,14 +44,11 @@ struct ContentView: View {
           if model.phase == .signingIn {
             ProgressView()
           } else {
-            Text("Sign in")
+            Text("Log in")
           }
         }
         .buttonStyle(.borderedProminent)
         .disabled(model.phase == .signingIn)
-      case .signedIn:
-        ApprovalsView(model: model)
-        Button("Sign out", role: .destructive) { model.signOut() }
       }
       if let message = model.message {
         Text(message).foregroundStyle(.red).multilineTextAlignment(.center)
@@ -47,29 +58,53 @@ struct ContentView: View {
   }
 }
 
+/// A request opened from the list, with the deadline it had then: the list may drop it meanwhile.
+struct OpenedRequest: Hashable {
+  let item: PendingApproval
+  let deadline: Date?
+}
+
 struct ApprovalsView: View {
   let model: AppModel
+  @Environment(\.scenePhase) private var scenePhase
+  @State private var confirmingLogout = false
 
   var body: some View {
     List {
-      if model.approvals.isEmpty {
-        Text("No requests are waiting.").foregroundStyle(.secondary)
+      if let message = model.message {
+        Text(message).foregroundStyle(.red)
+      }
+      if let listError = model.listError {
+        Text(listError).foregroundStyle(.red)
+      } else if !model.listLoaded {
+        ProgressView().frame(maxWidth: .infinity)
+      }
+      if model.listLoaded, model.approvals.isEmpty {
+        VStack(alignment: .leading, spacing: 4) {
+          Text("No requests are waiting.")
+          Text("Requests arrive here while amate is open.").font(.caption)
+        }
+        .foregroundStyle(.secondary)
       }
       ForEach(model.approvals) { item in
-        VStack(alignment: .leading, spacing: 8) {
-          Text(item.bindingMessage.isEmpty ? "(no message)" : item.bindingMessage).font(.headline)
-          Text("From \(item.clientID)").font(.caption).foregroundStyle(.secondary)
-          HStack {
-            Button("Approve") { Task { await model.approve(item) } }
-              .buttonStyle(.borderedProminent)
-            Button("Reject", role: .destructive) { Task { await model.reject(item) } }
-              .buttonStyle(.bordered)
-            if model.answering == item.id { ProgressView() }
-          }
-          .disabled(model.answering != nil)
+        NavigationLink(value: OpenedRequest(item: item, deadline: model.deadlines[item.id])) {
+          RequestRow(item: item, deadline: model.deadlines[item.id])
         }
-        .padding(.vertical, 4)
       }
+    }
+    .navigationTitle("Requests")
+    .navigationDestination(for: OpenedRequest.self) { opened in
+      ApprovalDetailView(model: model, opened: opened)
+    }
+    .toolbar {
+      ToolbarItem(placement: .topBarTrailing) {
+        Button("Log out") { confirmingLogout = true }
+      }
+    }
+    .confirmationDialog("Log out of amate?", isPresented: $confirmingLogout, titleVisibility: .visible) {
+      Button("Log out", role: .destructive) { model.signOut() }
+    } message: {
+      Text("Requests will no longer reach this iPhone until you log in again. Your passkeys are not deleted.")
     }
     .refreshable { await model.loadApprovals() }
     // No push yet, so the list is polled while it is on screen.
@@ -78,6 +113,136 @@ struct ApprovalsView: View {
         await model.loadApprovals()
         try? await Task.sleep(for: .seconds(5))
       }
+    }
+    .onChange(of: scenePhase) { _, phase in
+      if phase == .active {
+        Task { await model.loadApprovals() }
+      }
+    }
+  }
+}
+
+struct RequestRow: View {
+  let item: PendingApproval
+  let deadline: Date?
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      Text("Request from \(item.clientID)").font(.headline)
+      if !item.bindingMessage.isEmpty {
+        Text("Code: \(item.bindingMessage)").font(.subheadline)
+      }
+      if let deadline {
+        TimeLeft(deadline: deadline).font(.caption).foregroundStyle(.secondary)
+      }
+    }
+    .padding(.vertical, 4)
+  }
+}
+
+struct TimeLeft: View {
+  let deadline: Date
+
+  var body: some View {
+    TimelineView(.periodic(from: .now, by: 1)) { context in
+      let left = Int(deadline.timeIntervalSince(context.date).rounded(.up))
+      if left > 0 {
+        Text("Time left: \(Duration.seconds(left).formatted(.time(pattern: .minuteSecond)))")
+      } else {
+        Text("Expired")
+      }
+    }
+  }
+}
+
+/// Approving happens only here, not in the list, so the code is in front of the person when they decide.
+struct ApprovalDetailView: View {
+  let model: AppModel
+  let opened: OpenedRequest
+  @Environment(\.dismiss) private var dismiss
+  @State private var result: LocalizedStringResource?
+  /// The server answered that the request is no longer waiting (expired or already handled).
+  @State private var gone = false
+
+  private var item: PendingApproval { opened.item }
+
+  var body: some View {
+    TimelineView(.periodic(from: .now, by: 1)) { context in
+      ScrollView {
+        VStack(alignment: .leading, spacing: 20) {
+          Text("Request from \(item.clientID)").font(.title2.bold())
+          VStack(alignment: .leading, spacing: 8) {
+            Text("Confirmation code").font(.caption).foregroundStyle(.secondary)
+            if item.bindingMessage.isEmpty {
+              Text("(no code)").font(.title.bold())
+            } else {
+              Text(item.bindingMessage).font(.title.monospaced().bold())
+            }
+          }
+          .padding()
+          .frame(maxWidth: .infinity, alignment: .leading)
+          .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12))
+          Text(
+            "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it."
+          )
+          if let result {
+            Text(result).font(.headline)
+            Button("Back to requests") { dismiss() }
+              .buttonStyle(.bordered)
+          } else if gone {
+            Text("This request can no longer be answered.").font(.headline)
+            Button("Back to requests") { dismiss() }
+              .buttonStyle(.bordered)
+          } else if let deadline = opened.deadline, deadline <= context.date {
+            Text("This request has expired. Start again on the device that asked.").font(.headline)
+            Button("Back to requests") { dismiss() }
+              .buttonStyle(.bordered)
+          } else {
+            if let deadline = opened.deadline {
+              TimeLeft(deadline: deadline).foregroundStyle(.secondary)
+            }
+            answerButtons
+          }
+          if let message = model.message {
+            Text(message).foregroundStyle(.red)
+          }
+        }
+        .padding()
+      }
+    }
+    .navigationTitle("Request")
+    .navigationBarTitleDisplayMode(.inline)
+  }
+
+  private var answerButtons: some View {
+    VStack(spacing: 12) {
+      Button {
+        Task {
+          settle(await model.approve(item), done: "Approved. The device that asked will go on.")
+        }
+      } label: {
+        Text("Approve").frame(maxWidth: .infinity)
+      }
+      .buttonStyle(.borderedProminent)
+      Button(role: .destructive) {
+        Task {
+          settle(await model.reject(item), done: "Rejected. The device that asked will not go on.")
+        }
+      } label: {
+        Text("Reject").frame(maxWidth: .infinity)
+      }
+      .buttonStyle(.bordered)
+      if model.answering == item.id { ProgressView() }
+    }
+    .controlSize(.large)
+    .disabled(model.answering != nil)
+  }
+
+  private func settle(_ answer: AppModel.Answer, done: LocalizedStringResource) {
+    switch answer {
+    case .done: result = done
+    case .gone: gone = true
+    case .notDone: break
     }
   }
 }

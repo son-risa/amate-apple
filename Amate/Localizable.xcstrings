@@ -1,9 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "(no message)" : {
+    "(no code)" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（説明なし）" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（コードなし）" } }
       }
     },
     "amate" : {
@@ -14,39 +14,94 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認する" } }
       }
     },
+    "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまご自身がパソコンなどで始めた操作で、その画面に同じ確認コードが出ているときだけ承認してください。心当たりがなければ拒否してください。" } }
+      }
+    },
+    "Approved. The device that asked will go on." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しました。求めを出した画面（パソコンなど）が先へ進みます。" } }
+      }
+    },
+    "Back to requests" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧に戻る" } }
+      }
+    },
+    "Code: %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード: %@" } }
+      }
+    },
+    "Confirmation code" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード" } }
+      }
+    },
     "Could not connect. Check your network." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
       }
     },
-    "Could not open the sign-in page." : {
+    "Could not load the requests. Pull down to try again." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの頁を開けませんでした。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求めを読み込めませんでした。下に引いて、もう一度試してください。" } }
       }
     },
-    "Could not open the sign-in page (code %lld)." : {
+    "Could not log in." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの頁を開けませんでした（コード %lld）。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインできませんでした。" } }
       }
     },
-    "Could not sign in." : {
+    "Could not open the login page (code %lld)." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインできませんでした。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの頁を開けませんでした（コード %lld）。" } }
       }
     },
-    "Could not verify the sign-in response." : {
+    "Could not open the login page." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの応答を確かめられませんでした。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの頁を開けませんでした。" } }
       }
     },
-    "Finish the current sign-in first." : {
+    "Could not verify the login response." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのサインインを先に終えてください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの応答を確かめられませんでした。" } }
       }
     },
-    "From %@" : {
+    "Expired" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼元: %@" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "期限切れ" } }
+      }
+    },
+    "Finish the current login first." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのログインを先に終えてください。" } }
+      }
+    },
+    "Log in" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログイン" } }
+      }
+    },
+    "Log in to approve requests sent to you." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "届いた求めを承認するには、先にログインしてください。" } }
+      }
+    },
+    "Log out" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログアウト" } }
+      }
+    },
+    "Log out of amate?" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "amate からログアウトしますか？" } }
+      }
+    },
+    "Login was declined." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインが断られました。" } }
       }
     },
     "No passkey is registered for this account." : {
@@ -64,24 +119,34 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否する" } }
       }
     },
-    "Sign in" : {
+    "Rejected. The device that asked will not go on." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインイン" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否しました。求めを出した画面（パソコンなど）は先へ進みません。" } }
       }
     },
-    "Sign in to approve sign-in requests." : {
+    "Request" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "届いたサインインの求めを承認するには、先にサインインしてください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求め" } }
       }
     },
-    "Sign out" : {
+    "Request from %@" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウト" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ からの求め" } }
       }
     },
-    "Sign-in was declined." : {
+    "Requests" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインが断られました。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認の求め" } }
+      }
+    },
+    "Requests arrive here while amate is open." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "amate を開いている間に、ここに届きます。" } }
+      }
+    },
+    "Requests will no longer reach this iPhone until you log in again. Your passkeys are not deleted." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度ログインするまで、この iPhone に求めが届かなくなります。パスキーは消えません。" } }
       }
     },
     "Something went wrong. Try again." : {
@@ -89,14 +154,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "うまくいきませんでした。もう一度お試しください。" } }
       }
     },
+    "The login server is temporarily unavailable. Try again later." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインのサーバーが一時的に使えません。しばらくしてから試してください。" } }
+      }
+    },
     "The passkey could not be verified." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーを確かめられませんでした。" } }
       }
     },
-    "The sign-in server is temporarily unavailable. Try again later." : {
+    "The passkey step was canceled. To approve, tap Approve again. If you do not recognize this request, tap Reject." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインのサーバーが一時的に使えません。しばらくしてから試してください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーの確かめが取り消されました。承認するなら、もう一度「承認する」を押してください。心当たりがなければ「拒否する」を押してください。" } }
       }
     },
     "This account is not allowed to approve requests. Ask your administrator." : {
@@ -104,9 +174,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントには承認の権限がありません。管理者に問い合わせてください。" } }
       }
     },
-    "This build has no sign-in server configured." : {
+    "This build has no login server configured." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、サインインのサーバーが設定されていません。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、ログインのサーバーが設定されていません。" } }
+      }
+    },
+    "This request can no longer be answered." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めには、もう答えられません。期限が切れたか、既に処理されています。" } }
       }
     },
     "This request has expired." : {
@@ -114,14 +189,24 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。" } }
       }
     },
+    "This request has expired. Start again on the device that asked." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。求めを出した画面（パソコンなど）で、やり直してください。" } }
+      }
+    },
     "This request was already handled." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは既に処理されています。" } }
       }
     },
-    "Your session has ended. Sign in again." : {
+    "Time left: %@" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインの期限が切れました。もう一度サインインしてください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り %@" } }
+      }
+    },
+    "Your login has ended. Log in again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの期限が切れました。もう一度ログインしてください。" } }
       }
     }
   },
