@@ -36,15 +36,13 @@ struct LoginView: View {
         Text("This build has no login server configured.")
           .multilineTextAlignment(.center)
       } else {
-        Text("Log in to approve requests sent to you.")
-          .multilineTextAlignment(.center)
         Button {
           Task { await model.signIn() }
         } label: {
           if model.phase == .signingIn {
             ProgressView()
           } else {
-            Text("Log in")
+            Text("Continue with a passkey")
           }
         }
         .buttonStyle(.borderedProminent)
@@ -67,7 +65,6 @@ struct OpenedRequest: Hashable {
 struct ApprovalsView: View {
   let model: AppModel
   @Environment(\.scenePhase) private var scenePhase
-  @State private var confirmingLogout = false
 
   var body: some View {
     List {
@@ -98,13 +95,9 @@ struct ApprovalsView: View {
     }
     .toolbar {
       ToolbarItem(placement: .topBarTrailing) {
-        Button("Log out") { confirmingLogout = true }
+        // Logging in again with a passkey undoes it, so there is no confirmation.
+        Button("Log out") { model.signOut() }
       }
-    }
-    .confirmationDialog("Log out of amate?", isPresented: $confirmingLogout, titleVisibility: .visible) {
-      Button("Log out", role: .destructive) { model.signOut() }
-    } message: {
-      Text("Requests will no longer reach this iPhone until you log in again. Your passkeys are not deleted.")
     }
     .refreshable { await model.loadApprovals() }
     // No push yet, so the list is polled while it is on screen.

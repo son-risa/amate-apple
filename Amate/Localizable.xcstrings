@@ -79,24 +79,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのログインを先に終えてください。" } }
       }
     },
-    "Log in" : {
+    "Continue with a passkey" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログイン" } }
-      }
-    },
-    "Log in to approve requests sent to you." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "届いた求めを承認するには、先にログインしてください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーではじめる" } }
       }
     },
     "Log out" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログアウト" } }
-      }
-    },
-    "Log out of amate?" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "amate からログアウトしますか？" } }
       }
     },
     "Login was declined." : {
@@ -142,11 +132,6 @@
     "Requests arrive here while amate is open." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "amate を開いている間に、ここに届きます。" } }
-      }
-    },
-    "Requests will no longer reach this iPhone until you log in again. Your passkeys are not deleted." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度ログインするまで、この iPhone に求めが届かなくなります。パスキーは消えません。" } }
       }
     },
     "Something went wrong. Try again." : {
