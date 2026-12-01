@@ -39,6 +39,8 @@ final class AppModel {
   private(set) var deadlines: [String: Date] = [:]
   /// False until the list loads and after it fails to, so a stale or empty list is not shown as current.
   private(set) var listLoaded = false
+  /// Why the list could not be loaded; kept apart from `message` so a later load clears only this.
+  private(set) var listError: LocalizedStringResource?
   /// The request being approved or rejected; the others wait until it is done.
   private(set) var answering: String?
 
@@ -51,6 +53,8 @@ final class AppModel {
   private var session: TokenSession?
   /// Bumped by sign-out so work that finishes afterwards is thrown away.
   private var generation = 0
+  /// Numbers each list load; only the latest one is applied.
+  private var loads = 0
 
   init() {
     config = AppConfig(bundle: .main)
@@ -83,7 +87,7 @@ final class AppModel {
     } catch {
       guard generation == self.generation else { return }
       phase = .signedOut
-      if !(error is CancellationError) {
+      if !Self.isCancellation(error) {
         message = Self.describe(error)
       }
     }
@@ -104,6 +108,7 @@ final class AppModel {
     approvals = []
     deadlines = [:]
     listLoaded = false
+    listError = nil
     answering = nil
     message = nil
     if config != nil {
@@ -112,36 +117,44 @@ final class AppModel {
   }
 
   func loadApprovals() async {
-    let loaded = await run { client, session in
+    loads += 1
+    let load = loads
+    let outcome = await run { client, session in
       let items = try await client.pending(try await session.current())
       let received = Date.now
       return {
+        // A slower, older load must not overwrite a newer list.
+        guard load == self.loads else { return }
         self.approvals = items
         self.deadlines = Dictionary(
           items.compactMap { item in item.deadline(receivedAt: received).map { (item.id, $0) } },
           uniquingKeysWith: { first, _ in first })
         self.listLoaded = true
+        self.listError = nil
       }
     }
-    if !loaded {
-      approvals = []
-      deadlines = [:]
-      listLoaded = false
-    }
+    guard load == loads, case .failed(let error) = outcome else { return }
+    approvals = []
+    deadlines = [:]
+    listLoaded = false
+    listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
   }
 
-  /// Returns whether the request was approved.
-  @discardableResult
-  func approve(_ item: PendingApproval) async -> Bool {
+  enum Answer {
+    case done
+    /// The server no longer waits for an answer: the request expired or was already handled.
+    case gone
+    case notDone
+  }
+
+  func approve(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
       let options = try await client.passkeyOptions(for: item.id, try await session.current())
       try await client.approve(item.id, with: try await self.passkey.assert(options))
     }
   }
 
-  /// Returns whether the request was rejected.
-  @discardableResult
-  func reject(_ item: PendingApproval) async -> Bool {
+  func reject(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
       try await client.reject(item.id, try await session.current())
     }
@@ -150,46 +163,70 @@ final class AppModel {
   private func answer(
     _ item: PendingApproval,
     _ work: @escaping @MainActor (ApprovalClient, TokenSession) async throws -> Void
-  ) async -> Bool {
-    guard answering == nil else { return false }
+  ) async -> Answer {
+    guard answering == nil else { return .notDone }
     answering = item.id
     message = nil
     let generation = self.generation
-    let done = await run { client, session in
+    let outcome = await run { client, session in
       try await work(client, session)
       return {}
     }
-    guard generation == self.generation else { return false }
+    guard generation == self.generation else { return .notDone }
     answering = nil
+    let answer: Answer
+    switch outcome {
+    case .applied:
+      answer = .done
+    case .canceled:
+      answer = .notDone
+    case .failed(let error):
+      message = Self.describe(error, otherwise: "Something went wrong. Try again.")
+      if case AmateError.badStatus(let status, _) = error, status == 404 || status == 409 {
+        answer = .gone
+      } else {
+        answer = .notDone
+      }
+    }
     await loadApprovals()
-    return done
+    return answer
+  }
+
+  private enum Outcome {
+    case applied
+    /// Canceled, signed out meanwhile, or the login ended (which already says so).
+    case canceled
+    case failed(any Error)
   }
 
   /// Runs `work` with fresh tokens and applies its result unless the user signed out meanwhile.
-  /// Returns whether the result was applied.
-  @discardableResult
   private func run(
     _ work: @MainActor (ApprovalClient, TokenSession) async throws -> @MainActor () -> Void
-  ) async -> Bool {
-    guard let config, phase == .signedIn else { return false }
+  ) async -> Outcome {
+    guard let config, phase == .signedIn else { return .canceled }
     let generation = self.generation
     do {
       let discovery = try await currentDiscovery(config)
       let session = try currentSession(config, discovery)
       let apply = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
-      guard generation == self.generation else { return false }
+      guard generation == self.generation else { return .canceled }
       apply()
-      return true
+      return .applied
     } catch {
-      guard generation == self.generation, !(error is CancellationError) else { return false }
+      guard generation == self.generation, !Self.isCancellation(error) else { return .canceled }
       if Self.endsSession(error) {
         signOut()
         message = "Your login has ended. Log in again."
-      } else {
-        message = Self.describe(error, otherwise: "Something went wrong. Try again.")
+        return .canceled
       }
-      return false
+      return .failed(error)
     }
+  }
+
+  /// URLSession reports a canceled task as URLError.cancelled, not CancellationError: leaving the
+  /// list for a request's screen cancels the list's polling mid-request.
+  static func isCancellation(_ error: any Error) -> Bool {
+    error is CancellationError || (error as? URLError)?.code == .cancelled
   }
 
   private func currentDiscovery(_ config: AppConfig) async throws -> Discovery {
@@ -248,7 +285,7 @@ final class AppModel {
     case AmateError.passkeyRejected:
       "The passkey could not be verified."
     case PasskeyError.canceled:
-      "The passkey step was canceled. Tap Approve to try again."
+      "The passkey step was canceled. To approve, tap Approve again. If you do not recognize this request, tap Reject."
     case AmateError.invalidCallback, AmateError.invalidDiscovery, AmateError.invalidResponse,
       AmateError.unsupportedTokenType:
       "Could not verify the login response."

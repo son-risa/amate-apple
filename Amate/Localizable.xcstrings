@@ -14,14 +14,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認する" } }
       }
     },
-    "Approve only if you started this yourself just now and the same code is shown on that screen. If you did not, reject it." : {
+    "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまご自身で始めた操作で、その画面に同じ確認コードが出ているときだけ承認してください。心当たりがなければ拒否してください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまご自身がパソコンなどで始めた操作で、その画面に同じ確認コードが出ているときだけ承認してください。心当たりがなければ拒否してください。" } }
       }
     },
-    "Approved. The other screen will go on." : {
+    "Approved. The device that asked will go on." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しました。相手の画面が先へ進みます。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しました。求めを出した画面（パソコンなど）が先へ進みます。" } }
       }
     },
     "Back to requests" : {
@@ -42,6 +42,11 @@
     "Could not connect. Check your network." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
+      }
+    },
+    "Could not load the requests. Pull down to try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求めを読み込めませんでした。下に引いて、もう一度試してください。" } }
       }
     },
     "Could not log in." : {
@@ -114,9 +119,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否する" } }
       }
     },
-    "Rejected. The other screen will not go on." : {
+    "Rejected. The device that asked will not go on." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否しました。相手の画面は進みません。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否しました。求めを出した画面（パソコンなど）は先へ進みません。" } }
       }
     },
     "Request" : {
@@ -159,9 +164,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーを確かめられませんでした。" } }
       }
     },
-    "The passkey step was canceled. Tap Approve to try again." : {
+    "The passkey step was canceled. To approve, tap Approve again. If you do not recognize this request, tap Reject." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーの確かめが取り消されました。もう一度「承認する」を押してください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーの確かめが取り消されました。承認するなら、もう一度「承認する」を押してください。心当たりがなければ「拒否する」を押してください。" } }
       }
     },
     "This account is not allowed to approve requests. Ask your administrator." : {
@@ -174,14 +179,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、ログインのサーバーが設定されていません。" } }
       }
     },
+    "This request can no longer be answered." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めには、もう答えられません。期限が切れたか、既に処理されています。" } }
+      }
+    },
     "This request has expired." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。" } }
       }
     },
-    "This request has expired. Start again on the other screen." : {
+    "This request has expired. Start again on the device that asked." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。相手の画面でやり直してください。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。求めを出した画面（パソコンなど）で、やり直してください。" } }
       }
     },
     "This request was already handled." : {
