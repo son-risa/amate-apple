@@ -1,12 +1,12 @@
 # amate for Apple platforms
 
-amate is an iPhone app for approving sign-in requests from [rust-idp](https://github.com/son-risa/rust-idp).
+amate is the iPhone app of AMATE: it approves sign-in requests from [rust-idp](https://github.com/son-risa/rust-idp) and runs the AMATE workspace.
 When a service asks rust-idp to sign you in through CIBA, amate shows the request and lets you approve it with a passkey or reject it.
 
 The app has two tabs.
 
 - **Approvals** checks for new requests every 5 seconds while the list is on screen; push notifications come later.
-- **AMATE** is the iOS client of [yc-software/qm](https://github.com/yc-software/qm), signed in to the AMATE portal at `https://app.amate.ai`. It signs in on its own through the portal's `/auth/desktop` and `/auth/desktop/redeem` (PKCE, callback `qm-desktop://auth/callback`), so its session is separate from the Approvals tab's rust-idp tokens.
+- **AMATE** is the iOS client of [yc-software/qm](https://github.com/yc-software/qm), signed in to the AMATE portal at `https://app.amate.ai`. It signs in on its own through the portal's `/auth/desktop` and `/auth/desktop/redeem` (PKCE, callback `qm-desktop://auth/callback`), so its session is separate from the Approvals tab's rust-idp tokens. Logging out of one tab does not log out of the other. Unlike the Approvals tab, it signs in with the shared browser session, so a portal login through rust-idp may stay in Safari. Its account menu can change the workspace to another https address.
 
 A macOS target comes later.
 
@@ -22,6 +22,12 @@ A macOS target comes later.
 | `upstream/qm-ios/` | An unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. The app target builds `upstream/qm-ios/QM/` as it is, except `QMApp.swift` (replaced by `Amate/QMRoot.swift`, without `@main`) and `Info.plist`. Its tests (`QMTests/`) are not built. Files copied from it into the app name their upstream path and commit at the top. |
 | `upstream/LICENSE-qm` | The MIT license of yc-software/qm. |
 | `scripts/pull-upstream.sh` | Replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read. |
+
+### Updating upstream
+
+The upstream copy is shipped code: it runs in the same app as the Approvals tab and can read the same keychain. Update it on a branch and review the diff before merging, as for any other change.
+
+`Amate/QMRoot.swift` is a copy of `upstream/qm-ios/QM/QMApp.swift` without `@main`. When an update changes `QMApp.swift`, carry the change into `QMRoot.swift` and move the commit named at its top; `scripts/pull-upstream.sh` says so when it happens.
 
 ## Build
 
