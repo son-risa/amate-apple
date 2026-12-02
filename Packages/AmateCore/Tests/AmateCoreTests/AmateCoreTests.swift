@@ -457,6 +457,14 @@ struct Proof {
     }
   }
 
+  @Test func disabledAccountCannotApprove() async throws {
+    let (client, _) = try await client([(403, "account disabled")])
+    await #expect(throws: AmateError.accountDisabled) {
+      try await client.approve("r1", with: PasskeyAssertion(
+        credentialID: Data([1]), clientDataJSON: Data(), authenticatorData: Data(), signature: Data(), userID: nil))
+    }
+  }
+
   @Test func alreadyHandled() async throws {
     let (client, _) = try await client([(409, "already handled")])
     await #expect(throws: AmateError.badStatus(409, nil)) { try await client.reject("r1", tokens, now: now) }
@@ -717,12 +725,49 @@ func bodyJSON(_ request: URLRequest) throws -> [String: String] {
   }
 
   @Test(arguments: [
-    "null", "[]", #"{"type":"x"}"#, "[1]", #"[{"amount":"1"}]"#, #"[{"type":""}]"#, #"[{"type":7}]"#,
+    #"{"type":"x"}"#, "[1]", #"[{"amount":"1"}]"#, #"[{"type":""}]"#, #"[{"type":7}]"#,
     #"[{"type":"a"},{"no":"type"}]"#, #""text""#,
   ])
   func unreadableDetailsLeaveTheBindingMessage(_ details: String) async throws {
     let item = try await item(details)
     #expect(item.authorizationDetails == nil)
+    #expect(item.authorizationDetailsUnreadable)
     #expect(item.id == "r1" && item.bindingMessage == "Pay 100")
+  }
+
+  @Test(arguments: ["null", "[]"])
+  func noDetailsAreNotUnreadable(_ details: String) async throws {
+    let item = try await item(details)
+    #expect(item.authorizationDetails == nil)
+    #expect(!item.authorizationDetailsUnreadable)
+  }
+
+  @Test func showsControlAndFormatCharactersAsEscapes() async throws {
+    // A line break, a right-to-left override, isolates and a zero-width space, in a name, values and the type.
+    let item = try await item(
+      #"[{"type":"pay‮ment","a\nb":"x‮y⁦z⁩","c":{"d":"e​f"}}]"#)
+    let detail = try #require(item.authorizationDetails?.first)
+    #expect(detail.type == #"pay\u{202E}ment"#)
+    #expect(detail.fields == [
+      .init(name: #"a\u{000A}b"#, value: #"x\u{202E}y\u{2066}z\u{2069}"#),
+      .init(name: "c", value: #"{"d":"e\u{200B}f"}"#),
+    ])
+  }
+
+  @Test func cutsLongTextShort() async throws {
+    let long = String(repeating: "あ", count: AuthorizationDetail.maxLength + 1)
+    let item = try await item(#"[{"type":"t","note":"\#(long)"}]"#)
+    let field = try #require(item.authorizationDetails?.first?.fields.first)
+    #expect(field.shortened)
+    #expect(field.value == String(repeating: "あ", count: AuthorizationDetail.maxLength) + "…")
+  }
+
+  @Test func leavesOutFieldsBeyondTheLimit() async throws {
+    let members = (0..<(AuthorizationDetail.maxFields + 3)).map { #""f\#(String(format: "%02d", $0))":"v""# }
+    let item = try await item(#"[{"type":"t",\#(members.joined(separator: ","))}]"#)
+    let detail = try #require(item.authorizationDetails?.first)
+    #expect(detail.fields.count == AuthorizationDetail.maxFields)
+    #expect(detail.fields.first?.name == "f00")
+    #expect(detail.omittedFields == 3)
   }
 }

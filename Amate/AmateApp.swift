@@ -208,6 +208,9 @@ struct ApprovalDetailView: View {
           .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12))
           if let details = item.authorizationDetails {
             AuthorizationDetailsView(details: details)
+          } else if item.authorizationDetailsUnreadable {
+            Text("Part of what this request asks for cannot be shown in this app.")
+              .foregroundStyle(.secondary)
           }
           Text(
             "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it."
@@ -284,11 +287,18 @@ struct AuthorizationDetailsView: View {
       ForEach(Array(details.enumerated()), id: \.offset) { _, detail in
         VStack(alignment: .leading, spacing: 6) {
           Text(verbatim: detail.type).font(.headline.monospaced())
-          ForEach(detail.fields, id: \.name) { field in
+          // By position: names cut short to the same text would share an id.
+          ForEach(Array(detail.fields.enumerated()), id: \.offset) { _, field in
             VStack(alignment: .leading, spacing: 2) {
               Text(verbatim: field.name).font(.caption.monospaced()).foregroundStyle(.secondary)
               Text(verbatim: field.value).font(.body.monospaced()).textSelection(.enabled)
+              if field.shortened {
+                Text("Shortened.").font(.caption).foregroundStyle(.secondary)
+              }
             }
+          }
+          if detail.omittedFields > 0 {
+            Text("\(detail.omittedFields) more fields are not shown.").font(.caption).foregroundStyle(.secondary)
           }
         }
       }

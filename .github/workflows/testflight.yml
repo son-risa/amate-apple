@@ -37,6 +37,17 @@ jobs:
             echo "GOOGLE_SERVICE_INFO_PLIST is not a property list" >&2
             exit 1
           fi
+          # The app's bundle ID and the Firebase project rust-idp sends from. Only whether they match is logged.
+          check() {
+            if [ "$(plutil -extract "$1" raw -o - Amate/GoogleService-Info.plist 2>/dev/null)" = "$2" ]; then
+              echo "$1 matches"
+            else
+              echo "$1 in GOOGLE_SERVICE_INFO_PLIST is not the expected one" >&2
+              exit 1
+            fi
+          }
+          check BUNDLE_ID jp.co.sonrisa.amate
+          check PROJECT_ID fido2-8b943
       - name: Generate the Xcode project
         run: |
           brew install xcodegen

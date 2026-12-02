@@ -26,6 +26,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほか %lld 件" } }
       }
     },
+    "%lld more fields are not shown." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほかの %lld 欄は表示していません。" } }
+      }
+    },
     "(no code)" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "（コードなし）" } }
@@ -1251,6 +1256,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "パック" } }
       }
     },
+    "Part of what this request asks for cannot be shown in this app." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めの中身の一部は、このアプリでは表示できません。" } }
+      }
+    },
     "Personal" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "個人" } }
@@ -1541,6 +1551,11 @@
     "Shared spaces" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の場" } }
+      }
+    },
+    "Shortened." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "長いので途中で切っています。" } }
       }
     },
     "Show %lld more %@ models" : {

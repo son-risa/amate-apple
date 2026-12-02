@@ -8,6 +8,12 @@ struct AppConfig {
   let clientID: String
   let redirectURI: URL
 
+  init(issuer: URL, clientID: String, redirectURI: URL) {
+    self.issuer = issuer
+    self.clientID = clientID
+    self.redirectURI = redirectURI
+  }
+
   init?(bundle: Bundle) {
     guard let issuer = (bundle.object(forInfoDictionaryKey: "AmateIssuer") as? String).flatMap(URL.init),
       let clientID = bundle.object(forInfoDictionaryKey: "AmateClientID") as? String, !clientID.isEmpty,
@@ -62,7 +68,7 @@ final class ApprovalModel {
   private let vault = TokenVault()
   private let authentication = IdPWebAuthentication()
   private let passkey = Passkey()
-  private let transport = URLSessionTransport()
+  private let transport: any HTTPTransport
   private var discovery: Discovery?
   private var session: TokenSession?
   /// Bumped by sign-out so work that finishes afterwards is thrown away.
@@ -70,9 +76,12 @@ final class ApprovalModel {
   /// Numbers each list load; only the latest one is applied.
   private var loads = 0
   private var pushRegistration = PushTokenRegistration()
+  /// Run at the end of each sign-out; set when Firebase is configured.
+  var onSignOut: (() -> Void)?
 
-  init() {
-    config = AppConfig(bundle: .main)
+  init(config: AppConfig? = AppConfig(bundle: .main), transport: any HTTPTransport = URLSessionTransport()) {
+    self.config = config
+    self.transport = transport
     if config == nil {
       phase = .notConfigured
     } else {
@@ -133,30 +142,43 @@ final class ApprovalModel {
     if config != nil {
       phase = .signedOut
     }
+    // When the session was ended for us, DELETE above is refused for want of a working token
+    // and rust-idp keeps the registration; dropping the FCM token stops the notices anyway.
+    onSignOut?()
   }
 
-  func loadApprovals() async {
+  /// Returns what this load fetched even when a newer load started meanwhile and the list shows
+  /// that one instead; nil when it failed or the user signed out.
+  @discardableResult
+  func loadApprovals() async -> (items: [PendingApproval], received: Date)? {
     loads += 1
     let load = loads
     let outcome = await run { client, session in
-      let items = try await session.withTokens { try await client.pending($0) }
-      let received = Date.now
-      return {
-        // A slower, older load must not overwrite a newer list.
-        guard load == self.loads else { return }
-        self.approvals = items
-        self.deadlines = Dictionary(
+      (try await session.withTokens { try await client.pending($0) }, Date.now)
+    }
+    switch outcome {
+    case .applied(let (items, received)):
+      // A slower, older load must not overwrite a newer list.
+      if load == loads {
+        approvals = items
+        deadlines = Dictionary(
           items.compactMap { item in item.deadline(receivedAt: received).map { (item.id, $0) } },
           uniquingKeysWith: { first, _ in first })
-        self.listLoaded = true
-        self.listError = nil
+        listLoaded = true
+        listError = nil
       }
+      return (items, received)
+    case .failed(let error):
+      if load == loads {
+        approvals = []
+        deadlines = [:]
+        listLoaded = false
+        listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
+      }
+      return nil
+    case .canceled:
+      return nil
     }
-    guard load == loads, case .failed(let error) = outcome else { return }
-    approvals = []
-    deadlines = [:]
-    listLoaded = false
-    listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
   }
 
   /// FCM gave this device a token, or a new one.
@@ -172,7 +194,6 @@ final class ApprovalModel {
       let generation = self.generation
       let outcome = await run { client, session in
         try await session.withTokens { try await client.registerDevice(token, $0) }
-        return {}
       }
       // Sign-out has already forgotten what was sent.
       guard generation == self.generation else { return }
@@ -184,15 +205,15 @@ final class ApprovalModel {
   }
 
   /// The person tapped the notice of a request: open it from a fresh list, which also tells
-  /// whether it is still waiting.
+  /// whether it is still waiting. Decided on this load's own answer: the poll and the reload on
+  /// coming to the front start loads at the same moment, and the list shows only the newest.
   func open(requestID: String) async {
     tab = .approvals
     guard phase == .signedIn else { return }
     path = []
-    await loadApprovals()
-    guard listLoaded else { return }
-    if let item = approvals.first(where: { $0.id == requestID }) {
-      path = [OpenedRequest(item: item, deadline: deadlines[item.id])]
+    guard let (items, received) = await loadApprovals() else { return }
+    if let item = items.first(where: { $0.id == requestID }) {
+      path = [OpenedRequest(item: item, deadline: item.deadline(receivedAt: received))]
     } else {
       message = "This request is no longer waiting. It expired or was answered elsewhere."
     }
@@ -228,7 +249,6 @@ final class ApprovalModel {
     let generation = self.generation
     let outcome = await run { client, session in
       try await work(client, session)
-      return {}
     }
     guard generation == self.generation else { return .notDone }
     answering = nil
@@ -250,26 +270,26 @@ final class ApprovalModel {
     return answer
   }
 
-  private enum Outcome {
-    case applied
+  private enum Outcome<Value> {
+    /// The user is still signed in; the caller applies the value before its next suspension.
+    case applied(Value)
     /// Canceled, signed out meanwhile, or the login ended (which already says so).
     case canceled
     case failed(any Error)
   }
 
-  /// Runs `work` with fresh tokens and applies its result unless the user signed out meanwhile.
-  private func run(
-    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> @MainActor () -> Void
-  ) async -> Outcome {
+  /// Runs `work` with fresh tokens; its value is handed back only if the user did not sign out meanwhile.
+  private func run<Value>(
+    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> Value
+  ) async -> Outcome<Value> {
     guard let config, phase == .signedIn else { return .canceled }
     let generation = self.generation
     do {
       let discovery = try await currentDiscovery(config)
       let session = try currentSession(config, discovery)
-      let apply = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
+      let value = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
       guard generation == self.generation else { return .canceled }
-      apply()
-      return .applied
+      return .applied(value)
     } catch {
       guard generation == self.generation, !Self.isCancellation(error) else { return .canceled }
       if TokenSession.endsSession(error) {

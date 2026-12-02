@@ -20,6 +20,8 @@ final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificati
     if Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist") != nil {
       FirebaseApp.configure()
       Messaging.messaging().delegate = self
+      // The next sign-in gets a new token through enable().
+      model.onSignOut = { Messaging.messaging().deleteToken { _ in } }
       configured = true
     }
     return true
@@ -54,7 +56,9 @@ final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificati
   nonisolated func userNotificationCenter(
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification
   ) async -> UNNotificationPresentationOptions {
-    guard PushMessage.requestID(from: notification.request.content.userInfo) != nil else { return [] }
+    guard PushMessage.requestID(from: notification.request.content.userInfo) != nil,
+      await model.phase == .signedIn
+    else { return [] }
     Task { @MainActor in await self.model.loadApprovals() }
     return [.banner, .list, .sound]
   }

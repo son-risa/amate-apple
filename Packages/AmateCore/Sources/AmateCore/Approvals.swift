@@ -12,10 +12,12 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
   /// What the client asks to be allowed (RFC 9396). Nil when the request has none or the app cannot
   /// read them; the binding message is then all there is to show.
   public let authorizationDetails: [AuthorizationDetail]?
+  /// The request has details the app cannot read, so the person is told part of it is not shown.
+  public let authorizationDetailsUnreadable: Bool
 
   public init(
     id: String, clientID: String, scope: String, bindingMessage: String, expiresIn: Int? = nil,
-    authorizationDetails: [AuthorizationDetail]? = nil
+    authorizationDetails: [AuthorizationDetail]? = nil, authorizationDetailsUnreadable: Bool = false
   ) {
     self.id = id
     self.clientID = clientID
@@ -23,6 +25,7 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
     self.bindingMessage = bindingMessage
     self.expiresIn = expiresIn
     self.authorizationDetails = authorizationDetails
+    self.authorizationDetailsUnreadable = authorizationDetailsUnreadable
   }
 
   public init(from decoder: any Decoder) throws {
@@ -33,8 +36,14 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
     bindingMessage = try c.decode(String.self, forKey: .bindingMessage)
     expiresIn = try c.decodeIfPresent(Int.self, forKey: .expiresIn)
     // Unreadable details must not hide the request: it can still be answered by its binding message.
-    authorizationDetails = (try? c.decodeIfPresent(JSONValue.self, forKey: .authorizationDetails))
-      .flatMap { $0 }.flatMap(AuthorizationDetail.list)
+    switch try? c.decodeIfPresent(JSONValue.self, forKey: .authorizationDetails) {
+    case nil, .null?, .array([])?:
+      authorizationDetails = nil
+      authorizationDetailsUnreadable = false
+    case let value?:
+      authorizationDetails = AuthorizationDetail.list(value)
+      authorizationDetailsUnreadable = authorizationDetails == nil
+    }
   }
 
   /// Counted from when the list arrived, so a wrong device clock does not change the time left.
@@ -54,24 +63,53 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
 
 /// One entry of a request's `authorization_details`. rust-idp passes the client's JSON through and
 /// each type has its own members, so the app shows the type and the members as text.
+///
+/// The text comes from the client, so control and format characters (line breaks, bidirectional
+/// overrides such as U+202E) are shown as `\u{…}` rather than allowed to rearrange what is read,
+/// and long or many fields are cut short.
 public struct AuthorizationDetail: Sendable, Hashable {
+  public static let maxFields = 20
+  public static let maxLength = 300
+
   public struct Field: Sendable, Hashable {
     public let name: String
     public let value: String
+    /// The name or value was longer than `maxLength`; it ends in "…".
+    public let shortened: Bool
 
-    public init(name: String, value: String) {
+    public init(name: String, value: String, shortened: Bool = false) {
       self.name = name
       self.value = value
+      self.shortened = shortened
     }
   }
 
   public let type: String
   /// The members other than `type`, by name. A string shows as is; anything else as compact JSON.
   public let fields: [Field]
+  /// Members left out beyond `maxFields`.
+  public let omittedFields: Int
 
-  public init(type: String, fields: [Field]) {
+  public init(type: String, fields: [Field], omittedFields: Int = 0) {
     self.type = type
     self.fields = fields
+    self.omittedFields = omittedFields
+  }
+
+  /// Control and format characters as `\u{XXXX}`, then at most `maxLength` characters.
+  static func visible(_ text: String) -> (text: String, shortened: Bool) {
+    var out = String.UnicodeScalarView()
+    for scalar in text.unicodeScalars {
+      switch scalar.properties.generalCategory {
+      case .control, .format:
+        out.append(contentsOf: String(format: "\\u{%04X}", scalar.value).unicodeScalars)
+      default:
+        out.append(scalar)
+      }
+    }
+    let visible = String(out)
+    guard visible.count > maxLength else { return (visible, false) }
+    return (visible.prefix(maxLength) + "…", true)
   }
 
   /// Nil unless the value is a non-empty array of objects that each have a string `type`, so a
@@ -83,14 +121,21 @@ public struct AuthorizationDetail: Sendable, Hashable {
       guard case .object(let members) = item, case .string(let type)? = members["type"], !type.isEmpty else {
         return nil
       }
-      let fields = members.filter { $0.key != "type" }.sorted { $0.key < $1.key }.map { name, value in
+      let others = members.filter { $0.key != "type" }.sorted { $0.key < $1.key }
+      let fields = others.prefix(maxFields).map { name, value in
+        let shownName = visible(name)
+        let shownValue: (text: String, shortened: Bool)
         if case .string(let text) = value {
-          Field(name: name, value: text)
+          shownValue = visible(text)
         } else {
-          Field(name: name, value: value.json)
+          shownValue = visible(value.json)
         }
+        return Field(
+          name: shownName.text, value: shownValue.text, shortened: shownName.shortened || shownValue.shortened)
       }
-      details.append(AuthorizationDetail(type: type, fields: fields))
+      details.append(
+        AuthorizationDetail(
+          type: visible(type).text, fields: fields, omittedFields: max(0, others.count - maxFields)))
     }
     return details
   }
