@@ -131,6 +131,8 @@ final class AmateScreensUITests: XCTestCase {
     guard tap(labels, scrolling: true) else { return false }
     sleep(3)
     capture(name)
+    // Probe: stay on the files screen once, so the next tile has to relaunch.
+    if name.hasSuffix("files") { return true }
     goBack()
     return true
   }
