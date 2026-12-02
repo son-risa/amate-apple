@@ -1037,6 +1037,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前のメッセージを読み込む" } }
       }
     },
+    "Loading access…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセス権を読み込み中…" } }
+      }
+    },
     "Loading accounts…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウントを読み込み中…" } }
@@ -1045,6 +1050,16 @@
     "Loading agents…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントを読み込み中…" } }
+      }
+    },
+    "Loading apps…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリを読み込み中…" } }
+      }
+    },
+    "Loading background work…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "裏の作業を読み込み中…" } }
       }
     },
     "Loading conversation history" : {
@@ -1057,14 +1072,69 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話を読み込み中" } }
       }
     },
+    "Loading earlier activity…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前の動きを読み込み中…" } }
+      }
+    },
+    "Loading earlier fork points…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前の分岐点を読み込み中…" } }
+      }
+    },
     "Loading earlier history…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前の履歴を読み込み中…" } }
       }
     },
+    "Loading email" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メールを読み込み中" } }
+      }
+    },
+    "Loading events" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "予定を読み込み中" } }
+      }
+    },
+    "Loading files" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルを読み込み中" } }
+      }
+    },
+    "Loading inbox" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱を読み込み中" } }
+      }
+    },
+    "Loading instructions" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "指示を読み込み中" } }
+      }
+    },
+    "Loading item" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "項目を読み込み中" } }
+      }
+    },
+    "Loading keychain" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キーチェーンを読み込み中" } }
+      }
+    },
+    "Loading loop" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループを読み込み中" } }
+      }
+    },
     "Loading loops" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループを読み込み中" } }
+      }
+    },
+    "Loading memory" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メモリを読み込み中" } }
       }
     },
     "Loading models" : {
@@ -1077,9 +1147,74 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルを読み込み中…" } }
       }
     },
+    "Loading more inbox items" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱の続きを読み込み中" } }
+      }
+    },
+    "Loading output…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "出力を読み込み中…" } }
+      }
+    },
+    "Loading projects" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プロジェクトを読み込み中" } }
+      }
+    },
+    "Loading runs" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "実行の記録を読み込み中" } }
+      }
+    },
+    "Loading scheduled tasks" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "定期実行を読み込み中" } }
+      }
+    },
+    "Loading sent mail" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送信済みのメールを読み込み中" } }
+      }
+    },
+    "Loading side chats…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "脇の会話を読み込み中…" } }
+      }
+    },
+    "Loading skill scopes" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルの範囲を読み込み中" } }
+      }
+    },
+    "Loading skills" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルを読み込み中" } }
+      }
+    },
+    "Loading sources" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ソースを読み込み中" } }
+      }
+    },
+    "Loading version history…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "版の履歴を読み込み中…" } }
+      }
+    },
+    "Loading webhooks" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook を読み込み中" } }
+      }
+    },
     "Loading your workspace" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペースを読み込み中" } }
+      }
+    },
+    "Loading…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み中…" } }
       }
     },
     "Log out" : {
@@ -1512,9 +1647,84 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "更新" } }
       }
     },
+    "Refreshing email" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メールを更新中" } }
+      }
+    },
+    "Refreshing inbox" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱を更新中" } }
+      }
+    },
+    "Refreshing item" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "項目を更新中" } }
+      }
+    },
+    "Refreshing keychain" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キーチェーンを更新中" } }
+      }
+    },
+    "Refreshing loop" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループを更新中" } }
+      }
+    },
+    "Refreshing loops" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループを更新中" } }
+      }
+    },
+    "Refreshing memory" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メモリを更新中" } }
+      }
+    },
+    "Refreshing project" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プロジェクトを更新中" } }
+      }
+    },
+    "Refreshing projects" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プロジェクトを更新中" } }
+      }
+    },
     "Refreshing queued messages" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列のメッセージを更新中" } }
+      }
+    },
+    "Refreshing scheduled task" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "定期実行を更新中" } }
+      }
+    },
+    "Refreshing scheduled tasks" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "定期実行を更新中" } }
+      }
+    },
+    "Refreshing skill" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルを更新中" } }
+      }
+    },
+    "Refreshing skills" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルを更新中" } }
+      }
+    },
+    "Refreshing webhook" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook を更新中" } }
+      }
+    },
+    "Refreshing webhooks" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook を更新中" } }
       }
     },
     "Reject" : {
