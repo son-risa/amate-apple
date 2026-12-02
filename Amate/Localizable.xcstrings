@@ -67,6 +67,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウント" } }
       }
     },
+    "actioned" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応済み" } }
+      }
+    },
     "Active" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "有効" } }
@@ -220,6 +225,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブ済み" } }
       }
     },
+    "archived" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブ済み" } }
+      }
+    },
     "Archived conversations" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブした会話" } }
@@ -326,6 +336,16 @@
     "Calendar is coming soon" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "カレンダーは準備中です" } }
+      }
+    },
+    "Can manage" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "管理できる" } }
+      }
+    },
+    "Can view" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "見るだけ" } }
       }
     },
     "Cancel goal" : {
@@ -646,6 +666,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルを作る" } }
       }
     },
+    "Created" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "作成" } }
+      }
+    },
     "Crons" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "定期実行" } }
@@ -702,6 +727,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントでは音声入力が有効になっていません。" } }
       }
     },
+    "Disabled" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "無効" } }
+      }
+    },
     "Discard recording" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を捨てる" } }
@@ -730,6 +760,11 @@
     "Dismiss keyboard" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "キーボードを閉じる" } }
+      }
+    },
+    "dismissed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "見送り" } }
       }
     },
     "Documents" : {
@@ -781,6 +816,11 @@
     "Error: %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エラー: %@" } }
+      }
+    },
+    "Every %@ minutes" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ 分ごと" } }
       }
     },
     "Expired" : {
@@ -854,6 +894,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージへ移動" } }
       }
     },
+    "Group of %lld" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件のまとまり" } }
+      }
+    },
+    "Grouped" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まとめ済み" } }
+      }
+    },
     "Handled" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応済み" } }
@@ -862,6 +912,11 @@
     "Headphones disconnected. Unmute to continue." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ヘッドフォンが外れました。続けるには消音を解除してください。" } }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度 高" } }
       }
     },
     "Images" : {
@@ -1038,6 +1093,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループは、AMATE が繰り返し行う仕事を管理します。" } }
       }
     },
+    "Low" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度 低" } }
+      }
+    },
     "Make QM your own." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Make AMATE your own." } },
@@ -1201,6 +1261,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Web の会話はありません" } }
       }
     },
+    "Normal" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "普通" } }
+      }
+    },
     "Not connected" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいません" } }
@@ -1212,6 +1277,11 @@
       }
     },
     "Open" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未対応" } }
+      }
+    },
+    "open" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "未対応" } }
       }
@@ -1305,6 +1375,11 @@
     "Preview %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ をプレビュー" } }
+      }
+    },
+    "Priority" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度" } }
       }
     },
     "Projects" : {
@@ -1506,6 +1581,11 @@
     "Return to conversation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話に戻る" } }
+      }
+    },
+    "running" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "実行中" } }
       }
     },
     "Save API key" : {
@@ -1943,6 +2023,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "未確認" } }
       }
     },
+    "Unknown" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "不明" } }
+      }
+    },
     "Unmute" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "消音を解除" } }
@@ -1951,6 +2036,11 @@
     "Unread" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "未読" } }
+      }
+    },
+    "Unscheduled" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "予定なし" } }
       }
     },
     "Update accounts" : {
@@ -1978,6 +2068,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルをアップロード" } }
       }
     },
+    "Uploaded" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アップロード" } }
+      }
+    },
+    "Uploaded %lld of %lld. " : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld / %lld 件をアップロードしました。" } }
+      }
+    },
     "Uploading %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ をアップロード中" } }
@@ -1986,6 +2086,11 @@
     "Uploading…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アップロード中…" } }
+      }
+    },
+    "Urgent" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "緊急" } }
       }
     },
     "Use" : {
