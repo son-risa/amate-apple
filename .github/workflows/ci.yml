@@ -73,7 +73,7 @@ jobs:
             echo "No iPhone simulator on this runner" >&2
             exit 1
           fi
-          xcodebuild test -project Amate.xcodeproj -scheme Amate \
+          xcodebuild test -project Amate.xcodeproj -scheme Amate -onlyUsePackageVersionsFromResolvedFile \
             -destination "id=$id" -resultBundlePath "$RUNNER_TEMP/Amate.xcresult" \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
       - name: Collect the UI test screens
@@ -96,6 +96,7 @@ jobs:
       - name: Build the Release configuration
         run: |
           xcodebuild build -project Amate.xcodeproj -scheme Amate -configuration Release \
+            -onlyUsePackageVersionsFromResolvedFile \
             -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
       # Last, so the screens are uploaded and the Release build is checked even when this fails.
       - name: Check the English left on the screens
