@@ -10,6 +10,14 @@ public struct Tokens: Codable, Sendable, Equatable {
   /// The key the access and refresh tokens are bound to.
   public let key: DPoPKey
 
+  public init(accessToken: String, refreshToken: String?, expiresAt: Date, scope: Set<String>, key: DPoPKey) {
+    self.accessToken = accessToken
+    self.refreshToken = refreshToken
+    self.expiresAt = expiresAt
+    self.scope = scope
+    self.key = key
+  }
+
   public var canApprove: Bool { scope.contains(approvalScope) }
 }
 

@@ -22,6 +22,32 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Show Xcode
         run: xcodebuild -version
+      # Before generating, so the project lists it. Its contents never reach the log.
+      - name: Write GoogleService-Info.plist
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "The testflight environment has no GOOGLE_SERVICE_INFO_PLIST secret" >&2
+            exit 1
+          fi
+          # Not umask 077 as for the key: the file is copied into the app, which has to read it.
+          printf '%s\n' "$GOOGLE_SERVICE_INFO_PLIST" > Amate/GoogleService-Info.plist
+          if ! plutil -lint -s Amate/GoogleService-Info.plist > /dev/null 2>&1; then
+            echo "GOOGLE_SERVICE_INFO_PLIST is not a property list" >&2
+            exit 1
+          fi
+          # The app's bundle ID and the Firebase project rust-idp sends from. Only whether they match is logged.
+          check() {
+            if [ "$(plutil -extract "$1" raw -o - Amate/GoogleService-Info.plist 2>/dev/null)" = "$2" ]; then
+              echo "$1 matches"
+            else
+              echo "$1 in GOOGLE_SERVICE_INFO_PLIST is not the expected one" >&2
+              exit 1
+            fi
+          }
+          check BUNDLE_ID jp.co.sonrisa.amate
+          check PROJECT_ID fido2-8b943
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
@@ -55,4 +81,4 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
       - name: Remove the key
         if: always()
-        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8" Amate/GoogleService-Info.plist

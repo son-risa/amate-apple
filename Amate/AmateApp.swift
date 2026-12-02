@@ -3,7 +3,8 @@ import SwiftUI
 
 @main
 struct AmateApp: App {
-  @State private var model = ApprovalModel()
+  /// Holds the approvals model, so a tapped notice reaches it even when it launched the app.
+  @UIApplicationDelegateAdaptor(PushNotifications.self) private var push
   @State private var workspace: AppModel
 
   init() {
@@ -30,12 +31,16 @@ struct AmateApp: App {
 
   var body: some Scene {
     WindowGroup {
-      TabView {
-        Tab("Approvals", systemImage: "checkmark.shield") {
-          ContentView(model: model)
+      TabView(selection: Bindable(push.model).tab) {
+        Tab("Approvals", systemImage: "checkmark.shield", value: AppTab.approvals) {
+          ContentView(model: push.model)
+            // Asked once signed in, so the prompt comes when the notices mean something.
+            .task(id: push.model.phase == .signedIn) {
+              if push.model.phase == .signedIn { await push.enable() }
+            }
         }
         // qm's client, signed in to the AMATE portal on its own (its session is separate from rust-idp's tokens).
-        Tab("AMATE", systemImage: "bubble.left.and.text.bubble.right") {
+        Tab("AMATE", systemImage: "bubble.left.and.text.bubble.right", value: AppTab.workspace) {
           RootView(model: workspace).tint(QMTheme.ink)
         }
       }
@@ -44,11 +49,11 @@ struct AmateApp: App {
 }
 
 struct ContentView: View {
-  let model: ApprovalModel
+  @Bindable var model: ApprovalModel
 
   var body: some View {
     if model.phase == .signedIn {
-      NavigationStack {
+      NavigationStack(path: $model.path) {
         ApprovalsView(model: model)
       }
     } else {
@@ -85,12 +90,6 @@ struct LoginView: View {
     }
     .padding()
   }
-}
-
-/// A request opened from the list, with the deadline it had then: the list may drop it meanwhile.
-struct OpenedRequest: Hashable {
-  let item: PendingApproval
-  let deadline: Date?
 }
 
 struct ApprovalsView: View {
@@ -131,7 +130,7 @@ struct ApprovalsView: View {
       }
     }
     .refreshable { await model.loadApprovals() }
-    // No push yet, so the list is polled while it is on screen.
+    // Polled while on screen as well: notices may be off, and FCM does not promise delivery.
     .task {
       while !Task.isCancelled {
         await model.loadApprovals()
@@ -141,6 +140,7 @@ struct ApprovalsView: View {
     .onChange(of: scenePhase) { _, phase in
       if phase == .active {
         Task { await model.loadApprovals() }
+        Task { await model.registerDevice() }
       }
     }
   }
@@ -206,6 +206,12 @@ struct ApprovalDetailView: View {
           .padding()
           .frame(maxWidth: .infinity, alignment: .leading)
           .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12))
+          if let details = item.authorizationDetails {
+            AuthorizationDetailsView(details: details)
+          } else if item.authorizationDetailsUnreadable {
+            Text("Part of what this request asks for cannot be shown in this app.")
+              .foregroundStyle(.secondary)
+          }
           Text(
             "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it."
           )
@@ -268,5 +274,37 @@ struct ApprovalDetailView: View {
     case .gone: gone = true
     case .notDone: break
     }
+  }
+}
+
+/// The client's own words for what it asks, shown as they come: the app does not know each type.
+struct AuthorizationDetailsView: View {
+  let details: [AuthorizationDetail]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Text("What is requested").font(.caption).foregroundStyle(.secondary)
+      ForEach(Array(details.enumerated()), id: \.offset) { _, detail in
+        VStack(alignment: .leading, spacing: 6) {
+          Text(verbatim: detail.type).font(.headline.monospaced())
+          // By position: names cut short to the same text would share an id.
+          ForEach(Array(detail.fields.enumerated()), id: \.offset) { _, field in
+            VStack(alignment: .leading, spacing: 2) {
+              Text(verbatim: field.name).font(.caption.monospaced()).foregroundStyle(.secondary)
+              Text(verbatim: field.value).font(.body.monospaced()).textSelection(.enabled)
+              if field.shortened {
+                Text("Shortened.").font(.caption).foregroundStyle(.secondary)
+              }
+            }
+          }
+          if detail.omittedFields > 0 {
+            Text("\(detail.omittedFields) more fields are not shown.").font(.caption).foregroundStyle(.secondary)
+          }
+        }
+      }
+    }
+    .padding()
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(.fill.tertiary, in: RoundedRectangle(cornerRadius: 12))
   }
 }

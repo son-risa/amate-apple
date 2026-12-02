@@ -8,6 +8,12 @@ struct AppConfig {
   let clientID: String
   let redirectURI: URL
 
+  init(issuer: URL, clientID: String, redirectURI: URL) {
+    self.issuer = issuer
+    self.clientID = clientID
+    self.redirectURI = redirectURI
+  }
+
   init?(bundle: Bundle) {
     guard let issuer = (bundle.object(forInfoDictionaryKey: "AmateIssuer") as? String).flatMap(URL.init),
       let clientID = bundle.object(forInfoDictionaryKey: "AmateClientID") as? String, !clientID.isEmpty,
@@ -18,6 +24,17 @@ struct AppConfig {
     self.clientID = clientID
     self.redirectURI = redirect
   }
+}
+
+enum AppTab: Hashable {
+  case approvals
+  case workspace
+}
+
+/// A request opened from the list, with the deadline it had then: the list may drop it meanwhile.
+struct OpenedRequest: Hashable {
+  let item: PendingApproval
+  let deadline: Date?
 }
 
 @MainActor
@@ -43,21 +60,28 @@ final class ApprovalModel {
   private(set) var listError: LocalizedStringResource?
   /// The request being approved or rejected; the others wait until it is done.
   private(set) var answering: String?
+  var tab = AppTab.approvals
+  /// The requests open on the Approvals tab; a notification replaces it with its request.
+  var path: [OpenedRequest] = []
 
   private let config: AppConfig?
   private let vault = TokenVault()
   private let authentication = IdPWebAuthentication()
   private let passkey = Passkey()
-  private let transport = URLSessionTransport()
+  private let transport: any HTTPTransport
   private var discovery: Discovery?
   private var session: TokenSession?
   /// Bumped by sign-out so work that finishes afterwards is thrown away.
   private var generation = 0
   /// Numbers each list load; only the latest one is applied.
   private var loads = 0
+  private var pushRegistration = PushTokenRegistration()
+  /// Run at the end of each sign-out; set when Firebase is configured.
+  var onSignOut: (() -> Void)?
 
-  init() {
-    config = AppConfig(bundle: .main)
+  init(config: AppConfig? = AppConfig(bundle: .main), transport: any HTTPTransport = URLSessionTransport()) {
+    self.config = config
+    self.transport = transport
     if config == nil {
       phase = .notConfigured
     } else {
@@ -96,15 +120,19 @@ final class ApprovalModel {
   func signOut() {
     generation += 1
     authentication.cancel()
+    let pushToken = pushRegistration.latest
+    pushRegistration.signedOut()
     if let config, let tokens = vault.read() {
       // Best effort: the tokens are gone from this device either way.
       Task { [transport] in
         guard let discovery = try? await self.currentDiscovery(config) else { return }
-        try? await TokenClient(discovery: discovery, clientID: config.clientID, transport: transport).revoke(tokens)
+        await TokenClient(discovery: discovery, clientID: config.clientID, transport: transport).signOut(
+          tokens, unregistering: pushToken, from: ApprovalClient(discovery: discovery, transport: transport))
       }
     }
     vault.delete()
     session = nil
+    path = []
     approvals = []
     deadlines = [:]
     listLoaded = false
@@ -114,30 +142,81 @@ final class ApprovalModel {
     if config != nil {
       phase = .signedOut
     }
+    // When the session was ended for us, DELETE above is refused for want of a working token
+    // and rust-idp keeps the registration; dropping the FCM token stops the notices anyway.
+    onSignOut?()
   }
 
-  func loadApprovals() async {
+  /// Returns what this load fetched even when a newer load started meanwhile and the list shows
+  /// that one instead; nil when it failed or the user signed out.
+  @discardableResult
+  func loadApprovals() async -> (items: [PendingApproval], received: Date)? {
     loads += 1
     let load = loads
     let outcome = await run { client, session in
-      let items = try await client.pending(try await session.current())
-      let received = Date.now
-      return {
-        // A slower, older load must not overwrite a newer list.
-        guard load == self.loads else { return }
-        self.approvals = items
-        self.deadlines = Dictionary(
+      (try await session.withTokens { try await client.pending($0) }, Date.now)
+    }
+    switch outcome {
+    case .applied(let (items, received)):
+      // A slower, older load must not overwrite a newer list.
+      if load == loads {
+        approvals = items
+        deadlines = Dictionary(
           items.compactMap { item in item.deadline(receivedAt: received).map { (item.id, $0) } },
           uniquingKeysWith: { first, _ in first })
-        self.listLoaded = true
-        self.listError = nil
+        listLoaded = true
+        listError = nil
       }
+      return (items, received)
+    case .failed(let error):
+      if load == loads {
+        approvals = []
+        deadlines = [:]
+        listLoaded = false
+        listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
+      }
+      return nil
+    case .canceled:
+      return nil
     }
-    guard load == loads, case .failed(let error) = outcome else { return }
-    approvals = []
-    deadlines = [:]
-    listLoaded = false
-    listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
+  }
+
+  /// FCM gave this device a token, or a new one.
+  func pushTokenReceived(_ token: String) async {
+    pushRegistration.received(token)
+    await registerDevice()
+  }
+
+  /// Sends rust-idp the device's latest FCM token unless it has it already.
+  func registerDevice() async {
+    guard phase == .signedIn else { return }
+    while let token = pushRegistration.next() {
+      let generation = self.generation
+      let outcome = await run { client, session in
+        try await session.withTokens { try await client.registerDevice(token, $0) }
+      }
+      // Sign-out has already forgotten what was sent.
+      guard generation == self.generation else { return }
+      let registered = if case .applied = outcome { true } else { false }
+      pushRegistration.finished(token, registered: registered)
+      // Tried again when the app next comes to the front.
+      guard registered else { return }
+    }
+  }
+
+  /// The person tapped the notice of a request: open it from a fresh list, which also tells
+  /// whether it is still waiting. Decided on this load's own answer: the poll and the reload on
+  /// coming to the front start loads at the same moment, and the list shows only the newest.
+  func open(requestID: String) async {
+    tab = .approvals
+    guard phase == .signedIn else { return }
+    path = []
+    guard let (items, received) = await loadApprovals() else { return }
+    if let item = items.first(where: { $0.id == requestID }) {
+      path = [OpenedRequest(item: item, deadline: item.deadline(receivedAt: received))]
+    } else {
+      message = "This request is no longer waiting. It expired or was answered elsewhere."
+    }
   }
 
   enum Answer {
@@ -149,14 +228,14 @@ final class ApprovalModel {
 
   func approve(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
-      let options = try await client.passkeyOptions(for: item.id, try await session.current())
+      let options = try await session.withTokens { try await client.passkeyOptions(for: item.id, $0) }
       try await client.approve(item.id, with: try await self.passkey.assert(options))
     }
   }
 
   func reject(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
-      try await client.reject(item.id, try await session.current())
+      try await session.withTokens { try await client.reject(item.id, $0) }
     }
   }
 
@@ -170,7 +249,6 @@ final class ApprovalModel {
     let generation = self.generation
     let outcome = await run { client, session in
       try await work(client, session)
-      return {}
     }
     guard generation == self.generation else { return .notDone }
     answering = nil
@@ -192,29 +270,29 @@ final class ApprovalModel {
     return answer
   }
 
-  private enum Outcome {
-    case applied
+  private enum Outcome<Value> {
+    /// The user is still signed in; the caller applies the value before its next suspension.
+    case applied(Value)
     /// Canceled, signed out meanwhile, or the login ended (which already says so).
     case canceled
     case failed(any Error)
   }
 
-  /// Runs `work` with fresh tokens and applies its result unless the user signed out meanwhile.
-  private func run(
-    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> @MainActor () -> Void
-  ) async -> Outcome {
+  /// Runs `work` with fresh tokens; its value is handed back only if the user did not sign out meanwhile.
+  private func run<Value>(
+    _ work: @MainActor (ApprovalClient, TokenSession) async throws -> Value
+  ) async -> Outcome<Value> {
     guard let config, phase == .signedIn else { return .canceled }
     let generation = self.generation
     do {
       let discovery = try await currentDiscovery(config)
       let session = try currentSession(config, discovery)
-      let apply = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
+      let value = try await work(ApprovalClient(discovery: discovery, transport: transport), session)
       guard generation == self.generation else { return .canceled }
-      apply()
-      return .applied
+      return .applied(value)
     } catch {
       guard generation == self.generation, !Self.isCancellation(error) else { return .canceled }
-      if Self.endsSession(error) {
+      if TokenSession.endsSession(error) {
         signOut()
         message = "Your login has ended. Continue with your passkey again."
         return .canceled
@@ -254,17 +332,6 @@ final class ApprovalModel {
     try vault.write(tokens)
   }
 
-  /// The tokens no longer work: refresh was refused, or the server turned the access token away.
-  static func endsSession(_ error: any Error) -> Bool {
-    switch error {
-    case AmateError.badStatus(401, _), AmateError.badStatus(403, _),
-      AmateError.badStatus(400, "invalid_grant"), AmateError.missingApprovalScope:
-      true
-    default:
-      false
-    }
-  }
-
   /// Server text is never shown as is; each case has its own translated message.
   static func describe(
     _ error: any Error, otherwise: LocalizedStringResource = "Could not log in."
@@ -274,6 +341,10 @@ final class ApprovalModel {
       "Login was declined."
     case AmateError.missingApprovalScope:
       "This account is not allowed to approve requests. Ask your administrator."
+    case AmateError.badStatus(403, _):
+      "This device cannot approve requests."
+    case AmateError.accountDisabled:
+      "This account is disabled."
     case AmateError.badStatus(503, _):
       "The login server is temporarily unavailable. Try again later."
     case AmateError.badStatus(404, _):
