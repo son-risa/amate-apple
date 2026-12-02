@@ -130,7 +130,8 @@ final class AmateScreensUITests: XCTestCase {
   private func open(_ labels: [String], as name: String) -> Bool {
     guard tap(labels, scrolling: true) else { return false }
     sleep(3)
-    capture(name)
+    // A tap that landed but opened nothing leaves the More screen in front.
+    guard !app.navigationBars["ワークスペース"].exists, capture(name) else { return false }
     goBack()
     return true
   }
@@ -210,16 +211,22 @@ final class AmateScreensUITests: XCTestCase {
     sleep(1)
   }
 
-  private func capture(_ name: String) {
+  /// A screen whose element tree could not be read is not recorded, so the English check
+  /// reports it as not opened instead of counting zero English labels on it.
+  @discardableResult
+  private func capture(_ name: String) -> Bool {
+    let text = app.debugDescription
+    guard text.contains("Application") else { return false }
     shown.append(name)
     let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
     shot.name = name
     shot.lifetime = .keepAlways
     add(shot)
-    let tree = XCTAttachment(string: app.debugDescription)
+    let tree = XCTAttachment(string: text)
     tree.name = name
     tree.lifetime = .keepAlways
     add(tree)
+    return true
   }
 
   private func finish() {
