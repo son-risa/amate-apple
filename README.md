@@ -47,7 +47,7 @@ brew install xcodegen && xcodegen generate
 open Amate.xcodeproj
 ```
 
-The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archives the app and uploads it to App Store Connect. It signs with an App Store Connect API key kept as secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` of the `testflight` environment, which holds each run until a reviewer approves it, and numbers each build with the workflow's run number. The app icon is the placeholder set `AmateIcon` in `Amate/Assets.xcassets`; qm's asset catalog has its own `AppIcon`, which is not used.
+The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archives the app and uploads it to App Store Connect. It signs with an App Store Connect API key kept as secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` of the `testflight` environment, which admits runs from `main` only, and numbers each build with the workflow's run number. The app icon is the placeholder set `AmateIcon` in `Amate/Assets.xcassets`; qm's asset catalog has its own `AppIcon`, which is not used.
 
 - The app's Firebase configuration is kept as the secret `GOOGLE_SERVICE_INFO_PLIST` of the same environment (the whole `GoogleService-Info.plist`); the workflow writes it to `Amate/GoogleService-Info.plist` and stops when it is missing. The file is not committed. CI builds with a stand-in that has made-up values. A build without the file (such as a local one) runs without notifications. Only Firebase's Messaging is linked, with its swizzling and auto-init turned off in `project.yml`.
 - The API key needs the Admin role: exporting signs with a cloud-managed distribution certificate.

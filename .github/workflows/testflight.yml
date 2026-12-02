@@ -16,7 +16,7 @@ jobs:
     # App Store Connect takes only builds made with the iOS 26 SDK or later.
     runs-on: macos-26
     timeout-minutes: 45
-    # Holds the API key; a run waits here until a reviewer approves it.
+    # Holds the API key; the environment admits runs from main only.
     environment: testflight
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
