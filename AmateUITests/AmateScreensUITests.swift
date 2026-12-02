@@ -134,8 +134,10 @@ final class AmateScreensUITests: XCTestCase {
   {
     var hit = element(labels, within: scope, timeout: scrolling ? 2 : 5)
     if scrolling {
+      // A tile in the bottom quarter sits under the floating nav, which takes the tap instead.
+      let clear = app.frame.minY + app.frame.height * 0.75
       var swipes = 0
-      while hit.map({ !$0.isHittable }) ?? true, swipes < 4 {
+      while hit.map({ !$0.isHittable || $0.frame.midY > clear }) ?? true, swipes < 4 {
         app.swipeUp()
         swipes += 1
         hit = element(labels, within: scope, timeout: 1)

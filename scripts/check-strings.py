@@ -30,16 +30,19 @@ SHARED = {"Approve"}
 CALLS = (
     "Text|Button|Label|Toggle|Section|TextField|SecureField|Picker|Menu|ContentUnavailableView|"
     "LabeledContent|Link|navigationTitle|alert|confirmationDialog|help|accessibilityLabel|"
-    "accessibilityHint|Tab|NavigationLink|ProgressView|Stepper|DatePicker|ShareLink|String\\(localized:"
+    "accessibilityHint|Tab|NavigationLink|ProgressView|Stepper|DatePicker|ShareLink"
 )
-# Arguments of the qm parts that patches/qm-ios/0002 makes look up their text.
-ARGS = "title|busyTitle|subtitle|label|status|placeholder|message"
+# Arguments of the qm parts that patches/qm-ios/0002 and 0003 make look up their text, and the
+# prompt of `searchable`.
+ARGS = "title|busyTitle|subtitle|label|status|placeholder|message|prompt"
 # A literal passed straight in, or the first branch of `cond ? "A" : "B"` (the second is read after it).
 START = re.compile(
-    rf'(?:\b(?:{CALLS})\(\s*(?:[^"()\n]*\?\s*)?|\b(?:{ARGS}):\s*(?:[^"()\n,]*\?\s*)?|QMError\.message\(\s*)"'
+    rf'(?:\b(?:{CALLS})\(\s*(?:[^"()\n]*\?\s*)?|\b(?:{ARGS}|String\(localized|localizedString\(forKey):\s*'
+    rf'(?:[^"()\n,]*\?\s*)?|\b(?:status|closingStatus)\s*=\s*(?:[^"()\n,]*\?\s*)?|\bfail\(\s*|QMError\.message\(\s*)"'
 )
 # These take a String that is looked up whole at run time, so an interpolated literal never matches a key.
-BY_STRING = re.compile(rf'(?:\b(?:{ARGS}):|QMError\.message\()')
+# `status =`, `closingStatus =` and `fail(` set the voice screen's status line, which 0003 looks up.
+BY_STRING = re.compile(rf'(?:\b(?:{ARGS}):|localizedString\(forKey:|\b(?:status|closingStatus)\s*=|\bfail\(|QMError\.message\()')
 ELSE_BRANCH = re.compile(r'\s*:\s*"')
 HOLE = "⟨⟩"
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?(?:lld|ld|d|@|f|\.\d+f|u|llu)")

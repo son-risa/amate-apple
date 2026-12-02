@@ -11,6 +11,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェント %lld 件、%@" } }
       }
     },
+    "%lld conversation" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件の会話" } }
+      }
+    },
+    "%lld conversations" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件の会話" } }
+      }
+    },
     "%lld more" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほか %lld 件" } }
@@ -24,6 +34,11 @@
     "A clear horizon." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見通しのよい一日を。" } }
+      }
+    },
+    "A place for conversations and shared context." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話と、共有する文脈を置く場所です。" } }
       }
     },
     "About" : {
@@ -45,6 +60,11 @@
     "Accounts" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウント" } }
+      }
+    },
+    "Active" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "有効" } }
       }
     },
     "Activity log" : {
@@ -77,6 +97,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AI のアカウント" } }
       }
     },
+    "All" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべて" } }
+      }
+    },
+    "All (%lld)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべて（%lld）" } }
+      }
+    },
     "All agents" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのエージェント" } }
@@ -85,6 +115,31 @@
     "All conversation tools" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話のすべての道具" } }
+      }
+    },
+    "All emails" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのメール" } }
+      }
+    },
+    "All files" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのファイル" } }
+      }
+    },
+    "All scopes" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべての範囲" } }
+      }
+    },
+    "All sources" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべてのソース" } }
+      }
+    },
+    "All types" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべての種類" } }
       }
     },
     "Allow for this session" : {
@@ -98,6 +153,11 @@
     "API key" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "API キー" } }
+      }
+    },
+    "API key connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "API キーでつながっています" } }
       }
     },
     "App appearance" : {
@@ -143,6 +203,11 @@
     "Approving…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しています…" } }
+      }
+    },
+    "Apps" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリ" } }
       }
     },
     "Archived" : {
@@ -196,6 +261,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に設定を頼む" } }
       }
     },
+    "Attach files" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルを添付" } }
+      }
+    },
     "Attachments" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "添付" } }
@@ -205,6 +275,17 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio goes to OpenAI while connected. Tasks stay in AMATE." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいる間、音声は OpenAI へ送られます。仕事は AMATE の中にとどまります。" } }
+      }
+    },
+    "Audio interrupted. QM tasks continue." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Audio interrupted. AMATE tasks continue." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が中断されました。AMATE の仕事は続いています。" } }
+      }
+    },
+    "Audio paused. Unmute to continue." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を一時停止しました。続けるには消音を解除してください。" } }
       }
     },
     "Authorization code" : {
@@ -217,9 +298,24 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "認可が終わりませんでした。" } }
       }
     },
+    "Automations" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自動化" } }
+      }
+    },
     "Back to requests" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧に戻る" } }
+      }
+    },
+    "Browse app connections" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリのつながりを見る" } }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "カレンダー" } }
       }
     },
     "Calendar is coming soon" : {
@@ -247,9 +343,24 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペースを変えるとサインアウトし、このアカウントの端末の下書きが消えます。" } }
       }
     },
+    "Channels" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "チャンネル" } }
+      }
+    },
     "Check your connection and try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続を確かめて、もう一度お試しください。" } }
+      }
+    },
+    "Checking voice availability…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が使えるか確かめています…" } }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確かめています…" } }
       }
     },
     "Choose a file from Files." : {
@@ -293,6 +404,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード" } }
       }
     },
+    "Connect" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぐ" } }
+      }
+    },
     "Connect %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ をつなぐ" } }
@@ -330,9 +446,25 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕事の道具をつなぐ" } }
       }
     },
+    "Connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つながっています" } }
+      }
+    },
+    "Connected accounts" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Connected" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないだアカウント" } }
+      }
+    },
     "Connecting…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいます…" } }
+      }
+    },
+    "Connections" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つながり" } }
       }
     },
     "Connections and credentials" : {
@@ -365,6 +497,12 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話の操作" } }
       }
     },
+    "Conversation ended. QM tasks remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Conversation ended. AMATE tasks remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話を終えました。AMATE の仕事は履歴に残っています。" } }
+      }
+    },
     "Conversation unavailable" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話を開けません" } }
@@ -374,6 +512,11 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Conversation with AMATE" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE との会話" } }
+      }
+    },
+    "Conversations" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話" } }
       }
     },
     "Conversations using this account may need another account before they can continue." : {
@@ -446,6 +589,12 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末でこの添付を準備できませんでした。" } }
       }
     },
+    "Could not resume audio. QM tasks continue in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Could not resume audio. AMATE tasks continue in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を再開できませんでした。AMATE の仕事は履歴の中で続いています。" } }
+      }
+    },
     "Could not securely save your session." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "セッションを安全に保存できませんでした。" } }
@@ -485,6 +634,16 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Create reusable instructions for AMATE or change your filters." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に繰り返し使う指示を作るか、絞り込みを変えます。" } }
+      }
+    },
+    "Create skill" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキルを作る" } }
+      }
+    },
+    "Crons" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "定期実行" } }
       }
     },
     "Current work" : {
@@ -538,6 +697,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を捨てる" } }
       }
     },
+    "Disconnect" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "切り離す" } }
+      }
+    },
     "Disconnect this AI account?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この AI のアカウントを切り離しますか？" } }
@@ -558,6 +722,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "キーボードを閉じる" } }
       }
     },
+    "Documents" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "書類" } }
+      }
+    },
     "Earlier work" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前の仕事" } }
@@ -573,9 +742,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "思考の深さ" } }
       }
     },
+    "Email filter" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メールの絞り込み" } }
+      }
+    },
     "End voice" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終える" } }
+      }
+    },
+    "Ending voice…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終えています…" } }
       }
     },
     "Enter the address your QM workspace uses." : {
@@ -608,6 +787,11 @@
     "Fast mode" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "高速モード" } }
+      }
+    },
+    "Files" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイル" } }
       }
     },
     "Files up to 1 GB can be attached." : {
@@ -660,9 +844,39 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージへ移動" } }
       }
     },
+    "Handled" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応済み" } }
+      }
+    },
+    "Headphones disconnected. Unmute to continue." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ヘッドフォンが外れました。続けるには消音を解除してください。" } }
+      }
+    },
+    "Images" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像" } }
+      }
+    },
+    "Import an iTerm2 or VS Code palette. Standard iOS controls follow its light or dark appearance." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "iTerm2 か VS Code の配色を読み込みます。iOS の標準の部品は、その明るい外観か暗い外観に従います。" } }
+      }
+    },
+    "Import theme file" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "テーマのファイルを読み込む" } }
+      }
+    },
     "In use" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "使用中" } }
+      }
+    },
+    "Inbox" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱" } }
       }
     },
     "Interactive content created by QM" : {
@@ -691,6 +905,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "最新のメッセージへ" } }
       }
     },
+    "Keychain" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キーチェーン" } }
+      }
+    },
     "Last checked %@ ago" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@前に確認" } }
@@ -708,6 +927,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "届いたイベントで AMATE の仕事を始めます。" } }
       }
     },
+    "Let’s talk" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話しましょう" } }
+      }
+    },
     "Licenses" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライセンス" } }
@@ -716,6 +940,16 @@
     "Light" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ライト" } }
+      }
+    },
+    "Light filtering" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "軽い絞り込み" } }
+      }
+    },
+    "Listening" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "聞いています" } }
       }
     },
     "Load earlier messages" : {
@@ -778,6 +1012,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインが断られました。" } }
       }
     },
+    "Loops" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループ" } }
+      }
+    },
     "Loops keep track of recurring work for QM." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Loops keep track of recurring work for AMATE." } },
@@ -793,6 +1032,22 @@
     "Make top-level conversation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "最上位の会話にする" } }
+      }
+    },
+    "Manage sources" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ソースを管理" } }
+      }
+    },
+    "Memory" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "メモリ" } }
+      }
+    },
+    "Message QM" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Message AMATE" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE にメッセージ" } }
       }
     },
     "Messages" : {
@@ -835,9 +1090,49 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列のメッセージのほかの操作" } }
       }
     },
+    "Mute" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "消音" } }
+      }
+    },
+    "Muted" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "消音中" } }
+      }
+    },
+    "Native" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "組み込み" } }
+      }
+    },
+    "Needs attention" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "対応が必要" } }
+      }
+    },
+    "Needs reconnection" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぎ直しが必要です" } }
+      }
+    },
     "New chat" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しい会話" } }
+      }
+    },
+    "New cron" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しい定期実行" } }
+      }
+    },
+    "New project" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しいプロジェクト" } }
+      }
+    },
+    "New webhook" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しい Webhook" } }
       }
     },
     "No agents yet" : {
@@ -885,6 +1180,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Web の会話はありません" } }
       }
     },
+    "Not connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいません" } }
+      }
+    },
     "On-device dictation is temporarily unavailable. Please try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末での音声入力は一時的に使えません。もう一度お試しください。" } }
@@ -893,6 +1193,11 @@
     "On-device dictation is unavailable for your current language. You can use the keyboard microphone instead." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまの言語では、端末での音声入力を使えません。代わりにキーボードのマイクを使えます。" } }
+      }
+    },
+    "Open" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未対応" } }
       }
     },
     "Open in Slack" : {
@@ -926,6 +1231,31 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "組織の既定" } }
       }
     },
+    "Other" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "その他" } }
+      }
+    },
+    "Owned" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分のもの" } }
+      }
+    },
+    "Ownership" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "持ち主" } }
+      }
+    },
+    "Packs" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パック" } }
+      }
+    },
+    "Personal" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "個人" } }
+      }
+    },
     "Pick up your work. Hand off what’s next." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕事を手に取り、次を任せましょう。" } }
@@ -949,6 +1279,11 @@
     "Preview %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ をプレビュー" } }
+      }
+    },
+    "Projects" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プロジェクト" } }
       }
     },
     "QM" : {
@@ -1005,14 +1340,34 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度つなぐまで、AMATE はこれを使えなくなります。" } }
       }
     },
+    "Queue a message" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "続けて送るメッセージ" } }
+      }
+    },
     "Read-only agent" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み取り専用のエージェント" } }
       }
     },
+    "Ready when you are." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いつでも始められます。" } }
+      }
+    },
     "Reasoning effort" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "思考の深さ" } }
+      }
+    },
+    "Reconnect" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぎ直す" } }
+      }
+    },
+    "Reconnect to grant access" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "つなぎ直して利用を許可してください" } }
       }
     },
     "Reconnecting to the response…" : {
@@ -1112,6 +1467,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "API キーを保存" } }
       }
     },
+    "Scope" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "範囲" } }
+      }
+    },
     "Search" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索" } }
@@ -1120,6 +1480,11 @@
     "Search conversations, skills, crons, apps, webhooks and projects." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話・スキル・定期実行・アプリ・Webhook・プロジェクトを検索します。" } }
+      }
+    },
+    "Search your workspace" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペースを検索" } }
       }
     },
     "Searching your workspace" : {
@@ -1137,6 +1502,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列のこのメッセージを、実行中の仕事にいま送る" } }
       }
     },
+    "Sent actions" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送った操作" } }
+      }
+    },
+    "Sent mail" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送信済みのメール" } }
+      }
+    },
     "Set up QM" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Set up AMATE" } },
@@ -1148,9 +1523,24 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この場所の既定のモデルを決めます。実行中の仕事は、いまのモデルのままです。" } }
       }
     },
+    "Settings" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "設定" } }
+      }
+    },
     "Share message" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージを共有" } }
+      }
+    },
+    "Shared" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有" } }
+      }
+    },
+    "Shared spaces" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の場" } }
       }
     },
     "Show %lld more %@ models" : {
@@ -1205,6 +1595,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウトすると、この端末にあるこのアカウントの未送信の下書きが消えます。" } }
       }
     },
+    "Skills" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "スキル" } }
+      }
+    },
     "Slack account" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Slack のアカウント" } }
@@ -1213,6 +1608,11 @@
     "Something went wrong. Try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "うまくいきませんでした。もう一度お試しください。" } }
+      }
+    },
+    "Source" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ソース" } }
       }
     },
     "Speech Recognition permission could not be checked. Please try again." : {
@@ -1235,6 +1635,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を始める" } }
       }
     },
+    "Status" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "状態" } }
+      }
+    },
     "Steer" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "指示を足す" } }
@@ -1255,9 +1660,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "止めました" } }
       }
     },
+    "Stored credentials" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存した資格情報" } }
+      }
+    },
     "Subscription" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブスクリプション" } }
+      }
+    },
+    "Subscription connected" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブスクリプションでつながっています" } }
       }
     },
     "System" : {
@@ -1437,14 +1852,39 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り %@" } }
       }
     },
+    "Tools and settings" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "道具と設定" } }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "種類" } }
+      }
+    },
     "unconfirmed" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "未確認" } }
       }
     },
+    "Unmute" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "消音を解除" } }
+      }
+    },
+    "Unread" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未読" } }
+      }
+    },
     "Update accounts" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウントを更新" } }
+      }
+    },
+    "Updating" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "更新中" } }
       }
     },
     "Updating accounts…" : {
@@ -1455,6 +1895,11 @@
     "Updating queue" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列を更新中" } }
+      }
+    },
+    "Upload files" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルをアップロード" } }
       }
     },
     "Uploading %@" : {
@@ -1503,9 +1948,26 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントの会話を見る" } }
       }
     },
+    "Voice connection lost. QM tasks already started remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice connection lost. AMATE tasks already started remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりが切れました。始めた AMATE の仕事は履歴に残っています。" } }
+      }
+    },
     "Voice connection timed out. Try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりが時間切れになりました。もう一度お試しください。" } }
+      }
+    },
+    "Voice could not send an event. Check QM before retrying a task." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice could not send an event. Check AMATE before retrying a task." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声がイベントを送れませんでした。仕事をやり直す前に AMATE を確かめてください。" } }
+      }
+    },
+    "Voice did not connect. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声がつながりませんでした。もう一度お試しください。" } }
       }
     },
     "Voice did not produce a connection offer." : {
@@ -1513,9 +1975,31 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりの申し出が作られませんでした。" } }
       }
     },
+    "Voice disconnected. QM tasks already started remain in your history." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice disconnected. AMATE tasks already started remain in your history." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声が切れました。始めた AMATE の仕事は履歴に残っています。" } }
+      }
+    },
+    "Voice ended. Final session confirmation was unavailable." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声を終えました。セッションの終わりを確認できませんでした。" } }
+      }
+    },
+    "Voice is not enabled for this account." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントでは音声が有効になっていません。" } }
+      }
+    },
     "Voice received an unreadable event." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声で読めないイベントを受け取りました。" } }
+      }
+    },
+    "Voice reported an error. Check QM before retrying a task." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice reported an error. Check AMATE before retrying a task." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声でエラーが起きました。仕事をやり直す前に AMATE を確かめてください。" } }
       }
     },
     "Waiting for sign-in…" : {
@@ -1538,6 +2022,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Web の会話だけ" } }
       }
     },
+    "Webhooks" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook" } }
+      }
+    },
     "What shall we work on?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "何に取りかかりましょうか？" } }
@@ -1557,6 +2046,11 @@
     "Working" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "作業中" } }
+      }
+    },
+    "Workspace" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペース" } }
       }
     },
     "Workspace address" : {
@@ -1595,9 +2089,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインは保存されています。ワークスペースが使えるようになったらつなぎ直します。" } }
       }
     },
+    "Your work" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分の仕事" } }
+      }
+    },
     "Your Workspace" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペース" } }
+      }
+    },
+    "Yours" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分" } }
       }
     },
     "“%@” is not available to your account." : {
