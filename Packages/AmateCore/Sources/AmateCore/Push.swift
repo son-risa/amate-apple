@@ -5,7 +5,7 @@ import Foundation
 public enum PushMessage {
   /// The `auth_req_id` of a `ciba_request` message, or nil for anything else.
   public static func requestID(from data: [AnyHashable: Any]) -> String? {
-    guard data["type"] as? String == "ciba_request", let id = data["auth_req_id"] as? String,
+    guard let id = data["auth_req_id"] as? String,
       ApprovalClient.wellFormed(id)
     else { return nil }
     return id
@@ -29,7 +29,7 @@ public struct PushTokenRegistration: Sendable, Equatable {
   /// The token to send now, or nil when rust-idp has it or a send is under way. Each token this
   /// returns must be passed back to `finished`.
   public mutating func next() -> String? {
-    guard let latest, latest != registered, sending == nil else { return nil }
+    guard let latest, sending == nil else { return nil }
     sending = latest
     return latest
   }
@@ -53,12 +53,12 @@ extension TokenClient {
     _ tokens: Tokens, unregistering pushToken: String?, from approvals: ApprovalClient, now: Date = .now
   ) async {
     var tokens = tokens
+    try? await revoke(tokens)
     if let pushToken {
       if tokens.expiresAt <= now.addingTimeInterval(30), let fresh = try? await refresh(tokens, now: now) {
         tokens = fresh
       }
       try? await approvals.unregisterDevice(pushToken, tokens, now: now)
     }
-    try? await revoke(tokens)
   }
 }
