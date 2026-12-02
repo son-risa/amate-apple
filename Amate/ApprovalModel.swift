@@ -211,9 +211,9 @@ final class ApprovalModel {
     tab = .approvals
     guard phase == .signedIn else { return }
     path = []
-    guard let (items, received) = await loadApprovals() else { return }
-    if let item = items.first(where: { $0.id == requestID }) {
-      path = [OpenedRequest(item: item, deadline: item.deadline(receivedAt: received))]
+    guard await loadApprovals() != nil else { return }
+    if let item = approvals.first(where: { $0.id == requestID }) {
+      path = [OpenedRequest(item: item, deadline: deadlines[item.id])]
     } else {
       message = "This request is no longer waiting. It expired or was answered elsewhere."
     }
