@@ -33,7 +33,8 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
     bindingMessage = try c.decode(String.self, forKey: .bindingMessage)
     expiresIn = try c.decodeIfPresent(Int.self, forKey: .expiresIn)
     // Unreadable details must not hide the request: it can still be answered by its binding message.
-    authorizationDetails = try c.decodeIfPresent([AuthorizationDetail].self, forKey: .authorizationDetails)
+    authorizationDetails = (try? c.decodeIfPresent(JSONValue.self, forKey: .authorizationDetails))
+      .flatMap { $0 }.flatMap(AuthorizationDetail.list)
   }
 
   /// Counted from when the list arrived, so a wrong device clock does not change the time left.
@@ -53,18 +54,7 @@ public struct PendingApproval: Decodable, Sendable, Hashable, Identifiable {
 
 /// One entry of a request's `authorization_details`. rust-idp passes the client's JSON through and
 /// each type has its own members, so the app shows the type and the members as text.
-public struct AuthorizationDetail: Sendable, Hashable, Decodable {
-  public init(from decoder: any Decoder) throws {
-    let c = try decoder.container(keyedBy: AnyKey.self)
-    type = try c.decode(String.self, forKey: AnyKey(stringValue: "type")!)
-    fields = []
-  }
-  struct AnyKey: CodingKey {
-    var stringValue: String
-    var intValue: Int? { nil }
-    init?(stringValue: String) { self.stringValue = stringValue }
-    init?(intValue: Int) { nil }
-  }
+public struct AuthorizationDetail: Sendable, Hashable {
   public struct Field: Sendable, Hashable {
     public let name: String
     public let value: String

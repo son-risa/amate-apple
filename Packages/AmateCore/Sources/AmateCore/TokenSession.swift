@@ -34,6 +34,8 @@ public actor TokenSession {
     let tokens = try await current()
     do {
       return try await call(tokens)
+    } catch AmateError.badStatus(401, _) {
+      return try await call(try await replace(tokens))
     }
   }
 
@@ -41,7 +43,7 @@ public actor TokenSession {
   /// away after a refresh. A 403 is not one of these: the token works but may not approve.
   public static func endsSession(_ error: any Error) -> Bool {
     switch error {
-    case AmateError.badStatus(401, _), AmateError.badStatus(403, _), AmateError.badStatus(400, "invalid_grant"), AmateError.missingApprovalScope:
+    case AmateError.badStatus(401, _), AmateError.badStatus(400, "invalid_grant"), AmateError.missingApprovalScope:
       true
     default:
       false
