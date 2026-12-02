@@ -692,6 +692,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声でメッセージを入力" } }
       }
     },
+    "Dictation is not enabled for this account." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントでは音声入力が有効になっていません。" } }
+      }
+    },
     "Discard recording" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を捨てる" } }
@@ -952,6 +957,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "聞いています" } }
       }
     },
+    "Listening…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "聞いています…" } }
+      }
+    },
     "Load earlier messages" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "以前のメッセージを読み込む" } }
@@ -1058,6 +1068,12 @@
     "Method" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "方法" } }
+      }
+    },
+    "Microphone access is off for QM. Open Settings and enable Microphone to use dictation or voice." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Microphone access is off for AMATE. Open Settings and enable Microphone to use dictation or voice." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE のマイクがオフになっています。音声入力や音声での会話を使うには、設定を開いてマイクをオンにしてください。" } }
       }
     },
     "Model" : {
@@ -1185,14 +1201,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "つないでいません" } }
       }
     },
-    "On-device dictation is temporarily unavailable. Please try again." : {
+    "Nothing was heard" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末での音声入力は一時的に使えません。もう一度お試しください。" } }
-      }
-    },
-    "On-device dictation is unavailable for your current language. You can use the keyboard microphone instead." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまの言語では、端末での音声入力を使えません。代わりにキーボードのマイクを使えます。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "何も聞き取れませんでした" } }
       }
     },
     "Open" : {
@@ -1269,6 +1280,11 @@
     "Pinned (%lld)" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ピン留め（%lld）" } }
+      }
+    },
+    "Preparing microphone…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "マイクを準備しています…" } }
       }
     },
     "Presets" : {
@@ -1375,6 +1391,21 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "応答につなぎ直しています…" } }
       }
     },
+    "Record again" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度録音する" } }
+      }
+    },
+    "Recording saved for retry" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "やり直せるよう録音を残しました" } }
+      }
+    },
+    "Recording stopped" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を止めました" } }
+      }
+    },
     "Refresh" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "更新" } }
@@ -1446,6 +1477,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "やり直す" } }
       }
     },
+    "Retry transcription" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字起こしをやり直す" } }
+      }
+    },
     "Retrying…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "やり直しています…" } }
@@ -1497,9 +1533,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "選択中" } }
       }
     },
+    "Send dictation" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声入力を送る" } }
+      }
+    },
     "Send this queued message to the running task now" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列のこのメッセージを、実行中の仕事にいま送る" } }
+      }
+    },
+    "Sending dictation" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声入力を送っています" } }
       }
     },
     "Sent actions" : {
@@ -1615,16 +1661,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ソース" } }
       }
     },
-    "Speech Recognition permission could not be checked. Please try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声認識の許可を確かめられませんでした。もう一度お試しください。" } }
-      }
-    },
-    "Speech Recognition permission was not granted. Tap the microphone to try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声認識が許可されていません。マイクをタップしてもう一度お試しください。" } }
-      }
-    },
     "Start again" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "はじめからやり直す" } }
@@ -1658,6 +1694,11 @@
     "Stopped" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "止めました" } }
+      }
+    },
+    "Stops recording and puts the text in the message field" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を止めて、文字をメッセージ欄に入れます" } }
       }
     },
     "Stored credentials" : {
@@ -1855,6 +1896,11 @@
     "Tools and settings" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "道具と設定" } }
+      }
+    },
+    "Transcribing…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字起こし中…" } }
       }
     },
     "Type" : {

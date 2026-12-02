@@ -60,15 +60,23 @@
      .multilineTextAlignment(.center)
 --- a/QM/NativeDictationComposer.swift
 +++ b/QM/NativeDictationComposer.swift
-@@ -96,7 +96,7 @@
- 
-   private var transcript: Text {
-     guard !reveal.words.isEmpty else {
--      return Text(placeholder).foregroundColor(QMTheme.ink.opacity(0.58))
-+      return Text(Bundle.main.localizedString(forKey: placeholder, value: nil, table: nil)).foregroundColor(QMTheme.ink.opacity(0.58))
+@@ -74,11 +74,11 @@
+   private var label: String {
+     switch model.state {
+     case .idle: ""
+-    case .preparing: "Preparing microphone…"
+-    case .recording: "Listening…"
+-    case .ready: "Recording stopped"
+-    case .transcribing: "Transcribing…"
+-    case .retry: model.retryRecordsAgain ? "Nothing was heard" : "Recording saved for retry"
++    case .preparing: String(localized: "Preparing microphone…")
++    case .recording: String(localized: "Listening…")
++    case .ready: String(localized: "Recording stopped")
++    case .transcribing: String(localized: "Transcribing…")
++    case .retry: model.retryRecordsAgain ? String(localized: "Nothing was heard") : String(localized: "Recording saved for retry")
      }
-     return reveal.words.enumerated().reduce(Text("")) { text, item in
-       let (index, word) = item
+   }
+ 
 --- a/QM/NativeAudioPermissionNotice.swift
 +++ b/QM/NativeAudioPermissionNotice.swift
 @@ -8,7 +8,7 @@
@@ -78,5 +86,5 @@
 -      Text(message).font(.footnote).foregroundStyle(.red)
 +      Text(Bundle.main.localizedString(forKey: message, value: nil, table: nil)).font(.footnote).foregroundStyle(.red)
          .fixedSize(horizontal: false, vertical: true)
-       if permission?.canOpenSettings == true {
+       if permission != nil {
          Button("Open Settings") {
