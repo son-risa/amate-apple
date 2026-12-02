@@ -20,6 +20,17 @@ struct AppConfig {
   }
 }
 
+enum AppTab: Hashable {
+  case approvals
+  case workspace
+}
+
+/// A request opened from the list, with the deadline it had then: the list may drop it meanwhile.
+struct OpenedRequest: Hashable {
+  let item: PendingApproval
+  let deadline: Date?
+}
+
 @MainActor
 @Observable
 final class ApprovalModel {
@@ -43,6 +54,9 @@ final class ApprovalModel {
   private(set) var listError: LocalizedStringResource?
   /// The request being approved or rejected; the others wait until it is done.
   private(set) var answering: String?
+  var tab = AppTab.approvals
+  /// The requests open on the Approvals tab; a notification replaces it with its request.
+  var path: [OpenedRequest] = []
 
   private let config: AppConfig?
   private let vault = TokenVault()
@@ -55,6 +69,7 @@ final class ApprovalModel {
   private var generation = 0
   /// Numbers each list load; only the latest one is applied.
   private var loads = 0
+  private var pushRegistration = PushTokenRegistration()
 
   init() {
     config = AppConfig(bundle: .main)
@@ -96,15 +111,19 @@ final class ApprovalModel {
   func signOut() {
     generation += 1
     authentication.cancel()
+    let pushToken = pushRegistration.latest
+    pushRegistration.signedOut()
     if let config, let tokens = vault.read() {
       // Best effort: the tokens are gone from this device either way.
       Task { [transport] in
         guard let discovery = try? await self.currentDiscovery(config) else { return }
-        try? await TokenClient(discovery: discovery, clientID: config.clientID, transport: transport).revoke(tokens)
+        await TokenClient(discovery: discovery, clientID: config.clientID, transport: transport).signOut(
+          tokens, unregistering: pushToken, from: ApprovalClient(discovery: discovery, transport: transport))
       }
     }
     vault.delete()
     session = nil
+    path = []
     approvals = []
     deadlines = [:]
     listLoaded = false
@@ -120,7 +139,7 @@ final class ApprovalModel {
     loads += 1
     let load = loads
     let outcome = await run { client, session in
-      let items = try await client.pending(try await session.current())
+      let items = try await session.withTokens { try await client.pending($0) }
       let received = Date.now
       return {
         // A slower, older load must not overwrite a newer list.
@@ -140,6 +159,45 @@ final class ApprovalModel {
     listError = Self.describe(error, otherwise: "Could not load the requests. Pull down to try again.")
   }
 
+  /// FCM gave this device a token, or a new one.
+  func pushTokenReceived(_ token: String) async {
+    pushRegistration.received(token)
+    await registerDevice()
+  }
+
+  /// Sends rust-idp the device's latest FCM token unless it has it already.
+  func registerDevice() async {
+    guard phase == .signedIn else { return }
+    while let token = pushRegistration.next() {
+      let generation = self.generation
+      let outcome = await run { client, session in
+        try await session.withTokens { try await client.registerDevice(token, $0) }
+        return {}
+      }
+      // Sign-out has already forgotten what was sent.
+      guard generation == self.generation else { return }
+      let registered = if case .applied = outcome { true } else { false }
+      pushRegistration.finished(token, registered: registered)
+      // Tried again when the app next comes to the front.
+      guard registered else { return }
+    }
+  }
+
+  /// The person tapped the notice of a request: open it from a fresh list, which also tells
+  /// whether it is still waiting.
+  func open(requestID: String) async {
+    tab = .approvals
+    guard phase == .signedIn else { return }
+    path = []
+    await loadApprovals()
+    guard listLoaded else { return }
+    if let item = approvals.first(where: { $0.id == requestID }) {
+      path = [OpenedRequest(item: item, deadline: deadlines[item.id])]
+    } else {
+      message = "This request is no longer waiting. It expired or was answered elsewhere."
+    }
+  }
+
   enum Answer {
     case done
     /// The server no longer waits for an answer: the request expired or was already handled.
@@ -149,14 +207,14 @@ final class ApprovalModel {
 
   func approve(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
-      let options = try await client.passkeyOptions(for: item.id, try await session.current())
+      let options = try await session.withTokens { try await client.passkeyOptions(for: item.id, $0) }
       try await client.approve(item.id, with: try await self.passkey.assert(options))
     }
   }
 
   func reject(_ item: PendingApproval) async -> Answer {
     await answer(item) { client, session in
-      try await client.reject(item.id, try await session.current())
+      try await session.withTokens { try await client.reject(item.id, $0) }
     }
   }
 
@@ -214,7 +272,7 @@ final class ApprovalModel {
       return .applied
     } catch {
       guard generation == self.generation, !Self.isCancellation(error) else { return .canceled }
-      if Self.endsSession(error) {
+      if TokenSession.endsSession(error) {
         signOut()
         message = "Your login has ended. Continue with your passkey again."
         return .canceled
@@ -254,17 +312,6 @@ final class ApprovalModel {
     try vault.write(tokens)
   }
 
-  /// The tokens no longer work: refresh was refused, or the server turned the access token away.
-  static func endsSession(_ error: any Error) -> Bool {
-    switch error {
-    case AmateError.badStatus(401, _), AmateError.badStatus(403, _),
-      AmateError.badStatus(400, "invalid_grant"), AmateError.missingApprovalScope:
-      true
-    default:
-      false
-    }
-  }
-
   /// Server text is never shown as is; each case has its own translated message.
   static func describe(
     _ error: any Error, otherwise: LocalizedStringResource = "Could not log in."
@@ -274,6 +321,10 @@ final class ApprovalModel {
       "Login was declined."
     case AmateError.missingApprovalScope:
       "This account is not allowed to approve requests. Ask your administrator."
+    case AmateError.badStatus(403, _):
+      "This device cannot approve requests."
+    case AmateError.accountDisabled:
+      "This account is disabled."
     case AmateError.badStatus(503, _):
       "The login server is temporarily unavailable. Try again later."
     case AmateError.badStatus(404, _):

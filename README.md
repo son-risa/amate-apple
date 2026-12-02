@@ -5,7 +5,7 @@ When a service asks rust-idp to sign you in through CIBA, amate shows the reques
 
 The app has two tabs.
 
-- **Approvals** checks for new requests every 5 seconds while the list is on screen; push notifications come later.
+- **Approvals** checks for new requests every 5 seconds while the list is on screen. Once signed in, it asks to show notifications; when allowed, rust-idp sends a notice of each new request through Firebase Cloud Messaging, and tapping it opens the request. The notice carries only the request's ID: the app reads the request itself from rust-idp. Signing out removes the device's registration before revoking the tokens.
 - **AMATE** is the iOS client of [yc-software/qm](https://github.com/yc-software/qm), signed in to the AMATE portal at `https://app.amate.ai`. It signs in on its own through the portal's `/auth/desktop` and `/auth/desktop/redeem` (PKCE, callback `qm-desktop://auth/callback`), so its session is separate from the Approvals tab's rust-idp tokens. Logging out of one tab does not log out of the other. Unlike the Approvals tab, it signs in with the shared browser session, so a portal login through rust-idp may stay in Safari. Its account menu can change the workspace to another https address.
 
 A macOS target comes later.
@@ -49,6 +49,7 @@ open Amate.xcodeproj
 
 The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archives the app and uploads it to App Store Connect. It signs with an App Store Connect API key kept as secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` of the `testflight` environment, which holds each run until a reviewer approves it, and numbers each build with the workflow's run number. The app icon is the placeholder set `AmateIcon` in `Amate/Assets.xcassets`; qm's asset catalog has its own `AppIcon`, which is not used.
 
+- The app's Firebase configuration is kept as the secret `GOOGLE_SERVICE_INFO_PLIST` of the same environment (the whole `GoogleService-Info.plist`); the workflow writes it to `Amate/GoogleService-Info.plist` and stops when it is missing. The file is not committed. CI builds with a stand-in that has made-up values. A build without the file (such as a local one) runs without notifications. Only Firebase's Messaging is linked, with its swizzling and auto-init turned off in `project.yml`.
 - The API key needs the Admin role: exporting signs with a cloud-managed distribution certificate.
 - The app record for `jp.co.sonrisa.amate` must exist in App Store Connect.
 - The workflow runs only on main. To retry a failed run, start a new one instead of re-running it: a re-run keeps the run number, and App Store Connect refuses a build number it already has.

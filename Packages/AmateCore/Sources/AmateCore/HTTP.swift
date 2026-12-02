@@ -14,6 +14,8 @@ public enum AmateError: Error, Equatable, Sendable {
   case noPasskey
   /// rust-idp refused the passkey's answer to an approval.
   case passkeyRejected
+  /// rust-idp refused an approval because the account is disabled.
+  case accountDisabled
 }
 
 public protocol HTTPTransport: Sendable {
