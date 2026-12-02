@@ -54,14 +54,16 @@
  }
 --- a/QM/NativeInbox.swift
 +++ b/QM/NativeInbox.swift
-@@ -376,13 +376,13 @@
+@@ -376,13 +376,15 @@
    }
  
    private func caption(_ item: NativeInboxItem) -> String {
 -    var parts = [item.kind.capitalized, item.state]
 -    if !item.handled && item.priority != "normal" { parts.append(item.priority.capitalized) }
 +    var parts = [item.kind.capitalized, Bundle.main.localizedString(forKey: item.state, value: nil, table: nil)]
-+    if !item.handled && item.priority != "normal" { parts.append(Bundle.main.localizedString(forKey: item.priority.capitalized, value: nil, table: nil)) }
++    if !item.handled && item.priority != "normal" {
++      parts.append(String(localized: "Priority \(Bundle.main.localizedString(forKey: item.priority.capitalized, value: nil, table: nil))"))
++    }
      let size = model.groupSize(item)
      if size > 1 {
 -      parts.append("Group of \(size)")
@@ -72,7 +74,7 @@
      }
      return parts.joined(separator: " · ")
    }
-@@ -726,7 +726,7 @@
+@@ -726,7 +728,7 @@
                Task { _ = await model.action("prioritize", args: ["priority": value]) }
              })
          ) {

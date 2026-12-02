@@ -220,6 +220,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリ" } }
       }
     },
+    "Archive" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブ" } }
+      }
+    },
+    "Archive group" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まとまりをアーカイブ" } }
+      }
+    },
     "Archived" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブ済み" } }
@@ -764,7 +774,7 @@
     },
     "dismissed" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "見送り" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブ済み" } }
       }
     },
     "Documents" : {
@@ -916,7 +926,7 @@
     },
     "High" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度 高" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "高" } }
       }
     },
     "Images" : {
@@ -1095,7 +1105,7 @@
     },
     "Low" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度 低" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "低" } }
       }
     },
     "Make QM your own." : {
@@ -1263,7 +1273,7 @@
     },
     "Normal" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "普通" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "通常" } }
       }
     },
     "Not connected" : {
@@ -1380,6 +1390,12 @@
     "Priority" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度" } }
+      }
+    },
+    "Priority %@" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@" } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "優先度 %@" } }
       }
     },
     "Projects" : {
@@ -1529,6 +1545,11 @@
     "Rename conversation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話の名前を変える" } }
+      }
+    },
+    "Reopen" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未対応に戻す" } }
       }
     },
     "Request" : {
@@ -2075,7 +2096,7 @@
     },
     "Uploaded %lld of %lld. " : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld / %lld 件をアップロードしました。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%2$lld 件中 %1$lld 件をアップロードしました。" } }
       }
     },
     "Uploading %@" : {
