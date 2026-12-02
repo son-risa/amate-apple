@@ -2,7 +2,9 @@ import XCTest
 
 /// Opens the AMATE tab's main screens in Japanese against scripts/fake-qm-server.py and keeps
 /// a screenshot and the accessibility tree of each. A screen that does not open is written down
-/// and skipped; only a crash fails the test.
+/// and skipped; only a crash fails the test. A More tile that does not open, or that leaves the
+/// app off the More screen, is tried once more after relaunching the app, so one slow screen on
+/// the CI simulator does not take the rest of the tour with it.
 @MainActor
 final class AmateScreensUITests: XCTestCase {
   private var app: XCUIApplication!
@@ -38,7 +40,7 @@ final class AmateScreensUITests: XCTestCase {
     ]
     app.launch()
 
-    guard tap(["AMATE"], within: app.tabBars.firstMatch) || tap(["AMATE"]) else {
+    guard openAmateTab() else {
       capture("00-launch")
       missed.append("amate-tab")
       finish()
@@ -95,11 +97,9 @@ final class AmateScreensUITests: XCTestCase {
       capture("07-more")
       for (index, tile) in tiles.enumerated() {
         let name = String(format: "%02d-more-%@", 8 + index, tile.name)
-        if tap(tile.labels, scrolling: true) {
-          sleep(3)
-          capture(name)
-          goBack()
-        } else {
+        if !tolerant({ onMore() && open(tile.labels, as: name) }),
+          !tolerant({ relaunchToMore() && open(tile.labels, as: name) })
+        {
           missed.append("more-\(tile.name)")
         }
       }
@@ -107,6 +107,48 @@ final class AmateScreensUITests: XCTestCase {
       missed.append("more")
     }
     finish()
+  }
+
+  private func openAmateTab() -> Bool {
+    tap(["AMATE"], within: app.tabBars.firstMatch) || tap(["AMATE"])
+  }
+
+  /// A query the simulator does not answer in time is recorded by XCTest as a failure; inside
+  /// `body` it only means the step is retried. The app stopping still fails the test.
+  private func tolerant(_ body: () -> Bool) -> Bool {
+    let options = XCTExpectedFailure.Options()
+    options.isStrict = false
+    let done = XCTExpectFailure("The simulator did not answer a query in time", options: options) {
+      body()
+    }
+    if app.state != .runningForeground {
+      XCTFail("The app stopped during the tour (state \(app.state.rawValue))")
+    }
+    return done
+  }
+
+  private func open(_ labels: [String], as name: String) -> Bool {
+    guard tap(labels, scrolling: true) else { return false }
+    sleep(3)
+    capture(name)
+    goBack()
+    return true
+  }
+
+  /// The More screen's navigation bar carries its title, "Workspace" in Japanese; a pushed tile's
+  /// bar carries the tile's.
+  private func onMore(timeout: TimeInterval = 5) -> Bool {
+    let bar = app.navigationBars["ワークスペース"]
+    return bar.waitForExistence(timeout: timeout) && bar.isHittable
+  }
+
+  private func relaunchToMore() -> Bool {
+    app.terminate()
+    app.launch()
+    guard openAmateTab(), element(["Conversations", "会話"], timeout: 30) != nil,
+      tap(["More", "その他"])
+    else { return false }
+    return onMore(timeout: 10)
   }
 
   /// An element whose label is one of `labels` (or starts with one, as a tile's does): the
@@ -158,8 +200,8 @@ final class AmateScreensUITests: XCTestCase {
   }
 
   private func goBack() {
-    let back = app.navigationBars.buttons.element(boundBy: 0)
-    if back.exists, back.isHittable {
+    let back = app.navigationBars.buttons["BackButton"]
+    if back.waitForExistence(timeout: 5), back.isHittable {
       back.tap()
     } else {
       app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
