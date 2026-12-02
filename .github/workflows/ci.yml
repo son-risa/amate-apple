@@ -23,6 +23,29 @@ jobs:
         run: xcodebuild -version
       - name: Test AmateCore
         run: swift test --package-path Packages/AmateCore
+      # Made-up values in the real layout, so the Firebase setup is built and run; nothing is sent.
+      - name: Write a stand-in GoogleService-Info.plist
+        run: |
+          cat > Amate/GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>API_KEY</key><string>AIzaSyA00000000000000000000000000000000</string>
+            <key>GCM_SENDER_ID</key><string>000000000000</string>
+            <key>BUNDLE_ID</key><string>jp.co.sonrisa.amate</string>
+            <key>PROJECT_ID</key><string>amate-ci-stand-in</string>
+            <key>STORAGE_BUCKET</key><string>amate-ci-stand-in.appspot.com</string>
+            <key>IS_ADS_ENABLED</key><false/>
+            <key>IS_ANALYTICS_ENABLED</key><false/>
+            <key>IS_APPINVITE_ENABLED</key><false/>
+            <key>IS_GCM_ENABLED</key><true/>
+            <key>IS_SIGNIN_ENABLED</key><false/>
+            <key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000000000</string>
+          </dict>
+          </plist>
+          PLIST
+          plutil -lint Amate/GoogleService-Info.plist
       - name: Generate the Xcode project
         run: |
           brew install xcodegen

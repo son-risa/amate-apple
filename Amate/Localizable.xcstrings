@@ -26,6 +26,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほか %lld 件" } }
       }
     },
+    "%lld more fields are not shown." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほかの %lld 欄は表示していません。" } }
+      }
+    },
     "(no code)" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "（コードなし）" } }
@@ -1262,6 +1267,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "パック" } }
       }
     },
+    "Part of what this request asks for cannot be shown in this app." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めの中身の一部は、このアプリでは表示できません。" } }
+      }
+    },
     "Personal" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "個人" } }
@@ -1589,6 +1599,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の場" } }
       }
     },
+    "Shortened." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "長いので途中で切っています。" } }
+      }
+    },
     "Show %lld more %@ models" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%2$@ のモデルをあと %1$lld 件表示" } }
@@ -1802,6 +1817,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "テーマ" } }
       }
     },
+    "This account is disabled." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントは止められています。" } }
+      }
+    },
     "This account is not allowed to approve requests. Ask your administrator." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントには承認の権限がありません。管理者に問い合わせてください。" } }
@@ -1830,6 +1850,11 @@
     "This conversation is read-only here." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この会話は、ここでは読み取りのみです。" } }
+      }
+    },
+    "This device cannot approve requests." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この端末では承認できません。" } }
       }
     },
     "This email is longer than %@ characters. QM will only see the first %@." : {
@@ -1876,6 +1901,11 @@
     "This request has expired. Start again on the device that asked." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。求めを出した画面（パソコンなど）で、やり直してください。" } }
+      }
+    },
+    "This request is no longer waiting. It expired or was answered elsewhere." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは、もう待っていません。期限が切れたか、ほかで処理されました。" } }
       }
     },
     "This request was already handled." : {
@@ -2071,6 +2101,11 @@
     "Webhooks" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook" } }
+      }
+    },
+    "What is requested" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求めの内容" } }
       }
     },
     "What shall we work on?" : {

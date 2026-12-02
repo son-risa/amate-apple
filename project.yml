@@ -21,6 +21,10 @@ packages:
   MarkdownUI:
     url: https://github.com/gonzalezreal/swift-markdown-ui
     exactVersion: 2.4.1
+  # Only the FirebaseMessaging product is linked: the FCM token for rust-idp's notices.
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    exactVersion: 13.2.0
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -44,9 +48,12 @@ targets:
       - package: WebRTC
       - package: MarkdownUI
       - package: SVGView
+      - package: Firebase
+        product: FirebaseMessaging
     entitlements:
       path: Amate/Amate.entitlements
       properties:
+        aps-environment: production
         com.apple.developer.associated-domains:
           - applinks:app.amate.ai
           # iOS asks for webcredentials on the host of an https callback of ASWebAuthenticationSession.
@@ -77,6 +84,9 @@ targets:
             CFBundleURLSchemes: [qm, qm-desktop]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The app hands Firebase the APNs token itself, and asks for an FCM token only once signed in.
+        FirebaseAppDelegateProxyEnabled: false
+        FirebaseMessagingAutoInitEnabled: false
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ja]
   AmateTests:

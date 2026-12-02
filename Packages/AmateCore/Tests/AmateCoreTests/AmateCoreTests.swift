@@ -362,7 +362,8 @@ struct Proof {
   }
 
   /// The checks rust-idp's `authenticate_token` makes on a DPoP-bound access token.
-  func expectBound(_ request: URLRequest, _ method: String, _ url: String) throws {
+  func expectBound(_ request: URLRequest, _ method: String, _ url: String, _ tokens: Tokens? = nil) throws {
+    let tokens = tokens ?? self.tokens
     #expect(request.httpMethod == method)
     #expect(request.url?.absoluteString == url)
     #expect(request.value(forHTTPHeaderField: "Authorization") == "DPoP at")
@@ -456,6 +457,14 @@ struct Proof {
     }
   }
 
+  @Test func disabledAccountCannotApprove() async throws {
+    let (client, _) = try await client([(403, "account disabled")])
+    await #expect(throws: AmateError.accountDisabled) {
+      try await client.approve("r1", with: PasskeyAssertion(
+        credentialID: Data([1]), clientDataJSON: Data(), authenticatorData: Data(), signature: Data(), userID: nil))
+    }
+  }
+
   @Test func alreadyHandled() async throws {
     let (client, _) = try await client([(409, "already handled")])
     await #expect(throws: AmateError.badStatus(409, nil)) { try await client.reject("r1", tokens, now: now) }
@@ -516,4 +525,249 @@ final class Saved: @unchecked Sendable {
   private var items: [Tokens] = []
   var all: [Tokens] { lock.withLock { items } }
   func append(_ tokens: Tokens) { lock.withLock { items.append(tokens) } }
+}
+
+let pushDiscoveryJSON = """
+  {"issuer":"https://id.example/oidc","authorization_endpoint":"https://id.example/oidc/authorize",
+  "token_endpoint":"https://id.example/oidc/token","revocation_endpoint":"https://id.example/oidc/revoke",
+  "custom_endpoints":{"ciba_pending":"https://id.example/oidc/ciba/pending",
+  "fcm_token":"https://id.example/oidc/ciba/fcm-tokens"}}
+  """
+let refreshedJSON = #"{"access_token":"at2","token_type":"DPoP","expires_in":300,"refresh_token":"rt2","scope":"openid ciba:approve"}"#
+
+func pushDiscovery() async throws -> Discovery {
+  try await Discovery.fetch(issuer: issuer, transport: StubTransport([(200, pushDiscoveryJSON)]))
+}
+
+func bodyJSON(_ request: URLRequest) throws -> [String: String] {
+  try #require(JSONSerialization.jsonObject(with: request.httpBody ?? Data()) as? [String: String])
+}
+
+@Suite struct PushTests {
+  let now = Date(timeIntervalSince1970: 1_000_000)
+  let tokens = Tokens(
+    accessToken: "at", refreshToken: "rt", expiresAt: Date(timeIntervalSince1970: 2_000_000),
+    scope: ["ciba:approve"], key: DPoPKey())
+
+  @Test func readsRequestIDFromData() {
+    #expect(PushMessage.requestID(from: ["type": "ciba_request", "auth_req_id": "r-1_a"]) == "r-1_a")
+  }
+
+  @Test(arguments: [
+    ["type": "other", "auth_req_id": "r1"],
+    ["auth_req_id": "r1"],
+    ["type": "ciba_request"],
+    ["type": "ciba_request", "auth_req_id": "a/b"],
+    ["type": "ciba_request", "auth_req_id": 1],
+  ] as [[String: any Sendable]])
+  func ignoresOtherData(_ data: [String: any Sendable]) {
+    #expect(PushMessage.requestID(from: data as [AnyHashable: Any]) == nil)
+  }
+
+  @Test func sendsTokenOnceAndAgainWhenItChanges() {
+    var registration = PushTokenRegistration()
+    #expect(registration.next() == nil)
+    registration.received("A")
+    #expect(registration.next() == "A")
+    #expect(registration.next() == nil)
+    registration.finished("A", registered: true)
+    registration.received("A")
+    #expect(registration.next() == nil)
+    registration.received("B")
+    #expect(registration.next() == "B")
+    registration.finished("B", registered: true)
+    #expect(registration.next() == nil)
+  }
+
+  @Test func sendsTokenAgainAfterFailureAndAfterSignOut() {
+    var registration = PushTokenRegistration()
+    registration.received("A")
+    #expect(registration.next() == "A")
+    registration.finished("A", registered: false)
+    #expect(registration.next() == "A")
+    registration.finished("A", registered: true)
+    registration.signedOut()
+    #expect(registration.latest == "A")
+    #expect(registration.next() == "A")
+  }
+
+  @Test func registersDevice() async throws {
+    let transport = StubTransport([(204, "")])
+    let client = ApprovalClient(discovery: try await pushDiscovery(), transport: transport)
+    try await client.registerDevice("fcm1", tokens, now: now)
+    let sent = transport.requests[0]
+    try ApprovalTests().expectBound(sent, "POST", "https://id.example/oidc/ciba/fcm-tokens", tokens)
+    #expect(try bodyJSON(sent) == ["token": "fcm1", "platform": "ios"])
+  }
+
+  @Test func signOutUnregistersBeforeRevoking() async throws {
+    let transport = StubTransport([(204, ""), (200, ""), (200, "")])
+    let d = try await pushDiscovery()
+    await TokenClient(discovery: d, clientID: "c1", transport: transport).signOut(
+      tokens, unregistering: "fcm1", from: ApprovalClient(discovery: d, transport: transport), now: now)
+    #expect(transport.requests.map { "\($0.httpMethod ?? "") \($0.url?.path() ?? "")" } == [
+      "DELETE /oidc/ciba/fcm-tokens", "POST /oidc/revoke", "POST /oidc/revoke",
+    ])
+    try ApprovalTests().expectBound(transport.requests[0], "DELETE", "https://id.example/oidc/ciba/fcm-tokens", tokens)
+    #expect(try bodyJSON(transport.requests[0]) == ["token": "fcm1"])
+    #expect(form(transport.requests[1])["token"] == "rt")
+    #expect(form(transport.requests[2])["token"] == "at")
+  }
+
+  @Test func signOutRevokesEvenWhenUnregisteringFails() async throws {
+    let transport = StubTransport([(500, ""), (200, ""), (200, "")])
+    let d = try await pushDiscovery()
+    await TokenClient(discovery: d, clientID: "c1", transport: transport).signOut(
+      tokens, unregistering: "fcm1", from: ApprovalClient(discovery: d, transport: transport), now: now)
+    #expect(transport.requests.count == 3)
+    #expect(form(transport.requests[2])["token"] == "at")
+  }
+
+  @Test func signOutRefreshesExpiredTokensToUnregister() async throws {
+    let expired = Tokens(
+      accessToken: "at", refreshToken: "rt", expiresAt: now, scope: ["ciba:approve"], key: tokens.key)
+    let transport = StubTransport([(200, refreshedJSON), (204, ""), (200, ""), (200, "")])
+    let d = try await pushDiscovery()
+    await TokenClient(discovery: d, clientID: "c1", transport: transport).signOut(
+      expired, unregistering: "fcm1", from: ApprovalClient(discovery: d, transport: transport), now: now)
+    #expect(form(transport.requests[0])["grant_type"] == "refresh_token")
+    #expect(transport.requests[1].value(forHTTPHeaderField: "Authorization") == "DPoP at2")
+    #expect(form(transport.requests[2])["token"] == "rt2")
+    #expect(form(transport.requests[3])["token"] == "at2")
+  }
+
+  @Test func signOutWithoutPushTokenOnlyRevokes() async throws {
+    let transport = StubTransport([(200, ""), (200, "")])
+    let d = try await pushDiscovery()
+    await TokenClient(discovery: d, clientID: "c1", transport: transport).signOut(
+      tokens, unregistering: nil, from: ApprovalClient(discovery: d, transport: transport), now: now)
+    #expect(transport.requests.allSatisfy { $0.url?.path() == "/oidc/revoke" })
+    #expect(transport.requests.count == 2)
+  }
+}
+
+@Suite struct RetryTests {
+  func session(_ transport: StubTransport) async throws -> (TokenSession, ApprovalClient) {
+    let d = try await pushDiscovery()
+    let tokens = Tokens(
+      accessToken: "at", refreshToken: "rt", expiresAt: Date.now.addingTimeInterval(3600),
+      scope: ["openid", "ciba:approve"], key: DPoPKey())
+    return (
+      TokenSession(tokens: tokens, client: TokenClient(discovery: d, clientID: "c1", transport: transport), save: { _ in }),
+      ApprovalClient(discovery: d, transport: transport)
+    )
+  }
+
+  @Test func refreshesAndRetriesOnceAfterUnauthorized() async throws {
+    let transport = StubTransport([(401, ""), (200, refreshedJSON), (200, "[]")])
+    let (session, client) = try await session(transport)
+    let items = try await session.withTokens { try await client.pending($0) }
+    #expect(items.isEmpty)
+    #expect(transport.requests.count == 3)
+    #expect(form(transport.requests[1])["grant_type"] == "refresh_token")
+    #expect(transport.requests[2].value(forHTTPHeaderField: "Authorization") == "DPoP at2")
+  }
+
+  @Test func secondUnauthorizedIsThrownAndEndsSession() async throws {
+    let transport = StubTransport([(401, ""), (200, refreshedJSON), (401, "")])
+    let (session, client) = try await session(transport)
+    await #expect(throws: AmateError.badStatus(401, nil)) {
+      try await session.withTokens { try await client.pending($0) }
+    }
+    #expect(transport.requests.count == 3)
+    #expect(TokenSession.endsSession(AmateError.badStatus(401, nil)))
+  }
+
+  @Test func forbiddenIsNotRetriedAndKeepsSession() async throws {
+    let transport = StubTransport([(403, "forbidden")])
+    let (session, client) = try await session(transport)
+    await #expect(throws: AmateError.badStatus(403, nil)) {
+      try await session.withTokens { try await client.pending($0) }
+    }
+    #expect(transport.requests.count == 1)
+    #expect(!TokenSession.endsSession(AmateError.badStatus(403, nil)))
+  }
+
+  @Test func refusedRefreshEndsSession() {
+    #expect(TokenSession.endsSession(AmateError.badStatus(400, "invalid_grant")))
+    #expect(TokenSession.endsSession(AmateError.missingApprovalScope))
+    #expect(!TokenSession.endsSession(AmateError.badStatus(503, nil)))
+  }
+}
+
+@Suite struct AuthorizationDetailsTests {
+  let tokens = Tokens(
+    accessToken: "at", refreshToken: "rt", expiresAt: Date(timeIntervalSince1970: 2_000_000),
+    scope: ["ciba:approve"], key: DPoPKey())
+
+  func item(_ details: String) async throws -> PendingApproval {
+    let transport = StubTransport([
+      (200, #"[{"auth_req_id":"r1","client_id":"rp","scope":"openid","binding_message":"Pay 100","authorization_details":\#(details)}]"#)
+    ])
+    let client = ApprovalClient(discovery: try await discovery(), transport: transport)
+    return try #require(try await client.pending(tokens).first)
+  }
+
+  @Test func readsTypeAndFields() async throws {
+    let item = try await item(
+      #"[{"type":"payment_initiation","instructedAmount":{"currency":"JPY","amount":"100"},"creditorName":"Shop","urgent":true,"count":2,"locations":["https://a.example/x"]}]"#
+    )
+    #expect(item.authorizationDetails == [
+      AuthorizationDetail(type: "payment_initiation", fields: [
+        .init(name: "count", value: "2"),
+        .init(name: "creditorName", value: "Shop"),
+        .init(name: "instructedAmount", value: #"{"amount":"100","currency":"JPY"}"#),
+        .init(name: "locations", value: #"["https://a.example/x"]"#),
+        .init(name: "urgent", value: "true"),
+      ])
+    ])
+    #expect(item.bindingMessage == "Pay 100")
+  }
+
+  @Test(arguments: [
+    #"{"type":"x"}"#, "[1]", #"[{"amount":"1"}]"#, #"[{"type":""}]"#, #"[{"type":7}]"#,
+    #"[{"type":"a"},{"no":"type"}]"#, #""text""#,
+  ])
+  func unreadableDetailsLeaveTheBindingMessage(_ details: String) async throws {
+    let item = try await item(details)
+    #expect(item.authorizationDetails == nil)
+    #expect(item.authorizationDetailsUnreadable)
+    #expect(item.id == "r1" && item.bindingMessage == "Pay 100")
+  }
+
+  @Test(arguments: ["null", "[]"])
+  func noDetailsAreNotUnreadable(_ details: String) async throws {
+    let item = try await item(details)
+    #expect(item.authorizationDetails == nil)
+    #expect(!item.authorizationDetailsUnreadable)
+  }
+
+  @Test func showsControlAndFormatCharactersAsEscapes() async throws {
+    // A line break, a right-to-left override, isolates and a zero-width space, in a name, values and the type.
+    let item = try await item(
+      #"[{"type":"pay‮ment","a\nb":"x‮y⁦z⁩","c":{"d":"e​f"}}]"#)
+    let detail = try #require(item.authorizationDetails?.first)
+    #expect(detail.type == #"pay\u{202E}ment"#)
+    #expect(detail.fields == [
+      .init(name: #"a\u{000A}b"#, value: #"x\u{202E}y\u{2066}z\u{2069}"#),
+      .init(name: "c", value: #"{"d":"e\u{200B}f"}"#),
+    ])
+  }
+
+  @Test func cutsLongTextShort() async throws {
+    let long = String(repeating: "あ", count: AuthorizationDetail.maxLength + 1)
+    let item = try await item(#"[{"type":"t","note":"\#(long)"}]"#)
+    let field = try #require(item.authorizationDetails?.first?.fields.first)
+    #expect(field.shortened)
+    #expect(field.value == String(repeating: "あ", count: AuthorizationDetail.maxLength) + "…")
+  }
+
+  @Test func leavesOutFieldsBeyondTheLimit() async throws {
+    let members = (0..<(AuthorizationDetail.maxFields + 3)).map { #""f\#(String(format: "%02d", $0))":"v""# }
+    let item = try await item(#"[{"type":"t",\#(members.joined(separator: ","))}]"#)
+    let detail = try #require(item.authorizationDetails?.first)
+    #expect(detail.fields.count == AuthorizationDetail.maxFields)
+    #expect(detail.fields.first?.name == "f00")
+    #expect(detail.omittedFields == 3)
+  }
 }
