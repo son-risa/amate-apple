@@ -4,11 +4,15 @@ import FirebaseMessaging
 import UIKit
 import UserNotifications
 
-/// Gets the device an FCM token for rust-idp's notices of new requests, and opens a request when its
-/// notice is tapped. Firebase is used for Messaging only; the app links no Analytics.
+/// The app's only delegate for notices, for both tabs. Gets the device an FCM token for rust-idp's
+/// notices of new requests and hands the APNs token to AMATE for its reply notices; a tapped notice
+/// opens its request or its conversation. Firebase is used for Messaging only; the app links no Analytics.
 @MainActor
-final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate, MessagingDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate, MessagingDelegate {
   let model = ApprovalModel()
+  /// The AMATE tab's model. Lazy because AppModel reads the keychain once when made, and in UI tests
+  /// AmateApp saves the session there first.
+  private(set) lazy var workspace = AppModel()
   /// False in builds without GoogleService-Info.plist, such as local ones: they run without notices.
   private var configured = false
 
@@ -36,8 +40,11 @@ final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificati
     UIApplication.shared.registerForRemoteNotifications()
   }
 
-  // Info.plist turns off Firebase's swizzling, so the APNs token is handed over here.
+  // Both tabs ask for notices, and either may register: AMATE sends to the APNs token itself.
   func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+    Task { await workspace.registerPushDevice(token) }
+    // Info.plist turns off Firebase's swizzling, so the APNs token is handed over here.
     guard configured else { return }
     Messaging.messaging().apnsToken = deviceToken
     // Auto-init is off (Info.plist), so the first token is asked for; FCM's later changes come
@@ -48,6 +55,10 @@ final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificati
     }
   }
 
+  func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+    Log.background.failure("Registering for push notifications", error)
+  }
+
   nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
     guard let fcmToken else { return }
     Task { @MainActor in await self.model.pushTokenReceived(fcmToken) }
@@ -56,17 +67,33 @@ final class PushNotifications: NSObject, UIApplicationDelegate, UNUserNotificati
   nonisolated func userNotificationCenter(
     _ center: UNUserNotificationCenter, willPresent notification: UNNotification
   ) async -> UNNotificationPresentationOptions {
-    guard PushMessage.requestID(from: notification.request.content.userInfo) != nil,
-      await model.phase == .signedIn
-    else { return [] }
-    Task { @MainActor in await self.model.loadApprovals() }
-    return [.banner, .list, .sound]
+    let userInfo = notification.request.content.userInfo
+    if PushMessage.requestID(from: userInfo) != nil {
+      guard await model.phase == .signedIn else { return [] }
+      Task { @MainActor in await self.model.loadApprovals() }
+      return [.banner, .list, .sound]
+    }
+    return await presentation(threadRef: userInfo["threadRef"] as? String)
   }
 
   nonisolated func userNotificationCenter(
     _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
   ) async {
-    guard let id = PushMessage.requestID(from: response.notification.request.content.userInfo) else { return }
-    await model.open(requestID: id)
+    let userInfo = response.notification.request.content.userInfo
+    if let id = PushMessage.requestID(from: userInfo) {
+      await model.open(requestID: id)
+    } else if let sessionID = userInfo["sessionId"] as? String {
+      await openConversation(sessionID)
+    }
+  }
+
+  /// AMATE's reply notices, as upstream shows them: not for the conversation already open.
+  private func presentation(threadRef: String?) -> UNNotificationPresentationOptions {
+    threadRef != nil && threadRef == workspace.openThread ? [] : [.banner, .list, .sound]
+  }
+
+  private func openConversation(_ sessionID: String) async {
+    model.tab = .workspace
+    await workspace.openNotified(sessionID)
   }
 }

@@ -1,6 +1,6 @@
 --- a/QM/ChatView.swift
 +++ b/QM/ChatView.swift
-@@ -946,7 +946,7 @@
+@@ -947,7 +947,7 @@
    }
  
    private var composerTextField: some View {
@@ -206,7 +206,7 @@
        if let error = model.error {
 --- a/QM/NativeVoice.swift
 +++ b/QM/NativeVoice.swift
-@@ -663,7 +663,7 @@
+@@ -808,7 +808,7 @@
        if model.transcript.items.isEmpty {
          VStack(spacing: 18) {
            NativeVoiceMark(active: model.connected && !model.muted, connecting: model.connecting)
@@ -215,7 +215,7 @@
              .font(.custom("IowanOldStyle-Roman", size: 28, relativeTo: .title))
              .foregroundStyle(QMTheme.ink)
              .multilineTextAlignment(.center)
-@@ -672,7 +672,7 @@
+@@ -817,7 +817,7 @@
              NativeAudioPermissionNotice(message: model.status, permission: permission)
                .padding(.horizontal, 24)
            } else if !model.status.isEmpty {
@@ -224,7 +224,7 @@
                .multilineTextAlignment(.center).padding(.horizontal, 40)
                .accessibilityAddTraits(.updatesFrequently)
                .contentTransition(.opacity)
-@@ -727,7 +727,7 @@
+@@ -875,7 +875,7 @@
              ],
              startPoint: .top, endPoint: .bottom))
          if !model.status.isEmpty {
@@ -233,7 +233,7 @@
              .padding(.top, 4).contentTransition(.opacity)
              .animation(.smooth, value: model.status)
          }
-@@ -846,7 +846,7 @@
+@@ -1025,7 +1025,7 @@
        .opacity(enabled ? 1 : 0.45)
      }
      .buttonStyle(NavPressStyle())

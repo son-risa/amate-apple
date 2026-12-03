@@ -8,10 +8,67 @@
 -
 -@main
 -struct QMApp: App {
--  @State private var model = AppModel()
+-  @UIApplicationDelegateAdaptor private var delegate: QMAppDelegate
 -  var body: some Scene {
--    WindowGroup { RootView(model: model).tint(QMTheme.ink) }
+-    WindowGroup { RootView(model: delegate.model).tint(QMTheme.ink) }
 -  }
  }
  
  struct RootView: View {
+--- a/QM/PushNotifications.swift
++++ b/QM/PushNotifications.swift
+@@ -1,54 +1,6 @@
+ import UIKit
+ import UserNotifications
+ 
+-final class QMAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+-  let model = AppModel()
+-
+-  func application(
+-    _ application: UIApplication,
+-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+-  ) -> Bool {
+-    UNUserNotificationCenter.current().delegate = self
+-    return true
+-  }
+-
+-  func application(
+-    _ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
+-  ) {
+-    let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+-    Task { await model.registerPushDevice(token) }
+-  }
+-
+-  func application(
+-    _ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error
+-  ) {
+-    Log.background.failure("Registering for push notifications", error)
+-  }
+-
+-  nonisolated func userNotificationCenter(
+-    _ center: UNUserNotificationCenter, willPresent notification: UNNotification
+-  ) async -> UNNotificationPresentationOptions {
+-    let threadRef = notification.request.content.userInfo["threadRef"] as? String
+-    return await presentation(threadRef: threadRef)
+-  }
+-
+-  nonisolated func userNotificationCenter(
+-    _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
+-  ) async {
+-    guard let sessionID = response.notification.request.content.userInfo["sessionId"] as? String
+-    else { return }
+-    await openNotified(sessionID)
+-  }
+-
+-  private func openNotified(_ sessionID: String) async {
+-    await model.openNotified(sessionID)
+-  }
+-
+-  private func presentation(threadRef: String?) -> UNNotificationPresentationOptions {
+-    threadRef != nil && threadRef == model.openThread ? [] : [.banner, .list, .sound]
+-  }
+-}
+-
+ extension AppModel {
+   func requestPushNotifications() async {
+     do {

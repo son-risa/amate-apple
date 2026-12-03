@@ -56,7 +56,7 @@ targets:
     entitlements:
       path: Amate/Amate.entitlements
       properties:
-        aps-environment: production
+        aps-environment: $(APS_ENVIRONMENT)
         com.apple.developer.associated-domains:
           - applinks:app.amate.ai
           # iOS asks for webcredentials on the host of an https callback of ASWebAuthenticationSession.
@@ -73,6 +73,11 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_NSMicrophoneUsageDescription: Record spoken drafts and talk to AMATE. Dictation recordings are sent to your workspace and transcribed by OpenAI. Live voice audio is sent while connected.
+      configs:
+        Debug:
+          APS_ENVIRONMENT: development
+        Release:
+          APS_ENVIRONMENT: production
     info:
       path: Amate/Info.plist
       properties:
@@ -80,6 +85,10 @@ targets:
         AmateClientID: $(AMATE_CLIENT_ID)
         AmateRedirectURI: $(AMATE_REDIRECT_URI)
         QMBaseURL: $(QM_BASE_URL)
+        # Sent with the APNs token so AMATE pushes to the sandbox for Debug builds.
+        QMAPSEnvironment: $(APS_ENVIRONMENT)
+        # qm's live voice runs as a CallKit call, which iOS refuses without voip.
+        UIBackgroundModes: [audio, voip]
         NSCameraUsageDescription: amate uses the camera when you take a photo to attach to an AMATE conversation.
         # qm signs in to the portal through qm-desktop://auth/callback; qm:// returns from provider connections.
         CFBundleURLTypes:
