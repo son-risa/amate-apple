@@ -1,0 +1,38 @@
+--- a/QM/SignIn.swift
++++ b/QM/SignIn.swift
+@@ -5,7 +5,8 @@
+ final class SignIn {
+   private let authentication: WebAuthentication
+ 
+-  init(authentication: WebAuthentication = WebAuthentication(callbackScheme: "qm-desktop")) {
++  // Signing in again after signing out must ask for a passkey, not reuse the browser's IdP session.
++  init(authentication: WebAuthentication = WebAuthentication(callbackScheme: "qm-desktop", ephemeral: true)) {
+     self.authentication = authentication
+   }
+   private var attemptID: UUID?
+--- a/QM/WebAuthentication.swift
++++ b/QM/WebAuthentication.swift
+@@ -17,11 +17,13 @@
+   }
+ 
+   private let callbackScheme: String
++  private let ephemeral: Bool
+   private let factory: Factory?
+   private var pending: Pending?
+ 
+-  init(callbackScheme: String = "qm", factory: Factory? = nil) {
++  init(callbackScheme: String = "qm", ephemeral: Bool = false, factory: Factory? = nil) {
+     self.callbackScheme = callbackScheme
++    self.ephemeral = ephemeral
+     self.factory = factory
+   }
+ 
+@@ -89,7 +91,7 @@
+     let session = ASWebAuthenticationSession(
+       url: url, callback: .customScheme(callbackScheme), completionHandler: completion)
+     session.presentationContextProvider = self
+-    session.prefersEphemeralWebBrowserSession = false
++    session.prefersEphemeralWebBrowserSession = ephemeral
+     return Browser(start: { session.start() }, cancel: { session.cancel() })
+   }
+ 
