@@ -80,6 +80,17 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      # Automatic signing makes a new development certificate on every clean runner, and the account
+      # refuses new ones after about ten. Runs even when the archive or upload failed.
+      - name: Revoke the development certificates made on CI
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          if [ -f "$RUNNER_TEMP/AuthKey.p8" ]; then
+            python3 scripts/revoke-ci-certificates.py "$RUNNER_TEMP/AuthKey.p8"
+          fi
       - name: Remove the key
         if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8" Amate/GoogleService-Info.plist
