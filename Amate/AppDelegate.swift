@@ -47,6 +47,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     // Info.plist turns off Firebase's swizzling, so the APNs token is handed over here.
     guard configured else { return }
     Messaging.messaging().apnsToken = deviceToken
+    // The AMATE tab may register while Approvals is signed out; enable() registers again on sign-in.
+    guard model.phase == .signedIn else { return }
     // Auto-init is off (Info.plist), so the first token is asked for; FCM's later changes come
     // through the delegate.
     Messaging.messaging().token { token, _ in
@@ -73,6 +75,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
       Task { @MainActor in await self.model.loadApprovals() }
       return [.banner, .list, .sound]
     }
+    guard Self.isAmateNotice(userInfo) else { return [] }
     return await presentation(threadRef: userInfo["threadRef"] as? String)
   }
 
@@ -85,6 +88,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
     } else if let sessionID = userInfo["sessionId"] as? String {
       await openConversation(sessionID)
     }
+  }
+
+  /// AMATE's reply notices carry the conversation; any other notice is not shown.
+  private nonisolated static func isAmateNotice(_ userInfo: [AnyHashable: Any]) -> Bool {
+    userInfo["sessionId"] is String || userInfo["threadRef"] is String
   }
 
   /// AMATE's reply notices, as upstream shows them: not for the conversation already open.

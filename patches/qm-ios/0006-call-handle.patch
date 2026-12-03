@@ -1,0 +1,11 @@
+--- a/QM/NativeVoiceCall.swift
++++ b/QM/NativeVoiceCall.swift
+@@ -31,7 +31,7 @@
+     audio.useManualAudio = true
+     audio.isAudioEnabled = false
+     active = id
+-    let action = CXStartCallAction(call: id, handle: CXHandle(type: .generic, value: "QM"))
++    let action = CXStartCallAction(call: id, handle: CXHandle(type: .generic, value: "AMATE"))
+     action.isVideo = false
+     let transaction = CXTransaction(action: action)
+     let failure: Error? = await withCheckedContinuation { continuation in
