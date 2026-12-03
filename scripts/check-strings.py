@@ -32,9 +32,9 @@ CALLS = (
     "LabeledContent|Link|navigationTitle|alert|confirmationDialog|help|accessibilityLabel|"
     "accessibilityHint|Tab|NavigationLink|ProgressView|Stepper|DatePicker|ShareLink"
 )
-# Arguments of the qm parts that patches/qm-ios/0002 and 0003 make look up their text, and the
+# Arguments of the qm parts that patches/qm-ios/0002 to 0004 make look up their text, and the
 # prompt of `searchable`.
-ARGS = "title|busyTitle|subtitle|label|status|placeholder|message|prompt"
+ARGS = "title|busyTitle|subtitle|label|status|placeholder|message|prompt|guidance"
 # A literal passed straight in, or the first branch of `cond ? "A" : "B"` (the second is read after it).
 START = re.compile(
     rf'(?:\b(?:{CALLS})\(\s*(?:[^"()\n]*\?\s*)?|\b(?:{ARGS}|String\(localized|localizedString\(forKey):\s*'

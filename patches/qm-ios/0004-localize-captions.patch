@@ -54,7 +54,27 @@
  }
 --- a/QM/NativeInbox.swift
 +++ b/QM/NativeInbox.swift
-@@ -376,13 +376,15 @@
+@@ -94,6 +94,10 @@
+   let selected: Bool?
+   var count: Int?
+   let syncCron: Sync?
++  /// The server's default name "Email" is shown translated, as AMATE's web loopName() does; other names are people's own.
++  var shownName: String {
++    name == "Email" ? Bundle.main.localizedString(forKey: "Email", value: nil, table: nil) : name
++  }
+   let ingestionActive: Bool?
+   let prioritize: Bool?
+ }
+@@ -277,7 +281,7 @@
+       NavigationLink("Sent mail") { NativeSentMailView(client: model.client, user: user) }
+       Picker("Source", selection: $loop) {
+         Text(model.loaded ? "All (\(model.openCount("all")))" as LocalizedStringKey : "All").tag("all")
+-        ForEach(model.selected) { Text("\($0.name) (\(model.openCount($0.id)))").tag($0.id) }
++        ForEach(model.selected) { Text("\($0.shownName) (\(model.openCount($0.id)))").tag($0.id) }
+       }
+       if view == "open" && model.filtersEmail(loop) {
+         Picker(
+@@ -376,13 +380,15 @@
    }
  
    private func caption(_ item: NativeInboxItem) -> String {
@@ -74,7 +94,25 @@
      }
      return parts.joined(separator: " · ")
    }
-@@ -726,7 +728,7 @@
+@@ -403,7 +409,7 @@
+             Task { await toggle(source) }
+           } label: {
+             Label(
+-              source.name,
++              source.shownName,
+               systemImage: model.selected.contains { $0.id == source.id }
+                 ? "checkmark.circle.fill" : "circle")
+           }
+@@ -416,7 +422,7 @@
+           }
+         }
+         ForEach(model.selected) { source in
+-          Section(source.name) {
++          Section(source.shownName) {
+             if source.source != nil && source.syncCron?.enabled != true {
+               Button("Turn on scheduled sync") {
+                 Task {
+@@ -726,7 +732,7 @@
                Task { _ = await model.action("prioritize", args: ["priority": value]) }
              })
          ) {
@@ -103,3 +141,15 @@
          if let last = webhook.lastFiredAt {
            LabeledContent("Last event", value: Date(timeIntervalSince1970: last / 1000).formatted())
          }
+@@ -326,8 +326,9 @@
+               .never
+             ).autocorrectionDisabled()
+             Text(
+-              WebhooksModel.verificationSchemes.first { $0.id == scheme }?.guidance
+-                ?? "Leave blank to generate a signing secret."
++              Bundle.main.localizedString(
++                forKey: WebhooksModel.verificationSchemes.first(where: { $0.id == scheme })?.guidance
++                  ?? "Leave blank to generate a signing secret.", value: nil, table: nil)
+             ).font(.caption)
+           }
+           Section("Filters (optional)") {
