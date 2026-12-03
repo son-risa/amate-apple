@@ -1,0 +1,105 @@
+--- a/QM/NativeApps.swift
++++ b/QM/NativeApps.swift
+@@ -82,7 +82,7 @@
+         } label: {
+           VStack(alignment: .leading, spacing: 6) {
+             Text(app.title).font(.headline)
+-            Text("\(app.status ?? "Unknown") · \(app.canManage ? "Can manage" : "Can view")").font(
++            Text("\(Bundle.main.localizedString(forKey: app.status ?? "Unknown", value: nil, table: nil)) · \(Bundle.main.localizedString(forKey: app.canManage ? "Can manage" : "Can view", value: nil, table: nil))").font(
+               .caption
+             ).foregroundStyle(.secondary)
+           }.padding(.vertical, 8)
+@@ -143,7 +143,7 @@
+   var body: some View {
+     QMList {
+       Section {
+-        LabeledContent("Status", value: app.status ?? "Unknown")
++        LabeledContent("Status", value: Bundle.main.localizedString(forKey: app.status ?? "Unknown", value: nil, table: nil))
+         if let version = app.appliedVersion ?? app.currentVersion {
+           LabeledContent("Live version", value: String(version))
+         }
+--- a/QM/NativeCrons.swift
++++ b/QM/NativeCrons.swift
+@@ -8,9 +8,9 @@
+     let timezone: String?
+     var label: String {
+       if let cron { return "\(cron) · \(timezone ?? "UTC")" }
+-      if let everyMs { return "Every \(String(format: "%.0f", everyMs / 60000)) minutes" }
++      if let everyMs { return String(localized: "Every \(String(format: "%.0f", everyMs / 60000)) minutes") }
+       if let firstFireAt { return Date(timeIntervalSince1970: firstFireAt / 1000).formatted() }
+-      return "Unscheduled"
++      return String(localized: "Unscheduled")
+     }
+   }
+   struct Destination: Decodable {
+--- a/QM/NativeFiles.swift
++++ b/QM/NativeFiles.swift
+@@ -33,7 +33,7 @@
+     if mimetype.hasPrefix("video/") { return "film" }
+     return "doc"
+   }
+-  var kind: String { shared ? "Shared" : direction == "in" ? "Uploaded" : "Created" }
++  var kind: String { Bundle.main.localizedString(forKey: shared ? "Shared" : direction == "in" ? "Uploaded" : "Created", value: nil, table: nil) }
+ }
+ 
+ struct WorkspaceFilePage: Decodable {
+@@ -130,7 +130,7 @@
+     } catch {
+       if count > 0 { await load(reset: true) }
+       self.error =
+-        "\(count > 0 ? "Uploaded \(count) of \(urls.count). " : "")\(error.localizedDescription)"
++        "\(count > 0 ? String(localized: "Uploaded \(count) of \(urls.count). ") : "")\(error.localizedDescription)"
+     }
+   }
+ }
+--- a/QM/NativeInbox.swift
++++ b/QM/NativeInbox.swift
+@@ -376,13 +376,15 @@
+   }
+ 
+   private func caption(_ item: NativeInboxItem) -> String {
+-    var parts = [item.kind.capitalized, item.state]
+-    if !item.handled && item.priority != "normal" { parts.append(item.priority.capitalized) }
++    var parts = [item.kind.capitalized, Bundle.main.localizedString(forKey: item.state, value: nil, table: nil)]
++    if !item.handled && item.priority != "normal" {
++      parts.append(String(localized: "Priority \(Bundle.main.localizedString(forKey: item.priority.capitalized, value: nil, table: nil))"))
++    }
+     let size = model.groupSize(item)
+     if size > 1 {
+-      parts.append("Group of \(size)")
++      parts.append(String(localized: "Group of \(size)"))
+     } else if !item.handled && item.triage?.groupId != nil {
+-      parts.append("Grouped")
++      parts.append(String(localized: "Grouped"))
+     }
+     return parts.joined(separator: " · ")
+   }
+@@ -726,7 +728,7 @@
+               Task { _ = await model.action("prioritize", args: ["priority": value]) }
+             })
+         ) {
+-          ForEach(NativeInboxItem.priorities, id: \.self) { Text($0.capitalized).tag($0) }
++          ForEach(NativeInboxItem.priorities, id: \.self) { Text(Bundle.main.localizedString(forKey: $0.capitalized, value: nil, table: nil)).tag($0) }
+         }.disabled(!model.loaded || model.dirty)
+       }
+       if model.item.canReopen {
+--- a/QM/NativeWebhooks.swift
++++ b/QM/NativeWebhooks.swift
+@@ -154,7 +154,7 @@
+         } label: {
+           VStack(alignment: .leading, spacing: 6) {
+             Text(webhook.action).font(.headline).lineLimit(3)
+-            Text("\(webhook.verification.scheme) · \(webhook.enabled ? "Active" : "Disabled")")
++            Text("\(webhook.verification.scheme) · \(Bundle.main.localizedString(forKey: webhook.enabled ? "Active" : "Disabled", value: nil, table: nil))")
+               .font(.caption).foregroundStyle(.secondary)
+           }.padding(.vertical, 6)
+         }
+@@ -205,7 +205,7 @@
+           ShareLink("Share URL", item: url)
+         }
+         LabeledContent("Signature", value: webhook.verification.scheme)
+-        LabeledContent("Status", value: webhook.enabled ? "Active" : "Disabled")
++        LabeledContent("Status", value: Bundle.main.localizedString(forKey: webhook.enabled ? "Active" : "Disabled", value: nil, table: nil))
+         if let last = webhook.lastFiredAt {
+           LabeledContent("Last event", value: Date(timeIntervalSince1970: last / 1000).formatted())
+         }
