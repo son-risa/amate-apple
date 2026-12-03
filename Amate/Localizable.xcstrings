@@ -5563,6 +5563,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存していない下書きは残っています。" } }
       }
     },
+    "Your voice goes to OpenAI to be turned into text." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "話した声は、文字にするため OpenAI へ送られます。" } }
+      }
+    },
     "Your words will reach QM after its current task" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Your words will reach AMATE after its current task" } },
