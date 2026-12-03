@@ -1,0 +1,13 @@
+--- a/QM/NativeDictationComposer.swift	2026-12-04 06:36:47
++++ b/QM/NativeDictationComposer.swift	2026-12-04 06:36:47
+@@ -33,6 +33,10 @@
+         model.canFinish ? "Stops recording and puts the text in the message field" : ""
+       )
+       .accessibilityAddTraits(model.canFinish ? .isButton : [])
++
++      // AMATE: say where the recording goes, as the voice screen does.
++      Text("Your voice goes to OpenAI to be turned into text.").font(.caption2)
++        .foregroundStyle(.tertiary).multilineTextAlignment(.center)
+ 
+       if let error = model.error {
+         NativeAudioPermissionNotice(message: error, permission: model.permissionError)
