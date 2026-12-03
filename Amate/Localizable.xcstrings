@@ -2677,6 +2677,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しいプロジェクト" } }
       }
     },
+    "New voice conversation" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しい音声の会話" } }
+      }
+    },
     "New webhook" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "新しい Webhook" } }
@@ -4502,6 +4507,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエージェントと直接話しますか？" } }
       }
     },
+    "Tap to pick up where you left off." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "タップすると、前の続きから話せます。" } }
+      }
+    },
     "Task" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕事" } }
@@ -5280,6 +5290,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像を全体で見る" } }
       }
     },
+    "Voice" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "声" } }
+      }
+    },
     "Voice connection lost. QM tasks already started remain in your history." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice connection lost. AMATE tasks already started remain in your history." } },
@@ -5295,6 +5310,11 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Voice could not send an event. Check AMATE before retrying a task." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声がイベントを送れませんでした。仕事をやり直す前に AMATE を確かめてください。" } }
+      }
+    },
+    "Voice could not start a call. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声の通話を始められませんでした。もう一度お試しください。" } }
       }
     },
     "Voice could not take an update. Results stay in QM." : {
@@ -5333,6 +5353,11 @@
     "Voice is not enabled for this account." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントでは音声が有効になっていません。" } }
+      }
+    },
+    "Voice options" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声の設定" } }
       }
     },
     "Voice received an unreadable event." : {

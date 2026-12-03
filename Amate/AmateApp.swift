@@ -3,16 +3,14 @@ import SwiftUI
 
 @main
 struct AmateApp: App {
-  /// Holds the approvals model, so a tapped notice reaches it even when it launched the app.
-  @UIApplicationDelegateAdaptor(PushNotifications.self) private var push
-  @State private var workspace: AppModel
+  /// Holds both tabs' models, so a tapped notice reaches them even when it launched the app.
+  @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
   init() {
     #if DEBUG
+      // Before the body first reads delegate.workspace: AppModel reads the keychain once.
       Self.saveUITestSession()
     #endif
-    // Made here, after the UI test session is saved: AppModel reads the keychain once.
-    _workspace = State(initialValue: AppModel())
   }
 
   #if DEBUG
@@ -31,17 +29,17 @@ struct AmateApp: App {
 
   var body: some Scene {
     WindowGroup {
-      TabView(selection: Bindable(push.model).tab) {
+      TabView(selection: Bindable(delegate.model).tab) {
         Tab("Approvals", systemImage: "checkmark.shield", value: AppTab.approvals) {
-          ContentView(model: push.model)
+          ContentView(model: delegate.model)
             // Asked once signed in, so the prompt comes when the notices mean something.
-            .task(id: push.model.phase == .signedIn) {
-              if push.model.phase == .signedIn { await push.enable() }
+            .task(id: delegate.model.phase == .signedIn) {
+              if delegate.model.phase == .signedIn { await delegate.enable() }
             }
         }
         // qm's client, signed in to the AMATE portal on its own (its session is separate from rust-idp's tokens).
         Tab("AMATE", systemImage: "bubble.left.and.text.bubble.right", value: AppTab.workspace) {
-          RootView(model: workspace).tint(QMTheme.ink)
+          RootView(model: delegate.workspace).tint(QMTheme.ink)
         }
       }
     }
