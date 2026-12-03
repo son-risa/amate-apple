@@ -2,6 +2,9 @@ name: Amate
 options:
   # Generated/qm holds the upstream qm sources with patches/qm-ios applied.
   preGenCommand: scripts/prepare-qm.sh
+  # Package.resolved pins every package, including what Firebase pulls in; CI builds only those versions.
+  # After changing a version below, resolve in Xcode and copy the new file back to the repo root.
+  postGenCommand: scripts/place-package-resolved.sh
   bundleIdPrefix: jp.co.sonrisa
   deploymentTarget:
     iOS: "18.0"
