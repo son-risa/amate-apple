@@ -77,7 +77,8 @@ final class AmateScreensUITests: XCTestCase {
       missed.append("search")
     }
 
-    if tap(["Account and settings", "アカウントと設定"]) {
+    // The fake workspace signs in Alex Kim; the menu is named after the signed-in person.
+    if tap(["Account and settings for Alex Kim", "Alex Kim のアカウントと設定"]) {
       sleep(1)
       capture("06-account-menu")
       // Closes the menu without choosing anything.

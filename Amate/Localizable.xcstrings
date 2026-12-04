@@ -77,9 +77,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウント" } }
       }
     },
-    "Account and settings" : {
+    "Account and settings for %@" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウントと設定" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ のアカウントと設定" } }
       }
     },
     "Accounts" : {

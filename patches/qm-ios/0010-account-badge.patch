@@ -1,0 +1,85 @@
+--- a/QM/QMApp.swift
++++ b/QM/QMApp.swift
+@@ -249,8 +249,15 @@
+   }
+ 
+   private func accountMenu(_ identity: Identity) -> some View {
+-    Menu {
+-      Text(identity.displayName ?? identity.user)
++    // AMATE: the menu shows who is signed in, as a badge with the name's initial.
++    let name = AccountBadge.name(identity)
++    return Menu {
++      Button {
++      } label: {
++        Text(verbatim: name)
++        if name != identity.user { Text(verbatim: identity.user) }
++      }
++      .disabled(true)
+       NavigationLink("Archived conversations", value: Page.archived)
+       Toggle("Web conversations only", isOn: $webOnly)
+       Button("Change workspace") { choosingWorkspace = true }
+@@ -264,9 +271,9 @@
+       }
+       Button("Sign out", role: .destructive) { confirmingSignOut = true }
+     } label: {
+-      Image(systemName: "gearshape")
++      AccountBadge(name: name, user: identity.user)
+     }
+-    .accessibilityLabel("Account and settings")
++    .accessibilityLabel("Account and settings for \(name)")
+   }
+ 
+   // The main screen: the open conversation or More, with a small nav underneath.
+@@ -481,5 +488,52 @@
+       .task(id: syncURL) {
+         if syncURL != nil { await model.watchConversations() }
+       }
++  }
++}
++
++/// AMATE: the signed-in person's initial in a circle whose color stays the same for the account.
++private struct AccountBadge: View {
++  let name: String
++  let user: String
++
++  // Dark enough for white text in light and dark mode.
++  private static let colors: [Color] = [
++    Color(red: 0.12, green: 0.39, blue: 0.71),
++    Color(red: 0.18, green: 0.49, blue: 0.20),
++    Color(red: 0.70, green: 0.15, blue: 0.12),
++    Color(red: 0.42, green: 0.11, blue: 0.60),
++    Color(red: 0.00, green: 0.47, blue: 0.42),
++    Color(red: 0.76, green: 0.25, blue: 0.05),
++    Color(red: 0.68, green: 0.08, blue: 0.34),
++    Color(red: 0.27, green: 0.35, blue: 0.39),
++  ]
++
++  static func name(_ identity: Identity) -> String {
++    let shown = identity.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
++    return shown.isEmpty ? identity.user : shown
+   }
++
++  static func initial(_ name: String) -> String {
++    let local = name.split(separator: "@").first.map(String.init) ?? name
++    return local.first.map { String($0).uppercased() } ?? ""
++  }
++
++  // FNV-1a: `hashValue` changes on every launch, so the color would too.
++  static func color(_ user: String) -> Color {
++    var hash: UInt32 = 2_166_136_261
++    for byte in user.utf8 {
++      hash = (hash ^ UInt32(byte)) &* 16_777_619
++    }
++    return colors[Int(hash % UInt32(colors.count))]
++  }
++
++  var body: some View {
++    Text(verbatim: Self.initial(name))
++      .font(.system(size: 14, weight: .semibold))
++      .foregroundStyle(.white)
++      .frame(width: 28, height: 28)
++      .background(Self.color(user), in: Circle())
++      .frame(width: 44, height: 44)
++      .contentShape(Rectangle())
++  }
+ }
