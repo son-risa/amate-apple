@@ -30,7 +30,7 @@
    }
  
    // The main screen: the open conversation or More, with a small nav underneath.
-@@ -481,5 +488,52 @@
+@@ -481,5 +488,54 @@
        .task(id: syncURL) {
          if syncURL != nil { await model.watchConversations() }
        }
@@ -81,5 +81,7 @@
 +      .background(Self.color(user), in: Circle())
 +      .frame(width: 44, height: 44)
 +      .contentShape(Rectangle())
++      // The menu's label names the person; the bare initial would be read as a separate element.
++      .accessibilityHidden(true)
 +  }
  }
