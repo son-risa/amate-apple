@@ -26,16 +26,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほか %lld 件" } }
       }
     },
-    "%lld more fields are not shown." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほかの %lld 欄は表示していません。" } }
-      }
-    },
-    "(no code)" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "（コードなし）" } }
-      }
-    },
     "A clear horizon." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見通しのよい一日を。" } }
@@ -268,9 +258,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この資格情報をいつも許可" } }
       }
     },
-    "amate" : {
-      "shouldTranslate" : false
-    },
     "Ambient behavior" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見守りの動き" } }
@@ -346,16 +333,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認が必要です" } }
       }
     },
-    "Approval requests" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認の求め" } }
-      }
-    },
-    "Approvals" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認" } }
-      }
-    },
     "Approve" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認する" } }
@@ -371,11 +348,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今回だけ許可" } }
       }
     },
-    "Approve only if you started this yourself just now, on a computer or another device, and it shows the same code. If you did not, reject it." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまご自身がパソコンなどで始めた操作で、その画面に同じ確認コードが出ているときだけ承認してください。心当たりがなければ拒否してください。" } }
-      }
-    },
     "Approved always" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いつも承認しました" } }
@@ -389,11 +361,6 @@
     "Approved once" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今回だけ承認しました" } }
-      }
-    },
-    "Approved. The device that asked will go on." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認しました。求めを出した画面（パソコンなど）が先へ進みます。" } }
       }
     },
     "Approving…" : {
@@ -604,11 +571,6 @@
     "Back to editing" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "編集に戻る" } }
-      }
-    },
-    "Back to requests" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧に戻る" } }
       }
     },
     "Background work" : {
@@ -853,11 +815,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "コード" } }
       }
     },
-    "Code: %@" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード: %@" } }
-      }
-    },
     "Company access" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会社のアクセス" } }
@@ -881,11 +838,6 @@
     "Confirm shipped" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "実行済みとして確定" } }
-      }
-    },
-    "Confirmation code" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認コード" } }
       }
     },
     "Connect" : {
@@ -1006,11 +958,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Claude へ進む" } }
       }
     },
-    "Continue with a passkey" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーではじめる" } }
-      }
-    },
     "Conversation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話" } }
@@ -1098,11 +1045,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認を確かめられませんでした。もう一度判断してください。" } }
       }
     },
-    "Could not connect. Check your network." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "接続できませんでした。通信の状態を確かめてください。" } }
-      }
-    },
     "Could not create a voice connection." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声のつながりを作れませんでした。" } }
@@ -1123,29 +1065,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "出力をすべて読み込めませんでした。もう一度お試しください。" } }
       }
     },
-    "Could not load the requests. Pull down to try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求めを読み込めませんでした。下に引いて、もう一度試してください。" } }
-      }
-    },
-    "Could not log in." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインできませんでした。" } }
-      }
-    },
     "Could not open authorization." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "認可の画面を開けませんでした。" } }
-      }
-    },
-    "Could not open the login page (code %lld)." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの頁を開けませんでした（コード %lld）。" } }
-      }
-    },
-    "Could not open the login page." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの頁を開けませんでした。" } }
       }
     },
     "Could not prepare the microphone." : {
@@ -1202,11 +1124,6 @@
     "Could not verify the credential save destination." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "資格情報の保存先を確かめられませんでした。" } }
-      }
-    },
-    "Could not verify the login response." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの応答を確かめられませんでした。" } }
       }
     },
     "Could not verify the sign-in response." : {
@@ -1742,11 +1659,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今のリンクは使えなくなります。新しい URL へは移りません。" } }
       }
     },
-    "Expired" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "期限切れ" } }
-      }
-    },
     "Expires" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "期限" } }
@@ -1831,11 +1743,6 @@
     "Finish the current authorization first." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまの認可を先に終えてください。" } }
-      }
-    },
-    "Finish the current login first." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "いまのログインを先に終えてください。" } }
       }
     },
     "Finish the current sign-in first." : {
@@ -2463,16 +2370,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み中…" } }
       }
     },
-    "Log out" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログアウト" } }
-      }
-    },
-    "Login was declined." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインが断られました。" } }
-      }
-    },
     "Loop" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループ" } }
@@ -2797,19 +2694,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "未対応の項目はありません" } }
       }
     },
-    "No passkey is registered for this account." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントにはパスキーが登録されていません。" } }
-      }
-    },
     "No providers are configured for this workspace." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このワークスペースには提供元が設定されていません。" } }
-      }
-    },
-    "No requests are waiting." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認を待っている求めはありません。" } }
       }
     },
     "No running processes" : {
@@ -3101,11 +2988,6 @@
     "Packs" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "パック" } }
-      }
-    },
-    "Part of what this request asks for cannot be shown in this app." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めの中身の一部は、このアプリでは表示できません。" } }
       }
     },
     "Passed your words to QM" : {
@@ -3580,16 +3462,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook を更新中" } }
       }
     },
-    "Reject" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否する" } }
-      }
-    },
-    "Rejected. The device that asked will not go on." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "拒否しました。求めを出した画面（パソコンなど）は先へ進みません。" } }
-      }
-    },
     "Reload" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み直す" } }
@@ -3670,11 +3542,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ として Slack で返信" } }
       }
     },
-    "Request" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求め" } }
-      }
-    },
     "Request accepted by QM" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Request accepted by AMATE" } },
@@ -3686,19 +3553,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "直しを頼む" } }
       }
     },
-    "Request from %@" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ からの求め" } }
-      }
-    },
     "Requests" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "求め" } }
-      }
-    },
-    "Requests arrive here while amate is open." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "amate を開いている間に、ここに届きます。" } }
       }
     },
     "Reset filters" : {
@@ -4183,11 +4040,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "盾" } }
       }
     },
-    "Shortened." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "長いので途中で切っています。" } }
-      }
-    },
     "Show" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "表示" } }
@@ -4333,11 +4185,6 @@
     "Slack signing secret" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Slack の署名の秘密の値" } }
-      }
-    },
-    "Something went wrong. Try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "うまくいきませんでした。もう一度お試しください。" } }
       }
     },
     "Source" : {
@@ -4612,11 +4459,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "iTerm のテーマには、背景と文字の色が必要です。" } }
       }
     },
-    "The login server is temporarily unavailable. Try again later." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインのサーバが一時的に使えません。しばらくしてから試してください。" } }
-      }
-    },
     "The mail list did not advance. Refresh to try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メールの一覧が先へ進みませんでした。更新して、もう一度お試しください。" } }
@@ -4630,16 +4472,6 @@
     "The model decides how long to think for each message." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージごとに、考える長さをモデルが決めます。" } }
-      }
-    },
-    "The passkey could not be verified." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーを確かめられませんでした。" } }
-      }
-    },
-    "The passkey step was canceled. To approve, tap Approve again. If you do not recognize this request, tap Reject." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "パスキーの確かめが取り消されました。承認するなら、もう一度「承認する」を押してください。心当たりがなければ「拒否する」を押してください。" } }
       }
     },
     "The photo could not be read. Take it again." : {
@@ -4707,16 +4539,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "込み入った仕事のために、かなり長く考えます。はっきり遅くなり、費用も多くかかります。" } }
       }
     },
-    "This account is disabled." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントは止められています。" } }
-      }
-    },
-    "This account is not allowed to approve requests. Ask your administrator." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアカウントには承認の権限がありません。管理者に問い合わせてください。" } }
-      }
-    },
     "This agent updates automatically. View the conversation that delegated this work." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエージェントは自動で更新されます。この仕事を任せた会話を見てください。" } }
@@ -4730,11 +4552,6 @@
     "This attachment is no longer available on this device. Remove it and attach the file again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この添付は、この端末ではもう使えません。外してから、もう一度ファイルを添付してください。" } }
-      }
-    },
-    "This build has no login server configured." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版には、ログインのサーバが設定されていません。" } }
       }
     },
     "This cannot be undone. Archive it to keep its history instead." : {
@@ -4790,11 +4607,6 @@
     "This conversation is waiting on a pending approval." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この会話は承認を待っています。" } }
-      }
-    },
-    "This device cannot approve requests." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この端末では承認できません。" } }
       }
     },
     "This email has no text body." : {
@@ -4853,31 +4665,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このメッセージはもう待ち行列にありません。閉じる前に下書きをコピーしてください。" } }
       }
     },
-    "This request can no longer be answered." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めには、もう答えられません。期限が切れたか、既に処理されています。" } }
-      }
-    },
-    "This request has expired." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。" } }
-      }
-    },
-    "This request has expired. Start again on the device that asked." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは期限が切れました。求めを出した画面（パソコンなど）で、やり直してください。" } }
-      }
-    },
-    "This request is no longer waiting. It expired or was answered elsewhere." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは、もう待っていません。期限が切れたか、ほかで処理されました。" } }
-      }
-    },
-    "This request was already handled." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この求めは既に処理されています。" } }
-      }
-    },
     "This saved attachment needs to be attached again before it can be sent." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存した添付は、送る前にもう一度添付してください。" } }
@@ -4901,11 +4688,6 @@
     "This version will stop being available in its scope. A broader version may take its place. Its history and assets are kept." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この版は、その範囲で使えなくなります。範囲の広い版が代わりに使われることがあります。履歴と付属ファイルは残ります。" } }
-      }
-    },
-    "Time left: %@" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "残り %@" } }
       }
     },
     "Timezone" : {
@@ -5431,11 +5213,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook" } }
       }
     },
-    "What is requested" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "求めの内容" } }
-      }
-    },
     "What shall we work on?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "何に取りかかりましょうか？" } }
@@ -5541,11 +5318,6 @@
     "Your conversation filter is hiding Slack conversations." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話の絞り込みで Slack の会話を隠しています。" } }
-      }
-    },
-    "Your login has ended. Continue with your passkey again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ログインの期限が切れました。もう一度パスキーではじめてください。" } }
       }
     },
     "Your session expired. Sign in again to continue." : {

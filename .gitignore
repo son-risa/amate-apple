@@ -2,8 +2,6 @@
 /Amate.xcodeproj/
 /Amate/Info.plist
 /Amate/Amate.entitlements
-# Written by CI: a stand-in for PR builds, the real one from a secret for TestFlight.
-/Amate/GoogleService-Info.plist
 .build/
 .swiftpm/
 DerivedData/

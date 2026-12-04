@@ -1,6 +1,6 @@
 import XCTest
 
-/// Opens the AMATE tab's main screens in Japanese against scripts/fake-qm-server.py and keeps
+/// Opens the app's main screens in Japanese against scripts/fake-qm-server.py and keeps
 /// a screenshot and the accessibility tree of each. A screen that does not open is written down
 /// and skipped; only a crash fails the test. A More tile that does not open, or that leaves the
 /// app off the More screen, is tried once more after relaunching the app, so one slow screen on
@@ -40,12 +40,6 @@ final class AmateScreensUITests: XCTestCase {
     ]
     app.launch()
 
-    guard openAmateTab() else {
-      capture("00-launch")
-      missed.append("amate-tab")
-      finish()
-      return
-    }
     // The bottom nav appears once the workspace has answered `me`.
     let nav = element(["Conversations", "会話"], timeout: 30)
     capture("01-amate-start")
@@ -109,10 +103,6 @@ final class AmateScreensUITests: XCTestCase {
     finish()
   }
 
-  private func openAmateTab() -> Bool {
-    tap(["AMATE"], within: app.tabBars.firstMatch) || tap(["AMATE"])
-  }
-
   /// A query the simulator does not answer in time is recorded by XCTest as a failure; inside
   /// `body` it only means the step is retried. The app stopping still fails the test.
   private func tolerant(_ body: () -> Bool) -> Bool {
@@ -146,7 +136,7 @@ final class AmateScreensUITests: XCTestCase {
   private func relaunchToMore() -> Bool {
     app.terminate()
     app.launch()
-    guard openAmateTab(), element(["Conversations", "会話"], timeout: 30) != nil,
+    guard element(["Conversations", "会話"], timeout: 30) != nil,
       tap(["More", "その他"])
     else { return false }
     return onMore(timeout: 10)
