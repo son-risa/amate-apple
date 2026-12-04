@@ -1,6 +1,15 @@
 --- a/QM/APIClient.swift
 +++ b/QM/APIClient.swift
-@@ -248,6 +248,14 @@
+@@ -73,6 +73,8 @@
+     var request = URLRequest(url: url(path, query: query))
+     request.setValue("application/json", forHTTPHeaderField: "Accept")
+     request.setValue("ios", forHTTPHeaderField: "X-QM-Client")
++    // AMATE: the server words its error messages in this language.
++    request.setValue(Self.acceptLanguage(), forHTTPHeaderField: "Accept-Language")
+     request.setValue(
+       baseURL.absoluteString.trimmingCharacters(in: CharacterSet(charactersIn: "/")),
+       forHTTPHeaderField: "Origin")
+@@ -248,6 +250,14 @@
        try Task.checkCancellation()
        if try await onData(data) { return }
      }
