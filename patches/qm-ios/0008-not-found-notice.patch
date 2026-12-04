@@ -1,0 +1,139 @@
+--- a/QM/APIClient.swift	2026-12-04 10:16:16
++++ b/QM/APIClient.swift	2026-12-04 10:17:12
+@@ -251,21 +251,28 @@
+   }
+ 
+   nonisolated static func errorMessage(status: Int, data: Data?) -> String {
+-    if let data, data.count <= 65536,
+-      let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
++    let object = data.flatMap {
++      $0.count <= 65536 ? try? JSONSerialization.jsonObject(with: $0) as? [String: Any] : nil
++    }
++    if let object,
+       let message = (object["message"] ?? object["reason"] ?? object["error"]) as? String,
+-      !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
++      !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
++      // AMATE: a bare code such as "not_found" is not for people; the status says it instead.
++      !message.allSatisfy({ ("a"..."z").contains($0) || ("0"..."9").contains($0) || $0 == "_" })
+     {
+       return message
+     }
+     switch status {
+     case 403: return "You don’t have access to this action or feature."
++    case 404 where object?["error"] as? String == "not_found":
++      return "This is no longer available. It may have been deleted, or you no longer have access."
+     case 404: return "This item or feature is not available on this workspace."
+     case 409:
+       return "This changed elsewhere. Refresh before trying again."
+     case 413: return "This file or request is too large."
+-    case 429: return "QM is receiving too many requests. Wait a moment and try again."
+-    default: return "QM could not complete this request (HTTP \(status)). Please try again."
++    case 429: return "AMATE is receiving too many requests. Wait a moment and try again."
++    default:
++      return String(localized: "AMATE could not complete this request (HTTP \(status)). Please try again.")
+     }
+   }
+ 
+@@ -286,7 +293,7 @@
+     else {
+       let detail = Self.errorMessage(status: response.statusCode, data: data)
+       if [400, 403, 404, 413, 415, 422].contains(response.statusCode) {
+-        throw QMError.rejected(detail)
++        throw QMError.rejected(detail, status: response.statusCode)
+       }
+       throw QMError.message(detail)
+     }
+--- a/QM/ChatModel.swift	2026-12-04 10:16:16
++++ b/QM/ChatModel.swift	2026-12-04 10:17:12
+@@ -184,6 +184,8 @@
+   var approvals: [Approval] = []
+   private var actionError: String?
+   private var syncError: String?
++  /// AMATE: the server answered 404 for this conversation, so retrying cannot help.
++  private(set) var gone = false
+   var error: String? {
+     get { actionError ?? syncError }
+     set { actionError = newValue }
+@@ -380,6 +382,7 @@
+         }
+       }
+       syncError = nil
++      gone = false
+       needsRefresh = false
+       return knownSession
+     } catch {
+@@ -889,6 +892,7 @@
+     switch failure {
+     case QMError.signedOut, QMError.rejected:
+       syncError = failure.localizedDescription
++      gone = (failure as? QMError)?.isNotFound == true
+     case is DecodingError:
+       syncError = "QM returned a response this app couldn’t read. Retry or update the app."
+     case is CancellationError:
+--- a/QM/ChatView.swift	2026-12-04 10:16:16
++++ b/QM/ChatView.swift	2026-12-04 10:17:12
+@@ -39,6 +39,9 @@
+   @State private var swarm: SwarmModel?
+   @State private var composerFocused = false
+   @Environment(\.shellNavRoom) private var navRoom
++  @Environment(\.isPresented) private var isPresented
++  @Environment(\.dismiss) private var dismiss
++  @Environment(\.openConversationList) private var openConversationList
+ 
+   init(
+     model: ChatModel, initialSequence: Int? = nil
+@@ -719,6 +722,10 @@
+           Text(error).font(.footnote).foregroundStyle(.red)
+           if model.hasActionError {
+             Button("Dismiss") { model.error = nil }
++          } else if model.gone {
++            Button("Back to conversations") {
++              if isPresented { dismiss() } else { openConversationList?() }
++            }
+           } else {
+             Button {
+               Task { await retryHistory() }
+--- a/QM/Models.swift	2026-12-04 10:16:16
++++ b/QM/Models.swift	2026-12-04 10:17:12
+@@ -859,12 +859,18 @@
+ 
+ enum QMError: LocalizedError {
+   case message(String)
+-  case rejected(String)
++  case rejected(String, status: Int = 0)
+   case signedOut
+ 
++  /// AMATE: the server no longer shows this to the user (deleted, or access removed).
++  var isNotFound: Bool {
++    if case .rejected(_, 404) = self { return true }
++    return false
++  }
++
+   var errorDescription: String? {
+     switch self {
+-    case .message(let message), .rejected(let message):
++    case .message(let message), .rejected(let message, _):
+       Bundle.main.localizedString(forKey: message, value: nil, table: nil)
+     case .signedOut: String(localized: "Your session expired. Sign in again to continue.")
+     }
+--- a/QM/NativeConversationDrawer.swift	2026-12-04 10:16:16
++++ b/QM/NativeConversationDrawer.swift	2026-12-04 10:17:12
+@@ -3,6 +3,8 @@
+ 
+ extension EnvironmentValues {
+   @Entry var conversationDrawerOpen = false
++  /// AMATE: opens the conversation list from the main chat, which has no screen to go back to.
++  @Entry var openConversationList: (() -> Void)? = nil
+ }
+ 
+ struct NativeConversationDrawer<Sidebar: View, Detail: View>: View {
+--- a/QM/QMApp.swift	2026-12-04 10:16:16
++++ b/QM/QMApp.swift	2026-12-04 10:17:12
+@@ -287,6 +287,7 @@
+               knownSession: conversation.localOnly != true))
+         }
+         .modifier(NavRoom(composer: true))
++        .environment(\.openConversationList) { showingConversations = true }
+         .id(conversation.id)
+         .environment(\.scenePhase, homePath.isEmpty ? phase : .background)
+       } else {
