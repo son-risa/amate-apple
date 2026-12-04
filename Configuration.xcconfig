@@ -1,7 +1,3 @@
 // "//" starts a comment in xcconfig, so URLs are written with "/$()/".
-AMATE_ISSUER = https:/$()/id.amate.ai/oidc
-AMATE_REDIRECT_URI = https:/$()/app.amate.ai/oauth/ios/callback
-// Registered with rust-idp by dynamic client registration (public client, DPoP-bound).
-AMATE_CLIENT_ID = dcr-39879a1468d84b3c9c5678e3f3683312
-// The AMATE portal that the AMATE tab (qm's client) signs in to.
+// The AMATE portal that the app (qm's client) signs in to.
 QM_BASE_URL = https:/$()/app.amate.ai

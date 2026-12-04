@@ -2,7 +2,7 @@ name: Amate
 options:
   # Generated/qm holds the upstream qm sources with patches/qm-ios applied.
   preGenCommand: scripts/prepare-qm.sh
-  # Package.resolved pins every package, including what Firebase pulls in; CI builds only those versions.
+  # Package.resolved pins every package; CI builds only those versions.
   # After changing a version below, resolve in Xcode and copy the new file back to the repo root.
   postGenCommand: scripts/place-package-resolved.sh
   bundleIdPrefix: jp.co.sonrisa
@@ -12,8 +12,6 @@ configFiles:
   Debug: Configuration.xcconfig
   Release: Configuration.xcconfig
 packages:
-  AmateCore:
-    path: Packages/AmateCore
   # The packages qm's iOS client uses, at the versions upstream pins.
   SVGView:
     url: https://github.com/exyte/SVGView.git
@@ -24,10 +22,6 @@ packages:
   MarkdownUI:
     url: https://github.com/gonzalezreal/swift-markdown-ui
     exactVersion: 2.4.1
-  # Only the FirebaseMessaging product is linked: the FCM token for rust-idp's notices.
-  Firebase:
-    url: https://github.com/firebase/firebase-ios-sdk.git
-    exactVersion: 13.2.0
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -47,21 +41,13 @@ targets:
         excludes:
           - Info.plist
     dependencies:
-      - package: AmateCore
       - package: WebRTC
       - package: MarkdownUI
       - package: SVGView
-      - package: Firebase
-        product: FirebaseMessaging
     entitlements:
       path: Amate/Amate.entitlements
       properties:
         aps-environment: $(APS_ENVIRONMENT)
-        com.apple.developer.associated-domains:
-          - applinks:app.amate.ai
-          # iOS asks for webcredentials on the host of an https callback of ASWebAuthenticationSession.
-          - webcredentials:app.amate.ai
-          - webcredentials:id.amate.ai
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate
@@ -81,9 +67,6 @@ targets:
     info:
       path: Amate/Info.plist
       properties:
-        AmateIssuer: $(AMATE_ISSUER)
-        AmateClientID: $(AMATE_CLIENT_ID)
-        AmateRedirectURI: $(AMATE_REDIRECT_URI)
         QMBaseURL: $(QM_BASE_URL)
         # Sent with the APNs token so AMATE pushes to the sandbox for Debug builds.
         QMAPSEnvironment: $(APS_ENVIRONMENT)
@@ -96,9 +79,6 @@ targets:
             CFBundleURLSchemes: [qm, qm-desktop]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        # The app hands Firebase the APNs token itself, and asks for an FCM token only once signed in.
-        FirebaseAppDelegateProxyEnabled: false
-        FirebaseMessagingAutoInitEnabled: false
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ja]
   AmateTests:
@@ -107,7 +87,7 @@ targets:
     sources: [AmateTests]
     dependencies:
       - target: Amate
-  # Tours the AMATE tab in Japanese against scripts/fake-qm-server.py (see README).
+  # Tours the AMATE screens in Japanese against scripts/fake-qm-server.py (see README).
   AmateUITests:
     type: bundle.ui-testing
     platform: iOS

@@ -24,8 +24,8 @@ UPSTREAM = ROOT / "Generated/qm/QM"
 
 # Instructions to the voice model, not copy shown to people.
 NOT_COPY = {"NativeVoiceProtocol.swift"}
-# Keys used by both tabs with the same meaning.
-SHARED = {"Approve"}
+# Keys amate's own code shares with upstream on purpose (none since the Approvals tab went).
+SHARED: set[str] = set()
 
 CALLS = (
     "Text|Button|Label|Toggle|Section|TextField|SecureField|Picker|Menu|ContentUnavailableView|"
