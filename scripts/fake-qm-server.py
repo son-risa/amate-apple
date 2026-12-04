@@ -84,6 +84,8 @@ SESSIONS = [
     conversation(
         "s-budget", "Team offsite budget", scope=GROUP_SCOPE, surface="slack",
         minutes_ago=1500, awaitingInput=True),
+    # Still listed, but the user was removed from its project: the server answers 404 not_found.
+    conversation("s-gone", "Removed project thread", scope=PROJECT_SCOPE, minutes_ago=2000),
 ]
 ARCHIVED = [
     conversation("s-old-survey", "Customer survey summary", minutes_ago=9000, archived=True),
@@ -765,6 +767,9 @@ GET_ROUTES = [
     (r"/me", lambda q, m: (200, IDENTITY)),
     (r"/api/sessions", get_sessions),
     (r"/api/sessions/row", get_session_row),
+    # What AMATE returns for a conversation the user can no longer read (approvals still answer).
+    (r"/api/sessions/s-gone(?:/(?:children|side-chats|background|swarm|items/\d+))?",
+     lambda q, m: (404, {"error": "not_found"})),
     # NativeAgentTrailModel.swift: children decode as ConversationList
     (r"/api/sessions/([^/]+)/children",
      lambda q, m: (200, {"sessions": [], "nextCursor": None})),

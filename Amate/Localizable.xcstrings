@@ -258,6 +258,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この資格情報をいつも許可" } }
       }
     },
+    "AMATE could not complete this request (HTTP %lld). Please try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE がこの求めを終えられませんでした（HTTP %lld）。もう一度お試しください。" } }
+      }
+    },
+    "AMATE is receiving too many requests. Wait a moment and try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE への求めが多すぎます。少し待ってから、もう一度お試しください。" } }
+      }
+    },
     "Ambient behavior" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見守りの動き" } }
@@ -566,6 +576,11 @@
     "Awaiting review" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "確認待ち" } }
+      }
+    },
+    "Back to conversations" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧に戻る" } }
       }
     },
     "Back to editing" : {
@@ -4638,6 +4653,11 @@
     "This image is unavailable or you no longer have access." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この画像は使えないか、もう見る権限がありません。" } }
+      }
+    },
+    "This is no longer available. It may have been deleted, or you no longer have access." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "見られません。消されたか、見る権限が無くなりました。" } }
       }
     },
     "This item could not be loaded from the photo library." : {

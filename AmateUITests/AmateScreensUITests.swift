@@ -103,6 +103,31 @@ final class AmateScreensUITests: XCTestCase {
     finish()
   }
 
+  /// A conversation still in the list whose project the user was removed from: the fake
+  /// workspace answers 404 {"error":"not_found"}, as AMATE does. The screen must say so in
+  /// Japanese instead of showing the code, and offer the list instead of a retry that cannot work.
+  func testRemovedConversation() throws {
+    app = XCUIApplication()
+    app.launchArguments = [
+      "-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP",
+      "-workspaceOrigin", "http://localhost:8765",
+      "-AmateUITestSession", "ui-test-session",
+    ]
+    app.launch()
+    XCTAssertNotNil(element(["Conversations", "会話"], timeout: 30), "bottom nav")
+    XCTAssertTrue(tap(["Conversations", "会話"]), "conversations")
+    XCTAssertTrue(tap(["Removed project thread"], scrolling: true), "removed conversation")
+
+    let notice = app.staticTexts["見られません。消されたか、見る権限が無くなりました。"]
+    XCTAssertTrue(notice.waitForExistence(timeout: 15), "Japanese notice for 404 not_found")
+    capture("21-removed-conversation")
+    XCTAssertFalse(app.staticTexts["not_found"].exists, "the server's code is shown")
+    XCTAssertFalse(app.buttons["やり直す"].exists, "a retry that cannot work is offered")
+    XCTAssertTrue(tap(["一覧に戻る"]), "back to conversations")
+    XCTAssertNotNil(element(["Quarterly planning notes"], timeout: 10), "the list is open")
+    finish()
+  }
+
   /// A query the simulator does not answer in time is recorded by XCTest as a failure; inside
   /// `body` it only means the step is retried. The app stopping still fails the test.
   private func tolerant(_ body: () -> Bool) -> Bool {
