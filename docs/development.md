@@ -1,0 +1,63 @@
+# Development
+
+How to build amate on a Mac, and the checks CI runs.
+
+## Generate the Xcode project
+
+The Xcode project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `project.yml`. `Amate.xcodeproj` is not committed.
+
+```sh
+brew install xcodegen && xcodegen generate
+open Amate.xcodeproj
+```
+
+XcodeGen runs two scripts around the generation (`project.yml`):
+
+- Before: `scripts/prepare-qm.sh` copies `upstream/qm-ios/QM/` to `Generated/qm/QM/` and applies `patches/qm-ios/*.patch`. The app builds that copy, except `Info.plist`. A patch that no longer applies stops the build. See [upstream.md](upstream.md).
+- After: `scripts/place-package-resolved.sh` puts the committed `Package.resolved` where Xcode reads it, so every package builds at the versions pinned there. After changing a package version in `project.yml`, resolve in Xcode and copy the new file back to the repository root.
+
+The portal the app signs in to is `QM_BASE_URL` in `Configuration.xcconfig`.
+
+## Tests
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`. In order, it:
+
+1. generates the project with XcodeGen;
+2. checks the string catalogs (`scripts/check-strings.py`);
+3. starts the fake workspace (`scripts/fake-qm-server.py`) on port 8765;
+4. runs `xcodebuild test` on an iPhone simulator. This runs `AmateTests` (unit tests) and `AmateUITests` (the screens in Japanese);
+5. collects the screens and uploads them as the artifact `ui-screens`;
+6. builds the Release configuration without signing;
+7. checks the English left on the screens (`scripts/check-ui-english.py`).
+
+qm's own tests (`upstream/qm-ios/QMTests/`) are not built.
+
+The requirement lists in `site/requirements/` are checked by `.github/workflows/requirements.yml`. See [`site/requirements/README.md`](../site/requirements/README.md).
+
+## Translations
+
+The English text is the key, as in AMATE's web app. Japanese goes in `Amate/Localizable.xcstrings` and `Amate/InfoPlist.xcstrings` (permission prompts). Add them with `scripts/add-strings.py <catalog> <additions.json>`, which keeps the layout of the file. The product is called AMATE on screen: a qm string that says "QM" gets an `en` value and a `ja` value that say AMATE instead.
+
+`scripts/check-strings.py` (CI runs it) reads the keys from the Swift sources and fails when the number of translated upstream keys drops below `scripts/strings-floor.txt`, when a "QM" string has no AMATE values, when a Japanese value breaks AMATE's style (full-width brackets, no dash the English lacks, サーバ not サーバー), when placeholders differ from the key, or when a key of amate's own code is also an upstream key. Raise the floor when you add translations. The check finds keys with regular expressions and does not know the type of an interpolation (`%@` or `%lld`), so a translation it counts may still not show; look at the screens in Japanese on a device to be sure. Text that qm builds as a `String` (most of its error messages, and strings put together from parts) stays English unless a patch routes it through the catalog with `Bundle.main.localizedString(forKey:value:table:)`, as `0002` to `0004` do (not `LocalizedStringKey(String)`, which reads Markdown). The check reads the literals passed to those lookups and to `String(localized:)`, and those the voice screen puts in its status line (`status =`, `closingStatus =`, `fail(`); a key that reaches a lookup only through a variable (an array of picker options, a `return` in a computed property) is listed as found in no source and is not counted toward the floor.
+
+## Screens in Japanese
+
+`AmateUITests` launches the app in Japanese, signed in to a fake workspace, and opens the app's main screens: the conversation list, a conversation, a new chat, search, the account menu, More and each screen under it. It never touches a real sign-in.
+
+- `scripts/fake-qm-server.py` is the fake workspace (Python standard library only). CI starts it on port 8765 before `xcodebuild test`. It answers the portal API with made-up English data and logs every request; a path it does not know gets 404 and a `404 GET /path` line in the log.
+- In Debug builds, `Amate/AmateApp.swift` saves a session for the workspace when launched with `-workspaceOrigin http://localhost:8765 -AmateUITestSession <token>`. Release builds leave that code out.
+- A screen that does not open is written down and skipped, so the test fails only if the app crashes.
+- CI uploads the artifact `ui-screens`: a screenshot (`.png`), the accessibility tree (`.txt`) and its labels (`.labels.txt`) for each screen, `summary.txt` (screens shown and missed), `fake-qm-server.log`, and `english.txt`, which counts per screen the labels still in English and those that say QM. A label is split into the parts VoiceOver and qm join (`、`, `, ` and ` · `) and counts when one part is English and not data, even if other parts are Japanese ("Notes, 未読, Needs attention" counts). Data is text the fake workspace returns (except a string that is also a key of the string catalog, such as the server's "Personal", which counts when it shows in English), a product or service name (AMATE, Slack, Gmail, GitHub and so on), a file size or an email address. The app's own label and single-word image labels (symbol and asset names) are left out.
+- `scripts/check-ui-english.py` (the last step of CI) fails when a screen counts more than `scripts/ui-english-ceiling.txt` allows, when a label says QM (the ceiling is 0; a label that cannot be fixed would get a higher number with its reason as a comment), or when a screen is missing. When a change shows less English, it prints the lower numbers; write them into the ceiling file.
+
+## The website
+
+The website's source is in `site/` (English in `site/en/`, Japanese in `site/ja/`). It is built with Zensical, which reads `mkdocs.en.yml` and `mkdocs.ja.yml`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install --only-binary :all: --require-hashes -r site/requirements.txt
+PATH="$PWD/.venv/bin:$PATH" site/build.sh   # writes site/public/
+```
+
+The `Site` workflow (`.github/workflows/site.yml`) runs the same build with `--strict` on pull requests that change `site/`. It does not publish the site.
