@@ -1,16 +1,21 @@
 # amate（iPhone）の要件 7 覧
 
-amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main 9e44e08 のコードを読んで書きました。いまは殻（`Amate/`）とパッチ（`patches/qm-ios/`）が触る範囲と、サインイン・サインアウト・workspace の切り替え・通知だけを行にしています。
+amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main のコードを読んで書きました（初めは 9e44e08、広げたのは 6081ee0）。いまは次の範囲だけを行にしています。
+
+- 殻（`Amate/`）とパッチ（`patches/qm-ios/`）が触る範囲と、サインイン・サインアウト・workspace の切り替え・通知
+- UI 試験の巡回（`AmateUITests/AmateScreensUITests.swift`）が開く画面: 会話一覧・会話・新しい会話・検索・アカウントのメニュー・More とその 13 のタイル。その画面から端末の中の物（下書き・添付・一時 file・UserDefaults・OS の許可・OS の通話）を読む・変える操作
+
+タイルの先の画面（詳細・作る・編むなど）は、まだ行にしていません。
 
 ## file
 
 - `data/rows.json`: 物×処理×権限（ROWS）。端末の中の物を読む・変える操作だけを行にする。AMATE の portal に出す要求は外部の物×処理の行にする
 - `data/screens.json`: 画面一覧（SCREENS）
-- `data/settings.json`: 設定項目（ST・SCL・GN・GATE）。置き場は設定 file（`Configuration.xcconfig`・`project.yml`）と端末（UserDefaults・OS の設定・起動の引数）
+- `data/settings.json`: 設定項目（ST・SCL・GN・GATE）。置き場は設定 file（`Configuration.xcconfig`・`project.yml`）と端末（UserDefaults・OS の設定・OS の許可・起動の引数）
 - `data/external.json`: 外部システム（XS）・一覧に載らない出口（XO）・外と話さない部品（parts）
 - `data/xops-manual.json`: 外部の物×処理のうち手で書く所。全部の行に共通の値（`common`）と、道ごとの例外（`rows`。`a_ops` で操作に結ぶ）
 - `data/routes-extra.json`: 変数に足して組む道。コードの literal からは拾えないので、道と呼ぶ所の目印を手で書く
-- `data/dmodel.json`: データモデル（DMR・DMOP）。アプリは DB を持たないので、端末の持ち物（Keychain・UserDefaults・file）を行にする
+- `data/dmodel.json`: データモデル（DMR・DMOP）。アプリは DB を持たないので、端末の持ち物（Keychain・file・一時 file）を行にする。UserDefaults と OS の許可は設定項目に置く
 - `data/steps.json`: 手順（TJ）
 - `data/config.json`: 権限の列（サインイン前の人・サインインした利用者・仕組み）と頁の文
 - `data/details.json`: 要件詳細（RD）。7 覧の行を細かく分けた、守るべき振る舞いの文を英語（`en`）と日本語（`ja`）で持つ。`from` は 7 覧の行の id。番号は RD-62 から振り、使い回さない

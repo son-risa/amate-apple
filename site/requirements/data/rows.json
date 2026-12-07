@@ -219,9 +219,54 @@
      "at": [
       "upstream/qm-ios/QM/QMApp.swift:265"
      ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "設定の Theme（SC-046）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeSettings.swift",
+       "find": "Picker(\"Theme\", selection: $appearance) {"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/NativeSettings.swift:119"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "設定の Use imported theme（SC-046）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeTheme.swift",
+       "find": "Button(\"Use imported theme\") { appearance = \"custom\" }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "取り込んだ配色（ST-009）があるとき",
+     "at": [
+      "upstream/qm-ios/QM/NativeTheme.swift:149"
+     ]
     }
    ],
-   "note": "アカウントのメニューは身元が取れてから出る。設定の画面（NativeSettings）にも同じ選びがあるが、段 1 では数えていない",
+   "note": "アカウントのメニューは身元が取れてから出る。設定の画面（SC-046）にも同じ選びがある",
    "at": [
     "upstream/qm-ios/QM/QMApp.swift:27"
    ]
@@ -268,6 +313,51 @@
      "doubt": "",
      "at": [
       "upstream/qm-ios/QM/QMApp.swift:263"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "設定の Web conversations only（SC-046）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeSettings.swift",
+       "find": "Toggle(\"Web conversations only\", isOn: $webOnly)"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/NativeSettings.swift:126"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "会話一覧が空のときの Show all conversations（SC-003）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/QMApp.swift",
+       "find": "Button(\"Show all conversations\") { webOnly = false }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "Web の会話だけを出していて、一覧が空のとき",
+     "at": [
+      "upstream/qm-ios/QM/QMApp.swift:246"
      ]
     }
    ],
@@ -373,6 +463,704 @@
    ],
    "at": [
     "Amate/AppDelegate.swift:42"
+   ]
+  },
+  {
+   "id": "A-008",
+   "obj": "下書き（端末の file・D-002）",
+   "type": "更新",
+   "verb": "",
+   "orig": "saveDraft",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/ChatModel.swift",
+     "find": "  func saveDraft() {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/ChatView.swift",
+       "find": ".onChange(of: model.draft) { _, _ in model.saveDraft() }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "入力欄の文・添付・Model and effort の選びが変わるたび",
+     "at": [
+      "upstream/qm-ios/QM/ChatView.swift:244"
+     ]
+    }
+   ],
+   "note": "会話ごとに 1 つの file。端末の backup から外し、端末が鍵をかけている間は読めない保護で書く。新しい会話（SC-014）も、送るまではこの下書きだけの会話",
+   "at": [
+    "upstream/qm-ios/QM/ChatModel.swift:295"
+   ]
+  },
+  {
+   "id": "A-009",
+   "obj": "下書き（端末の file・D-002）",
+   "type": "一覧",
+   "verb": "",
+   "orig": "DraftStore.merging",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/DraftStore.swift",
+     "find": "  static func merging(_ sessions: [Conversation], account: String) -> [Conversation] {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話一覧（SC-003）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/AppModel.swift",
+       "find": "conversations = DraftStore.merging(firstPage(list), account: account)"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "文・送り待ち・添付のどれかを持ち、AMATE の一覧に無い下書きだけを、端末だけの会話として混ぜる",
+     "at": [
+      "upstream/qm-ios/QM/AppModel.swift:209"
+     ]
+    }
+   ],
+   "note": "下書きの文の頭 80 字を会話の名にする",
+   "at": [
+    "upstream/qm-ios/QM/DraftStore.swift:103"
+   ]
+  },
+  {
+   "id": "A-010",
+   "obj": "下書き（端末の file・D-002）",
+   "type": "取得",
+   "verb": "",
+   "orig": "drafts.read",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/ChatModel.swift",
+     "find": "let saved = drafts.read()"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話を開く（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/QMApp.swift",
+       "find": "conversation: conversation, client: client, user: identity.user,"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/QMApp.swift:294"
+     ]
+    }
+   ],
+   "note": "読めない下書きは消さずに名を変えて脇へ置く",
+   "at": [
+    "upstream/qm-ios/QM/ChatModel.swift:251"
+   ]
+  },
+  {
+   "id": "A-011",
+   "obj": "添付（端末の file・D-003）",
+   "type": "追加",
+   "verb": "",
+   "orig": "Attach files",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+     "find": "try AttachmentCache.write(prepared, account: account, generation: cacheGeneration)"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄の +: カメラ（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+       "find": "CameraPicker(onSelect: onSelect) { showingCamera = false }.ignoresSafeArea()"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "カメラの許可（ST-013）があるとき",
+     "at": [
+      "upstream/qm-ios/QM/UploadAttachment.swift:360"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄の +: 写真（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+       "find": "isPresented: $showingPhotos, selection: $photoSelection,"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "写真と動画。OS の選び手を通すので、写真の許可は求めない",
+     "at": [
+      "upstream/qm-ios/QM/UploadAttachment.swift:349"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄の +: file（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+       "find": "isPresented: $showingImporter, allowedContentTypes: [.item], allowsMultipleSelection: true"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/UploadAttachment.swift:363"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄に画像を貼る（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/ComposerField.swift",
+       "find": "let pasteboard = UIPasteboard.general"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "端末の clipboard に画像があるとき",
+     "at": [
+      "upstream/qm-ios/QM/ComposerField.swift:69"
+     ]
+    }
+   ],
+   "note": "選んだ file を端末に写してから AMATE に上げる（/api/blobs）。写しは下書き（D-002）が指す間は残す",
+   "at": [
+    "upstream/qm-ios/QM/UploadAttachment.swift:522"
+   ]
+  },
+  {
+   "id": "A-012",
+   "obj": "添付（端末の file・D-003）",
+   "type": "削除",
+   "verb": "",
+   "orig": "AttachmentCache.prune",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+     "find": "  static func prune(account: String, keeping: Set<String>) throws {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "身元が取れ、前と違う account になったとき",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/AppModel.swift",
+       "find": "try DraftStore.pruneAttachments(account)"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "どの下書きからも指されない添付の写しだけを消す",
+     "at": [
+      "upstream/qm-ios/QM/AppModel.swift:194"
+     ]
+    }
+   ],
+   "at": [
+    "upstream/qm-ios/QM/UploadAttachment.swift:76"
+   ]
+  },
+  {
+   "id": "A-013",
+   "obj": "取り込んだ配色（端末の UserDefaults の importedTheme）",
+   "type": "置換",
+   "verb": "取り込む",
+   "orig": "Import theme file",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeTheme.swift",
+     "find": "  func install(_ value: NativeThemePalette?) throws {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "設定の Import theme file（SC-046）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeTheme.swift",
+       "find": "}.fileImporter(isPresented: $importing, allowedContentTypes: [.json, .propertyList, .data]) {"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "2 MB 以下の iTerm2・VS Code の配色の file",
+     "at": [
+      "upstream/qm-ios/QM/NativeTheme.swift:162"
+     ]
+    }
+   ],
+   "note": "取り込むと見た目（ST-005）を custom にする",
+   "at": [
+    "upstream/qm-ios/QM/NativeTheme.swift:126"
+   ]
+  },
+  {
+   "id": "A-014",
+   "obj": "取り込んだ配色（端末の UserDefaults の importedTheme）",
+   "type": "削除",
+   "verb": "",
+   "orig": "Remove imported theme",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeTheme.swift",
+     "find": "try NativeThemeStore.shared.install(nil)"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "設定の Remove imported theme（SC-046）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeTheme.swift",
+       "find": "if appearance == \"custom\" { appearance = \"system\" }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "取り込んだ配色があるとき。見た目が custom なら system に戻す",
+     "at": [
+      "upstream/qm-ios/QM/NativeTheme.swift:153"
+     ]
+    }
+   ],
+   "at": [
+    "upstream/qm-ios/QM/NativeTheme.swift:152"
+   ]
+  },
+  {
+   "id": "A-015",
+   "obj": "モデルの選び（端末の UserDefaults の model-picks:<origin>）",
+   "type": "更新",
+   "verb": "",
+   "orig": "Model and effort",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/ModelPicks.swift",
+     "find": "  func save(_ next: [ModelPick]) {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話の Model and effort（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/ChatView.swift",
+       "find": ".modelPicker(isPresented: $showingRuntime, model: model)"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "AMATE の runtime の設定にモデルがあるとき",
+     "at": [
+      "upstream/qm-ios/QM/ChatView.swift:980"
+     ]
+    }
+   ],
+   "note": "一覧に出すモデル・effort・fast の組を workspace の origin ごとに残す。会話で選んだ runtime は下書き（A-008）に残す",
+   "at": [
+    "upstream/qm-ios/QM/ModelPicks.swift:24"
+   ]
+  },
+  {
+   "id": "A-016",
+   "obj": "通知の許可（端末の OS の許可）",
+   "type": "更新",
+   "verb": "許可を求める",
+   "orig": "requestAuthorization",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/PushNotifications.swift",
+     "find": "try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "身元が取れたとき",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/AppModel.swift",
+       "find": "Task { await requestPushNotifications() }"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "身元の permissions に push があり、この account で初めて身元が取れたとき",
+     "at": [
+      "upstream/qm-ios/QM/AppModel.swift:203"
+     ]
+    }
+   ],
+   "note": "許されたら OS に通知の登録を頼み、届いた端末の token を AMATE に登録する（/api/push/device）",
+   "at": [
+    "upstream/qm-ios/QM/PushNotifications.swift:56"
+   ]
+  },
+  {
+   "id": "A-017",
+   "obj": "録音（端末の一時 file・D-004）",
+   "type": "追加",
+   "verb": "録る",
+   "orig": "Dictation",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeDictation.swift",
+     "find": "let url = FileManager.default.temporaryDirectory.appendingPathComponent("
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話の入力欄のマイク（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/ChatView.swift",
+       "find": "dictation.start()"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "マイクの許可（ST-012）があるとき",
+     "at": [
+      "upstream/qm-ios/QM/ChatView.swift:884"
+     ]
+    }
+   ],
+   "note": "録った音を AMATE に送り（/api/dictation）、返った文を入力欄に入れる。終わったら一時 file を消す",
+   "at": [
+    "upstream/qm-ios/QM/NativeDictation.swift:226"
+   ]
+  },
+  {
+   "id": "A-018",
+   "obj": "file の写し（端末の一時 file・D-004）",
+   "type": "追加",
+   "verb": "見る",
+   "orig": "File preview",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/FilePreview.swift",
+     "find": "  init(moving source: URL, name: String?) throws {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "会話の添付を押す（SC-011）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/ChatView.swift",
+       "find": "previewingAttachment = attachment"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/ChatView.swift:762"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "Files の行を押す（SC-038）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeFiles.swift",
+       "find": ".sheet(item: $preview) { file in"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/NativeFiles.swift:247"
+     ]
+    }
+   ],
+   "note": "AMATE から file を落として（/api/files/:id/content）一時 file にし、OS の preview で開く。閉じると消す",
+   "at": [
+    "upstream/qm-ios/QM/FilePreview.swift:191"
+   ]
+  },
+  {
+   "id": "A-019",
+   "obj": "声の通話（端末の OS の通話）",
+   "type": "追加",
+   "verb": "話す",
+   "orig": "Talk to QM",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeVoice.swift",
+     "find": "let call = await startSystemCall()"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "Talk to QM の画面（SC-047）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/NativeVoice.swift",
+       "find": "Task { await model.start() }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "マイクの許可（ST-012）があり、AMATE の声の設定が使えるとき",
+     "at": [
+      "upstream/qm-ios/QM/NativeVoice.swift:1004"
+     ]
+    }
+   ],
+   "note": "通話は OS の通話（CallKit）として出す。通話の名は patches/qm-ios/0006-call-handle.patch で AMATE にする。声は OpenAI（X-04）へ直接つなぎ、その答えの SDP は AMATE が渡す（/api/voice/sessions）",
+   "at": [
+    "upstream/qm-ios/QM/NativeVoice.swift:243"
    ]
   }
  ]

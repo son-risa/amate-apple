@@ -169,8 +169,11 @@
      "path": "/api/blobs"
     }
    ],
-   "a_ops": [],
-   "certainty": "確か"
+   "a_ops": [
+    "A-011"
+   ],
+   "certainty": "確か",
+   "note": "端末に写した添付（D-003）を上げる"
   },
   {
    "id": "XO-012",
@@ -469,8 +472,11 @@
      "path": "/api/dictation"
     }
    ],
-   "a_ops": [],
-   "certainty": "確か"
+   "a_ops": [
+    "A-017"
+   ],
+   "certainty": "確か",
+   "note": "録った一時 file（D-004）を送り、文を受ける。workspace が OpenAI に渡す"
   },
   {
    "id": "XO-032",
@@ -514,8 +520,11 @@
      "path": "/api/files/:id/content"
     }
    ],
-   "a_ops": [],
-   "certainty": "確か"
+   "a_ops": [
+    "A-018"
+   ],
+   "certainty": "確か",
+   "note": "落とした file を一時 file（D-004）にして OS の preview で開く"
   },
   {
    "id": "XO-035",
@@ -995,10 +1004,11 @@
     }
    ],
    "a_ops": [
-    "A-002"
+    "A-002",
+    "A-016"
    ],
    "certainty": "確か",
-   "note": "登録は permissions に push があるとき。サインアウトのとき登録を外す（A-002）"
+   "note": "登録は permissions に push があり、通知の許可（A-016）が下りたとき。サインアウトのとき登録を外す（A-002）"
   },
   {
    "id": "XO-067",
@@ -1612,7 +1622,9 @@
      "path": "/api/voice/sessions"
     }
    ],
-   "a_ops": [],
+   "a_ops": [
+    "A-019"
+   ],
    "certainty": "確か",
    "note": "SDP を渡す。声そのものは OpenAI（X-04）へ直接つなぐ"
   },
@@ -1758,7 +1770,9 @@
    "gate": "Talk to QM を押し、マイクの許可があるとき",
    "external_gate": "portal が返す SDP の答えで決まる（見込み）",
    "destination": "入らない",
-   "a_ops": [],
+   "a_ops": [
+    "A-019"
+   ],
    "certainty": "確か"
   },
   {
@@ -1816,16 +1830,40 @@
   ],
   "A-007": [
    "X-03"
+  ],
+  "A-011": [
+   "X-01"
+  ],
+  "A-016": [
+   "X-01"
+  ],
+  "A-017": [
+   "X-01"
+  ],
+  "A-018": [
+   "X-01"
+  ],
+  "A-019": [
+   "X-01",
+   "X-04"
   ]
  },
  "XS_PARENTS": {
   "X-01": [
    "A-001",
-   "A-002"
+   "A-002",
+   "A-011",
+   "A-016",
+   "A-017",
+   "A-018",
+   "A-019"
   ],
   "X-03": [
    "A-006",
    "A-007"
+  ],
+  "X-04": [
+   "A-019"
   ]
  }
 }

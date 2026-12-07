@@ -1,5 +1,5 @@
 {
- "_note": "設定項目。置き場に端末（UserDefaults・OS の設定・起動の引数）を足した",
+ "_note": "設定項目。置き場に端末（UserDefaults・OS の設定・OS の許可・起動の引数）を足した",
  "ST": [
   {
    "id": "ST-001",
@@ -137,6 +137,91 @@
    },
    "parent": null,
    "reader": "Amate/AmateApp.swift:21"
+  },
+  {
+   "id": "ST-009",
+   "name": "UserDefaults:importedTheme",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-013",
+   "kind": "user",
+   "default": "読み口の行に無し",
+   "effect": "取り込んだ配色。見た目（ST-005）が custom のとき画面の色になる",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/NativeTheme.swift",
+    "find": "palette = UserDefaults.standard.data(forKey: \"importedTheme\").flatMap {"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/NativeTheme.swift:121"
+  },
+  {
+   "id": "ST-010",
+   "name": "UserDefaults:model-picks",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-015",
+   "kind": "user",
+   "default": "読み口の行に無し",
+   "effect": "会話の Model and effort に出すモデル・effort・fast の組。鍵は model-picks:<workspace の origin> で、origin ごとに分かれる",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/ModelPicks.swift",
+    "find": "guard let data = UserDefaults.standard.data(forKey: key) else { return }"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/ModelPicks.swift:16"
+  },
+  {
+   "id": "ST-011",
+   "name": "OS の許可:通知",
+   "place": "端末（OS の許可）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-016（初めの 1 回）。後は iOS の設定で変える",
+   "kind": "user",
+   "default": "未決（初めて尋ねるまで）",
+   "effect": "AMATE の通知を受けるか。許さなければ端末の token を AMATE に登録せず、通知は届かない",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/PushNotifications.swift",
+    "find": "try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/PushNotifications.swift:56"
+  },
+  {
+   "id": "ST-012",
+   "name": "OS の許可:マイク",
+   "place": "端末（OS の許可）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "無し（初めの 1 回はアプリが尋ねる。後は iOS の設定で変える）",
+   "kind": "user",
+   "default": "未決（初めて尋ねるまで）",
+   "effect": "音声入力（A-017）と声の通話（A-019）で録音してよいか。断ると始めず、iOS の設定を開く案内を出す",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/NativeDictation.swift",
+    "find": "await AVAudioApplication.requestRecordPermission()"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/NativeDictation.swift:194"
+  },
+  {
+   "id": "ST-013",
+   "name": "OS の許可:カメラ",
+   "place": "端末（OS の許可）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "無し（初めの 1 回は OS が尋ねる。後は iOS の設定で変える）",
+   "kind": "user",
+   "default": "未決（初めて尋ねるまで）",
+   "effect": "添付をカメラで撮れるか（A-011）。判定は OS がする",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+    "find": "controller.sourceType = .camera"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/UploadAttachment.swift:446"
   }
  ],
  "SCL": {
@@ -171,6 +256,26 @@
   "ST-008": {
    "c": "④土台",
    "s": "確か"
+  },
+  "ST-009": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-010": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-011": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-012": {
+   "c": "①入口",
+   "s": "確か"
+  },
+  "ST-013": {
+   "c": "①入口",
+   "s": "見込み"
   }
  },
  "GN": {
@@ -184,11 +289,42 @@
     "find": "  static func allowedURL(_ url: URL) -> Bool {"
    },
    "e": "upstream/qm-ios/QM/AppModel.swift:88"
+  },
+  "ST-012": {
+   "n": "OS の許可:マイク",
+   "w": "音声入力・声の通話を始めるとき",
+   "b": "許す: 録音を始める → 断る: 始めず、iOS の設定を開く案内を出す",
+   "s": "確か",
+   "e_mark": {
+    "file": "upstream/qm-ios/QM/NativeDictation.swift",
+    "find": "guard await microphonePermission() else {"
+   },
+   "e": "upstream/qm-ios/QM/NativeDictation.swift:222"
+  },
+  "ST-013": {
+   "n": "OS の許可:カメラ",
+   "w": "添付をカメラで撮るとき",
+   "b": "許す: 撮れる → 断る: OS が撮らせない（アプリは確かめない）",
+   "s": "見込み",
+   "e_mark": {
+    "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+    "find": "CameraPicker(onSelect: onSelect) { showingCamera = false }.ignoresSafeArea()"
+   },
+   "e": "upstream/qm-ios/QM/UploadAttachment.swift:360"
   }
  },
  "GATE": {
   "A-003#1": [
    "ST-003"
+  ],
+  "A-011#1": [
+   "ST-013"
+  ],
+  "A-017#1": [
+   "ST-012"
+  ],
+  "A-019#1": [
+   "ST-012"
   ]
  },
  "OV": [],
