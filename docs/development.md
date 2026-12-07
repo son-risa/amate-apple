@@ -60,4 +60,4 @@ python3 -m venv .venv
 PATH="$PWD/.venv/bin:$PATH" site/build.sh   # writes site/public/
 ```
 
-The `Site` workflow (`.github/workflows/site.yml`) runs the same build with `--strict` on pull requests that change `site/`. It does not publish the site.
+The `Pages` workflow (`.github/workflows/pages.yml`) runs the same build with `--strict` on pull requests that change `site/`. A push to `main` also publishes it to GitHub Pages, which https://docs.amate.ai/apple/ serves. `SITE_URL` (a repository variable, default `https://docs.amate.ai/apple/`) sets only the canonical links and the sitemap.

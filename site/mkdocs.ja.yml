@@ -1,6 +1,7 @@
 # 日本語版。英語版の出力の下（site/public/ja/）へ出す。site/build.sh が英語版の後に build する。
 site_name: amate for Apple platforms
 site_description: AMATE の iPhone アプリ。
+site_url: !ENV [SITE_URL_JA, "https://docs.amate.ai/apple/ja/"]
 repo_url: https://github.com/son-risa/amate-apple
 repo_name: son-risa/amate-apple
 edit_uri: ""

@@ -10,7 +10,7 @@ A Mac version and computer use are in development.
 
 ## Website
 
-The introduction to the app, in English and Japanese, is a small website whose source is in [`site/`](site/). It is not published yet.
+**Website: https://docs.amate.ai/apple/** (English / 日本語). Its source is in [`site/`](site/).
 
 - What the app does, sign-in and data, privacy, and what is in development: `site/en/` (English) and `site/ja/` (Japanese)
 - The requirement lists (Japanese): [`site/requirements/`](site/requirements/README.md)

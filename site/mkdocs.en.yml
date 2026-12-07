@@ -1,7 +1,9 @@
 # English (default) build. Output goes to site/public/. Built with Zensical (reads mkdocs.yml); see site/build.sh.
-# Every link between pages is relative, so the built site works under any path.
 site_name: amate for Apple platforms
 site_description: The iPhone app of AMATE.
+# Only canonical links and the sitemap use this. Every link between pages is relative, so the
+# built site works under any path (the GitHub Pages origin, or docs.amate.ai/apple/ in front of it).
+site_url: !ENV [SITE_URL, "https://docs.amate.ai/apple/"]
 repo_url: https://github.com/son-risa/amate-apple
 repo_name: son-risa/amate-apple
 edit_uri: ""
