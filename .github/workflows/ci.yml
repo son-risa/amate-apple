@@ -1,9 +1,16 @@
 name: CI
 
+# Changes to the requirement lists alone don't touch the app; requirements.yml checks them.
 on:
   pull_request:
+    paths-ignore:
+      - "site/requirements/**"
+      - ".github/workflows/requirements.yml"
   push:
     branches: [main]
+    paths-ignore:
+      - "site/requirements/**"
+      - ".github/workflows/requirements.yml"
 
 permissions:
   contents: read
