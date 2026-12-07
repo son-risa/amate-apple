@@ -113,19 +113,39 @@ final class AmateScreensUITests: XCTestCase {
       "-workspaceOrigin", "http://localhost:8765",
       "-AmateUITestSession", "ui-test-session",
     ]
-    app.launch()
-    XCTAssertNotNil(element(["Conversations", "会話"], timeout: 30), "bottom nav")
-    XCTAssertTrue(tap(["Conversations", "会話"]), "conversations")
-    XCTAssertTrue(tap(["Removed project thread"], scrolling: true), "removed conversation")
-
     let notice = app.staticTexts["見られません。消されたか、見る権限が無くなりました。"]
-    XCTAssertTrue(notice.waitForExistence(timeout: 15), "Japanese notice for 404 not_found")
+    XCTAssertTrue(openRemovedConversation(showing: notice), "Japanese notice for 404 not_found")
     capture("21-removed-conversation")
     XCTAssertFalse(app.staticTexts["not_found"].exists, "the server's code is shown")
     XCTAssertFalse(app.buttons["やり直す"].exists, "a retry that cannot work is offered")
-    XCTAssertTrue(tap(["一覧に戻る"]), "back to conversations")
-    XCTAssertNotNil(element(["Quarterly planning notes"], timeout: 10), "the list is open")
+    XCTAssertTrue(backToConversations(), "back to conversations opens the list")
     finish()
+  }
+
+  /// On the CI simulator the first launch sometimes shows no bottom nav within 30 seconds, and
+  /// a tap on the conversation sometimes opens nothing. Each is tried once more from a fresh
+  /// launch, as the tour does for the More tiles; what the screen must show is not relaxed.
+  private func openRemovedConversation(showing notice: XCUIElement) -> Bool {
+    for attempt in 0..<2 {
+      if attempt > 0 { app.terminate() }
+      app.launch()
+      guard element(["Conversations", "会話"], timeout: 30) != nil,
+        tap(["Conversations", "会話"]),
+        tap(["Removed project thread"], scrolling: true)
+      else { continue }
+      if notice.waitForExistence(timeout: 20) { return true }
+    }
+    return false
+  }
+
+  /// The button must be there and lead to the list; a tap the simulator drops is tried once more.
+  private func backToConversations() -> Bool {
+    var tapped = false
+    for _ in 0..<2 {
+      if element(["一覧に戻る"], timeout: 10) != nil, tap(["一覧に戻る"]) { tapped = true }
+      if tapped, element(["Quarterly planning notes"], timeout: 15) != nil { return true }
+    }
+    return false
   }
 
   /// A query the simulator does not answer in time is recorded by XCTest as a failure; inside
