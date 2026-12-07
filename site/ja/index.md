@@ -35,5 +35,4 @@ amate は、[qm](https://github.com/yc-software/qm) の iOS 版から作って�
 - [サインインとデータ](sign-in-and-data.md): サインインのしかた、端末に残るもの、データの行き先。
 - [プライバシー](privacy.md): アプリがデータをどう扱うか。
 - [開発中のもの](in-development.md): Mac 版と computer use。
-- [要件一覧](../requirements/): アプリの要件の一覧。
 - [開発者向け](developers.md): 組み立て方、上流の取り込み、配り方。

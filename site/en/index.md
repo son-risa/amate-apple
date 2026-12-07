@@ -35,5 +35,4 @@ See [Upstream and license](credits.md).
 - [Sign-in and data](sign-in-and-data.md): how you sign in, what stays on the device, and where data goes.
 - [Privacy](privacy.md): what the app does with your data.
 - [In development](in-development.md): the Mac version and computer use.
-- [Requirements](requirements/) (Japanese): the requirement lists of the app.
 - [For developers](developers.md): building, updating upstream, and releasing.

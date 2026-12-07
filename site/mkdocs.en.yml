@@ -55,7 +55,5 @@ nav:
   - Sign-in and data: sign-in-and-data.md
   - Privacy: privacy.md
   - In development: in-development.md
-  # The requirements page is built outside Zensical and is in Japanese only.
-  - Requirements (Japanese): requirements/
   - For developers: developers.md
   - Upstream and license: credits.md
