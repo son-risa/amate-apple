@@ -1,0 +1,31 @@
+# Upstream and patches
+
+## The upstream copy
+
+`upstream/qm-ios/` is an unmodified copy of the `ios/` directory of [yc-software/qm](https://github.com/yc-software/qm), first added with `git subtree` and updated by `scripts/pull-upstream.sh`. The app target does not build it directly: `scripts/prepare-qm.sh` (run by XcodeGen before it generates the project) copies `upstream/qm-ios/QM/` to `Generated/qm/QM/` and applies `patches/qm-ios/*.patch`; the app builds that copy, except `Info.plist`. Its tests (`QMTests/`) are not built. Files copied from it into the app name their upstream path and commit at the top.
+
+The license of the copied code is in `upstream/LICENSE-qm`.
+
+## Patches
+
+`patches/qm-ios/*.patch` are small changes to the upstream copy, applied in order:
+
+- `0001` removes `@main` from `QMApp.swift` and qm's `QMAppDelegate` (the app's `AppDelegate` takes over its work).
+- `0002` makes qm's shared parts that take a `String` (the action button label, page heading, loading label and a few others, and `QMError.message`) look their text up in the string catalog.
+- `0003` does the same for the screens' shared copy that qm passes as a `String` (the bottom bar, the tiles and section titles of More, the conversation list's sections and row labels, the message field's placeholder, picker options, connection rows, and the voice screen).
+- `0004` does the same for the captions of the list rows of More (the inbox's state and priority, a file's kind, a scheduled task's interval, whether a webhook is on, an app's status and access) and the inbox's priority picker, as well as a webhook's signing-secret guidance and the default inbox source name "Email" (other source names are shown as they are).
+- `0005` makes the app's sign-in open a private browser session, so signing in again after signing out asks for a passkey instead of reusing the browser's IdP session (connecting accounts such as Gmail keeps the shared session).
+- `0006` names the voice call AMATE in the system call screen.
+- `0007` adds a line under the message field's dictation saying that the recording goes to OpenAI, as qm's voice screen already does.
+- `0008` stops showing a bare error code from the server (such as `not_found`): a 404 `not_found` says the item is no longer available, the other codes fall back to the status's sentence, and a conversation that answers 404 offers the conversation list instead of a retry.
+- `0009` sends `Accept-Language` with every request to AMATE, in the language the app itself runs in (Japanese or English), so the server can word its error messages in it.
+
+A patch that no longer applies stops the build.
+
+## Updating upstream
+
+`scripts/pull-upstream.sh` replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read.
+
+The upstream copy is shipped code: it runs as the app itself and reads its keychain. Update it on a branch and review the diff before merging, as for any other change.
+
+After committing, `scripts/pull-upstream.sh` applies the patches and runs the string check. When a patch no longer applies, edit the upstream file in a scratch copy and write the patch again with `diff -u a/QM/<file> b/QM/<file>`.

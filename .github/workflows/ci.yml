@@ -1,16 +1,21 @@
 name: CI
 
-# Changes to the requirement lists alone don't touch the app; requirements.yml checks them.
+# Changes to the website, the requirement lists and the developer documents alone don't touch the app.
+# pages.yml builds the website, and requirements.yml checks the requirement lists.
 on:
   pull_request:
     paths-ignore:
-      - "site/requirements/**"
+      - "site/**"
+      - "docs/**"
       - ".github/workflows/requirements.yml"
+      - ".github/workflows/pages.yml"
   push:
     branches: [main]
     paths-ignore:
-      - "site/requirements/**"
+      - "site/**"
+      - "docs/**"
       - ".github/workflows/requirements.yml"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
