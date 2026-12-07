@@ -156,23 +156,51 @@ for (const d of RD) {
   for (const f of from) mustHave(`要件詳細 ${d.id}`, rows7, f, "7 覧の行");
 }
 
-// 6. 非機能要件の形（段 1 では空）
+// 6. 非機能要件。結びは 7 覧の行・要件詳細・ほかの非機能要件の id。確かめ方の参照は repo の file か「workflow の file#job」で、
+// 試験（test）は試験を走らせる workflow の job だけを指す
 const NF_ID = /^NF-[1-9][0-9]*$/;
+const IPA_NO = /^[A-F]\.[1-9][0-9]*\.[1-9][0-9]*\.[1-9][0-9]*$/;
 const NF_KINDS = new Set(["level", "list", "assurance"]);
 const NF_HOWS = new Set(["ci", "test", "manual"]);
 const nfIds = unique("非機能要件", NF.map((n) => n.id));
 const nfTargets = new Set([...rows7, ...RD.map((d) => d.id), ...nfIds]);
+const refExists = (where: string, ref: string, how: string): void => {
+  const [path, job] = ref.split("#");
+  let text: string;
+  try {
+    text = readFileSync(join(ROOT, path!), "utf8");
+  } catch {
+    fail(`${where}: 確かめ方の ${path} が無い`);
+    return;
+  }
+  const workflow = path!.startsWith(".github/workflows/");
+  if (how === "test" && (!workflow || !job)) fail(`${where}: 試験の確かめ方は workflow の job を指す（${ref}）`);
+  if (job !== undefined) {
+    if (!workflow) fail(`${where}: #job は workflow の file にだけ付ける（${ref}）`);
+    else if (!text.split("\n").includes(`  ${job}:`)) fail(`${where}: ${path} に job ${job} が無い`);
+  }
+};
 for (const n of NF) {
   const w = `非機能要件 ${n.id}`;
   if (!NF_ID.test(n.id)) fail(`${w}: id の形が NF-<数> でない`);
   if (!NF_KINDS.has(n.kind)) fail(`${w}: 種類 ${n.kind}`);
   for (const lang of ["en", "ja"]) if (typeof n[lang] !== "string" || !n[lang].trim()) fail(`${w}: ${lang} の文が無い`);
+  if (!Array.isArray(n.ipa)) fail(`${w}: ipa が配列でない`);
+  else {
+    for (const no of n.ipa) if (!IPA_NO.test(no)) fail(`${w}: IPA の項番 ${no} の形が違う`);
+    if (new Set(n.ipa).size !== n.ipa.length) fail(`${w}: IPA の項番が重なる`);
+  }
   if (!Array.isArray(n.verify) || n.verify.length === 0) fail(`${w}: 確かめ方が無い`);
   for (const v of n.verify ?? []) {
     if (!NF_HOWS.has(v.how)) fail(`${w}: 確かめ方の種類 ${v.how}`);
-    if (v.ref === undefined && v.how !== "manual") fail(`${w}: ${v.how} の確かめ方に ref が無い`);
+    if (v.ref === undefined) {
+      if (v.how !== "manual") fail(`${w}: ${v.how} の確かめ方に ref が無い`);
+    } else refExists(w, v.ref, v.how);
   }
-  for (const l of n.links ?? []) mustHave(w, nfTargets, l, "結び");
+  for (const l of n.links ?? []) {
+    if (l === n.id) fail(`${w}: 自分を結ぶ`);
+    else mustHave(w, nfTargets, l, "結び");
+  }
 }
 
 // 7. 在処は手で書かない。7 覧の元の file の在処の欄（文字列か文字列の配列）には、横に目印（<欄>_mark）が要る

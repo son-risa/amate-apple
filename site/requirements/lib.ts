@@ -83,3 +83,17 @@ export function checkUnpatched(file: string, first: number, last: number, patche
     if (lines.has(n)) throw new Stop(`${where}: ${file}:${n} はパッチが変える行（パッチの側を目印にする）`);
   }
 }
+
+/** 7 覧の 6 つの file（手順を除く）を 1 つにまとめる。頁の台本・details.ts・nonfunctional.ts が読む形。鍵は file の間で重ならない。 */
+export const LIST_FILES = ["rows", "screens", "settings", "external", "xops", "dmodel"];
+export function readLists(): Record<string, any> {
+  const lists: Record<string, any> = {};
+  for (const name of LIST_FILES) {
+    for (const [key, value] of Object.entries(JSON.parse(readText(`site/requirements/data/${name}.json`)))) {
+      if (key.startsWith("_")) continue;
+      if (key in lists) throw new Stop(`${name}.json の ${key} が、前の file にも在る`);
+      lists[key] = value;
+    }
+  }
+  return lists;
+}
