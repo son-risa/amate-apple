@@ -1,5 +1,5 @@
 {
- "_note": "データモデル。アプリは DB を持たないので、端末の持ち物（Keychain・file）を行にする。設定に当たる UserDefaults は設定項目に置く",
+ "_note": "データモデル。アプリは DB を持たないので、端末の持ち物（Keychain・file）を行にする。設定に当たる UserDefaults と OS の許可は設定項目に置く",
  "DMR": [
   {
    "id": "portal-session",
@@ -60,6 +60,26 @@
     "find": ".appendingPathComponent(\"QMAttachments\", isDirectory: true)"
    },
    "at": "upstream/qm-ios/QM/UploadAttachment.swift:100"
+  },
+  {
+   "id": "temporary-files",
+   "did": "D-004",
+   "kind": "端末の持ち物（file）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "temporary-files: OS の一時の dir。録音（qm-dictation-<uuid>.m4a）・file の preview の写し・上げる途中の写し。使い終わると消す"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "upstream/qm-ios/QM/FilePreview.swift",
+    "find": "final class TemporaryPreviewFile {"
+   },
+   "at": "upstream/qm-ios/QM/FilePreview.swift:174"
   }
  ],
  "DMOP": {
@@ -77,21 +97,39 @@
   },
   "drafts": {
    "o": [
-    "A-002"
+    "A-002",
+    "A-008",
+    "A-009",
+    "A-010"
    ],
    "m": [],
-   "c": 1,
+   "c": 4,
    "e": 0,
    "x": false,
    "u": ""
   },
   "attachments": {
-   "o": [],
+   "o": [
+    "A-002",
+    "A-011",
+    "A-012"
+   ],
    "m": [],
-   "c": 0,
+   "c": 3,
    "e": 0,
    "x": false,
-   "u": "書く操作（添付）は段 2 で行にする"
+   "u": ""
+  },
+  "temporary-files": {
+   "o": [
+    "A-017",
+    "A-018"
+   ],
+   "m": [],
+   "c": 2,
+   "e": 0,
+   "x": false,
+   "u": ""
   }
  }
 }

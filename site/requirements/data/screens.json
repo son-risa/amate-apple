@@ -1,5 +1,5 @@
 {
- "_note": "画面一覧。段 1 は殻（Amate/）とパッチが触る範囲と、サインイン・サインアウト・workspace の切り替えの画面だけ",
+ "_note": "画面一覧。殻（Amate/）とパッチが触る範囲、サインイン・サインアウト・workspace の切り替え、UI 試験の巡回が開く画面（会話一覧・会話・新しい会話・検索・アカウントのメニュー・More とそのタイル）",
  "SCREENS": [
   {
    "id": "SC-001",
@@ -43,7 +43,10 @@
     "file": "upstream/qm-ios/QM/QMApp.swift",
     "find": "return NavigationStack(path: $homePath) {"
    },
-   "ops": [],
+   "ops": [
+    "A-005",
+    "A-009"
+   ],
    "show_when": [
     "身元が取れた"
    ],
@@ -166,13 +169,20 @@
    "id": "SC-011",
    "kind": "画面",
    "surface": "iPhone のアプリ",
-   "name": "会話",
+   "name": "会話（新しい会話も同じ画面）",
    "parent": "SC-001",
    "file_mark": {
     "file": "upstream/qm-ios/QM/ChatView.swift",
     "find": "struct ChatView: View {"
    },
-   "ops": [],
+   "ops": [
+    "A-008",
+    "A-010",
+    "A-011",
+    "A-015",
+    "A-017",
+    "A-018"
+   ],
    "file": "upstream/qm-ios/QM/ChatView.swift:4"
   },
   {
@@ -190,6 +200,539 @@
     },
     "at": "patches/qm-ios/0008-not-found-notice.patch:90"
    }
+  },
+  {
+   "id": "SC-013",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "下の帯: 会話一覧",
+   "parent": "SC-001",
+   "dest": {
+    "t": "移る",
+    "what": "SC-003",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/ShellNav.swift",
+     "find": "case .conversations: showingConversations = true"
+    },
+    "at": "upstream/qm-ios/QM/ShellNav.swift:57"
+   }
+  },
+  {
+   "id": "SC-014",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "下の帯: 新しい会話",
+   "parent": "SC-001",
+   "dest": {
+    "t": "移る",
+    "what": "SC-011",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/ShellNav.swift",
+     "find": "case .new: onNew()"
+    },
+    "at": "upstream/qm-ios/QM/ShellNav.swift:58"
+   }
+  },
+  {
+   "id": "SC-015",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "下の帯: Talk to QM",
+   "parent": "SC-001",
+   "dest": {
+    "t": "移る",
+    "what": "SC-047",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/ShellNav.swift",
+     "find": "      case .voice:\n        page = .voice",
+     "pick": 2
+    },
+    "at": "upstream/qm-ios/QM/ShellNav.swift:60"
+   }
+  },
+  {
+   "id": "SC-016",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "下の帯: More",
+   "parent": "SC-001",
+   "dest": {
+    "t": "移る",
+    "what": "SC-017",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/ShellNav.swift",
+     "find": "      case .more:\n        page = .more",
+     "pick": 2
+    },
+    "at": "upstream/qm-ios/QM/ShellNav.swift:63"
+   }
+  },
+  {
+   "id": "SC-017",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "More（workspace のタイル）",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+    "find": "struct MoreGrid: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/WorkspaceView.swift:86"
+  },
+  {
+   "id": "SC-018",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "検索",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/SearchView.swift",
+    "find": "struct SearchView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/SearchView.swift:174"
+  },
+  {
+   "id": "SC-019",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "会話一覧の札: 検索",
+   "parent": "SC-003",
+   "dest": {
+    "t": "移る",
+    "what": "SC-018",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "NavigationLink(value: Page.search) {"
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:323"
+   }
+  },
+  {
+   "id": "SC-020",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "アカウントのメニュー: アーカイブした会話",
+   "parent": "SC-003",
+   "dest": {
+    "t": "移る",
+    "what": "SC-021",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "NavigationLink(\"Archived conversations\", value: Page.archived)"
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:262"
+   }
+  },
+  {
+   "id": "SC-021",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "アーカイブした会話",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "  private var archivedConversations: some View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/QMApp.swift:355"
+  },
+  {
+   "id": "SC-022",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: 受信箱",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-035",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"inbox\": NativeInboxView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:76"
+   }
+  },
+  {
+   "id": "SC-023",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: カレンダー（近日の表示だけ）",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-036",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"calendar\":"
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:69"
+   }
+  },
+  {
+   "id": "SC-024",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Projects",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-037",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"contexts\": ProjectsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:63"
+   }
+  },
+  {
+   "id": "SC-025",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Files",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-038",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"files\": NativeFileLibrary("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:64"
+   }
+  },
+  {
+   "id": "SC-026",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Crons",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-039",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"crons\": NativeCronsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:65"
+   }
+  },
+  {
+   "id": "SC-027",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Webhooks",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-040",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"webhooks\": NativeWebhooksView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:66"
+   }
+  },
+  {
+   "id": "SC-028",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Loops",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-041",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"loops\": NativeLoopsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:75"
+   }
+  },
+  {
+   "id": "SC-029",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Keychain（AMATE の接続と資格情報）",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-042",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"keychain\": NativeKeychainView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:73"
+   }
+  },
+  {
+   "id": "SC-030",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Apps",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-043",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"apps\": NativeAppsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:68"
+   }
+  },
+  {
+   "id": "SC-031",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Memory",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-044",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"memory\": NativeMemoryView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:77"
+   }
+  },
+  {
+   "id": "SC-032",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Skills",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-045",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"skills\": NativeSkillsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:67"
+   }
+  },
+  {
+   "id": "SC-033",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: 設定",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-046",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"settings\": NativeSettingsView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:74"
+   }
+  },
+  {
+   "id": "SC-034",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "More のタイル: Talk to QM",
+   "parent": "SC-017",
+   "dest": {
+    "t": "移る",
+    "what": "SC-047",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+     "find": "case \"voice.html\": VoiceView("
+    },
+    "at": "upstream/qm-ios/QM/WorkspaceView.swift:78"
+   }
+  },
+  {
+   "id": "SC-035",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "受信箱",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeInbox.swift",
+    "find": "struct NativeInboxView: View {"
+   },
+   "ops": [],
+   "show_when": [
+    "身元の permissions に inbox がある"
+   ],
+   "file": "upstream/qm-ios/QM/NativeInbox.swift:255"
+  },
+  {
+   "id": "SC-036",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "カレンダー（近日の表示だけ）",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/WorkspaceView.swift",
+    "find": "case \"calendar\":\n      ContentUnavailableView(",
+    "pick": 2
+   },
+   "ops": [],
+   "show_when": [
+    "身元の permissions に inbox がある"
+   ],
+   "file": "upstream/qm-ios/QM/WorkspaceView.swift:70"
+  },
+  {
+   "id": "SC-037",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Projects",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeProjects.swift",
+    "find": "struct ProjectsView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeProjects.swift:151"
+  },
+  {
+   "id": "SC-038",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Files",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeFiles.swift",
+    "find": "struct NativeFileLibrary: View {"
+   },
+   "ops": [
+    "A-018"
+   ],
+   "file": "upstream/qm-ios/QM/NativeFiles.swift:273"
+  },
+  {
+   "id": "SC-039",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Crons",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeCrons.swift",
+    "find": "struct NativeCronsView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeCrons.swift:122"
+  },
+  {
+   "id": "SC-040",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Webhooks",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeWebhooks.swift",
+    "find": "struct NativeWebhooksView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeWebhooks.swift:134"
+  },
+  {
+   "id": "SC-041",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Loops",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "struct NativeLoopsView: View {"
+   },
+   "ops": [],
+   "show_when": [
+    "身元の permissions に loops がある"
+   ],
+   "file": "upstream/qm-ios/QM/NativeLoops.swift:264"
+  },
+  {
+   "id": "SC-042",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Keychain（AMATE の接続と資格情報）",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeKeychain.swift",
+    "find": "struct NativeKeychainView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeKeychain.swift:145"
+  },
+  {
+   "id": "SC-043",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Apps",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "struct NativeAppsView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeApps.swift:53"
+  },
+  {
+   "id": "SC-044",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Memory",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeMemory.swift",
+    "find": "struct NativeMemoryView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeMemory.swift:69"
+  },
+  {
+   "id": "SC-045",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Skills",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeSkills.swift",
+    "find": "struct NativeSkillsView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/NativeSkills.swift:97"
+  },
+  {
+   "id": "SC-046",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "設定",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeSettings.swift",
+    "find": "struct NativeSettingsView: View {"
+   },
+   "ops": [
+    "A-004",
+    "A-005",
+    "A-013",
+    "A-014"
+   ],
+   "file": "upstream/qm-ios/QM/NativeSettings.swift:107"
+  },
+  {
+   "id": "SC-047",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "Talk to QM（声の通話）",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/NativeVoice.swift",
+    "find": "struct VoiceView: View {"
+   },
+   "ops": [
+    "A-019"
+   ],
+   "file": "upstream/qm-ios/QM/NativeVoice.swift:793"
   }
  ],
  "CHECK": {}

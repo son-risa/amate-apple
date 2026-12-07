@@ -84,7 +84,8 @@
     "配備"
    ],
    "settings": [
-    "project.yml:APS_ENVIRONMENT"
+    "project.yml:APS_ENVIRONMENT",
+    "OS の許可:通知"
    ],
    "fail": {
     "look": "黙って落ちる",
@@ -116,7 +117,9 @@
    "who": [
     "本人"
    ],
-   "settings": [],
+   "settings": [
+    "OS の許可:マイク"
+   ],
    "fail": {
     "look": "断",
     "what": "つながらなければ通話の画面に誤りを出す"
@@ -206,6 +209,33 @@
      "find": "Link(\"About QM\", destination: URL(string: \"https://github.com/yc-software/qm\")!)"
     },
     "at": "upstream/qm-ios/QM/NativeSettings.swift:156"
+   },
+   {
+    "entry": "file の preview の Share file",
+    "why": "OS の共有の sheet に一時 file を渡すだけで、アプリは要求を出さない。渡す先は本人が選ぶ",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/FilePreview.swift",
+     "find": "ShareLink(item: preview.url) { Label(\"Share file\", systemImage: \"square.and.arrow.up\") }"
+    },
+    "at": "upstream/qm-ios/QM/FilePreview.swift:278"
+   },
+   {
+    "entry": "会話の文の中のリンク",
+    "why": "OS がブラウザか別のアプリで開くだけで、アプリは要求を出さない",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/MessageMarkdown.swift",
+     "find": "\\.openURL,"
+    },
+    "at": "upstream/qm-ios/QM/MessageMarkdown.swift:81"
+   },
+   {
+    "entry": "マイクの許可が無いときの iOS の設定を開く案内",
+    "why": "OS の設定の画面を開くだけ",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/NativeAudioPermissionNotice.swift",
+     "find": "if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }"
+    },
+    "at": "upstream/qm-ios/QM/NativeAudioPermissionNotice.swift:15"
    }
   ],
   "dynamic": []
