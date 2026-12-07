@@ -1,0 +1,196 @@
+{
+ "_note": "画面一覧。段 1 は殻（Amate/）とパッチが触る範囲と、サインイン・サインアウト・workspace の切り替えの画面だけ",
+ "SCREENS": [
+  {
+   "id": "SC-001",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "根（会話一覧と右の面を引き出しで持つ）",
+   "parent": null,
+   "root": true,
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "struct RootView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/QMApp.swift:16"
+  },
+  {
+   "id": "SC-002",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "サインインの画面",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/Theme.swift",
+    "find": "struct WelcomeView: View {"
+   },
+   "ops": [
+    "A-001"
+   ],
+   "show_when": [
+    "portal の session が無い"
+   ],
+   "file": "upstream/qm-ios/QM/Theme.swift:143"
+  },
+  {
+   "id": "SC-003",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "会話一覧",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "return NavigationStack(path: $homePath) {"
+   },
+   "ops": [],
+   "show_when": [
+    "身元が取れた"
+   ],
+   "file": "upstream/qm-ios/QM/QMApp.swift:45"
+  },
+  {
+   "id": "SC-004",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "アカウントのメニュー: workspace を変える",
+   "parent": "SC-003",
+   "dest": {
+    "t": "移る",
+    "what": "SC-008",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "      Toggle(\"Web conversations only\", isOn: $webOnly)\n      Button(\"Change workspace\") { choosingWorkspace = true }",
+     "pick": 2
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:264"
+   }
+  },
+  {
+   "id": "SC-005",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "アカウントのメニュー: サインアウト",
+   "parent": "SC-003",
+   "dest": {
+    "t": "操作",
+    "what": "A-002",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "Button(\"Sign out\", role: .destructive) { confirmingSignOut = true }"
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:273"
+   }
+  },
+  {
+   "id": "SC-006",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "アカウントのメニュー: 見た目",
+   "parent": "SC-003",
+   "dest": {
+    "t": "操作",
+    "what": "A-004",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "Picker(\"App appearance\", selection: $appearance) {"
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:265"
+   }
+  },
+  {
+   "id": "SC-007",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "アカウントのメニュー: Web の会話だけ",
+   "parent": "SC-003",
+   "dest": {
+    "t": "操作",
+    "what": "A-005",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "Toggle(\"Web conversations only\", isOn: $webOnly)"
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:263"
+   }
+  },
+  {
+   "id": "SC-008",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "workspace を変える画面",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/WorkspacePicker.swift",
+    "find": "struct WorkspacePicker: View {"
+   },
+   "ops": [
+    "A-003"
+   ],
+   "file": "upstream/qm-ios/QM/WorkspacePicker.swift:3"
+  },
+  {
+   "id": "SC-009",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "workspace に接続できない表示",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "Label(\"Couldn’t connect to your workspace\", systemImage: \"wifi.exclamationmark\")"
+   },
+   "ops": [],
+   "show_when": [
+    "portal の session があるのに身元が取れない"
+   ],
+   "file": "upstream/qm-ios/QM/QMApp.swift:206"
+  },
+  {
+   "id": "SC-010",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "接続できない表示: workspace を変える",
+   "parent": "SC-009",
+   "dest": {
+    "t": "移る",
+    "what": "SC-008",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "        Button(\"Change workspace\") { choosingWorkspace = true }\n      }",
+     "pick": 1
+    },
+    "at": "upstream/qm-ios/QM/QMApp.swift:215"
+   }
+  },
+  {
+   "id": "SC-011",
+   "kind": "画面",
+   "surface": "iPhone のアプリ",
+   "name": "会話",
+   "parent": "SC-001",
+   "file_mark": {
+    "file": "upstream/qm-ios/QM/ChatView.swift",
+    "find": "struct ChatView: View {"
+   },
+   "ops": [],
+   "file": "upstream/qm-ios/QM/ChatView.swift:4"
+  },
+  {
+   "id": "SC-012",
+   "kind": "メニュー",
+   "surface": "iPhone のアプリ",
+   "name": "会話が 404 のとき: 会話の一覧に戻る",
+   "parent": "SC-011",
+   "dest": {
+    "t": "移る",
+    "what": "SC-003",
+    "at_mark": {
+     "file": "patches/qm-ios/0008-not-found-notice.patch",
+     "find": "Button(\"Back to conversations\") {"
+    },
+    "at": "patches/qm-ios/0008-not-found-notice.patch:90"
+   }
+  }
+ ],
+ "CHECK": {}
+}

@@ -1,0 +1,235 @@
+{
+ "_note": "外部システム。外部の物×処理は routes.ts が xops.json に作る",
+ "XS": [
+  {
+   "id": "X-01",
+   "name": "AMATE portal",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "会話・実行・添付・設定など、アプリの画面が読む・書くものすべて",
+    "サインイン（/auth/desktop・/auth/desktop/redeem）"
+   ],
+   "auth": [
+    "鍵（portal の session の cookie）"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [
+    "xcconfig:QM_BASE_URL",
+    "UserDefaults:workspaceOrigin"
+   ],
+   "fail": {
+    "look": "断",
+    "what": "答えの誤りを文にして出す。401 ならサインアウトする（A-002）。応答は 45 秒で切る"
+   },
+   "exits": [
+    {
+     "entry": "APIClient.request（すべての要求に Cookie・Origin・X-QM-Client を付ける）",
+     "at_mark": {
+      "file": "upstream/qm-ios/QM/APIClient.swift",
+      "find": "  func request(\n",
+      "pick": 1
+     },
+     "at": "upstream/qm-ios/QM/APIClient.swift:68"
+    }
+   ],
+   "outside": [],
+   "note": "道の一覧は routes.md（台本が作る）。外部の物×処理は道ごとに 1 行"
+  },
+  {
+   "id": "X-02",
+   "name": "rust-idp（AMATE のサインイン）",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "portal の /auth/desktop から送られ、ブラウザの中で passkey でサインインする。アプリは直接呼ばない"
+   ],
+   "auth": [
+    "なし（ブラウザの中の passkey）"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [],
+   "fail": {
+    "look": "断",
+    "what": "サインインが終わらなければ callback が来ず、サインインの画面に戻る"
+   },
+   "exits": [
+    {
+     "entry": "ASWebAuthenticationSession（サインインは private のブラウザ session）",
+     "at_mark": {
+      "file": "patches/qm-ios/0005-fresh-sign-in.patch",
+      "find": "+    session.prefersEphemeralWebBrowserSession = ephemeral"
+     },
+     "at": "patches/qm-ios/0005-fresh-sign-in.patch:35"
+    }
+   ],
+   "outside": []
+  },
+  {
+   "id": "X-03",
+   "name": "APNs",
+   "kind": "基盤",
+   "dir": "受ける",
+   "uses": [
+    "AMATE の返事の通知を受ける"
+   ],
+   "auth": [
+    "署名（OS が確かめる）"
+   ],
+   "who": [
+    "配備"
+   ],
+   "settings": [
+    "project.yml:APS_ENVIRONMENT"
+   ],
+   "fail": {
+    "look": "黙って落ちる",
+    "what": "登録に失敗したら記録だけ残す"
+   },
+   "exits": [
+    {
+     "entry": "端末の token を受け、AMATE に登録する",
+     "at_mark": {
+      "file": "Amate/AppDelegate.swift",
+      "find": "didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data"
+     },
+     "at": "Amate/AppDelegate.swift:20"
+    }
+   ],
+   "outside": []
+  },
+  {
+   "id": "X-04",
+   "name": "OpenAI（声の通話）",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "Talk to QM の声の通話。WebRTC で端末から直接つなぐ"
+   ],
+   "auth": [
+    "鍵（portal が返す一時の SDP の答え）"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [],
+   "fail": {
+    "look": "断",
+    "what": "つながらなければ通話の画面に誤りを出す"
+   },
+   "exits": [
+    {
+     "entry": "RTCPeerConnectionFactory で通話を作る",
+     "at_mark": {
+      "file": "upstream/qm-ios/QM/NativeVoice.swift",
+      "find": "      let factory = RTCPeerConnectionFactory()"
+     },
+     "at": "upstream/qm-ios/QM/NativeVoice.swift:250"
+    }
+   ],
+   "outside": []
+  },
+  {
+   "id": "X-05",
+   "name": "composio（接続アプリと Slack の認可）",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "接続アプリ・Slack の認可の頁をブラウザで開く"
+   ],
+   "auth": [
+    "OAuth"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [],
+   "fail": {
+    "look": "断",
+    "what": "callback が来なければ接続しない"
+   },
+   "exits": [
+    {
+     "entry": "ConnectionAuthorization.authorize",
+     "at_mark": {
+      "file": "upstream/qm-ios/QM/ConnectionAuthorization.swift",
+      "find": "  func authorize(_ request: ConnectionRequest, client: APIClient) async throws -> String {"
+     },
+     "at": "upstream/qm-ios/QM/ConnectionAuthorization.swift:93"
+    }
+   ],
+   "outside": []
+  },
+  {
+   "id": "X-06",
+   "name": "接続アプリの logo の配信元",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "接続アプリの一覧の logo を取る"
+   ],
+   "auth": [
+    "なし"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [],
+   "fail": {
+    "look": "黙って落ちる",
+    "what": "取れなければ logo を出さない"
+   },
+   "exits": [
+    {
+     "entry": "URLSession.shared（portal を通さない）",
+     "at_mark": {
+      "file": "upstream/qm-ios/QM/NativeConnectionRow.swift",
+      "find": "try await URLSession.shared.data(from: url)"
+     },
+     "at": "upstream/qm-ios/QM/NativeConnectionRow.swift:52"
+    }
+   ],
+   "outside": []
+  }
+ ],
+ "XO": {
+  "not_listed": [
+   {
+    "entry": "設定の About QM の Link",
+    "why": "github.com の頁をブラウザで開くだけで、アプリは要求を出さない",
+    "at_mark": {
+     "file": "upstream/qm-ios/QM/NativeSettings.swift",
+     "find": "Link(\"About QM\", destination: URL(string: \"https://github.com/yc-software/qm\")!)"
+    },
+    "at": "upstream/qm-ios/QM/NativeSettings.swift:156"
+   }
+  ],
+  "dynamic": []
+ },
+ "parts": [
+  {
+   "name": "swift-markdown-ui 2.4.1",
+   "why": "画面の部品（外と話さない）"
+  },
+  {
+   "name": "SVGView 1.0.6",
+   "why": "画面の部品（外と話さない）"
+  },
+  {
+   "name": "networkimage 6.0.1（推移）",
+   "why": "画面の部品（外と話さない）"
+  },
+  {
+   "name": "swift-cmark 0.9.0（推移）",
+   "why": "画面の部品（外と話さない）"
+  },
+  {
+   "name": "WebRTC（stasel）153.0.0",
+   "why": "X-04 の通話の部品。外と話すのは X-04 の行で数える"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+name: Requirements
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: requirements-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - name: Route list matches the Swift code
+        run: node site/requirements/routes.ts --check
+      - name: Code locations match their markers
+        run: node site/requirements/places.ts --check
+      - name: Check the seven lists
+        run: node site/requirements/check.ts

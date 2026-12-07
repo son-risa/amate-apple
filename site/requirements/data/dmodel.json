@@ -1,0 +1,97 @@
+{
+ "_note": "データモデル。アプリは DB を持たないので、端末の持ち物（Keychain・file）を行にする。設定に当たる UserDefaults は設定項目に置く",
+ "DMR": [
+  {
+   "id": "portal-session",
+   "did": "D-001",
+   "kind": "端末の持ち物（Keychain）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "portal-session: Keychain の generic password。service org.qm.portal-session、account は workspace の origin、値は portal_session の cookie。WhenUnlockedThisDeviceOnly"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "upstream/qm-ios/QM/SessionVault.swift",
+    "find": "kSecAttrService as String: \"org.qm.portal-session\""
+   },
+   "at": "upstream/qm-ios/QM/SessionVault.swift:10"
+  },
+  {
+   "id": "drafts",
+   "did": "D-002",
+   "kind": "端末の持ち物（file）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "drafts: Application Support/Drafts/<sha256(origin+user)>/<sha256(thread)>.json。文・inbox の下書き・runtime の選択"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "upstream/qm-ios/QM/DraftStore.swift",
+    "find": "URL.applicationSupportDirectory.appendingPathComponent(\"Drafts/\\(hashKey(account))\")"
+   },
+   "at": "upstream/qm-ios/QM/DraftStore.swift:34"
+  },
+  {
+   "id": "attachments",
+   "did": "D-003",
+   "kind": "端末の持ち物（file）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "attachments: Application Support/QMAttachments/。送る前の添付"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+    "find": ".appendingPathComponent(\"QMAttachments\", isDirectory: true)"
+   },
+   "at": "upstream/qm-ios/QM/UploadAttachment.swift:100"
+  }
+ ],
+ "DMOP": {
+  "portal-session": {
+   "o": [
+    "A-001",
+    "A-002",
+    "A-003"
+   ],
+   "m": [],
+   "c": 3,
+   "e": 0,
+   "x": false,
+   "u": ""
+  },
+  "drafts": {
+   "o": [
+    "A-002"
+   ],
+   "m": [],
+   "c": 1,
+   "e": 0,
+   "x": false,
+   "u": ""
+  },
+  "attachments": {
+   "o": [],
+   "m": [],
+   "c": 0,
+   "e": 0,
+   "x": false,
+   "u": "書く操作（添付）は段 2 で行にする"
+  }
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "_note": "外部の物×処理の手で書く例外。path のある行は目録の道の行を上書きし、path の無い行は道を持たない行として足す。共通の値は common に 1 回だけ書く",
+ "common": {
+  "system": "X-01",
+  "verb": "要求を出す（method は目録で決めていない）",
+  "certainty": "確か",
+  "gate": "サインインした利用者の portal の session（D-001）を Cookie に付けて呼ぶ。アプリの中には呼ぶか止めるかの判定が無く、断るのは AMATE",
+  "external_gate": "AMATE の portal が session と本人の権限で決める（アプリからは確かめられないので見込み）",
+  "destination": "入らない（答えは画面に出すだけ。端末に残すのはデータモデルの行だけ）"
+ },
+ "rows": [
+  {
+   "path": "/auth/desktop",
+   "object": "サインインの入口（ブラウザで開く）",
+   "verb": "開く",
+   "gate": "サインイン前。challenge（S256）と state を付ける。Cookie は付けない",
+   "external_gate": "portal はサインインしていなければ rust-idp（X-02）へ送る（見込み）",
+   "destination": "入らない（code は callback の qm-desktop://auth/callback で受ける）",
+   "a_ops": [
+    "A-001"
+   ]
+  },
+  {
+   "path": "/auth/desktop/redeem",
+   "object": "サインインの code",
+   "verb": "session に換える",
+   "gate": "callback の state が合い、code が 1 つだけのとき。Cookie は付けない",
+   "external_gate": "portal が code・verifier・state を確かめる（見込み）",
+   "destination": "portal の session を Keychain（D-001）に置く",
+   "a_ops": [
+    "A-001"
+   ]
+  },
+  {
+   "path": "/api/push/device",
+   "a_ops": [
+    "A-002"
+   ],
+   "note": "登録は permissions に push があるとき。サインアウトのとき登録を外す（A-002）"
+  },
+  {
+   "path": "/api/apps/:id/:id",
+   "note": "末尾の段は変数（action）。display-name・embed-ancestors・name・archive・restore を別の行に書いた"
+  },
+  {
+   "path": "/drop/:id",
+   "gate": "AMATE が返した URL が同じ origin の /drop/<id>/form のときだけ呼ぶ",
+   "note": "道はサーバが返す（目録には呼ぶ所を目印で書いた）"
+  },
+  {
+   "path": "/api/voice/sessions",
+   "note": "SDP を渡す。声そのものは OpenAI（X-04）へ直接つなぐ"
+  },
+  {
+   "system": "X-04",
+   "object": "声の通話（WebRTC）",
+   "verb": "つなぐ",
+   "tool_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeVoice.swift",
+     "find": "      let factory = RTCPeerConnectionFactory()"
+    }
+   ],
+   "gate": "Talk to QM を押し、マイクの許可があるとき",
+   "external_gate": "portal が返す SDP の答えで決まる（見込み）",
+   "destination": "入らない",
+   "certainty": "確か"
+  },
+  {
+   "system": "X-05",
+   "object": "接続アプリの認可の頁",
+   "verb": "開く",
+   "tool_mark": [
+    {
+     "file": "upstream/qm-ios/QM/ConnectionAuthorization.swift",
+     "find": "  func authorize(_ request: ConnectionRequest, client: APIClient) async throws -> String {"
+    }
+   ],
+   "gate": "callback は qm://connection/callback。戻り先は /・/settings・/keychain・/s/<id> に限る。ブラウザの session は共有のまま",
+   "external_gate": "相手の OAuth の同意（見込み）",
+   "destination": "入らない（接続は AMATE に残る）",
+   "certainty": "確か"
+  },
+  {
+   "system": "X-06",
+   "object": "接続アプリの logo",
+   "verb": "取得",
+   "tool_mark": [
+    {
+     "file": "upstream/qm-ios/QM/NativeConnectionRow.swift",
+     "find": "try await URLSession.shared.data(from: url)"
+    }
+   ],
+   "gate": "接続の行を出すとき。portal の session は付けない",
+   "external_gate": "なし",
+   "destination": "入らない（画面に出すだけ）",
+   "certainty": "確か"
+  },
+  {
+   "system": "X-03",
+   "object": "届いた通知",
+   "verb": "受ける",
+   "tool_mark": [
+    {
+     "file": "Amate/AppDelegate.swift",
+     "find": "willPresent notification: UNNotification"
+    }
+   ],
+   "gate": "通知が会話を持つときだけ出す（A-006）",
+   "external_gate": "OS が APNs の署名を確かめる",
+   "destination": "入らない",
+   "certainty": "確か",
+   "a_ops": [
+    "A-006",
+    "A-007"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+# amate（iPhone）の要件 7 覧
+
+amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main 9e44e08 のコードを読んで書きました。いまは殻（`Amate/`）とパッチ（`patches/qm-ios/`）が触る範囲と、サインイン・サインアウト・workspace の切り替え・通知だけを行にしています。
+
+## file
+
+- `data/rows.json`: 物×処理×権限（ROWS）。端末の中の物を読む・変える操作だけを行にする。AMATE の portal に出す要求は外部の物×処理の行にする
+- `data/screens.json`: 画面一覧（SCREENS）
+- `data/settings.json`: 設定項目（ST・SCL・GN・GATE）。置き場は設定 file（`Configuration.xcconfig`・`project.yml`）と端末（UserDefaults・OS の設定・起動の引数）
+- `data/external.json`: 外部システム（XS）・一覧に載らない出口（XO）・外と話さない部品（parts）
+- `data/xops-manual.json`: 外部の物×処理のうち手で書く所。全部の行に共通の値（`common`）と、道ごとの例外（`rows`。`a_ops` で操作に結ぶ）
+- `data/routes-extra.json`: 変数に足して組む道。コードの literal からは拾えないので、道と呼ぶ所の目印を手で書く
+- `data/dmodel.json`: データモデル（DMR・DMOP）。アプリは DB を持たないので、端末の持ち物（Keychain・UserDefaults・file）を行にする
+- `data/steps.json`: 手順（TJ）
+- `data/config.json`: 権限の列（サインイン前の人・サインインした利用者・仕組み）と頁の文
+- `data/details.json`: 要件詳細（RD）。7 覧の行を細かく分けた、守るべき振る舞いの文を英語（`en`）と日本語（`ja`）で持つ。`from` は 7 覧の行の id。番号は RD-62 から振り、使い回さない
+- `data/nonfunctional.json`: 非機能要件リスト（NF）。いまは空
+- `routes.md`・`data/xops.json`: `routes.ts` が作る（手で直さない）
+
+## 在処は目印から作る
+
+7 覧の元の file の在処の欄（`at`・`file`・`e`・`reader`）は手で書きません。横に目印（`<欄>_mark`。`{ "file": 根からの道, "find": その file にちょうど 1 回在る文字列 }`。`find` が複数行のときは `pick` で在処にする行（`find` の中の何行目か）を指せる。無ければ `find` の行すべて）を書き、`places.ts` が `file:行` に直します。
+
+在処は commit された上流の写し（`upstream/qm-ios/QM/`）・`Amate/`・`patches/` などの行を指します。パッチは build のときに上流の写しへ当てるので、パッチが変える（消す・置き換える）上流の行を指すと、build されるコードと在処がずれます。`places.ts` は次のときに止まります。
+
+- `find` が file の中にちょうど 1 回でない、`pick` が `find` の行の外
+- 在処がパッチの変える上流の行に当たる。パッチが足した行を指したいときは、`patches/qm-ios/*.patch` の行を在処にする
+
+パッチが変える行は、上流の写しにパッチを順に当て、当てる前と後の差の古い側の行として集めます（`lib.ts`）。足すだけの所の前後の行は変わらないので止めません。
+
+## 経路の目録と外部の物×処理
+
+`routes.ts` は、上流の写しと `Amate/` の Swift から、AMATE の portal に出す要求の道（`api/`・`auth/` で始まる文字列と、fetch などの最初の引数）を拾います。文字列の補間は `:id` に直し、`条件 ? "a" : "b"` は 2 本にします。`data/routes-extra.json` の道を足して `routes.md` の目録を書き、目録の道ごとに外部の物×処理の行を 1 本ずつ作って `data/xops.json` に書きます。method はコードから決めきれないので、目録の鍵は道だけです。共通の値は `XOR_COMMON` に 1 回だけ書きます。`OPEXT`（操作 → 外部システム）と `XS_PARENTS`（外部システム → 操作）は `a_ops` から導きます。
+
+## 作り直しと確かめ
+
+データを直したら、repo の根で次を順に流します。
+
+```sh
+node site/requirements/places.ts
+node site/requirements/routes.ts
+node site/requirements/check.ts
+```
+
+CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts --check`・`check.ts` を流し、どれかが 1 で終わったら赤にします。`--check` は書き出さずに、今の file と作り直した結果が同じかだけを見ます。
+
+`check.ts` は次を確かめます。
+
+- `routes.md` の道が外部の物×処理の `routes` にちょうど 1 回ずつ在る
+- 権限のマスが列の数（3 個）だけあり、値が決めた語の中にある
+- 7 覧の id の結び（画面 → 操作・画面、メニューの行き先、設定の名、`GATE`・`GN`・`SCL`、外部の物×処理 → 外部システム・操作、`OPEXT`、表の `DMOP`）がすべて実在する
+- 手順の段の誰が権限の列の名にあり、段の結びが実在する
+- 要件詳細の id が RD-62 以上で重ならず、英日の文が揃い、`from` が 1 つ以上あってすべて 7 覧の行に在る
+- 非機能要件の id・種類・英日の文・確かめ方の形
+- 在処の欄の横に目印が在る
+
+頁には秘密・人の名前・メールアドレスを入れません。
