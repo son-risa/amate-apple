@@ -32,9 +32,7 @@
     "screens": [
      "SC-002"
     ],
-    "settings": [
-     "ST-001"
-    ],
+    "settings": [],
     "ext": [
      "X-01",
      "X-02"

@@ -19,7 +19,10 @@ amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目�
 - `data/steps.json`: 手順（TJ）
 - `data/config.json`: 権限の列（サインイン前の人・サインインした利用者・仕組み）と頁の文
 - `data/details.json`: 要件詳細（RD）。7 覧の行を細かく分けた、守るべき振る舞いの文を英語（`en`）と日本語（`ja`）で持つ。`from` は 7 覧の行の id。番号は RD-62 から振り、使い回さない
-- `data/nonfunctional.json`: 非機能要件リスト（NF）。いまは空
+- `data/nonfunctional.json`: 非機能要件リスト（NF）。7 覧の行にならない要件（言語・対応する端末・CI で守る決まり・OS への申告）を置く。`ipa` は IPA の非機能要求グレード 2018 の項番、`verify` は確かめ方（CI の job か手）、`links` は結ぶ 7 覧の行と要件詳細
+- `index.html`: 7 覧の頁。下の「作り直しと確かめ」で作る（手で直さない）
+- `lists.ts`: 6 つの file を、頁を作る台本に渡す 1 つの JSON にまとめる。出力は commit しない
+- `details.ts`・`nonfunctional.ts`: サイトに写すときに、頁に要件詳細と非機能要件の切り替えを足す
 - `routes.md`・`data/xops.json`: `routes.ts` が作る（手で直さない）
 
 ## 在処は目印から作る
@@ -45,7 +48,11 @@ amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目�
 node site/requirements/places.ts
 node site/requirements/routes.ts
 node site/requirements/check.ts
+node site/requirements/lists.ts /tmp/lists.json
+node <kit>/build.ts --config site/requirements/data/config.json --lists /tmp/lists.json --steps site/requirements/data/steps.json --out site/requirements
 ```
+
+頁の台本 `build.ts` は非公開の repo に在り、ここには置いていません。`<kit>` はその置き場です。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
 
 CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts --check`・`check.ts` を流し、どれかが 1 で終わったら赤にします。`--check` は書き出さずに、今の file と作り直した結果が同じかだけを見ます。
 
@@ -56,7 +63,11 @@ CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts
 - 7 覧の id の結び（画面 → 操作・画面、メニューの行き先、設定の名、`GATE`・`GN`・`SCL`、外部の物×処理 → 外部システム・操作、`OPEXT`、表の `DMOP`）がすべて実在する
 - 手順の段の誰が権限の列の名にあり、段の結びが実在する
 - 要件詳細の id が RD-62 以上で重ならず、英日の文が揃い、`from` が 1 つ以上あってすべて 7 覧の行に在る
-- 非機能要件の id・種類・英日の文・確かめ方の形
+- 非機能要件の id・種類・英日の文・IPA の項番の形、確かめ方の file と job が在ること、結びが 7 覧の行か要件詳細に在り自分を指さないこと
 - 在処の欄の横に目印が在る
+
+## サイトの頁
+
+紹介サイトへは、`site/build.sh` が Zensical の build の後に `index.html` を `site/public/requirements/index.html` へ写します。写すときに `details.ts` が要件詳細を「要件詳細」の、`nonfunctional.ts` が非機能要件リストを「非機能要件」の切り替えとして足します（`index.html` そのものには入れません）。英語の nav の Requirements (Japanese) と日本語の nav の 要件一覧 がここを指します。
 
 頁には秘密・人の名前・メールアドレスを入れません。

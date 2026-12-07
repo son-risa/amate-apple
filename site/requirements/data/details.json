@@ -33,6 +33,185 @@
    ],
    "en": "The app shows only the notices that carry a conversation (a sessionId or threadRef string). Any other notice, such as an old sign-in approval request, is not shown.",
    "ja": "アプリは、会話を持つ通知（sessionId か threadRef の文字列）だけを出す。ほかの通知（前のサインインの承認の求めなど）は出さない"
+  },
+  {
+   "id": "RD-66",
+   "from": [
+    "D-001",
+    "A-001"
+   ],
+   "en": "The portal session is kept only in the Keychain, as one item per workspace address, readable only while the device is unlocked and never carried to another device (WhenUnlockedThisDeviceOnly). It is not written to UserDefaults or to files.",
+   "ja": "portal の session は Keychain にだけ置く。workspace の address ごとに 1 つの項目にし、端末の鍵が開いている間だけ読め、ほかの端末へは移らない（WhenUnlockedThisDeviceOnly）。UserDefaults や file には書かない"
+  },
+  {
+   "id": "RD-67",
+   "from": [
+    "A-002",
+    "X-01"
+   ],
+   "en": "When AMATE answers any request with 401, the app signs out at once: it drops the session, deletes it from the Keychain and goes back to the signed-out start. The only exception is the request that turns a sign-in code into a session.",
+   "ja": "AMATE がどの要求に 401 を返しても、アプリはすぐサインアウトする。session を捨てて Keychain から消し、サインインしていない初めの状態に戻る。例外は、サインインの code を session に換える要求だけ"
+  },
+  {
+   "id": "RD-68",
+   "from": [
+    "A-002",
+    "D-002",
+    "D-003"
+   ],
+   "en": "Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace signs out in the same way.",
+   "ja": "サインアウトでは、この端末の通知の token を忘れるよう AMATE に頼み、端末にある その account の下書きと保存した添付を消し、Keychain から session を消す。workspace を変えるときも同じようにサインアウトする"
+  },
+  {
+   "id": "RD-69",
+   "from": [
+    "A-001",
+    "X-02"
+   ],
+   "en": "Sign-in opens the workspace's sign-in page in a private browser session, so after signing out a passkey is asked for again instead of the browser's earlier sign-in being reused. The app takes the answer only from qm-desktop://auth/callback with exactly one state equal to the one it sent and exactly one non-empty code, and turns the code into a session with its own PKCE verifier (S256).",
+   "ja": "サインインは、workspace のサインインの頁を private のブラウザの session で開く。サインアウトの後は、ブラウザの前のサインインを使い回さず、passkey をもう一度求める。答えは qm-desktop://auth/callback からだけ受け、state が送ったものと等しくちょうど 1 つ、code が空でなくちょうど 1 つのときだけ、自分の PKCE の verifier（S256）で code を session に換える"
+  },
+  {
+   "id": "RD-70",
+   "from": [
+    "X-01",
+    "D-001"
+   ],
+   "en": "The app sends the session only as the portal_session cookie, and only to the workspace address it signed in to. It keeps no cookie store and no response cache, and takes a new session only from a portal_session cookie in AMATE's answer.",
+   "ja": "アプリは session を portal_session の cookie としてだけ、サインインした workspace の address にだけ送る。cookie の入れ物と応答の cache を持たず、新しい session は AMATE の答えの portal_session の cookie からだけ受け取る"
+  },
+  {
+   "id": "RD-71",
+   "from": [
+    "X-01"
+   ],
+   "en": "The app does not follow a redirect in an answer from AMATE. A redirect is treated as a failed request.",
+   "ja": "アプリは、AMATE の答えの redirect をたどらない。redirect は失敗した要求として扱う"
+  },
+  {
+   "id": "RD-72",
+   "from": [
+    "D-002",
+    "A-008"
+   ],
+   "en": "Drafts are saved per account with complete file protection, so they cannot be read while the device is locked, and their folder is left out of device backups. A draft that cannot be read is set aside, not overwritten.",
+   "ja": "下書きは account ごとに、完全な file の保護（端末の鍵が閉まっている間は読めない）を付けて保存し、その folder を端末の backup から外す。読めない下書きは脇へ移し、上書きしない"
+  },
+  {
+   "id": "RD-73",
+   "from": [
+    "D-003",
+    "A-011",
+    "A-012"
+   ],
+   "en": "Attachments waiting to be sent are saved per account with complete file protection and left out of device backups. When the signed-in account changes, saved attachments that no draft refers to are deleted.",
+   "ja": "送る前の添付は account ごとに、完全な file の保護を付けて保存し、端末の backup から外す。サインインしている account が変わったら、どの下書きも指していない添付を消す"
+  },
+  {
+   "id": "RD-74",
+   "from": [
+    "D-004",
+    "A-017",
+    "A-018"
+   ],
+   "en": "Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.",
+   "ja": "音声入力の録音と、preview で開いた file の写しは、完全な file の保護を付けた一時 file にする。録音は文字にし終えたか取り消したときに、preview の写しは preview を閉じたときに消す"
+  },
+  {
+   "id": "RD-75",
+   "from": [
+    "A-001",
+    "X-05"
+   ],
+   "en": "The app registers the qm and qm-desktop URL schemes only to receive the answer of a sign-in or a connection it started itself in the browser sheet. A link with these schemes opened from elsewhere is not acted on, and the app declares no universal links.",
+   "ja": "アプリが qm と qm-desktop の URL scheme を持つのは、自分がブラウザの sheet で始めたサインインと接続の答えを受けるためだけ。ほかから開かれたこれらの scheme の link では何もしない。universal link は持たない"
+  },
+  {
+   "id": "RD-76",
+   "from": [
+    "X-05"
+   ],
+   "en": "To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).",
+   "ja": "アプリや Slack をつなぐとき、アプリが開くのは connect.composio.dev か app.composio.dev の HTTPS の認可の頁だけ。答えは qm://connection/callback から、送った state のものだけを受け、戻る先は workspace の自分の頁（/・/settings・/keychain・会話）だけ"
+  },
+  {
+   "id": "RD-77",
+   "from": [
+    "A-007",
+    "A-006"
+   ],
+   "en": "Tapping an AMATE notice opens the conversation it names. A notice about the conversation already open on the screen is not shown as a banner.",
+   "ja": "AMATE の通知を押すと、通知が名指す会話を開く。画面で開いている会話の通知は、banner に出さない"
+  },
+  {
+   "id": "RD-78",
+   "from": [
+    "X-06"
+   ],
+   "en": "The logos of apps that can be connected are fetched straight from the device, only from https://logos.composio.dev/api/<name> and without the portal session. Any other logo address is not fetched.",
+   "ja": "つなげるアプリの logo は端末から直接取りに行く。取るのは https://logos.composio.dev/api/<名> からだけで、portal の session は付けない。ほかの address の logo は取らない"
+  },
+  {
+   "id": "RD-79",
+   "from": [
+    "A-019",
+    "X-04"
+   ],
+   "en": "A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).",
+   "ja": "声の通話では、マイクの音を端末から WebRTC で直接 OpenAI へ送る。アプリは OpenAI の鍵を持たず、つなぐための申し出と答えは AMATE が受け渡す（/api/voice/sessions）"
+  },
+  {
+   "id": "RD-80",
+   "from": [
+    "A-016",
+    "X-03"
+   ],
+   "en": "The app asks for permission to show notifications, and registers with APNs, only when AMATE reports that the person may receive notices (the push permission). The device's notification token is sent only to AMATE.",
+   "ja": "アプリが通知の許可を求めて APNs に登録するのは、AMATE がその人に通知を送れる（push の権限がある）と返したときだけ。端末の通知の token は AMATE にだけ送る"
+  },
+  {
+   "id": "RD-81",
+   "from": [
+    "A-003",
+    "ST-004"
+   ],
+   "en": "A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.",
+   "ja": "workspace の address は、道・user 名・password・query・fragment の無い HTTPS の origin でなければならない。HTTP は開発用の build でだけ、手元と私設の network の host に限って受ける"
+  },
+  {
+   "id": "RD-82",
+   "from": [
+    "X-01",
+    "X-06"
+   ],
+   "en": "The app adds no exception to the operating system's App Transport Security, so the system's HTTPS rules apply to every request the app makes through it.",
+   "ja": "アプリは OS の App Transport Security に例外を足さない。OS を通して出す要求には、すべて OS の HTTPS の決まりが効く"
+  },
+  {
+   "id": "RD-83",
+   "from": [
+    "SC-012",
+    "SC-011"
+   ],
+   "en": "Opening a conversation AMATE no longer has (404 not_found) shows a notice in the person's language that it is no longer available, without AMATE's bare code and without a retry button, and a button takes the person back to the conversation list.",
+   "ja": "AMATE にもう無い会話（404 not_found）を開くと、もう見られないことを本人の言語の案内で示す。AMATE の素の code もやり直しの button も出さず、button で会話の一覧に戻れる"
+  },
+  {
+   "id": "RD-84",
+   "from": [
+    "ST-012",
+    "ST-013"
+   ],
+   "en": "The app asks for the microphone and the camera with a sentence in English and Japanese saying what it uses them for. The microphone sentence says that dictation recordings go to the workspace and are turned into text by OpenAI, and that live voice audio is sent while connected.",
+   "ja": "アプリは、マイクとカメラを何に使うかの文を英語と日本語で示して許可を求める。マイクの文は、音声入力の録音が workspace へ送られて OpenAI が文字にすること、声の通話の間は声が送られることを言う"
+  },
+  {
+   "id": "RD-85",
+   "from": [
+    "A-019"
+   ],
+   "en": "The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.",
+   "ja": "アプリが申告する background の動きは audio と voip だけ。声の通話を、アプリが裏にある間も CallKit の通話として続けるのに要る"
   }
  ]
 }

@@ -11,3 +11,9 @@ rm -rf public
 # English first: its build cleans site_dir, which would remove public/ja/.
 zensical build --strict -f mkdocs.en.yml
 zensical build --strict -f mkdocs.ja.yml
+# The requirements page is one self-contained HTML file built outside Zensical; copy it after both builds,
+# adding the requirement details (requirements/data/details.json) and the non-functional requirements
+# (requirements/data/nonfunctional.json) as two more views.
+mkdir -p public/requirements
+node requirements/details.ts --page requirements/index.html --out public/requirements/index.html
+node requirements/nonfunctional.ts --page public/requirements/index.html --out public/requirements/index.html

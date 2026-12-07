@@ -1,4 +1,170 @@
 {
- "_note": "非機能要件リスト（NF）。段 1 では空",
- "NF": []
+ "_note": "非機能要件リスト（NF）。7 覧の行にならない要件（水準・一覧・保証）。番号は使い回さない",
+ "NF": [
+  {
+   "id": "NF-1",
+   "kind": "list",
+   "ipa": [
+    "F.2.7.1"
+   ],
+   "en": "Languages: the app's screens and messages are in English and Japanese, chosen from the device's language preferences. Requests to AMATE ask for the same language, so AMATE's messages match.",
+   "ja": "言語: アプリの画面と案内は英語と日本語。端末の言語の順で選ぶ。AMATE への要求も同じ言語を求めるので、AMATE の文も揃う。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/ci.yml#build"
+    },
+    {
+     "how": "test",
+     "ref": ".github/workflows/ci.yml#build"
+    }
+   ],
+   "links": [
+    "ST-007",
+    "RD-64",
+    "NF-3",
+    "NF-4"
+   ]
+  },
+  {
+   "id": "NF-2",
+   "kind": "level",
+   "ipa": [
+    "F.1.2.1"
+   ],
+   "en": "Runs on iPhone with iOS 18 or later. iPad and Mac are not targets.",
+   "ja": "iOS 18 以降の iPhone で動く。iPad と Mac は対象にしない。",
+   "verify": [
+    {
+     "how": "manual",
+     "ref": "project.yml"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "NF-3",
+   "kind": "assurance",
+   "ipa": [
+    "F.2.7.1"
+   ],
+   "en": "The string catalogs are checked on every change: the number of upstream strings with a Japanese translation may not fall below a recorded floor, a string that says QM must say AMATE in English and Japanese, Japanese follows the app's style, placeholders match, and every permission sentence has Japanese.",
+   "ja": "文字列の catalog を変更のたびに照らす。日本語の訳を持つ上流の文字列の数は、記録した下限を下回らない。QM と書く文字列は、英日とも AMATE と書く。日本語はアプリの書き方の決まりに従い、差し込みの数が合い、許可を求める文はすべて日本語を持つ。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/ci.yml#build"
+    }
+   ],
+   "links": [
+    "NF-1",
+    "RD-84"
+   ]
+  },
+  {
+   "id": "NF-4",
+   "kind": "assurance",
+   "ipa": [
+    "F.2.7.1"
+   ],
+   "en": "Every change runs a UI tour of the main screens in Japanese and counts the English left on each screen. A screen that shows more English than its recorded ceiling, or that does not open, fails the check.",
+   "ja": "変更のたびに、主な画面を日本語で巡る UI 試験を走らせ、画面ごとに残る英語を数える。記録した上限より英語の多い画面と、開かない画面は赤にする。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/ci.yml#build"
+    }
+   ],
+   "links": [
+    "NF-1",
+    "SC-003",
+    "SC-011",
+    "SC-017",
+    "SC-018"
+   ]
+  },
+  {
+   "id": "NF-5",
+   "kind": "assurance",
+   "ipa": [
+    "C.6.5.1",
+    "C.6.6.1"
+   ],
+   "en": "The upstream copy of qm's iOS client is changed only by the update script, which replaces it with an upstream tree, and the app's changes to it live only in the patches. The build applies the patches with no fuzz, so a patch that no longer applies stops the build.",
+   "ja": "qm の iOS の上流の写しは、上流の木で置き換える更新の台本でだけ変え、アプリの変更はパッチにだけ置く。build はパッチをずれを許さずに当てるので、当たらなくなったパッチは build を止める。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/ci.yml#build"
+    },
+    {
+     "how": "manual",
+     "ref": "docs/upstream.md"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "NF-6",
+   "kind": "assurance",
+   "ipa": [
+    "C.6.5.1",
+    "C.6.6.1"
+   ],
+   "en": "Build inputs are pinned: Swift packages to the versions in Package.resolved (CI builds only those), GitHub Actions by commit SHA, and the website tools by hash. Changes go in through pull requests that pass CI.",
+   "ja": "組むものの版を固定する。Swift の package は Package.resolved の版（CI はその版だけで組む）、GitHub Actions は commit の SHA、サイトの道具はハッシュで固定する。変更は PR で入れ、CI を通す。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/ci.yml#build"
+    },
+    {
+     "how": "ci",
+     "ref": ".github/workflows/pages.yml#build"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "NF-7",
+   "kind": "assurance",
+   "ipa": [
+    "C.4.3.1"
+   ],
+   "en": "The requirement lists are checked on every change: the list of requests to AMATE and the code locations are rebuilt from the Swift code and must match, and every id the lists name must exist.",
+   "ja": "要件の一覧を変更のたびに照らす。AMATE への要求の目録と実装の在処は Swift のコードから作り直して合うことを確かめ、一覧が名指す id はすべて実在することを確かめる。",
+   "verify": [
+    {
+     "how": "ci",
+     "ref": ".github/workflows/requirements.yml#lists"
+    }
+   ],
+   "links": []
+  },
+  {
+   "id": "NF-8",
+   "kind": "list",
+   "ipa": [],
+   "en": "What the app declares to the operating system: microphone and camera use (RD-84), notifications through APNs, background audio and voip (RD-85), the qm and qm-desktop URL schemes (RD-75), no encryption beyond what the system provides, and a privacy manifest that names UserDefaults for the app's own settings (reason CA92.1) and no tracking.",
+   "ja": "アプリが OS に申告するもの: マイクとカメラを使うこと（RD-84）、APNs の通知、background の audio と voip（RD-85）、qm と qm-desktop の URL scheme（RD-75）、OS の持つもののほかに暗号を使わないこと、privacy manifest（アプリ自身の設定のために UserDefaults を使う（理由 CA92.1）。追跡はしない）。",
+   "verify": [
+    {
+     "how": "manual",
+     "ref": "project.yml"
+    },
+    {
+     "how": "manual",
+     "ref": "upstream/qm-ios/QM/PrivacyInfo.xcprivacy"
+    }
+   ],
+   "links": [
+    "ST-011",
+    "ST-012",
+    "ST-013",
+    "RD-75",
+    "RD-84",
+    "RD-85"
+   ]
+  }
+ ]
 }
