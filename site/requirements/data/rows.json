@@ -1,0 +1,379 @@
+{
+ "_note": "物×処理×権限。端末の中の物を読む・変える操作だけを行にする（AMATE の portal への要求は外部の物×処理）。在処は <欄>_mark の目印から places.ts が作る",
+ "ROWS": [
+  {
+   "id": "A-001",
+   "obj": "portal の session（端末の Keychain の項目）",
+   "type": "追加",
+   "verb": "サインインする",
+   "orig": "Sign in",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/SignIn.swift",
+     "find": "try client.saveSession(session)"
+    }
+   ],
+   "cells": [
+    "可",
+    "該当しない",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "サインインの画面の Sign in（SC-002）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/Theme.swift",
+       "find": "await model.authenticate()"
+      }
+     ],
+     "cells": [
+      "可",
+      "該当しない",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "workspace の origin が決まっているとき",
+     "at": [
+      "upstream/qm-ios/QM/Theme.swift:181"
+     ]
+    }
+   ],
+   "note": "ブラウザ（ASWebAuthenticationSession）で portal の /auth/desktop を開き、callback の code を /auth/desktop/redeem で session に換えて Keychain に置く。サインインだけは private のブラウザ session で開く（patches/qm-ios/0005-fresh-sign-in.patch）",
+   "at": [
+    "upstream/qm-ios/QM/SignIn.swift:51"
+   ]
+  },
+  {
+   "id": "A-002",
+   "obj": "portal の session（端末の Keychain の項目）",
+   "type": "削除",
+   "verb": "サインアウトする",
+   "orig": "Sign out",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/AppModel.swift",
+     "find": "  func signOut() {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "可",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "アカウントのメニューの Sign out（SC-005）の確かめの dialog",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/QMApp.swift",
+       "find": "model.signOut()"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/QMApp.swift:162"
+     ]
+    },
+    {
+     "kind": "内部のきっかけ",
+     "name": "AMATE の答えが 401 のとき",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/APIClient.swift",
+       "find": "if response.statusCode == 401 {"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "どの要求でも、答えの status が 401 のとき",
+     "at": [
+      "upstream/qm-ios/QM/APIClient.swift:281"
+     ]
+    }
+   ],
+   "note": "push の端末の登録を外し（/api/push/device）、その account の下書きを消し、Keychain の項目を消して状態を戻す",
+   "at": [
+    "upstream/qm-ios/QM/AppModel.swift:403"
+   ]
+  },
+  {
+   "id": "A-003",
+   "obj": "workspace の origin（端末の UserDefaults の workspaceOrigin）",
+   "type": "置換",
+   "verb": "workspace を変える",
+   "orig": "Change workspace",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/AppModel.swift",
+     "find": "  func selectWorkspace(_ raw: String) throws {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "workspace を変える画面（SC-008）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/WorkspacePicker.swift",
+       "find": "try model.selectWorkspace(address)"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "https の origin（path・query・利用者の名を持たない）。Debug の build では http の localhost と私設の address も受ける（ST-003）",
+     "at": [
+      "upstream/qm-ios/QM/WorkspacePicker.swift:125"
+     ]
+    }
+   ],
+   "note": "今と違う origin なら先にサインアウトする（A-002 と同じ処理）",
+   "at": [
+    "upstream/qm-ios/QM/AppModel.swift:61"
+   ]
+  },
+  {
+   "id": "A-004",
+   "obj": "見た目の選び（端末の UserDefaults の appearance）",
+   "type": "更新",
+   "verb": "",
+   "orig": "App appearance",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "@AppStorage(\"appearance\") private var appearance = \"system\""
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "アカウントのメニューの App appearance（SC-006）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/QMApp.swift",
+       "find": "Picker(\"App appearance\", selection: $appearance) {"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/QMApp.swift:265"
+     ]
+    }
+   ],
+   "note": "アカウントのメニューは身元が取れてから出る。設定の画面（NativeSettings）にも同じ選びがあるが、段 1 では数えていない",
+   "at": [
+    "upstream/qm-ios/QM/QMApp.swift:27"
+   ]
+  },
+  {
+   "id": "A-005",
+   "obj": "Web の会話だけの印（端末の UserDefaults の webOnly）",
+   "type": "更新",
+   "verb": "",
+   "orig": "Web conversations only",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "upstream/qm-ios/QM/QMApp.swift",
+     "find": "@AppStorage(\"webOnly\") private var webOnly = false"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "アカウントのメニューの Web conversations only（SC-007）",
+     "at_mark": [
+      {
+       "file": "upstream/qm-ios/QM/QMApp.swift",
+       "find": "Toggle(\"Web conversations only\", isOn: $webOnly)"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "at": [
+      "upstream/qm-ios/QM/QMApp.swift:263"
+     ]
+    }
+   ],
+   "at": [
+    "upstream/qm-ios/QM/QMApp.swift:28"
+   ]
+  },
+  {
+   "id": "A-006",
+   "obj": "届いた通知（端末に出すか）",
+   "type": "取得",
+   "verb": "",
+   "orig": "willPresent",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "Amate/AppDelegate.swift",
+     "find": "nonisolated static func isAmateNotice(_ userInfo: [AnyHashable: Any]) -> Bool {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "アプリが前にあるときに通知が届く",
+     "at_mark": [
+      {
+       "file": "Amate/AppDelegate.swift",
+       "find": "willPresent notification: UNNotification"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "通知が sessionId か threadRef の文字列を持つときだけ出す。開いている会話の通知は出さない",
+     "at": [
+      "Amate/AppDelegate.swift:30"
+     ]
+    }
+   ],
+   "at": [
+    "Amate/AppDelegate.swift:46"
+   ]
+  },
+  {
+   "id": "A-007",
+   "obj": "届いた通知（押して会話を開く）",
+   "type": "取得",
+   "verb": "",
+   "orig": "didReceive",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "Amate/AppDelegate.swift",
+     "find": "await workspace.openNotified(sessionID)"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "通知を押す",
+     "at_mark": [
+      {
+       "file": "Amate/AppDelegate.swift",
+       "find": "didReceive response: UNNotificationResponse"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "通知が sessionId の文字列を持つとき",
+     "at": [
+      "Amate/AppDelegate.swift:38"
+     ]
+    }
+   ],
+   "at": [
+    "Amate/AppDelegate.swift:42"
+   ]
+  }
+ ]
+}

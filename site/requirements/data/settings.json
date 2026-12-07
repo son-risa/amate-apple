@@ -1,0 +1,197 @@
+{
+ "_note": "設定項目。置き場に端末（UserDefaults・OS の設定・起動の引数）を足した",
+ "ST": [
+  {
+   "id": "ST-001",
+   "name": "xcconfig:QM_BASE_URL",
+   "place": "設定 file",
+   "scope": "配備全体",
+   "who": "運用者（build して配る人）",
+   "entry": "無し（Configuration.xcconfig を直して build し直す）",
+   "kind": "infra",
+   "default": "https://app.amate.ai",
+   "effect": "端末に workspace の origin が無いときに、アプリが AMATE の portal として呼ぶ origin。Info.plist の QMBaseURL に入る",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/AppModel.swift",
+    "find": "forInfoDictionaryKey: \"QMBaseURL\""
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/AppModel.swift:53"
+  },
+  {
+   "id": "ST-002",
+   "name": "project.yml:APS_ENVIRONMENT",
+   "place": "設定 file",
+   "scope": "配備全体",
+   "who": "運用者（build して配る人）",
+   "entry": "無し（project.yml を直して build し直す）",
+   "kind": "infra",
+   "default": "Debug は development、Release は production",
+   "effect": "APNs の環境。entitlements の aps-environment と Info.plist の QMAPSEnvironment に入り、端末の登録のときに AMATE へ送る",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/PushNotifications.swift",
+    "find": "forInfoDictionaryKey: \"QMAPSEnvironment\""
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/PushNotifications.swift:70"
+  },
+  {
+   "id": "ST-003",
+   "name": "build の構成（Debug・Release）",
+   "place": "設定 file",
+   "scope": "配備全体",
+   "who": "運用者（build して配る人）",
+   "entry": "無し（build の構成を選んで build し直す）",
+   "kind": "infra",
+   "default": "TestFlight は Release",
+   "effect": "Debug の build だけが、workspace に http の localhost と私設の address を受ける。Release は https だけ",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/AppModel.swift",
+    "find": "    #if DEBUG\n      return url.scheme == \"http\" && isLocalDevelopmentHost(host)",
+    "pick": 2
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/AppModel.swift:94"
+  },
+  {
+   "id": "ST-004",
+   "name": "UserDefaults:workspaceOrigin",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-003",
+   "kind": "user",
+   "default": "読み口の行に無し（無ければ QMBaseURL）",
+   "effect": "アプリが呼ぶ AMATE の portal の origin",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/AppModel.swift",
+    "find": "defaults.string(forKey: \"workspaceOrigin\")"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/AppModel.swift:52"
+  },
+  {
+   "id": "ST-005",
+   "name": "UserDefaults:appearance",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-004",
+   "kind": "user",
+   "default": "\"system\"",
+   "effect": "画面の明暗（system・light・dark・取り込んだ配色）",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "@AppStorage(\"appearance\") private var appearance = \"system\""
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/QMApp.swift:27"
+  },
+  {
+   "id": "ST-006",
+   "name": "UserDefaults:webOnly",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "A-005",
+   "kind": "user",
+   "default": "false",
+   "effect": "会話一覧に Web の会話だけを出す（一覧の要求に surface=web を付ける）",
+   "reader_mark": {
+    "file": "upstream/qm-ios/QM/QMApp.swift",
+    "find": "@AppStorage(\"webOnly\") private var webOnly = false"
+   },
+   "parent": null,
+   "reader": "upstream/qm-ios/QM/QMApp.swift:28"
+  },
+  {
+   "id": "ST-007",
+   "name": "アプリの言語",
+   "place": "端末（OS の設定）",
+   "scope": "端末",
+   "who": "本人",
+   "entry": "無し（iOS の設定でアプリの言語を変える）",
+   "kind": "user",
+   "default": "端末の言語の順で、アプリが持つ en・ja から選ぶ",
+   "effect": "画面の言葉と、AMATE へのすべての要求の Accept-Language",
+   "reader_mark": {
+    "file": "patches/qm-ios/0009-accept-language.patch",
+    "find": "+  nonisolated static func acceptLanguage("
+   },
+   "parent": null,
+   "reader": "patches/qm-ios/0009-accept-language.patch:19"
+  },
+  {
+   "id": "ST-008",
+   "name": "UserDefaults:AmateUITestSession",
+   "place": "端末（起動の引数）",
+   "scope": "端末",
+   "who": "運用者（UI 試験）",
+   "entry": "無し（起動の引数 -AmateUITestSession）",
+   "kind": "test",
+   "default": "読み口の行に無し",
+   "effect": "Debug の build だけで、渡した token を workspace の session として Keychain に書く。UI 試験が偽の workspace に入るため",
+   "reader_mark": {
+    "file": "Amate/AmateApp.swift",
+    "find": "defaults.string(forKey: \"AmateUITestSession\")"
+   },
+   "parent": null,
+   "reader": "Amate/AmateApp.swift:21"
+  }
+ ],
+ "SCL": {
+  "ST-001": {
+   "c": "③つなぎ先",
+   "s": "確か"
+  },
+  "ST-002": {
+   "c": "③つなぎ先",
+   "s": "確か"
+  },
+  "ST-003": {
+   "c": "①入口",
+   "s": "確か"
+  },
+  "ST-004": {
+   "c": "③つなぎ先",
+   "s": "確か"
+  },
+  "ST-005": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-006": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-007": {
+   "c": "②結果",
+   "s": "確か"
+  },
+  "ST-008": {
+   "c": "④土台",
+   "s": "確か"
+  }
+ },
+ "GN": {
+  "ST-003": {
+   "n": "build の構成（Debug・Release）",
+   "w": "workspace の origin を受けるとき",
+   "b": "Release: https だけ → Debug: http の localhost・私設の address も受ける",
+   "s": "確か",
+   "e_mark": {
+    "file": "upstream/qm-ios/QM/AppModel.swift",
+    "find": "  static func allowedURL(_ url: URL) -> Bool {"
+   },
+   "e": "upstream/qm-ios/QM/AppModel.swift:88"
+  }
+ },
+ "GATE": {
+  "A-003#1": [
+   "ST-003"
+  ]
+ },
+ "OV": [],
+ "SP": [],
+ "UR": []
+}

@@ -1,0 +1,25 @@
+{
+ "system": "amate",
+ "title": "amate（iPhone）の要件 7 覧",
+ "actors": [
+  {
+   "key": "before",
+   "label": "サインイン前の人",
+   "legend": "アプリを開いたが、端末に portal の session が無い人",
+   "relations": false
+  },
+  {
+   "key": "user",
+   "label": "サインインした利用者",
+   "legend": "端末に portal の session があり、身元（/me）が取れた人",
+   "relations": false
+  },
+  {
+   "key": "os",
+   "label": "仕組み",
+   "legend": "OS が渡すきっかけ（通知・401 の答え）で動くアプリの中の処理",
+   "relations": false
+  }
+ ],
+ "relations": []
+}

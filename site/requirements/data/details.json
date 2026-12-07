@@ -1,0 +1,38 @@
+{
+ "_note": "要件詳細（RD）。7 覧の行を細かく分けた、守るべき振る舞いの文。番号は RD-62 から振り、使い回さない",
+ "RD": [
+  {
+   "id": "RD-62",
+   "from": [
+    "X-01"
+   ],
+   "en": "When AMATE answers with an error code instead of a sentence, the app does not show the bare code. A 404 not_found says the item is no longer available, and any other code falls back to the sentence for the status.",
+   "ja": "AMATE が文ではなく誤りの code（not_found など）を返したとき、アプリは code をそのまま出さない。404 の not_found は「もう無い」の文にし、ほかの code は status の文に戻す"
+  },
+  {
+   "id": "RD-63",
+   "from": [
+    "X-01"
+   ],
+   "en": "A sentence AMATE sends in an error answer, in English or Japanese, is shown as it is. For a status the app does not know, the message carries the status number and names AMATE, not QM.",
+   "ja": "AMATE が誤りの答えに載せた文は、英語でも日本語でもそのまま出す。アプリの知らない status では、文に status の数を入れ、QM ではなく AMATE と名乗る"
+  },
+  {
+   "id": "RD-64",
+   "from": [
+    "X-01",
+    "ST-007"
+   ],
+   "en": "Every request to AMATE carries Accept-Language in the language the app itself runs in, chosen from the app's languages (English and Japanese) in the order of the person's preferences.",
+   "ja": "AMATE へのすべての要求に、アプリが動いている言語の Accept-Language を付ける。言語は、本人の言語の順で、アプリの持つ言語（英語・日本語）から選ぶ"
+  },
+  {
+   "id": "RD-65",
+   "from": [
+    "A-006"
+   ],
+   "en": "The app shows only the notices that carry a conversation (a sessionId or threadRef string). Any other notice, such as an old sign-in approval request, is not shown.",
+   "ja": "アプリは、会話を持つ通知（sessionId か threadRef の文字列）だけを出す。ほかの通知（前のサインインの承認の求めなど）は出さない"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "_note": "変数に足して組む道。literal から拾えないので、呼ぶ所を目印（file の中にちょうど 1 回在る文字列）で書く。routes.ts が file:行 に直す",
+ "extra": [
+  {
+   "path": "/api/loops/:id/ingestion",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "client.fetch(path + \"/ingestion\")"
+   }
+  },
+  {
+   "path": "/api/loops/:id/items/:id",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "path + \"/items/\\(item.id.apiComponent)\")"
+   }
+  },
+  {
+   "path": "/api/loops/:id/triage/preview",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "path + \"/triage/preview\""
+   }
+  },
+  {
+   "path": "/api/loops/:id/ingestion/:id",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "\"/ingestion/\\(source.id.apiComponent)\", method: \"PATCH\""
+   }
+  },
+  {
+   "path": "/api/loops/:id/fire",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "model.mutate(\"/fire\")"
+   }
+  },
+  {
+   "path": "/api/loops/:id/autopilot",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeLoops.swift",
+    "find": "model.mutate(\"/autopilot\""
+   }
+  },
+  {
+   "path": "/api/loops/:id/items/:id/action",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeInbox.swift",
+    "find": "path + (message == nil ? \"/action\" : \"/followup\")"
+   }
+  },
+  {
+   "path": "/api/loops/:id/items/:id/followup",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeInbox.swift",
+    "find": "path + (message == nil ? \"/action\" : \"/followup\")"
+   }
+  },
+  {
+   "path": "/api/loops/:id/items/:id/image",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeInbox.swift",
+    "find": "path + \"/image\""
+   }
+  },
+  {
+   "path": "/api/apps/:id/display-name",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "\"display-name\",\n            body:",
+    "pick": 1
+   }
+  },
+  {
+   "path": "/api/apps/:id/embed-ancestors",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "mutate(\"embed-ancestors\""
+   }
+  },
+  {
+   "path": "/api/apps/:id/archive",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "mutate(app.status == \"archived\" ? \"restore\" : \"archive\")"
+   }
+  },
+  {
+   "path": "/api/apps/:id/name",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "await mutate(\"name\", body:"
+   }
+  },
+  {
+   "path": "/api/apps/:id/restore",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "mutate(app.status == \"archived\" ? \"restore\" : \"archive\")"
+   }
+  },
+  {
+   "path": "/api/skills/:id/restore",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeSkills.swift",
+    "find": "(restore ? \"/restore\" : \"\")"
+   }
+  },
+  {
+   "path": "/drop/:id",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeKeychain.swift",
+    "find": "let target = try Self.redemption(result.url, base: client.baseURL)"
+   }
+  }
+ ]
+}

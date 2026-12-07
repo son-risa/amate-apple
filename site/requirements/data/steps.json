@@ -1,0 +1,49 @@
+[
+ {
+  "id": "T-01",
+  "goal": "iPhone で AMATE にサインインする",
+  "checked": "無し（手順として本番では通していない）",
+  "source": "2026-12-07 に main 9e44e08 のコードを読んで組んだ",
+  "steps": [
+   {
+    "id": "T-01-1",
+    "stage": "本人の準備",
+    "who": "サインイン前の人",
+    "proof": "none",
+    "does": "TestFlight で amate を入れて開く",
+    "ops": [],
+    "screens": [
+     "SC-001"
+    ],
+    "settings": [],
+    "ext": [],
+    "xops": [],
+    "dm": []
+   },
+   {
+    "id": "T-01-2",
+    "stage": "物×処理",
+    "who": "サインイン前の人",
+    "proof": "none",
+    "does": "サインインの画面で Sign in を押し、ブラウザで passkey を使う",
+    "ops": [
+     "A-001"
+    ],
+    "screens": [
+     "SC-002"
+    ],
+    "settings": [
+     "ST-001"
+    ],
+    "ext": [
+     "X-01",
+     "X-02"
+    ],
+    "xops": [],
+    "dm": [
+     "D-001"
+    ]
+   }
+  ]
+ }
+]
