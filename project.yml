@@ -140,6 +140,10 @@ targets:
           - Support/NativeRouteProtocol.swift
     dependencies:
       - target: AmateMac
+    settings:
+      base:
+        # XcodeGen names the host after the target; the app's product is Amate.app.
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Amate.app/Contents/MacOS/Amate
   # Tours the AMATE screens in Japanese against scripts/fake-qm-server.py (see README).
   AmateUITests:
     type: bundle.ui-testing
