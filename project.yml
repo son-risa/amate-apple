@@ -8,6 +8,7 @@ options:
   bundleIdPrefix: jp.co.sonrisa
   deploymentTarget:
     iOS: "18.0"
+    macOS: "15.0"
 configFiles:
   Debug: Configuration.xcconfig
   Release: Configuration.xcconfig
@@ -87,6 +88,58 @@ targets:
     sources: [AmateTests]
     dependencies:
       - target: Amate
+  # The menu bar app. It builds only the qm parts that sign in and call AMATE (the AmateKit set);
+  # patches/qm-ios/0010 keeps the iOS-only parts of three of them out of this target.
+  AmateMac:
+    type: application
+    platform: macOS
+    sources:
+      - AmateMac
+      - Amate/Localizable.xcstrings
+      - path: Generated/qm/QM
+        includes:
+          - APIClient.swift
+          - SignIn.swift
+          - WebAuthentication.swift
+          - SessionVault.swift
+          - Models.swift
+          - Log.swift
+          - EventStreamDecoder.swift
+    entitlements:
+      path: AmateMac/AmateMac.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        # The module is Amate as on iOS, so the shared tests' `@testable import Amate` builds for both.
+        PRODUCT_NAME: Amate
+        # The same identifier as the iOS app, so both are one App Store purchase.
+        PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    info:
+      path: AmateMac/Info.plist
+      properties:
+        QMBaseURL: $(QM_BASE_URL)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ja]
+  AmateMacTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - AmateMacTests
+      - path: AmateTests
+        includes:
+          - AcceptLanguageTests.swift
+          - ErrorMessageTests.swift
+          - SignInTests.swift
+          - SessionTests.swift
+          - Support/NativeRouteProtocol.swift
+    dependencies:
+      - target: AmateMac
   # Tours the AMATE screens in Japanese against scripts/fake-qm-server.py (see README).
   AmateUITests:
     type: bundle.ui-testing
@@ -101,3 +154,9 @@ schemes:
         Amate: all
     test:
       targets: [AmateTests, AmateUITests]
+  AmateMac:
+    build:
+      targets:
+        AmateMac: all
+    test:
+      targets: [AmateMacTests]

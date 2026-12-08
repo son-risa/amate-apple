@@ -19,6 +19,7 @@ The license of the copied code is in `upstream/LICENSE-qm`.
 - `0007` adds a line under the message field's dictation saying that the recording goes to OpenAI, as qm's voice screen already does.
 - `0008` stops showing a bare error code from the server (such as `not_found`): a 404 `not_found` says the item is no longer available, the other codes fall back to the status's sentence, and a conversation that answers 404 offers the conversation list instead of a retry.
 - `0009` sends `Accept-Language` with every request to AMATE, in the language the app itself runs in (Japanese or English), so the server can word its error messages in it.
+- `0010` puts `#if os(iOS)` around the parts of three files that the Mac app does not build: `storeFile`, `upload` and `stream` in `APIClient.swift`, everything in `Models.swift` but `QMError`, and the iOS window lookup in `WebAuthentication.swift` (the Mac app uses its key window). It only adds lines, so iOS builds the same code as before. It ends at the last line of `Models.swift`, so a change there in upstream stops it from applying.
 
 A patch that no longer applies stops the build.
 

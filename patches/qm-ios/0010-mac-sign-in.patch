@@ -1,0 +1,86 @@
+--- a/QM/APIClient.swift
++++ b/QM/APIClient.swift
+@@ -156,6 +156,7 @@
+     return session
+   }
+ 
++  #if os(iOS)
+   func storeFile(_ attachment: PreparedAttachment, scope: String?) async throws {
+     defer { withExtendedLifetime(attachment) {} }
+     let current = generation
+@@ -182,6 +183,7 @@
+     try check(response, generation: current, data: responseData)
+     return try JSONDecoder().decode(UploadedBlob.self, from: responseData)
+   }
++  #endif
+ 
+   func download(_ path: String) async throws -> (url: URL, suggestedFilename: String?) {
+     let current = generation
+@@ -226,6 +228,7 @@
+         == (base.port ?? (base.scheme == "https" ? 443 : 80))
+   }
+ 
++  #if os(iOS)
+   func stream(_ runID: String, onEvent: (StreamEvent) throws -> Void) async throws {
+     let current = generation
+     var request = try request("api/runs/\(runID)/events")
+@@ -240,6 +243,7 @@
+       return event.type == "RUN_FINISHED" || event.run?.isFinished == true
+     }
+   }
++  #endif
+ 
+   nonisolated private static func readEvents(
+     _ bytes: URLSession.AsyncBytes, onData: @MainActor (Data) throws -> Bool
+--- a/QM/Models.swift
++++ b/QM/Models.swift
+@@ -1,5 +1,6 @@
+ import Foundation
+ 
++#if os(iOS)
+ struct Identity: Decodable {
+   let user: String
+   let companyName: String?
+@@ -856,6 +857,7 @@
+     nextPosition += 1
+   }
+ }
++#endif
+ 
+ enum QMError: LocalizedError {
+   case message(String)
+@@ -877,6 +879,7 @@
+   }
+ }
+ 
++#if os(iOS)
+ struct ConversationUpdate: Decodable { let session: Conversation }
+ 
+ func sidebarConversations(_ conversations: [Conversation]) -> [Conversation] {
+@@ -917,3 +920,4 @@
+   let activities: [SuggestedActivity]
+   let pending: Bool?
+ }
++#endif
+--- a/QM/WebAuthentication.swift
++++ b/QM/WebAuthentication.swift
+@@ -1,4 +1,7 @@
+ import AuthenticationServices
++#if os(macOS)
++import AppKit
++#endif
+ 
+ @MainActor
+ final class WebAuthentication: NSObject, ASWebAuthenticationPresentationContextProviding {
+@@ -96,7 +99,11 @@
+   }
+ 
+   func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
++    #if os(iOS)
+     UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+       .flatMap(\.windows).first(where: \.isKeyWindow) ?? ASPresentationAnchor()
++    #else
++    NSApplication.shared.keyWindow ?? ASPresentationAnchor()
++    #endif
+   }
+ }

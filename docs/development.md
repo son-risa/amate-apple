@@ -18,6 +18,17 @@ XcodeGen runs two scripts around the generation (`project.yml`):
 
 The portal the app signs in to is `QM_BASE_URL` in `Configuration.xcconfig`.
 
+## The Mac app
+
+The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. For now it signs in to the same portal and signs out; it has no window.
+
+- Its own code is in `AmateMac/`, its tests in `AmateMacTests/`.
+- It builds seven of qm's files from `Generated/qm/QM/`: `APIClient.swift`, `SignIn.swift`, `WebAuthentication.swift`, `SessionVault.swift`, `Models.swift`, `Log.swift` and `EventStreamDecoder.swift`. This set (AmateKit) is listed under `includes` in `project.yml`. The same files are in both targets rather than in a framework or package, because qm's types are internal and a module of their own would need a large patch making them public. `0010` (see [upstream.md](upstream.md)) leaves out the parts of three of them that need the iOS screens.
+- The test target also builds the iOS tests that use only those files (listed under `includes`); a test that needs the iOS app is inside `#if os(iOS)`.
+- It is sandboxed and may connect to the network. It keeps the session in the file-based keychain for now; the data protection keychain needs a signed application identifier, which CI's ad-hoc build lacks (`KeychainProbeTests` prints the status it gets, as a `KEYCHAIN-PROBE` line in the CI log).
+- It has the iOS app's bundle identifier, so the two are one purchase on the App Store.
+- It sends `X-QM-Client: ios`, as the iOS app does.
+
 ## Tests
 
 CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`. In order, it:
@@ -30,6 +41,8 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 6. builds the Release configuration without signing;
 7. checks the English left on the screens (`scripts/check-ui-english.py`).
 
+The job `mac`, beside it, generates the project, runs `xcodebuild test` for the scheme `AmateMac` on the runner's macOS (`AmateMacTests`, hosted by the Mac app signed to run locally) and builds the Mac app's Release configuration without signing.
+
 qm's own tests (`upstream/qm-ios/QMTests/`) are not built.
 
 The requirement lists in `site/requirements/` are checked by `.github/workflows/requirements.yml`. See [`site/requirements/README.md`](../site/requirements/README.md).
@@ -38,7 +51,7 @@ The requirement lists in `site/requirements/` are checked by `.github/workflows/
 
 The English text is the key, as in AMATE's web app. Japanese goes in `Amate/Localizable.xcstrings` and `Amate/InfoPlist.xcstrings` (permission prompts). Add them with `scripts/add-strings.py <catalog> <additions.json>`, which keeps the layout of the file. The product is called AMATE on screen: a qm string that says "QM" gets an `en` value and a `ja` value that say AMATE instead.
 
-`scripts/check-strings.py` (CI runs it) reads the keys from the Swift sources and fails when the number of translated upstream keys drops below `scripts/strings-floor.txt`, when a "QM" string has no AMATE values, when a Japanese value breaks AMATE's style (full-width brackets, no dash the English lacks, サーバ not サーバー), when placeholders differ from the key, or when a key of amate's own code is also an upstream key. Raise the floor when you add translations. The check finds keys with regular expressions and does not know the type of an interpolation (`%@` or `%lld`), so a translation it counts may still not show; look at the screens in Japanese on a device to be sure. Text that qm builds as a `String` (most of its error messages, and strings put together from parts) stays English unless a patch routes it through the catalog with `Bundle.main.localizedString(forKey:value:table:)`, as `0002` to `0004` do (not `LocalizedStringKey(String)`, which reads Markdown). The check reads the literals passed to those lookups and to `String(localized:)`, and those the voice screen puts in its status line (`status =`, `closingStatus =`, `fail(`); a key that reaches a lookup only through a variable (an array of picker options, a `return` in a computed property) is listed as found in no source and is not counted toward the floor.
+`scripts/check-strings.py` (CI runs it) reads the keys from the Swift sources and fails when the number of translated upstream keys drops below `scripts/strings-floor.txt`, when a "QM" string has no AMATE values, when a Japanese value breaks AMATE's style (full-width brackets, no dash the English lacks, サーバ not サーバー), when placeholders differ from the key, or when a key of amate's own code (`Amate/` and `AmateMac/`) is also an upstream key. Raise the floor when you add translations. The check finds keys with regular expressions and does not know the type of an interpolation (`%@` or `%lld`), so a translation it counts may still not show; look at the screens in Japanese on a device to be sure. Text that qm builds as a `String` (most of its error messages, and strings put together from parts) stays English unless a patch routes it through the catalog with `Bundle.main.localizedString(forKey:value:table:)`, as `0002` to `0004` do (not `LocalizedStringKey(String)`, which reads Markdown). The check reads the literals passed to those lookups and to `String(localized:)`, and those the voice screen puts in its status line (`status =`, `closingStatus =`, `fail(`); a key that reaches a lookup only through a variable (an array of picker options, a `return` in a computed property) is listed as found in no source and is not counted toward the floor.
 
 ## Screens in Japanese
 

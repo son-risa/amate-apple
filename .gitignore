@@ -2,6 +2,8 @@
 /Amate.xcodeproj/
 /Amate/Info.plist
 /Amate/Amate.entitlements
+/AmateMac/Info.plist
+/AmateMac/AmateMac.entitlements
 .build/
 .swiftpm/
 DerivedData/
