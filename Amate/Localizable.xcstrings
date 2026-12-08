@@ -649,6 +649,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "目標を取り消す" } }
       }
     },
+    "Cancel Sign-In" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインを取り消す" } }
+      }
+    },
     "Cancelling…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "取り消しています…" } }
@@ -2819,6 +2824,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "埋め込みできません" } }
       }
     },
+    "Not signed in" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインしていません" } }
+      }
+    },
     "Nothing is waiting on you" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "あなたを待っているものはありません" } }
@@ -3300,6 +3310,11 @@
     "Queued" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち" } }
+      }
+    },
+    "Quit AMATE" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE を終了" } }
       }
     },
     "Ran commands" : {
@@ -4115,6 +4130,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "脇の会話" } }
       }
     },
+    "Sign In to AMATE…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE にサインイン…" } }
+      }
+    },
     "Sign in to QM" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign in to AMATE" } },
@@ -4126,6 +4146,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウト" } }
       }
     },
+    "Sign Out of AMATE" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE からサインアウト" } }
+      }
+    },
     "Sign out of QM?" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Sign out of AMATE?" } },
@@ -4135,6 +4160,11 @@
     "Signature" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "署名" } }
+      }
+    },
+    "Signed in" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインイン済み" } }
       }
     },
     "Signed in as" : {
@@ -4150,6 +4180,11 @@
     "Signed-in members of this workspace with the link will be able to read the shared messages." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このワークスペースにサインインしているメンバーなら、リンクを知っていれば共有したメッセージを読めます。" } }
+      }
+    },
+    "Signing in…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインインしています…" } }
       }
     },
     "Signing out clears unsent drafts for this account on this device." : {

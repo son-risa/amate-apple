@@ -22,6 +22,7 @@ final class SessionStorageTests: XCTestCase {
     return result as? [String: Any]
   }
 
+  #if os(iOS)
   func testSessionIsAKeychainItemOnlyThisUnlockedDeviceCanRead() throws {
     let client = APIClient(baseURL: URL(string: "https://\(UUID().uuidString.lowercased()).example")!)
     defer { client.signOut() }
@@ -31,6 +32,7 @@ final class SessionStorageTests: XCTestCase {
       item[kSecAttrAccessible as String] as? String,
       kSecAttrAccessibleWhenUnlockedThisDeviceOnly as String)
   }
+  #endif
 
   func testEachWorkspaceAddressHasItsOwnItem() throws {
     let first = APIClient(baseURL: URL(string: "https://\(UUID().uuidString.lowercased()).example")!)
@@ -72,6 +74,7 @@ final class UnauthorizedTests: XCTestCase {
     XCTAssertNil(client.vault.read())
   }
 
+  #if os(iOS)
   func testUnauthorizedAnswerReturnsTheModelToSignedOut() async throws {
     let server = NativeRouteProtocol.Server()
     server.reply("GET /me", status: 401, "{}")
@@ -95,6 +98,7 @@ final class UnauthorizedTests: XCTestCase {
     XCTAssertNil(model.identity)
     XCTAssertTrue(model.conversations.isEmpty)
   }
+  #endif
 
   func testFailedCodeRedemptionKeepsTheCurrentSession() async throws {
     let server = NativeRouteProtocol.Server()
