@@ -119,6 +119,18 @@ final class SessionCookieTests: XCTestCase {
     XCTAssertEqual(call.url.host, server.host)
   }
 
+  func testTheClientKeepsNoCookieStoreAndNoResponseCache() throws {
+    let client = APIClient(
+      baseURL: URL(string: "https://\(UUID().uuidString.lowercased()).example")!,
+      configuration: .ephemeral)
+    let session = try XCTUnwrap(
+      Mirror(reflecting: client).children.first { $0.label == "session" || $0.label == "_session" }?
+        .value as? URLSession)
+    XCTAssertNil(session.configuration.httpCookieStorage)
+    XCTAssertNil(session.configuration.urlCache)
+    XCTAssertFalse(session.configuration.httpShouldSetCookies)
+  }
+
   func testAPathCannotPointRequestsAtAnotherHost() {
     let client = APIClient(baseURL: URL(string: "https://\(UUID().uuidString.lowercased()).example")!)
     for path in ["//other.example/api/sessions", "https://other.example/api", "@other.example/x"] {

@@ -2,23 +2,18 @@ import XCTest
 
 @testable import Amate
 
-private func protection(_ url: URL) throws -> FileProtectionType? {
-  try FileManager.default.attributesOfItem(atPath: url.path)[.protectionKey] as? FileProtectionType
-}
-
 private func excludedFromBackup(_ url: URL) throws -> Bool? {
   try url.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup
 }
 
-/// Drafts are saved per account with complete file protection, in a folder left out of backups;
-/// an unreadable draft is set aside rather than overwritten (RD-72).
+/// Drafts are saved per account in a folder left out of backups; an unreadable draft is set aside
+/// rather than overwritten (RD-72). The simulator keeps no file protection, so it is not checked.
 final class DraftFileTests: XCTestCase {
-  func testDraftsAreProtectedAndLeftOutOfBackups() throws {
+  func testDraftsAreLeftOutOfBackups() throws {
     let account = "drafts-\(UUID().uuidString)"
     defer { DraftStore.removeAccount(account) }
     let store = DraftStore(account: account, thread: "thread")
     try store.write(.init(text: "kept"))
-    XCTAssertEqual(try protection(store.file), .complete)
     XCTAssertEqual(try excludedFromBackup(store.file.deletingLastPathComponent()), true)
   }
 
@@ -57,8 +52,9 @@ final class DraftFileTests: XCTestCase {
   }
 }
 
-/// Attachments waiting to be sent are saved per account with complete file protection and left out
-/// of backups; those no draft points to are removed when the signed-in account changes (RD-73).
+/// Attachments waiting to be sent are saved per account and left out of backups; those no draft
+/// points to are removed when the signed-in account changes (RD-73). File protection is not
+/// checked, as the simulator keeps none.
 final class SavedAttachmentTests: XCTestCase {
   private func prepared(_ text: String) throws -> PreparedAttachment {
     let source = FileManager.default.temporaryDirectory.appendingPathComponent(
@@ -68,13 +64,13 @@ final class SavedAttachmentTests: XCTestCase {
     return try AttachmentUpload.read(source)
   }
 
-  func testSavedAttachmentsAreProtectedAndLeftOutOfBackups() throws {
+  func testSavedAttachmentsAreLeftOutOfBackups() throws {
     let account = "attachments-\(UUID().uuidString)"
     defer { try? AttachmentCache.removeAccount(account: account) }
     let attachment = try prepared("protected")
     try AttachmentCache.write(attachment, account: account, generation: AttachmentCache.generation)
     let folder = try AttachmentCache.directory(account: account)
-    XCTAssertEqual(try protection(folder.appendingPathComponent(attachment.sha)), .complete)
+    XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent(attachment.sha).path))
     XCTAssertEqual(try excludedFromBackup(folder), true)
     XCTAssertNotEqual(folder, try AttachmentCache.directory(account: "other-\(account)"))
   }
@@ -115,8 +111,9 @@ private final class Transcriber: SpeechToTextProvider {
   }
 }
 
-/// Dictation recordings and file preview copies are temporary files with complete file
-/// protection, removed once transcribed or cancelled, and once the preview closes (RD-74).
+/// Dictation recordings and file preview copies are temporary files, removed once transcribed or
+/// cancelled, and once the preview closes (RD-74). File protection is not checked, as the
+/// simulator keeps none.
 @MainActor
 final class TemporaryFileTests: XCTestCase {
   private func recordingModel(_ provider: Transcriber) -> NativeDictationModel {
@@ -164,20 +161,12 @@ final class TemporaryFileTests: XCTestCase {
     XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
   }
 
-  func testPreviewCopyIsProtectedAndRemovedWhenReleased() throws {
+  func testPreviewCopyIsRemovedWhenReleased() throws {
     var preview: TemporaryPreviewFile? = try TemporaryPreviewFile(
       data: Data("preview".utf8), name: "report.txt")
     let url = try XCTUnwrap(preview?.url)
-    XCTAssertEqual(try protection(url), .complete)
+    XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
     preview = nil
     XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
-  }
-
-  func testMovedPreviewCopyIsProtected() throws {
-    let source = FileManager.default.temporaryDirectory.appendingPathComponent(
-      "download-\(UUID().uuidString)")
-    try Data("downloaded".utf8).write(to: source)
-    let preview = try TemporaryPreviewFile(moving: source, name: "report.txt")
-    XCTAssertEqual(try protection(preview.url), .complete)
   }
 }
