@@ -49,6 +49,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
   /// AMATE's reply notices, as upstream shows them: not for the conversation already open.
   private func presentation(threadRef: String?) -> UNNotificationPresentationOptions {
-    threadRef != nil && threadRef == workspace.openThread ? [] : [.banner, .list, .sound]
+    Self.presentation(threadRef: threadRef, openThread: workspace.openThread)
+  }
+
+  nonisolated static func presentation(threadRef: String?, openThread: String?)
+    -> UNNotificationPresentationOptions
+  {
+    threadRef != nil && threadRef == openThread ? [] : [.banner, .list, .sound]
   }
 }
