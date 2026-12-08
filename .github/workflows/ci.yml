@@ -79,6 +79,8 @@ jobs:
           name: ui-screens
           path: ui-screens
           if-no-files-found: warn
+      - name: Check the number of tests run
+        run: python3 scripts/check-test-count.py "$RUNNER_TEMP/Amate.xcresult" scripts/tests-floor-ios.txt
       # TestFlight archives the Release configuration, where the UI test session code is left out.
       - name: Build the Release configuration
         run: |
@@ -111,6 +113,8 @@ jobs:
             | tee "$RUNNER_TEMP/AmateMac-test.log" || status=$?
           grep 'KEYCHAIN-PROBE' "$RUNNER_TEMP/AmateMac-test.log" || true
           exit $status
+      - name: Check the number of tests run
+        run: python3 scripts/check-test-count.py "$RUNNER_TEMP/AmateMac.xcresult" scripts/tests-floor-mac.txt
       - name: Build the Release configuration
         run: |
           xcodebuild build -project Amate.xcodeproj -scheme AmateMac -configuration Release \

@@ -43,33 +43,47 @@ final class MacAccount {
     await loadName()
   }
 
-  func signIn() async {
+  /// The sign-in in progress. Its id lets a late answer from a cancelled attempt leave a newer one alone.
+  private var attempt: (id: UUID, task: Task<Void, Never>)?
+
+  var signInTask: Task<Void, Never>? { attempt?.task }
+
+  func signIn() {
     guard status == .signedOut else { return }
     status = .signingIn
     failure = nil
     // A menu bar app is not active, so the sign-in window would open behind other apps.
     NSApplication.shared.activate()
-    do {
-      try await browserSignIn.authenticate(client: client)
-      status = .signedIn(name: nil)
-      await loadName()
-    } catch is CancellationError {
-      if status == .signingIn { status = .signedOut }
-    } catch {
-      if status == .signingIn { status = .signedOut }
-      failure = error.localizedDescription
-    }
+    let id = UUID()
+    attempt = (id, Task { await self.completeSignIn(id) })
   }
 
   func cancelSignIn() {
+    attempt?.task.cancel()
+    attempt = nil
     browserSignIn.cancel()
+    if status == .signingIn { status = .signedOut }
   }
 
   func signOut() {
-    browserSignIn.cancel()
+    cancelSignIn()
     client.signOut()
     status = .signedOut
     failure = nil
+  }
+
+  private func completeSignIn(_ id: UUID) async {
+    do {
+      try await browserSignIn.authenticate(client: client)
+      guard attempt?.id == id else { return }
+      status = .signedIn(name: nil)
+      await loadName()
+    } catch {
+      guard attempt?.id == id else { return }
+      status = .signedOut
+      if !(error is CancellationError) { failure = error.localizedDescription }
+    }
+    if attempt?.id == id { attempt = nil }
   }
 
   private func loadName() async {

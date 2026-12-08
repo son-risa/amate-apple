@@ -7,7 +7,10 @@ struct AmateMacApp: App {
   init() {
     let account = MacAccount.configured()
     _account = State(initialValue: account)
-    Task { await account.restore() }
+    // As the unit tests' host, the app stays offline whatever the keychain holds.
+    if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+      Task { await account.restore() }
+    }
   }
 
   var body: some Scene {
@@ -25,7 +28,7 @@ private struct AccountMenu: View {
     switch account.status {
     case .signedOut:
       Text("Not signed in")
-      Button("Sign In to AMATE…") { Task { await account.signIn() } }
+      Button("Sign In to AMATE…") { account.signIn() }
     case .signingIn:
       Text("Signing in…")
       Button("Cancel Sign-In") { account.cancelSignIn() }

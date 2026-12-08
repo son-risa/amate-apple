@@ -26,6 +26,7 @@ The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. 
 - It builds seven of qm's files from `Generated/qm/QM/`: `APIClient.swift`, `SignIn.swift`, `WebAuthentication.swift`, `SessionVault.swift`, `Models.swift`, `Log.swift` and `EventStreamDecoder.swift`. This set (AmateKit) is listed under `includes` in `project.yml`. The same files are in both targets rather than in a framework or package, because qm's types are internal and a module of their own would need a large patch making them public. `0010` (see [upstream.md](upstream.md)) leaves out the parts of three of them that need the iOS screens.
 - The test target also builds the iOS tests that use only those files (listed under `includes`); a test that needs the iOS app is inside `#if os(iOS)`.
 - It is sandboxed and may connect to the network. It keeps the session in the file-based keychain for now; the data protection keychain needs a signed application identifier, which CI's ad-hoc build lacks (`KeychainProbeTests` prints the status it gets, as a `KEYCHAIN-PROBE` line in the CI log).
+- An item in the file-based keychain is tied to the app's code signature. When the session moves to the data protection keychain with TestFlight signing, decide whether to delete the old item or move it.
 - It has the iOS app's bundle identifier, so the two are one purchase on the App Store.
 - It sends `X-QM-Client: ios`, as the iOS app does.
 
@@ -41,7 +42,9 @@ CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `mai
 6. builds the Release configuration without signing;
 7. checks the English left on the screens (`scripts/check-ui-english.py`).
 
-The job `mac`, beside it, generates the project, runs `xcodebuild test` for the scheme `AmateMac` on the runner's macOS (`AmateMacTests`, hosted by the Mac app signed to run locally) and builds the Mac app's Release configuration without signing.
+After the tests, `scripts/check-test-count.py` reads the result bundle and fails when fewer tests ran than `scripts/tests-floor-ios.txt` (unit and UI tests together) says. Raise the floor when you add tests.
+
+The job `mac`, beside it, generates the project, runs `xcodebuild test` for the scheme `AmateMac` on the runner's macOS (`AmateMacTests`, hosted by the Mac app signed to run locally) and builds the Mac app's Release configuration without signing. Its floor of tests run is `scripts/tests-floor-mac.txt`.
 
 qm's own tests (`upstream/qm-ios/QMTests/`) are not built.
 
