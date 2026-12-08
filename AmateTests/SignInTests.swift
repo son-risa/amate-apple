@@ -99,8 +99,9 @@ final class SignInTests: XCTestCase {
   func testMatchingStateAndCodeAreRedeemedWithTheVerifier() async throws {
     let client = client()
     defer { client.signOut() }
+    let host = client.baseURL.host ?? ""
     try await signIn(.valid).authenticate(client: client)
-    XCTAssertEqual(SignInProtocol.redemptions.withLock { $0[client.baseURL.host ?? ""] }, 1)
+    XCTAssertEqual(SignInProtocol.redemptions.withLock { $0[host] }, 1)
     XCTAssertEqual(client.vault.read(), "test-session")
   }
 
@@ -111,12 +112,13 @@ final class SignInTests: XCTestCase {
     ]
     for callback in callbacks {
       let client = client()
+      let host = client.baseURL.host ?? ""
       do {
         try await signIn(callback).authenticate(client: client)
         XCTFail("Callback \(callback) created a session")
       } catch {}
       XCTAssertEqual(
-        SignInProtocol.redemptions.withLock { $0[client.baseURL.host ?? ""] }, nil, "\(callback)")
+        SignInProtocol.redemptions.withLock { $0[host] }, nil, "\(callback)")
       XCTAssertFalse(client.hasSession, "\(callback)")
       XCTAssertNil(client.vault.read(), "\(callback)")
     }
