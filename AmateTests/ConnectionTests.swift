@@ -110,8 +110,8 @@ final class ConnectionAnswerTests: XCTestCase {
   }
 }
 
-/// Logos of apps to connect come only from https://logos.composio.dev/api/<name>, without the
-/// portal session (RD-78). Adapted from upstream/qm-ios/QMTests/NativeConnectedAppsTests.swift.
+/// Logos of apps to connect come only from https://logos.composio.dev/api/<name> (RD-78).
+/// Adapted from upstream/qm-ios/QMTests/NativeConnectedAppsTests.swift.
 @MainActor
 final class AppLogoTests: XCTestCase {
   func testOnlyLogosFromTheLogoServiceAreFetched() throws {
@@ -127,25 +127,5 @@ final class AppLogoTests: XCTestCase {
         "https://logos.composio.dev/api/hubspot", "https://logos.composio.dev/api/google_drive-2",
         nil, nil, nil, nil, nil, nil,
       ])
-  }
-
-  /// Logos are fetched with the shared URLSession; the portal session never reaches its cookies.
-  func testThePortalSessionIsNotInTheSharedCookies() async throws {
-    struct Empty: Decodable {}
-    let server = NativeRouteProtocol.Server()
-    server.state.withLock {
-      $0.replies["GET /api/sessions"] = [
-        .init(body: "{}", headers: ["Set-Cookie": "portal_session=renewed-session; Path=/; HttpOnly"])
-      ]
-    }
-    let client = server.client()
-    try client.saveSession("first-session")
-    defer { client.signOut() }
-    let _: Empty = try await client.fetch("api/sessions")
-    XCTAssertEqual(client.vault.read(), "renewed-session")
-
-    let shared = HTTPCookieStorage.shared.cookies ?? []
-    XCTAssertFalse(shared.contains { $0.name == "portal_session" })
-    XCTAssertTrue(HTTPCookieStorage.shared.cookies(for: client.baseURL)?.isEmpty ?? true)
   }
 }

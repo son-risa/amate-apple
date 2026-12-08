@@ -43,6 +43,7 @@ final class NoticeOpeningTests: XCTestCase {
       [.banner, .list, .sound])
     XCTAssertEqual(
       AppDelegate.presentation(threadRef: "web:alice:two", openThread: nil), [.banner, .list, .sound])
+    XCTAssertEqual(AppDelegate.presentation(threadRef: nil, openThread: nil), [.banner, .list, .sound])
   }
 }
 

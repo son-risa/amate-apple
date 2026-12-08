@@ -81,6 +81,14 @@ final class UnauthorizedTests: XCTestCase {
     let client = try XCTUnwrap(model.client)
     try client.saveSession("expiring-session")
     defer { model.signOut() }
+    model.identity = Identity(user: "alice", companyName: nil, displayName: nil)
+    model.conversations = [
+      try JSONDecoder().decode(
+        Conversation.self,
+        from: Data(
+          #"{"id":"a","scopeId":"personal:alice","threadRef":"web:alice:a","surface":"web","canContinue":true}"#
+            .utf8))
+    ]
     await model.load()
     XCTAssertFalse(client.hasSession)
     XCTAssertNil(client.vault.read())

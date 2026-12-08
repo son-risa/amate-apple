@@ -1,14 +1,19 @@
 import CryptoKit
 import XCTest
+import os
 
 @testable import Amate
 
 /// Answers the code redemption with a session only when the verifier hashes to the code's challenge.
 /// Adapted from upstream/qm-ios/QMTests/SignInTests.swift.
 final class SignInProtocol: URLProtocol, @unchecked Sendable {
+  /// How many times each host was asked to redeem a code.
+  static let redemptions = OSAllocatedUnfairLock(initialState: [String: Int]())
+
   override class func canInit(with request: URLRequest) -> Bool { true }
   override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
   override func startLoading() {
+    Self.redemptions.withLock { $0[request.url?.host ?? "", default: 0] += 1 }
     let fields =
       URLComponents(
         string: "https://example.test/?" + String(decoding: request.bodyData, as: UTF8.self))?
@@ -42,17 +47,23 @@ final class SignInTests: XCTestCase {
   }
 
   private enum Callback {
-    case valid, wrongState, emptyCode, otherScheme, otherPath, duplicate(String), missing(String)
+    case valid, wrongState, emptyCode, otherScheme, otherHost, otherPath, duplicate(String),
+      missing(String)
   }
 
   private func signIn(_ callback: Callback) -> SignIn {
     SignIn(
       authentication: WebAuthentication { url, completion in
         XCTAssertEqual(url.path, "/auth/desktop")
-        let fields = URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!
-        let challenge = fields.first { $0.name == "challenge" }!.value!
-        let state = fields.first { $0.name == "state" }!.value!
+        let fields = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        guard let challenge = fields.first(where: { $0.name == "challenge" })?.value,
+          let state = fields.first(where: { $0.name == "state" })?.value
+        else {
+          XCTFail("The sign-in page was opened without a challenge and state: \(url)")
+          return .init(start: { false }, cancel: {})
+        }
         var scheme = "qm-desktop"
+        var host = "auth"
         var path = "/callback"
         var items: [URLQueryItem] = [
           .init(name: "state", value: state), .init(name: "code", value: challenge + ":" + state),
@@ -62,11 +73,12 @@ final class SignInTests: XCTestCase {
         case .wrongState: items[0].value = "wrong"
         case .emptyCode: items[1].value = ""
         case .otherScheme: scheme = "qm"
+        case .otherHost: host = "other"
         case .otherPath: path = "/other"
         case .duplicate(let name): items.append(.init(name: name, value: "duplicate"))
         case .missing(let name): items.removeAll { $0.name == name }
         }
-        var parts = URLComponents(string: "\(scheme)://auth\(path)")!
+        var parts = URLComponents(string: "\(scheme)://\(host)\(path)")!
         parts.queryItems = items
         return .init(
           start: {
@@ -88,12 +100,13 @@ final class SignInTests: XCTestCase {
     let client = client()
     defer { client.signOut() }
     try await signIn(.valid).authenticate(client: client)
+    XCTAssertEqual(SignInProtocol.redemptions.withLock { $0[client.baseURL.host ?? ""] }, 1)
     XCTAssertEqual(client.vault.read(), "test-session")
   }
 
   func testOtherCallbacksCannotCreateASession() async {
     let callbacks: [Callback] = [
-      .wrongState, .emptyCode, .otherScheme, .otherPath, .duplicate("state"), .duplicate("code"),
+      .wrongState, .emptyCode, .otherScheme, .otherHost, .otherPath, .duplicate("state"), .duplicate("code"),
       .missing("state"), .missing("code"),
     ]
     for callback in callbacks {
@@ -102,6 +115,8 @@ final class SignInTests: XCTestCase {
         try await signIn(callback).authenticate(client: client)
         XCTFail("Callback \(callback) created a session")
       } catch {}
+      XCTAssertEqual(
+        SignInProtocol.redemptions.withLock { $0[client.baseURL.host ?? ""] }, nil, "\(callback)")
       XCTAssertFalse(client.hasSession, "\(callback)")
       XCTAssertNil(client.vault.read(), "\(callback)")
     }

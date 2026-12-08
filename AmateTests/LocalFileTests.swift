@@ -96,6 +96,42 @@ final class SavedAttachmentTests: XCTestCase {
     XCTAssertFalse(
       FileManager.default.fileExists(atPath: folder.appendingPathComponent(dropped.sha).path))
   }
+
+  @MainActor
+  func testSigningInToAnAccountRemovesAttachmentsNoDraftPointsTo() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("GET /me", #"{"user":"alice"}"#)
+    server.reply("GET /api/contexts", #"{"contexts":[]}"#)
+    server.reply("GET /api/sessions", #"{"sessions":[]}"#)
+    let model = AppModel(
+      defaults: UserDefaults(suiteName: "prune-\(server.host)")!,
+      configuredURL: "https://\(server.host)", configuration: server.configuration)
+    let client = try XCTUnwrap(model.client)
+    try client.saveSession("prune-session")
+    let account = client.baseURL.absoluteString + "alice"
+    defer {
+      DraftStore.removeAccount(account)
+      client.signOut()
+    }
+    let kept = try prepared("kept on load")
+    let dropped = try prepared("dropped on load")
+    for attachment in [kept, dropped] {
+      try AttachmentCache.write(attachment, account: account, generation: AttachmentCache.generation)
+    }
+    var reference = UploadAttachment(
+      name: "kept.txt", mimetype: "text/plain", sizeBytes: kept.size, blobId: "blob-kept")
+    reference.localSHA = kept.sha
+    try DraftStore(account: account, thread: "thread").write(
+      .init(text: "with attachment", attachments: [reference]))
+
+    await model.load()
+    XCTAssertEqual(model.identity?.user, "alice")
+
+    let folder = try AttachmentCache.directory(account: account)
+    XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent(kept.sha).path))
+    XCTAssertFalse(
+      FileManager.default.fileExists(atPath: folder.appendingPathComponent(dropped.sha).path))
+  }
 }
 
 @MainActor
