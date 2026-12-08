@@ -139,11 +139,18 @@ final class AmateScreensUITests: XCTestCase {
   }
 
   /// The button must be there and lead to the list; a tap the simulator drops is tried once more.
+  /// The list's rows can be found even while it is closed under the conversation, so the list
+  /// counts as open only once the drawer's close control is there too.
   private func backToConversations() -> Bool {
+    let listOpen = app.buttons["closeConversationDrawer"]
     var tapped = false
     for _ in 0..<2 {
       if element(["一覧に戻る"], timeout: 10) != nil, tap(["一覧に戻る"]) { tapped = true }
-      if tapped, element(["Quarterly planning notes"], timeout: 15) != nil { return true }
+      if tapped, listOpen.waitForExistence(timeout: 15),
+        element(["Quarterly planning notes"], timeout: 5) != nil
+      {
+        return true
+      }
     }
     return false
   }
