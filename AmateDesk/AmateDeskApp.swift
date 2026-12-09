@@ -35,9 +35,9 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     if BackgroundAgent.isRunningAsAgent {
       let model = model
       // The delegate lives as long as the app, so the runner may hold it.
-      let runner = DeskRunner { name in
+      let runner = DeskRunner(onActivity: { name in
         Task { @MainActor in self.showActivity(name) }
-      }
+      })
       self.runner = runner
       indicator = DeskIndicator { [weak self] in self?.stopStep() }
       stopKey = DeskStopKey { [weak self] in self?.stopStep() }
