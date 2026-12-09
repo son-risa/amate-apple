@@ -25,7 +25,7 @@ final class DeskLinkTests: XCTestCase {
   }
 
   func testWithoutATeamThereIsNoListener() {
-    XCTAssertNil(DeskLinkListener(team: "") { Self.status(ready: true) })
+    XCTAssertNil(DeskLinkListener(team: "", runner: DeskRunner()) { Self.status(ready: true) })
   }
 
   func testTheStatusReplyRoundTrips() throws {
@@ -34,7 +34,7 @@ final class DeskLinkTests: XCTestCase {
   }
 
   func testTheStatusReplyIsSent() async throws {
-    let export = DeskLinkExport { Self.status(ready: true) }
+    let export = DeskLinkExport(runner: DeskRunner()) { Self.status(ready: true) }
     let data = await withCheckedContinuation { continuation in
       export.status { continuation.resume(returning: $0) }
     }

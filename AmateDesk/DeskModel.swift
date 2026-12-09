@@ -29,9 +29,11 @@ final class DeskModel {
 
   func status() async -> DeskStatus {
     await refresh()
+    let settings = DeskSettings.load()
     return DeskStatus(
       linkVersion: DeskLink.version, appVersion: Self.appVersion, permissions: permissions,
-      runsInBackground: allowedInBackground)
+      runsInBackground: allowedInBackground, paused: settings.paused,
+      listedApps: settings.apps.entries.map { .init(name: $0.name, bundleID: $0.bundleID) })
   }
 
   /// Shows the system's requests for Accessibility and Screen Recording. desk is started by this app,

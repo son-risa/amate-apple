@@ -8,11 +8,11 @@ final class DeskLinkListener: NSObject, NSXPCListenerDelegate, @unchecked Sendab
   private let export: DeskLinkExport
 
   /// Nil without a team: an unsigned build cannot name the service or check its peer.
-  init?(team: String, status: @escaping @Sendable () async -> DeskStatus) {
+  init?(team: String, runner: DeskRunner, status: @escaping @Sendable () async -> DeskStatus) {
     guard !team.isEmpty else { return nil }
     listener = NSXPCListener(machServiceName: DeskLink.serviceName(team: team))
     requirement = DeskLink.amateRequirement(team: team)
-    export = DeskLinkExport(status: status)
+    export = DeskLinkExport(runner: runner, status: status)
     super.init()
   }
 
@@ -31,10 +31,31 @@ final class DeskLinkListener: NSObject, NSXPCListenerDelegate, @unchecked Sendab
 }
 
 final class DeskLinkExport: NSObject, DeskLinkService, @unchecked Sendable {
+  private let runner: DeskRunner
   private let currentStatus: @Sendable () async -> DeskStatus
 
-  init(status: @escaping @Sendable () async -> DeskStatus) {
+  init(runner: DeskRunner, status: @escaping @Sendable () async -> DeskStatus) {
+    self.runner = runner
     currentStatus = status
+  }
+
+  func run(_ request: Data, reply: @escaping @Sendable (Data) -> Void) {
+    Task {
+      let result: DeskRunResult
+      if let request = try? JSONDecoder().decode(DeskReadRequest.self, from: request) {
+        result = await runner.run(request)
+      } else {
+        result = .refused("The step is not one AMATE Desk knows.")
+      }
+      reply((try? JSONEncoder().encode(result)) ?? Data())
+    }
+  }
+
+  func stop(reply: @escaping @Sendable () -> Void) {
+    Task {
+      await runner.stop()
+      reply()
+    }
   }
 
   func status(reply: @escaping @Sendable (Data) -> Void) {

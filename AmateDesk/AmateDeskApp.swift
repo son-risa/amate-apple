@@ -30,7 +30,7 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
     if BackgroundAgent.isRunningAsAgent {
       let model = model
-      listener = DeskLinkListener(team: DeskLink.team) { await model.status() }
+      listener = DeskLinkListener(team: DeskLink.team, runner: DeskRunner()) { await model.status() }
       listener?.start()
     } else if BackgroundAgent.isAllowed {
       let alert = NSAlert()

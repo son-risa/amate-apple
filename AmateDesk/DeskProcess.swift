@@ -8,10 +8,14 @@ import Foundation
 enum DeskCommand: CaseIterable, Sendable {
   /// Reports the permissions without asking for them.
   case permissions
+  /// Takes one JSON line at a time. AMATE Desk writes only the lines `ReadPlan` builds: a look, or a
+  /// scroll or a choice followed by a look.
+  case serve
 
   var arguments: [String] {
     switch self {
     case .permissions: ["permissions"]
+    case .serve: ["serve"]
     }
   }
 }
