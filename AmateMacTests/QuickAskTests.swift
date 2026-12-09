@@ -1,4 +1,6 @@
+import AppKit
 import Carbon.HIToolbox
+import SwiftUI
 import XCTest
 
 @testable import Amate
@@ -329,6 +331,16 @@ final class QuickAskTests: XCTestCase {
     let quickAsk = try makeQuickAsk(server)
     await ask(quickAsk, "Hello")
     XCTAssertEqual(quickAsk.reply.end, .stopped)
+  }
+
+  func testThePanelHasNoBandAboveTheField() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let panel = QuickAskWindow(quickAsk: quickAsk).makePanel()
+    let content = try XCTUnwrap(panel.contentViewController?.view)
+    content.layoutSubtreeIfNeeded()
+    let alone = NSHostingView(rootView: QuickAskView(quickAsk: quickAsk, close: {}, openInBrowser: {}, addScreen: {}))
+    XCTAssertEqual(content.fittingSize.height, alone.fittingSize.height, accuracy: 1)
+    XCTAssertLessThan(content.fittingSize.height, 80)
   }
 
   private func waitUntil(_ condition: () -> Bool) async throws {

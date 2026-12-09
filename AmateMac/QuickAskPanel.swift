@@ -100,7 +100,7 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
     }
   }
 
-  private func makePanel() -> QuickAskPanel {
+  func makePanel() -> QuickAskPanel {
     let panel = QuickAskPanel(
       contentRect: NSRect(x: 0, y: 0, width: 600, height: 80),
       styleMask: [.nonactivatingPanel, .titled, .closable, .fullSizeContentView], backing: .buffered, defer: true)
@@ -134,6 +134,9 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
         openInBrowser: { [weak self] in self?.openInBrowser() },
         addScreen: { [weak self] in self?.addScreen() }))
     controller.sizingOptions = [.preferredContentSize]
+    // The title bar is transparent and hidden, but SwiftUI would still keep its height clear as a
+    // safe area, leaving an empty band above the field.
+    controller.safeAreaRegions = []
     panel.contentViewController = controller
     return panel
   }
