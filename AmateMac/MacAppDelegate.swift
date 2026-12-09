@@ -16,13 +16,14 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
   nonisolated init(
-    account: MacAccount, hotKey: HotKey, desk: DeskLinkClient = DeskLinkClient(), isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
+    account: MacAccount, hotKey: HotKey, desk: DeskLinkClient? = nil, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
     showQuickAsk: @escaping @MainActor @Sendable () -> Void = {},
     attachSelection: @escaping @MainActor @Sendable (String) -> Void = { _ in }
   ) {
     self.account = account
     self.hotKey = hotKey
-    self.desk = desk
+    // The tests make the delegate on the main thread, as AppKit does.
+    self.desk = desk ?? MainActor.assumeIsolated { DeskLinkClient() }
     self.isTestHost = isTestHost
     self.showWelcome = showWelcome
     self.showQuickAsk = showQuickAsk
