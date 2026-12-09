@@ -27,8 +27,8 @@ struct AppsView: View {
       HStack {
         Button("Add App…") { choose() }
         Spacer()
-        if model.settings.paused {
-          Button("Resume") { model.resume() }
+        if model.isPaused {
+          Button("Resume") { Task { await model.resume() } }
         }
       }
       if let refusal {

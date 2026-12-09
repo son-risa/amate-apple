@@ -13,6 +13,8 @@ actor DeskRunner {
   private let longestStep: TimeInterval
   /// Told the listed app's name when a step starts, and nil when it ends, for the indicator.
   private let onActivity: @Sendable (String?) -> Void
+  /// Told when a stop pauses AMATE Desk, whoever stopped it, so the menu can offer Resume.
+  private let onPause: @Sendable () -> Void
   private var session: DeskSession?
   private var nextID: UInt64 = 1
   /// From the latest look at each listed app, by lowercased bundle ID.
@@ -30,7 +32,8 @@ actor DeskRunner {
     bundleID: @escaping @Sendable (String) -> String? = { ReadPlan.bundleID(at: $0) },
     isRunning: @escaping @Sendable (String, String) -> Bool = { ReadPlan.isRunning(bundleID: $0, at: $1) },
     longestStep: TimeInterval = 30,
-    onActivity: @escaping @Sendable (String?) -> Void = { _ in }
+    onActivity: @escaping @Sendable (String?) -> Void = { _ in },
+    onPause: @escaping @Sendable () -> Void = {}
   ) {
     // A write to a desk that has ended must fail, not end AMATE Desk.
     signal(SIGPIPE, SIG_IGN)
@@ -41,6 +44,7 @@ actor DeskRunner {
     self.isRunning = isRunning
     self.longestStep = longestStep
     self.onActivity = onActivity
+    self.onPause = onPause
   }
 
   /// AMATE's deadline, but never further off than `longest` seconds, whatever AMATE sent.
@@ -123,6 +127,7 @@ actor DeskRunner {
     } catch {
       pauseNotSaved = true
     }
+    onPause()
     end(.stopped)
   }
 

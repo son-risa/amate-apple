@@ -14,6 +14,11 @@ final class DeskModel {
   private(set) var settings: DeskSettings
   /// The listed app's name while a step runs.
   var reading: String?
+  /// The agent's runner. It keeps a stop's pause even when the settings file could not be written.
+  var runner: DeskRunner?
+  /// Set when the runner paused; the file may not say so.
+  var pauseHeld = false
+  var isPaused: Bool { settings.paused || pauseHeld }
   private let settingsURL: URL
 
   init(settingsURL: URL = DeskSettings.defaultURL) {
@@ -58,10 +63,12 @@ final class DeskModel {
   }
 
   /// Only here, in AMATE Desk's own window or menu, does a pause end.
-  func resume() {
+  func resume() async {
     reloadSettings()
     settings.paused = false
     saveSettings()
+    pauseHeld = false
+    await runner?.resume()
   }
 
   /// The agent's runner writes the pause; read it again before showing or changing anything.

@@ -108,7 +108,9 @@ final class DeskRunnerTests: XCTestCase {
     var settings = DeskSettings()
     try settings.apps.add(.init(name: "Numbers", bundleID: "com.apple.iWork.Numbers", path: folder.path))
     try settings.save(to: settingsURL)
-    let runner = DeskRunner(desk: try answeringDesk(), settingsURL: settingsURL, isLocked: { false }, onActivity: { seen.add($0) })
+    let runner = DeskRunner(
+      desk: try answeringDesk(), settingsURL: settingsURL, isLocked: { false },
+      bundleID: { _ in "com.apple.iWork.Numbers" }, isRunning: { _, _ in true }, onActivity: { seen.add($0) })
     _ = await runner.run(request(.look))
     XCTAssertEqual(seen.names, ["Numbers", nil])
   }

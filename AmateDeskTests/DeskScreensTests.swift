@@ -62,12 +62,28 @@ final class DeskScreensTests: XCTestCase {
     }
   }
 
-  func testResumingInAMATEDeskEndsThePause() throws {
+  func testResumingInAMATEDeskEndsThePause() async throws {
     let url = folder.appending(path: "settings.json")
     try DeskSettings(paused: true).save(to: url)
     let model = DeskModel(settingsURL: url)
     XCTAssertTrue(model.settings.paused)
-    model.resume()
+    await model.resume()
     XCTAssertFalse(DeskSettings.load(from: url).paused)
+  }
+
+  /// The runner keeps a stop's pause in memory too; resuming in AMATE Desk ends both.
+  func testResumingAlsoEndsThePauseTheRunnerHolds() async throws {
+    let url = folder.appending(path: "settings.json")
+    try DeskSettings().save(to: url)
+    let runner = DeskRunner(settingsURL: url)
+    await runner.stop()
+    let model = DeskModel(settingsURL: url)
+    model.runner = runner
+    model.pauseHeld = true
+    XCTAssertTrue(model.isPaused)
+    await model.resume()
+    let held = await runner.paused
+    XCTAssertFalse(held)
+    XCTAssertFalse(model.isPaused)
   }
 }

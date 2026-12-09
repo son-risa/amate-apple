@@ -35,10 +35,13 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     if BackgroundAgent.isRunningAsAgent {
       let model = model
       // The delegate lives as long as the app, so the runner may hold it.
-      let runner = DeskRunner(onActivity: { name in
-        Task { @MainActor in self.showActivity(name) }
-      })
+      let runner = DeskRunner(
+        onActivity: { name in
+          Task { @MainActor in self.showActivity(name) }
+        },
+        onPause: { Task { @MainActor in model.pauseHeld = true } })
       self.runner = runner
+      model.runner = runner
       indicator = DeskIndicator { [weak self] in self?.stopStep() }
       stopKey = DeskStopKey { [weak self] in self?.stopStep() }
       stopKey?.register()
@@ -101,9 +104,9 @@ private struct DeskMenu: View {
     if let reading = model.reading {
       Button("Stop Reading \(reading) (\(DeskStopKey.label))") { delegate.stopStep() }
     }
-    if model.settings.paused {
+    if model.isPaused {
       Text("Paused after a stop")
-      Button("Resume") { model.resume() }
+      Button("Resume") { Task { await model.resume() } }
     }
     Button("Apps AMATE May Read…") { delegate.showApps() }
     Divider()
