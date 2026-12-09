@@ -1,0 +1,248 @@
+import Foundation
+import Observation
+
+/// A request typed into the quick request panel, and the reply streamed back.
+/// Each time the panel opens it starts a new conversation; what is typed while it stays open
+/// continues that conversation.
+@MainActor
+@Observable
+final class QuickAsk {
+  enum Phase: Equatable {
+    case idle
+    case sending
+    case streaming
+    case ended
+  }
+
+  struct ThreadAddress: Equatable {
+    let user: String
+    let threadRef: String
+    let scopeId: String
+
+    /// The same shape as a new conversation in the web app and on iOS.
+    static func new(user: String) -> ThreadAddress {
+      ThreadAddress(
+        user: user, threadRef: "web:\(user):\(UUID().uuidString.lowercased())", scopeId: "personal:\(user)")
+    }
+  }
+
+  /// What POST api/turn answers.
+  private struct TurnAnswer: Decodable {
+    let status: String?
+    let runId: String?
+    let sessionId: String?
+    let reply: String?
+    let reason: String?
+    let stopped: Bool?
+    let steered: Bool?
+  }
+
+  private struct SessionRow: Decodable {
+    struct Session: Decodable { let id: String }
+    let session: Session
+  }
+
+  var draft = ""
+  /// Bumped when the panel is shown, so the field takes the focus again.
+  var focusRequest = 0
+  private(set) var phase = Phase.idle
+  private(set) var asked: [String] = []
+  private(set) var reply = RunReply()
+  private(set) var failure: String?
+  private(set) var thread: ThreadAddress?
+  private(set) var runID: String?
+  private(set) var sessionID: String?
+  private(set) var streamTask: Task<Void, Never>?
+  /// Called when the session turns out to have ended, so the panel can give way to sign-in.
+  @ObservationIgnored var onSignedOut: () -> Void = {}
+
+  let account: MacAccount
+  /// Changes on each start over, so an answer to an earlier request is not shown in a newer one.
+  @ObservationIgnored private var generation = UUID()
+  @ObservationIgnored private let session: URLSession
+  @ObservationIgnored private let redirects = SameOriginRedirects()
+
+  init(account: MacAccount, configuration: URLSessionConfiguration = .ephemeral) {
+    self.account = account
+    let config = configuration
+    config.httpShouldSetCookies = false
+    config.httpCookieStorage = nil
+    config.urlCache = nil
+    session = URLSession(configuration: config)
+    account.didSignOut = { [weak self] in self?.startOver() }
+  }
+
+  var canSend: Bool {
+    !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && phase != .sending && phase != .streaming
+  }
+
+  /// Forgets the conversation, so the next request starts a new one. A run already sent goes on on the server.
+  func startOver() {
+    generation = UUID()
+    stopReading()
+    draft = ""
+    phase = .idle
+    asked = []
+    reply = RunReply()
+    failure = nil
+    thread = nil
+    runID = nil
+    sessionID = nil
+  }
+
+  /// Stops following the reply. The run goes on on the server.
+  func stopReading() {
+    streamTask?.cancel()
+    streamTask = nil
+    if phase == .streaming { phase = .ended }
+  }
+
+  func send() async {
+    let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard canSend else { return }
+    var current = generation
+    phase = .sending
+    failure = nil
+    do {
+      guard let user = try await account.currentUser() else { throw QMError.signedOut }
+      guard current == generation else { return }
+      if let thread, thread.user != user {
+        // Another account signed in since: its requests do not go to the previous one's conversation.
+        startOverKeeping(draft: draft)
+        current = generation
+        phase = .sending
+      }
+      let thread = self.thread ?? .new(user: user)
+      self.thread = thread
+      let body: [String: Any] = [
+        "text": text, "idempotencyKey": UUID().uuidString.lowercased(), "threadRef": thread.threadRef,
+        "scopeId": thread.scopeId, "timezone": TimeZone.current.identifier, "midTurn": "queue",
+      ]
+      let answer: TurnAnswer = try await account.client.fetch("api/turn", body: body)
+      guard current == generation else { return }
+      // Sending waits for the previous reply, so a request merged into a running one is not expected.
+      if answer.steered == true {
+        throw QMError.message("AMATE added this to a request that was still running. Open in Browser to follow it.")
+      }
+      // What was typed while the request was on its way stays in the field.
+      if draft.trimmingCharacters(in: .whitespacesAndNewlines) == text { draft = "" }
+      asked.append(text)
+      reply = RunReply()
+      if let sessionId = answer.sessionId { sessionID = sessionId }
+      if let runId = answer.runId {
+        runID = runId
+        phase = .streaming
+        streamTask = Task { await self.follow(runId, generation: current) }
+        return
+      }
+      phase = .ended
+      if answer.status == RunStatus.pendingApproval.rawValue {
+        reply = .approvalNeeded()
+      } else if let status = answer.status {
+        reply.finish(
+          .init(status: status, reply: answer.reply, reason: answer.reason, stopped: answer.stopped), partial: nil)
+      } else {
+        throw QMError.message("AMATE did not confirm this request. Try again.")
+      }
+    } catch {
+      if case QMError.signedOut = error { return show(error) }
+      guard current == generation else { return }
+      phase = asked.isEmpty ? .idle : .ended
+      show(error)
+    }
+  }
+
+  func stop() async {
+    guard phase == .streaming, let runID else { return }
+    let current = generation
+    do {
+      let request = try account.client.request("api/runs/\(runID.apiComponent)/signal", body: ["kind": "abort"])
+      let (data, response) = try await session.data(for: request, delegate: redirects)
+      guard current == generation else { return }
+      try check(response, data: data)
+    } catch {
+      if case QMError.signedOut = error { return show(error) }
+      guard current == generation else { return }
+      show(error)
+    }
+  }
+
+  /// The conversation in the web app; the workspace's start page when it cannot be found.
+  func browserURL() async -> URL {
+    let current = generation
+    if sessionID == nil, let thread {
+      do {
+        let row: SessionRow = try await account.client.fetch(
+          "api/sessions/row", query: [.init(name: "threadRef", value: thread.threadRef)])
+        if current == generation { sessionID = row.session.id }
+      } catch {
+        // A conversation the server has not listed yet answers 404; the start page will do then.
+        if current == generation, case QMError.signedOut = error { show(error) }
+      }
+    }
+    guard let sessionID else { return account.client.baseURL }
+    return account.client.url("s/\(sessionID.apiComponent)")
+  }
+
+  private func startOverKeeping(draft: String) {
+    startOver()
+    self.draft = draft
+  }
+
+  private func follow(_ runID: String, generation current: UUID) async {
+    do {
+      var request = try account.client.request("api/runs/\(runID.apiComponent)/events")
+      request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+      let (bytes, response) = try await session.bytes(for: request, delegate: redirects)
+      defer { bytes.task.cancel() }
+      try check(response, data: nil)
+      var decoder = EventStreamDecoder()
+      var ended = false
+      for try await byte in bytes {
+        guard let data = decoder.push(byte) else { continue }
+        try Task.checkCancellation()
+        guard current == generation else { return }
+        guard let event = try? JSONDecoder().decode(RunEvent.self, from: data) else { continue }
+        if reply.apply(event) {
+          ended = true
+          break
+        }
+      }
+      try Task.checkCancellation()
+      guard current == generation else { return }
+      phase = .ended
+      if !ended { failure = String(localized: "The reply stopped coming. Open in Browser to see the rest.") }
+    } catch is CancellationError {
+    } catch {
+      guard current == generation, !Task.isCancelled else { return }
+      phase = .ended
+      show(error)
+    }
+  }
+
+  private func check(_ response: URLResponse, data: Data?) throws {
+    let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+    if status == 401 { throw QMError.signedOut }
+    guard (200..<300).contains(status) else {
+      throw QMError.message(APIClient.errorMessage(status: status, data: data))
+    }
+  }
+
+  private func show(_ error: Error) {
+    if error is CancellationError { return }
+    if case QMError.signedOut = error {
+      // Signing out starts over through didSignOut.
+      account.signOut()
+      onSignedOut()
+      return
+    }
+    failure = error.localizedDescription
+  }
+}
+
+extension String {
+  /// One path component, with everything but letters and digits escaped.
+  var apiComponent: String {
+    addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+  }
+}

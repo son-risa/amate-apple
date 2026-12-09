@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import XCTest
 
 @testable import Amate
@@ -9,11 +10,15 @@ final class MacAppDelegateTests: XCTestCase {
   private static let launched = Notification(name: NSApplication.didFinishLaunchingNotification)
 
   private func makeDelegate(
-    _ server: NativeRouteProtocol.Server, session: String? = nil, isTestHost: Bool = false, shown: Count
+    _ server: NativeRouteProtocol.Server, session: String? = nil, isTestHost: Bool = false, shown: Count,
+    asked: Count = Count()
   ) throws -> MacAppDelegate {
     if let session { try server.client().saveSession(session) }
     let account = MacAccount(baseURL: URL(string: "https://\(server.host)")!, configuration: server.configuration)
-    return MacAppDelegate(account: account, isTestHost: isTestHost) { shown.value += 1 }
+    return MacAppDelegate(
+      account: account,
+      hotKey: HotKey(defaults: UserDefaults(suiteName: "AmateMacTests.\(UUID())")!, registrar: { _ in OSStatus(noErr) }),
+      isTestHost: isTestHost, showWelcome: { shown.value += 1 }, showQuickAsk: { asked.value += 1 })
   }
 
   func testStartingSignedOutOpensTheWelcomeWindow() {
@@ -57,13 +62,25 @@ final class MacAppDelegateTests: XCTestCase {
     XCTAssertEqual(shown.value, 1)
   }
 
-  func testOpeningTheRunningAppAgainShowsTheWelcomeWindowOnce() {
+  func testOpeningTheRunningAppAgainShowsTheWelcomeWindowOnce() throws {
     let shown = Count()
-    let delegate = MacAppDelegate(
-      account: MacAccount(baseURL: URL(string: "https://welcome.invalid")!), isTestHost: false
-    ) { shown.value += 1 }
+    let delegate = try makeDelegate(NativeRouteProtocol.Server(), shown: shown)
     XCTAssertFalse(delegate.applicationShouldHandleReopen(NSApplication.shared, hasVisibleWindows: false))
     XCTAssertEqual(shown.value, 1)
+  }
+
+  func testTheShortcutOpensTheQuickRequestOnlyWhenSignedIn() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("GET /me", #"{"user":"alice","displayName":null}"#)
+    let shown = Count()
+    let asked = Count()
+    let signedOut = try makeDelegate(server, shown: shown, asked: asked)
+    signedOut.ask()
+    XCTAssertEqual([shown.value, asked.value], [1, 0])
+    let signedIn = try makeDelegate(server, session: "kept-session", shown: shown, asked: asked)
+    defer { signedIn.account.signOut() }
+    signedIn.ask()
+    XCTAssertEqual([shown.value, asked.value], [1, 1])
   }
 
   func testTheWelcomeTextIsInJapanese() throws {

@@ -1,30 +1,43 @@
 import AppKit
 
-/// Owns the account and opens the welcome window when the menu bar icon may be out of sight:
-/// when AMATE is opened again while it runs, and at launch without a saved session.
+/// Owns the account and the shortcut. Opens the welcome window when the menu bar icon may be out of
+/// sight: when AMATE is opened again while it runs, and at launch without a saved session.
 @MainActor
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
   let account: MacAccount
+  let hotKey: HotKey
   private let isTestHost: Bool
   private let showWelcome: @MainActor @Sendable () -> Void
+  private let showQuickAsk: @MainActor @Sendable () -> Void
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
-  nonisolated init(account: MacAccount, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void) {
+  nonisolated init(
+    account: MacAccount, hotKey: HotKey, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
+    showQuickAsk: @escaping @MainActor @Sendable () -> Void = {}
+  ) {
     self.account = account
+    self.hotKey = hotKey
     self.isTestHost = isTestHost
     self.showWelcome = showWelcome
+    self.showQuickAsk = showQuickAsk
     super.init()
   }
 
   nonisolated override convenience init() {
-    let (account, window) = MainActor.assumeIsolated {
+    let (account, hotKey, welcome, quickAsk) = MainActor.assumeIsolated {
       let account = MacAccount.configured()
-      return (account, WelcomeWindow(account: account))
+      let hotKey = HotKey()
+      let quickAsk = QuickAskWindow(quickAsk: QuickAsk(account: account))
+      let welcome = WelcomeWindow(account: account, hotKey: hotKey) {
+        quickAsk.show()
+      }
+      quickAsk.showWelcome = { welcome.show() }
+      return (account, hotKey, welcome, quickAsk)
     }
     self.init(
-      account: account,
+      account: account, hotKey: hotKey,
       isTestHost: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
-      showWelcome: { window.show() })
+      showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() })
   }
 
   /// The sign-in at launch, kept so the tests can wait for it.
@@ -37,12 +50,27 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
   func applicationDidFinishLaunching(_ notification: Notification) {
     // As the unit tests' host, the app stays offline whatever the keychain holds.
     guard !isTestHost else { return }
+    hotKey.onPress = { [weak self] in self?.ask() }
+    hotKey.register()
     let shownAtLaunch = Self.opensWelcomeAtLaunch(hasSession: account.client.hasSession)
     if shownAtLaunch { showWelcome() }
     restoreTask = Task {
       await account.restore()
       // A saved session that has expired turns out signed out only after /me answers.
       if !shownAtLaunch && account.status == .signedOut { showWelcome() }
+    }
+  }
+
+  func applicationWillTerminate(_ notification: Notification) {
+    hotKey.unregister()
+  }
+
+  /// The shortcut and the menu open the quick request panel; signed out, the welcome window instead.
+  func ask() {
+    if case .signedIn = account.status {
+      showQuickAsk()
+    } else {
+      showWelcome()
     }
   }
 

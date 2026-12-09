@@ -5,10 +5,14 @@ import SwiftUI
 @MainActor
 final class WelcomeWindow {
   private let account: MacAccount
+  private let hotKey: HotKey
+  private let askNow: () -> Void
   private var window: NSWindow?
 
-  init(account: MacAccount) {
+  init(account: MacAccount, hotKey: HotKey, askNow: @escaping () -> Void) {
     self.account = account
+    self.hotKey = hotKey
+    self.askNow = askNow
   }
 
   func show() {
@@ -20,9 +24,13 @@ final class WelcomeWindow {
   }
 
   private func makeWindow() -> NSWindow {
-    let window = NSWindow(contentViewController: NSHostingController(rootView: WelcomeView(account: account) {
-      [weak self] in self?.window?.close()
-    }))
+    let window = NSWindow(contentViewController: NSHostingController(rootView: WelcomeView(
+      account: account, hotKey: hotKey,
+      askNow: { [weak self] in
+        self?.window?.close()
+        self?.askNow()
+      },
+      close: { [weak self] in self?.window?.close() })))
     window.title = "AMATE"
     window.styleMask = [.titled, .closable]
     window.isReleasedWhenClosed = false
@@ -33,6 +41,8 @@ final class WelcomeWindow {
 
 struct WelcomeView: View {
   let account: MacAccount
+  let hotKey: HotKey
+  let askNow: () -> Void
   let close: () -> Void
 
   var body: some View {
@@ -44,6 +54,8 @@ struct WelcomeView: View {
       }
       .font(.headline)
       Text("Click its icon at the top right of the screen to sign in or out. When the menu bar is full, the icon can be hidden behind the camera housing.")
+        .fixedSize(horizontal: false, vertical: true)
+      Text("Press \(hotKey.choice.label) to ask AMATE from any app.")
         .fixedSize(horizontal: false, vertical: true)
       switch account.status {
       case .signedOut:
@@ -59,9 +71,15 @@ struct WelcomeView: View {
       HStack {
         Spacer()
         Button("Close Window", action: close)
-        if account.status == .signedOut {
+        switch account.status {
+        case .signedOut:
           Button("Sign In to AMATE…") { account.signIn() }
             .keyboardShortcut(.defaultAction)
+        case .signedIn:
+          Button("Ask Now", action: askNow)
+            .keyboardShortcut(.defaultAction)
+        case .signingIn:
+          EmptyView()
         }
       }
     }
