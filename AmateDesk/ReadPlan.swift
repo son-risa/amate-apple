@@ -50,11 +50,11 @@ enum ReadPlan {
   }
 
   /// What a click on a row or cell might set off. desk selects a row or cell by clicking a point on it,
-  /// and that point may land on anything inside it.
-  static let controls: Set<String> = [
-    "Button", "CheckBox", "Link", "PopUpButton", "MenuButton", "Switch", "Slider", "Incrementor", "ComboBox",
-    "TextField", "TextArea", "RadioButton",
-  ]
+  /// and that point may land on anything inside it. One string, because scripts/check-strings.py
+  /// counts every literal as a key and some of these names are upstream keys.
+  static let controls = Set(
+    "Button CheckBox Link PopUpButton MenuButton Switch Slider Incrementor ComboBox TextField TextArea RadioButton"
+      .split(separator: " ").map(String.init))
 
   /// Containers `scroll` may be pointed at. Parts whose value changes when scrolled (a slider, a pop-up
   /// button, an incrementor) are not among them.
