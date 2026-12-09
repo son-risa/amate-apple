@@ -1,6 +1,7 @@
 import AppKit
 import CryptoKit
 import ImageIO
+import ScreenCaptureKit
 import UniformTypeIdentifiers
 import XCTest
 
@@ -43,6 +44,16 @@ final class QuickAttachTests: XCTestCase {
     CGImageDestinationAddImage(destination, image, nil)
     XCTAssertTrue(CGImageDestinationFinalize(destination))
     return data as Data
+  }
+
+  /// The checksum PNG keeps after each chunk.
+  private static func crc32(_ bytes: Data) -> UInt32 {
+    var crc: UInt32 = 0xFFFF_FFFF
+    for byte in bytes {
+      crc ^= UInt32(byte)
+      for _ in 0..<8 { crc = crc & 1 == 1 ? (crc >> 1) ^ 0xEDB8_8320 : crc >> 1 }
+    }
+    return ~crc
   }
 
   private static func events(_ events: String...) -> String {
@@ -131,6 +142,24 @@ final class QuickAttachTests: XCTestCase {
     XCTAssertEqual([small.width, small.height], [1_600, 1_200])
     let tall = ScreenPicker.captureSize(points: CGSize(width: 300, height: 1_500), scale: 2)
     XCTAssertEqual([tall.width, tall.height], [400, 2_000])
+  }
+
+  /// The header says 10,001 by 10,000 pixels; the data behind it is a few bytes.
+  func testAnImageOverTheLimitInPixelsIsRefusedFromItsHeader() throws {
+    var data = try Self.png(width: 1, height: 1)
+    XCTAssertEqual(String(decoding: data[12..<16], as: UTF8.self), "IHDR")
+    let size = [UInt32(10_001), UInt32(10_000)].flatMap { side in withUnsafeBytes(of: side.bigEndian) { Array($0) } }
+    data.replaceSubrange(16..<24, with: size)
+    let crc = withUnsafeBytes(of: Self.crc32(data[12..<29]).bigEndian) { Array($0) }
+    data.replaceSubrange(29..<33, with: crc)
+    XCTAssertLessThan(data.count, 1_000)
+    XCTAssertEqual(ImageShrink.prepare(.data(data)), .failure(.tooLarge))
+  }
+
+  func testTheScreenPickerOffersOneWindowOrOneDisplayButNotAMATE() {
+    let configuration = ScreenPicker.configuration(excluding: "jp.co.sonrisa.amate")
+    XCTAssertEqual(configuration.allowedPickerModes, [.singleWindow, .singleDisplay])
+    XCTAssertEqual(configuration.excludedBundleIDs, ["jp.co.sonrisa.amate"])
   }
 
   func testAPictureOfTheScreenIsAttachedOrItsFailureShown() throws {

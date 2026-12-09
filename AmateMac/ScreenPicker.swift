@@ -15,13 +15,18 @@ final class ScreenPicker: NSObject, SCContentSharingPickerObserver {
     isPicking = true
     self.deliver = deliver
     let picker = SCContentSharingPicker.shared
-    var configuration = SCContentSharingPickerConfiguration()
-    configuration.allowedPickerModes = [.singleWindow, .singleDisplay]
-    if let own = Bundle.main.bundleIdentifier { configuration.excludedBundleIDs = [own] }
-    picker.defaultConfiguration = configuration
+    picker.defaultConfiguration = Self.configuration(excluding: Bundle.main.bundleIdentifier)
     picker.add(self)
     picker.isActive = true
     picker.present()
+  }
+
+  /// One window or one display, never AMATE's own windows.
+  nonisolated static func configuration(excluding own: String?) -> SCContentSharingPickerConfiguration {
+    var configuration = SCContentSharingPickerConfiguration()
+    configuration.allowedPickerModes = [.singleWindow, .singleDisplay]
+    if let own { configuration.excludedBundleIDs = [own] }
+    return configuration
   }
 
   /// The size to capture at: the content's pixels, its longest side at most what ImageShrink keeps.
