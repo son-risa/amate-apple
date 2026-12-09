@@ -39,6 +39,19 @@ The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. 
 - It has the iOS app's bundle identifier, so the two are one purchase on the App Store. Its icon (`AmateMac/Assets.xcassets`) is the iOS placeholder in the Mac shape.
 - It sends `X-QM-Client: ios`, as the iOS app does.
 
+## AMATE Desk
+
+`AmateDesk` (scheme `AmateDesk`, macOS 15 or later) is a second menu bar app that will read other apps' screens for AMATE. Reading other apps needs the Accessibility and Screen Recording permissions, which a sandboxed app cannot have, so it is a separate app outside the sandbox. It is signed with Developer ID and notarized, and given out on GitHub Releases rather than TestFlight (see [release.md](release.md#amate-desk)). It has no network access of its own and keeps no secrets; it does not build qm's files. So far it only reports how it stands; reading screens comes in a later change.
+
+- Its code is in `AmateDesk/`, its tests in `AmateDeskTests/`. The types both apps use are in `Shared/DeskLink.swift`, built into both targets.
+- It ships desk (`upstream/qm-desk/`, see [upstream.md](upstream.md#desk)) at `Contents/MacOS/desk`, so macOS gives desk the app's permissions. `scripts/build-desk.sh` must run before the app is built: `scripts/embed-desk.sh`, a build phase, copies the binary in and signs it with the app's identity and the hardened runtime, and stops the build when it is missing.
+- desk can also type, click, press menu items, listen to the microphone and transcribe. AMATE Desk starts it only with the commands in `DeskCommand` (`AmateDesk/DeskProcess.swift`), which so far only report the permissions; `DeskProcessTests` fails when a command outside the reading ones is added. `scripts/check-desk-app.py` (run by CI and by the release workflow) fails when the app has an entitlement other than the App Group (none for the microphone), when the app or desk lacks the hardened runtime, which keeps the microphone closed without that entitlement, or when the Info.plist asks for the microphone or camera.
+- It runs as a launchd agent registered with `SMAppService.agent`. `scripts/embed-desk.sh` writes the agent's property list to `Contents/Library/LaunchAgents/jp.co.sonrisa.amate.desk.plist`: it starts the app with `--agent` at login and vends a Mach service named `<team>.jp.co.sonrisa.amate.desk`. Both apps carry the App Group `<team>.jp.co.sonrisa.amate`, which lets the sandboxed AMATE look the service up. The team comes from `DEVELOPMENT_TEAM` when the apps are built (`AmateTeamIdentifier` in their Info.plist); CI's unsigned builds have none, and then neither app offers or looks up the service.
+- Each side checks the other's code signature (`setCodeSigningRequirement`): AMATE Desk accepts AMATE signed by the Mac App Store (as TestFlight builds are) or by the team, and AMATE accepts AMATE Desk signed by the team. AMATE can only ask for the status (`DeskLinkService.status`); nothing in AMATE Desk can be changed from AMATE.
+- Opened from Finder, the app shows a menu with the permissions desk reports (Accessibility and Screen Recording), whether it is allowed to run in the background, and buttons to ask for the permissions, open the settings and allow it in the background. AMATE Desk asks for the two permissions itself (`AXIsProcessTrustedWithOptions`, `CGRequestScreenCaptureAccess`) and never runs `desk permissions --prompt`, which would also ask for Input Monitoring; it neither asks for Input Monitoring nor needs it to be ready. It registers the agent only from the Applications folder. Once the agent is allowed, opening the app again says it is running in the menu bar and quits, so only the agent's icon stays.
+- AMATE's menu has Check AMATE Desk, which asks the agent and shows whether it is not running, needs setting up or is ready (`AmateMac/DeskLinkClient.swift`).
+- Whether the agent's process gets the permissions, and whether TestFlight's AMATE reaches the service, can only be seen on a Mac with the signed builds; CI checks neither.
+
 ## Tests
 
 CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to `main`. In order, it:
@@ -55,7 +68,7 @@ After the tests, `scripts/check-test-count.py` reads the result bundle and fails
 
 The job `mac`, beside it, generates the project, runs `xcodebuild test` for the scheme `AmateMac` on the runner's macOS (`AmateMacTests`, hosted by the Mac app signed to run locally) and builds the Mac app's Release configuration without signing. Its floor of tests run is `scripts/tests-floor-mac.txt`.
 
-The job `desk` runs the tests of the upstream copy of desk (`cargo test --locked` in `upstream/qm-desk/`) and builds its release binary with `scripts/build-desk.sh` (see [upstream.md](upstream.md#desk)).
+The job `desk` runs the tests of the upstream copy of desk (`cargo test --locked` in `upstream/qm-desk/`), builds its release binary with `scripts/build-desk.sh` (see [upstream.md](upstream.md#desk)), runs `xcodebuild test` for the scheme `AmateDesk` (`AmateDeskTests`, hosted by AMATE Desk signed to run locally; floor `scripts/tests-floor-desk.txt`), and builds AMATE Desk's Release configuration signed ad hoc and checks it with `scripts/check-desk-app.py`.
 
 qm's own tests (`upstream/qm-ios/QMTests/`) are not built.
 

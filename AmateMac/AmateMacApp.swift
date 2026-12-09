@@ -15,6 +15,7 @@ struct AmateMacApp: App {
 private struct AccountMenu: View {
   let account: MacAccount
   let delegate: MacAppDelegate
+  @State private var desk = DeskLinkClient()
 
   var body: some View {
     switch account.status {
@@ -40,8 +41,21 @@ private struct AccountMenu: View {
       Text(verbatim: failure)
     }
     Divider()
+    Text(deskLine)
+    Button("Check AMATE Desk") { Task { await desk.refresh() } }
+    Divider()
     Button("Quit AMATE") { NSApplication.shared.terminate(nil) }
       .keyboardShortcut("q")
+  }
+
+  /// AMATE Desk reads other apps' screens for AMATE; it is installed separately.
+  private var deskLine: LocalizedStringKey {
+    switch desk.state {
+    case .unchecked: "AMATE Desk: not checked"
+    case .unreachable: "AMATE Desk: not running"
+    case .needsSetup: "AMATE Desk: needs setting up"
+    case .ready: "AMATE Desk: ready"
+    }
   }
 
   private var shortcut: Binding<HotKey.Choice> {

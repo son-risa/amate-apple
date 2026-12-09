@@ -29,3 +29,14 @@ The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archiv
 - The upload needs a category (`LSApplicationCategoryType`) and an icon with the Mac sizes; CI's Release build checks both are in the bundle.
 - A TestFlight build keeps the session in the data protection keychain. If signing in on such a build says it could not save the session, the signature lacks the application identifier.
 - Developer ID signing is not used for this app.
+
+## AMATE Desk
+
+`.github/workflows/desk-release.yml` (AMATE Desk release, run by hand on `main`) builds AMATE Desk signed with Developer ID, has Apple notarize it, staples the ticket, and puts a zip of the app on a draft GitHub Release named `amate-desk-<version>-<run number>`. Publish the draft by hand after trying the build. People unzip it and move `AmateDesk.app` to the Applications folder; there is no automatic update yet.
+
+- It runs in the `testflight` environment (main only) and uses its secrets: `DEVELOPER_ID_P12` (the Developer ID Application certificate with its private key, exported as PKCS #12 and base64-encoded), `DEVELOPER_ID_P12_PASSWORD` (the password given when it was exported), and the App Store Connect API key the TestFlight workflows use (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`) to notarize.
+- The certificate goes into a keychain made for the run with a random password and deleted at the end. Only the Account Holder can make a Developer ID certificate, so it cannot be made on CI as the development certificates are; when it expires, export the new one into the same secrets.
+- Signing is manual, so no certificates are made or revoked. The workflow shares the concurrency group `testflight` so it never runs beside the TestFlight workflows; the same rule about waiting runs applies.
+- Before notarizing, `scripts/check-desk-app.py` checks the signed app's entitlements, hardened runtime and Info.plist. After stapling, the workflow checks the signature, the ticket and Gatekeeper's assessment.
+- The version is `MARKETING_VERSION` of `AmateDesk` in `project.yml`; the build number is the workflow's run number.
+- Replacing the app with a newer build signed the same way keeps the permissions people have given it.

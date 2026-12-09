@@ -95,6 +95,7 @@ targets:
     platform: macOS
     sources:
       - AmateMac
+      - Shared
       - Amate/Localizable.xcstrings
       - path: Generated/qm/QM
         includes:
@@ -110,6 +111,9 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
+        # Lets the sandboxed app look up AMATE Desk's Mach service, whose name starts with this group (Shared/DeskLink.swift).
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)jp.co.sonrisa.amate
     settings:
       base:
         # The module is Amate as on iOS, so the shared tests' `@testable import Amate` builds for both.
@@ -130,6 +134,8 @@ targets:
       path: AmateMac/Info.plist
       properties:
         QMBaseURL: $(QM_BASE_URL)
+        # Names AMATE Desk's Mach service and the signature it must have; empty in CI's unsigned builds.
+        AmateTeamIdentifier: $(DEVELOPMENT_TEAM)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
@@ -161,6 +167,57 @@ targets:
       base:
         # XcodeGen names the host after the target; the app's product is Amate.app.
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/Amate.app/Contents/MacOS/Amate
+  # Reads other apps' screens for AMATE, outside the sandbox (docs/development.md). It is signed with
+  # Developer ID and notarized by .github/workflows/desk-release.yml, not shipped through TestFlight.
+  # scripts/embed-desk.sh puts desk (scripts/build-desk.sh) and the launchd agent's property list in it.
+  AmateDesk:
+    type: application
+    platform: macOS
+    sources:
+      - AmateDesk
+      - Shared
+      - Amate/Localizable.xcstrings
+    entitlements:
+      path: AmateDesk/AmateDesk.entitlements
+      properties:
+        # The same group as AMATE; nothing else. scripts/check-desk-app.py fails on any other entitlement.
+        com.apple.security.application-groups:
+          - $(TeamIdentifierPrefix)jp.co.sonrisa.amate
+    settings:
+      base:
+        PRODUCT_NAME: AmateDesk
+        PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate.desk
+        MARKETING_VERSION: "0.1.0"
+        INFOPLIST_KEY_CFBundleDisplayName: AMATE Desk
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        # scripts/embed-desk.sh reads Generated/desk and writes into the app.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+      configs:
+        # Notarization needs the hardened runtime. Debug leaves it off so the unit tests can load into the app.
+        Release:
+          ENABLE_HARDENED_RUNTIME: YES
+          # Xcode adds get-task-allow when it signs to run locally (CI's ad hoc build); notarization
+          # refuses it, and scripts/check-desk-app.py should see what the Developer ID build carries.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+    info:
+      path: AmateDesk/Info.plist
+      properties:
+        AmateTeamIdentifier: $(DEVELOPMENT_TEAM)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, ja]
+    postBuildScripts:
+      - name: Put desk and the agent's property list in the app
+        script: '"$SRCROOT/scripts/embed-desk.sh"'
+        basedOnDependencyAnalysis: false
+  AmateDeskTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [AmateDeskTests]
+    dependencies:
+      - target: AmateDesk
   # Tours the AMATE screens in Japanese against scripts/fake-qm-server.py (see README).
   AmateUITests:
     type: bundle.ui-testing
@@ -181,3 +238,9 @@ schemes:
         AmateMac: all
     test:
       targets: [AmateMacTests]
+  AmateDesk:
+    build:
+      targets:
+        AmateDesk: all
+    test:
+      targets: [AmateDeskTests]
