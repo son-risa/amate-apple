@@ -24,7 +24,7 @@ final class ScreenPicker: NSObject, SCContentSharingPickerObserver {
     let width = points.width * scale
     let height = points.height * scale
     let fit = min(1, CGFloat(ImageShrink.longestSide) / max(width, height, 1))
-    return (max(1, Int((width * fit).rounded())), max(1, Int((height * fit).rounded()))
+    return (max(1, Int((width * fit).rounded())), max(1, Int((height * fit).rounded())))
   }
 
   /// Nil when the person cancelled.
