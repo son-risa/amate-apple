@@ -177,6 +177,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このファイルを読めませんでした。" } }
       }
     },
+    "Add Picture of a Window or Screen" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ウインドウか画面の写真を添える" } }
+      }
+    },
+    "The picture of the screen could not be taken." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面の写真を撮れませんでした。" } }
+      }
+    },
     "Only images can be attached." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "添えられるのは画像だけです。" } }

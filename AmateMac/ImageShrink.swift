@@ -16,6 +16,9 @@ struct AttachRefusal: Error, Equatable, Sendable {
   static var tooLarge: AttachRefusal { .init(message: String(localized: "This image is too large to attach.")) }
   static var unreadable: AttachRefusal { .init(message: String(localized: "This file could not be read.")) }
   static var notAnImage: AttachRefusal { .init(message: String(localized: "This could not be attached as an image.")) }
+  static var screenUnavailable: AttachRefusal {
+    .init(message: String(localized: "The picture of the screen could not be taken."))
+  }
 }
 
 /// Turns a pasted or dropped image into a JPEG the assistant can look at: AMATE passes images of
@@ -79,6 +82,11 @@ enum ImageShrink {
     guard let first = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
       throw Failure.notAnImage
     }
+    return try jpeg(from: first)
+  }
+
+  /// A decoded image, such as a picture of the screen, as a JPEG within the limits.
+  static func jpeg(from first: CGImage) throws -> Data {
     for (side, quality) in [(longestSide, 0.85), (longestSide, 0.6), (1_400, 0.6), (1_000, 0.5)] {
       let image = side >= max(first.width, first.height) ? first : resized(first, longestSide: side)
       guard let image, let jpeg = encode(image, quality: quality) else { throw Failure.notAnImage }

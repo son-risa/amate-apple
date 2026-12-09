@@ -109,6 +109,73 @@ final class QuickAttachTests: XCTestCase {
     XCTAssertEqual(Double(width) / Double(height), 4.0 / 3.0, accuracy: 0.01)
   }
 
+  func testAPictureOfTheScreenIsShrunkToWhatTheAssistantReads() throws {
+    let data = try Self.png(width: 5_120, height: 2_880, noise: true)
+    let source = try XCTUnwrap(CGImageSourceCreateWithData(data as CFData, nil))
+    let screen = try XCTUnwrap(CGImageSourceCreateImageAtIndex(source, 0, nil))
+    let jpeg = try ImageShrink.jpeg(from: screen)
+    XCTAssertLessThanOrEqual(jpeg.count, ImageShrink.maximumBytes)
+    let shrunk = try XCTUnwrap(CGImageSourceCreateWithData(jpeg as CFData, nil))
+    let properties = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(shrunk, 0, nil) as? [CFString: Any])
+    let width = try XCTUnwrap(properties[kCGImagePropertyPixelWidth] as? Int)
+    let height = try XCTUnwrap(properties[kCGImagePropertyPixelHeight] as? Int)
+    XCTAssertLessThanOrEqual(max(width, height), ImageShrink.longestSide)
+    XCTAssertEqual(Double(width) / Double(height), 16.0 / 9.0, accuracy: 0.01)
+  }
+
+  func testTheScreenIsCapturedNoLargerThanItIsKept() {
+    let retina = ScreenPicker.captureSize(points: CGSize(width: 2_560, height: 1_440), scale: 2)
+    XCTAssertEqual(retina.width, 2_000)
+    XCTAssertEqual(retina.height, 1_125)
+    let small = ScreenPicker.captureSize(points: CGSize(width: 800, height: 600), scale: 2)
+    XCTAssertEqual([small.width, small.height], [1_600, 1_200])
+    let tall = ScreenPicker.captureSize(points: CGSize(width: 300, height: 1_500), scale: 2)
+    XCTAssertEqual([tall.width, tall.height], [400, 2_000])
+  }
+
+  func testAPictureOfTheScreenIsAttachedOrItsFailureShown() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    quickAsk.draft = "What is on screen?"
+    let first = try XCTUnwrap(quickAsk.beginCapture())
+    XCTAssertFalse(quickAsk.canSend)
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: first)
+    XCTAssertTrue(quickAsk.canSend)
+    let failed = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.failure(.screenUnavailable), started: failed)
+    XCTAssertEqual(quickAsk.failure, "The picture of the screen could not be taken.")
+    let cancelled = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(nil, started: cancelled)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    let second = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: second)
+    let firstPicture = try XCTUnwrap(quickAsk.attachments.first)
+    quickAsk.remove(firstPicture)
+    let third = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: third)
+    // Numbers keep counting, so a removed picture's name is not reused.
+    XCTAssertEqual(quickAsk.attachments.map { $0.name }, ["screen-2.jpg", "screen-3.jpg"])
+    for _ in 3...QuickAsk.maximumAttachments {
+      let started = try XCTUnwrap(quickAsk.beginCapture())
+      quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: started)
+    }
+    XCTAssertFalse(quickAsk.canAttachMore)
+    XCTAssertNil(quickAsk.beginCapture())
+    XCTAssertEqual(quickAsk.attachments.count, 10)
+    XCTAssertEqual(
+      quickAsk.failure, "Up to 10 files can be attached. Remove an attachment before adding more.")
+  }
+
+  func testAPictureForARequestStartedOverIsDropped() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let started = try XCTUnwrap(quickAsk.beginCapture())
+    XCTAssertEqual(quickAsk.preparingImages, 1)
+    quickAsk.startOver()
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: started)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    XCTAssertNil(quickAsk.failure)
+  }
+
   func testDataThatIsNotAnImageIsNotAttached() async throws {
     XCTAssertThrowsError(try ImageShrink.jpeg(from: Data("not an image".utf8)))
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())

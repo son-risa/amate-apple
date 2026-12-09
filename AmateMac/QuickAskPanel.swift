@@ -39,6 +39,7 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
   /// Opens the welcome window, set once that window exists.
   var showWelcome: () -> Void = {}
   private var panel: QuickAskPanel?
+  private let screenPicker = ScreenPicker()
   /// Text from Services, attached when the panel next shows (after signing in, if need be).
   private var pendingSelection: String?
 
@@ -73,6 +74,19 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
 
   func close() {
     panel?.close()
+  }
+
+  /// The panel steps aside while the picker is open, so it neither covers the picker nor shows in
+  /// a picture of the whole screen, and comes back however the picker ends.
+  func addScreen() {
+    guard !screenPicker.isPicking, let started = quickAsk.beginCapture() else { return }
+    panel?.orderOut(nil)
+    screenPicker.pick { [weak self] captured in
+      guard let self else { return }
+      self.quickAsk.finishCapture(captured, started: started)
+      self.panel?.makeKeyAndOrderFront(nil)
+      self.quickAsk.focusRequest += 1
+    }
   }
 
   func attach(selection text: String) {
@@ -117,7 +131,8 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
     let controller = NSHostingController(
       rootView: QuickAskView(
         quickAsk: quickAsk, close: { [weak self] in self?.close() },
-        openInBrowser: { [weak self] in self?.openInBrowser() }))
+        openInBrowser: { [weak self] in self?.openInBrowser() },
+        addScreen: { [weak self] in self?.addScreen() }))
     controller.sizingOptions = [.preferredContentSize]
     panel.contentViewController = controller
     return panel
