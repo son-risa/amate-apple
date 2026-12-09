@@ -1162,6 +1162,307 @@
    "at": [
     "upstream/qm-ios/QM/NativeVoice.swift:243"
    ]
+  },
+  {
+   "id": "A-020",
+   "obj": "Mac の portal の session（端末の Keychain の項目）",
+   "type": "追加",
+   "verb": "サインインする",
+   "orig": "Sign In to AMATE…",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/MacAccount.swift",
+     "find": "  func signIn() {"
+    }
+   ],
+   "cells": [
+    "可",
+    "該当しない",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Sign In to AMATE…（SC-048）",
+     "at_mark": [
+      {
+       "file": "AmateMac/AmateMacApp.swift",
+       "find": "      Button(\"Sign In to AMATE…\") { account.signIn() }"
+      }
+     ],
+     "cells": [
+      "可",
+      "該当しない",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "session が無いとき",
+     "at": [
+      "AmateMac/AmateMacApp.swift:23"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "開き直しの窓の Sign In to AMATE…（SC-049）",
+     "at_mark": [
+      {
+       "file": "AmateMac/WelcomeView.swift",
+       "find": "Button(\"Sign In to AMATE…\") { account.signIn() }"
+      }
+     ],
+     "cells": [
+      "可",
+      "該当しない",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "session が無いとき",
+     "at": [
+      "AmateMac/WelcomeView.swift:76"
+     ]
+    }
+   ],
+   "note": "iOS と同じく、ブラウザで portal の /auth/desktop を開いて session を受ける（A-001 と同じ上流の file を使う）",
+   "at": [
+    "AmateMac/MacAccount.swift:69"
+   ]
+  },
+  {
+   "id": "A-021",
+   "obj": "Mac の portal の session（端末の Keychain の項目）",
+   "type": "削除",
+   "verb": "サインアウトする",
+   "orig": "Sign Out of AMATE",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/MacAccount.swift",
+     "find": "  func signOut() {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Sign Out of AMATE（SC-048）",
+     "at_mark": [
+      {
+       "file": "AmateMac/AmateMacApp.swift",
+       "find": "      Button(\"Sign Out of AMATE\") { account.signOut() }"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "サインインしているとき",
+     "at": [
+      "AmateMac/AmateMacApp.swift:29"
+     ]
+    }
+   ],
+   "note": "",
+   "at": [
+    "AmateMac/MacAccount.swift:86"
+   ]
+  },
+  {
+   "id": "A-022",
+   "obj": "入力欄を開くキー（端末の UserDefaults の quickAskShortcut）",
+   "type": "更新",
+   "verb": "変える",
+   "orig": "Shortcut to Ask",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/HotKey.swift",
+     "find": "    defaults.set(choice.rawValue, forKey: Self.defaultsKey)"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Shortcut to Ask（SC-048）",
+     "at_mark": [
+      {
+       "file": "AmateMac/AmateMacApp.swift",
+       "find": "      Picker(\"Shortcut to Ask\", selection: shortcut) {"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "⌥⌘A・⌃⌥⌘A・⌥Space から選ぶ",
+     "at": [
+      "AmateMac/AmateMacApp.swift:32"
+     ]
+    }
+   ],
+   "note": "キーは RegisterEventHotKey で登録するので、アクセシビリティと入力監視の許可を要しない（ST-014）",
+   "at": [
+    "AmateMac/HotKey.swift:56"
+   ]
+  },
+  {
+   "id": "A-023",
+   "obj": "クリップボードの画像・引き込んだ画像（添付）",
+   "type": "追加",
+   "verb": "添付にする",
+   "orig": "Paste or drop an image",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/QuickAsk.swift",
+     "find": "  func attachImage(_ data: Data, name: String) async {"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "入力欄の ⌘V（SC-050）",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAskPanel.swift",
+       "find": "    if Self.isPaste(event), pasteImages(.general) { return true }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "クリップボードに画像があるとき。文字の貼り付けは欄に任せる",
+     "at": [
+      "AmateMac/QuickAskPanel.swift:14"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "入力欄への引き込み（SC-050）",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAskView.swift",
+       "find": ".onDrop(of: [.image, .fileURL], isTargeted: nil)"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "画像か画像の file",
+     "at": [
+      "AmateMac/QuickAskView.swift:70"
+     ]
+    }
+   ],
+   "note": "5,000,000 バイト以下・長い辺 2,000 画素以下の JPEG にして送る。PDF は受けない（RD-91）",
+   "at": [
+    "AmateMac/QuickAsk.swift:96"
+   ]
+  },
+  {
+   "id": "A-024",
+   "obj": "ほかの app で選んだ文字（サービスの Ask AMATE）",
+   "type": "取得",
+   "verb": "受け取る",
+   "orig": "Ask AMATE",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/ServicesProvider.swift",
+     "find": "guard let text = pasteboard.string(forType: .string)"
+    }
+   ],
+   "cells": [
+    "条件つき",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "サービスの Ask AMATE（OS のメニュー）",
+     "at_mark": [
+      {
+       "file": "project.yml",
+       "find": "              default: Ask AMATE"
+      }
+     ],
+     "cells": [
+      "条件つき",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "サインインの前に選んだ文字は、サインインの後に入力欄に出る",
+     "at": [
+      "project.yml:141"
+     ]
+    }
+   ],
+   "note": "文字は頼みではなく参考の資料として送る（RD-90）",
+   "at": [
+    "AmateMac/ServicesProvider.swift:17"
+   ]
   }
  ]
 }

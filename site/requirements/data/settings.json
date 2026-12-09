@@ -222,6 +222,23 @@
    },
    "parent": null,
    "reader": "upstream/qm-ios/QM/UploadAttachment.swift:446"
+  },
+  {
+   "id": "ST-014",
+   "name": "UserDefaults:quickAskShortcut",
+   "place": "端末（UserDefaults）",
+   "scope": "端末",
+   "who": "サインインした利用者",
+   "entry": "A-022",
+   "kind": "user",
+   "default": "⌥⌘A",
+   "effect": "入力欄を開くキー。⌥⌘A・⌃⌥⌘A・⌥Space から選ぶ（Mac）",
+   "reader_mark": {
+    "file": "AmateMac/HotKey.swift",
+    "find": "?? .optionCommandA"
+   },
+   "parent": null,
+   "reader": "AmateMac/HotKey.swift:51"
   }
  ],
  "SCL": {
@@ -276,6 +293,10 @@
   "ST-013": {
    "c": "①入口",
    "s": "見込み"
+  },
+  "ST-014": {
+   "c": "①入口",
+   "s": "確か"
   }
  },
  "GN": {

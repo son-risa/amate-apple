@@ -7,8 +7,8 @@
    "ipa": [
     "F.2.7.1"
    ],
-   "en": "Languages: the app's screens and messages are in English and Japanese, chosen from the device's language preferences. Requests to AMATE ask for the same language, so AMATE's messages match.",
-   "ja": "言語: アプリの画面と案内は英語と日本語。端末の言語の順で選ぶ。AMATE への要求も同じ言語を求めるので、AMATE の文も揃う。",
+   "en": "Languages: the screens and messages of the app on iPhone and Mac are in English and Japanese, chosen from the device's language preferences. Requests to AMATE ask for the same language, so AMATE's messages match.",
+   "ja": "言語: iPhone と Mac のアプリの画面と案内は英語と日本語。端末の言語の順で選ぶ。AMATE への要求も同じ言語を求めるので、AMATE の文も揃う。",
    "verify": [
     {
      "how": "ci",
@@ -23,7 +23,9 @@
     "ST-007",
     "RD-64",
     "NF-3",
-    "NF-4"
+    "NF-4",
+    "SC-049",
+    "SC-050"
    ]
   },
   {
@@ -32,15 +34,18 @@
    "ipa": [
     "F.1.2.1"
    ],
-   "en": "Runs on iPhone with iOS 18 or later. iPad and Mac are not targets.",
-   "ja": "iOS 18 以降の iPhone で動く。iPad と Mac は対象にしない。",
+   "en": "Runs on iPhone with iOS 18 or later and on Mac with macOS 15 or later. iPad is not a target.",
+   "ja": "iOS 18 以降の iPhone と、macOS 15 以降の Mac で動く。iPad は対象にしない。",
    "verify": [
     {
      "how": "manual",
      "ref": "project.yml"
     }
    ],
-   "links": []
+   "links": [
+    "SC-048",
+    "SC-050"
+   ]
   },
   {
    "id": "NF-3",
@@ -145,8 +150,8 @@
    "id": "NF-8",
    "kind": "list",
    "ipa": [],
-   "en": "What the app declares to the operating system: microphone and camera use (RD-84), notifications through APNs, background audio and voip (RD-85), the qm and qm-desktop URL schemes (RD-75), no encryption beyond what the system provides, and a privacy manifest that names UserDefaults for the app's own settings (reason CA92.1) and no tracking.",
-   "ja": "アプリが OS に申告するもの: マイクとカメラを使うこと（RD-84）、APNs の通知、background の audio と voip（RD-85）、qm と qm-desktop の URL scheme（RD-75）、OS の持つもののほかに暗号を使わないこと、privacy manifest（アプリ自身の設定のために UserDefaults を使う（理由 CA92.1）。追跡はしない）。",
+   "en": "What the app declares to the operating system: microphone and camera use (RD-84), notifications through APNs, background audio and voip (RD-85), the qm and qm-desktop URL schemes (RD-75), no encryption beyond what the system provides, and a privacy manifest that names UserDefaults for the app's own settings (reason CA92.1) and no tracking. On Mac: the app runs from the menu bar without a Dock icon, offers the Services item Ask AMATE for selected text, and runs in the App Sandbox with outgoing network access.",
+   "ja": "アプリが OS に申告するもの: マイクとカメラを使うこと（RD-84）、APNs の通知、background の audio と voip（RD-85）、qm と qm-desktop の URL scheme（RD-75）、OS の持つもののほかに暗号を使わないこと、privacy manifest（アプリ自身の設定のために UserDefaults を使う（理由 CA92.1）。追跡はしない）。Mac では、Dock に出さずメニューバーから動くこと、選んだ文字を渡すサービスの項目 Ask AMATE、App Sandbox の中で外への通信だけを許すこと。",
    "verify": [
     {
      "how": "manual",
@@ -163,7 +168,9 @@
     "ST-013",
     "RD-75",
     "RD-84",
-    "RD-85"
+    "RD-85",
+    "SC-048",
+    "A-024"
    ]
   }
  ]
