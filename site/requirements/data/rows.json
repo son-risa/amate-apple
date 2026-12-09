@@ -1205,7 +1205,7 @@
      "doubt": "",
      "cond": "session が無いとき",
      "at": [
-      "AmateMac/AmateMacApp.swift:23"
+      "AmateMac/AmateMacApp.swift:24"
      ]
     },
     {
@@ -1279,7 +1279,7 @@
      "doubt": "",
      "cond": "サインインしているとき",
      "at": [
-      "AmateMac/AmateMacApp.swift:29"
+      "AmateMac/AmateMacApp.swift:30"
      ]
     }
    ],
@@ -1330,7 +1330,7 @@
      "doubt": "",
      "cond": "⌥⌘A・⌃⌥⌘A・⌥Space から選ぶ",
      "at": [
-      "AmateMac/AmateMacApp.swift:32"
+      "AmateMac/AmateMacApp.swift:33"
      ]
     }
    ],
@@ -1455,7 +1455,7 @@
      "doubt": "",
      "cond": "サインインの前に選んだ文字は、サインインの後に入力欄に出る",
      "at": [
-      "project.yml:141"
+      "project.yml:147"
      ]
     }
    ],
