@@ -197,6 +197,9 @@ targets:
         # Notarization needs the hardened runtime. Debug leaves it off so the unit tests can load into the app.
         Release:
           ENABLE_HARDENED_RUNTIME: YES
+          # Xcode adds get-task-allow when it signs to run locally (CI's ad hoc build); notarization
+          # refuses it, and scripts/check-desk-app.py should see what the Developer ID build carries.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
     info:
       path: AmateDesk/Info.plist
       properties:
