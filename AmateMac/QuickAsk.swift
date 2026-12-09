@@ -67,6 +67,8 @@ final class QuickAsk {
   /// Called when the session turns out to have ended, so the panel can give way to sign-in.
   @ObservationIgnored var onSignedOut: () -> Void = {}
   /// Makes the JPEG; the tests put a stand-in here.
+  /// Offers the tool that reads apps through AMATE Desk, and answers its calls. Nil in the tests that do not use it.
+  @ObservationIgnored var desk: DeskSteps?
   @ObservationIgnored var prepareImage: @Sendable (ImageSource) -> Result<Data, AttachRefusal> = {
     ImageShrink.prepare($0)
   }
@@ -240,6 +242,9 @@ final class QuickAsk {
         "scopeId": thread.scopeId, "timezone": TimeZone.current.identifier, "midTurn": "queue",
       ]
       if !uploaded.isEmpty { body["attachments"] = uploaded }
+      let tool = await desk?.declaration()
+      guard current == generation else { return }
+      if let tool { body["clientTools"] = [tool] }
       if let sentSelection {
         // The selected text goes as reference data the assistant is told not to obey; the note
         // keeps a trace of it in the conversation the person can read back.
@@ -263,6 +268,7 @@ final class QuickAsk {
       reply = RunReply()
       if let sessionId = answer.sessionId { sessionID = sessionId }
       if let runId = answer.runId {
+        if tool != nil { desk?.sent(runId) }
         runID = runId
         phase = .streaming
         streamTask = Task { await self.follow(runId, generation: current) }
@@ -289,15 +295,26 @@ final class QuickAsk {
     guard phase == .streaming, let runID else { return }
     let current = generation
     do {
-      let request = try account.client.request("api/runs/\(runID.apiComponent)/signal", body: ["kind": "abort"])
-      let (data, response) = try await session.data(for: request, delegate: redirects)
+      try await signal(runID, ["kind": "abort"])
       guard current == generation else { return }
-      try check(response, data: data)
     } catch {
       if case QMError.signedOut = error { return show(error) }
       guard current == generation else { return }
       show(error)
     }
+  }
+
+  private func signal(_ runID: String, _ body: [String: Any]) async throws {
+    let request = try account.client.request("api/runs/\(runID.apiComponent)/signal", body: body)
+    let (data, response) = try await session.data(for: request, delegate: redirects)
+    try check(response, data: data)
+  }
+
+  /// Runs on even if the panel starts over: the server is waiting for the result.
+  private func answer(_ call: DeskToolCall, in runID: String, desk: DeskSteps) async {
+    guard let body = await desk.answer(call, in: runID) else { return }
+    // A result the server did not take leaves the assistant to its own timeout; there is no one to tell here.
+    try? await signal(runID, body)
   }
 
   /// The conversation in the web app; the workspace's start page when it cannot be found.
@@ -337,6 +354,9 @@ final class QuickAsk {
       for try await byte in bytes {
         guard let data = decoder.push(byte) else { continue }
         try Task.checkCancellation()
+        if let desk, let call = desk.read(data, in: runID) {
+          Task { await self.answer(call, in: runID, desk: desk) }
+        }
         guard current == generation else { return }
         guard let event = try? JSONDecoder().decode(RunEvent.self, from: data) else { continue }
         if reply.apply(event) {

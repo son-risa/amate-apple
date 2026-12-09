@@ -1,0 +1,145 @@
+import Foundation
+
+/// The tool AMATE for Mac sends with a request when AMATE Desk is ready: it reads an app the person
+/// listed in AMATE Desk. The server accepts tools whose names start with `ui__`.
+enum DeskTool {
+  static let name = "ui__mac_desk_read"
+  /// How long the server waits for the result.
+  static let timeoutMs = 60_000
+  /// AMATE Desk is told to finish by then, so the result reaches the server before it stops waiting.
+  static let stepSeconds: TimeInterval = 45
+  static let descriptionLimit = 2_000
+
+  /// Nil unless AMATE Desk is ready, not paused, and has apps listed.
+  static func declaration(for state: DeskLinkClient.State) -> [String: Any]? {
+    guard case .ready(let status) = state, !status.paused, !status.pauseNotSaved, !status.listedApps.isEmpty
+    else { return nil }
+    return [
+      "name": name,
+      "description": description(apps: status.listedApps),
+      "inputSchema": inputSchema(apps: status.listedApps),
+      "timeoutMs": timeoutMs,
+    ]
+  }
+
+  static func description(apps: [DeskStatus.ListedApp]) -> String {
+    let intro = """
+      Reads an app on the person's Mac, through AMATE Desk. It only reads: look returns the front \
+      window's elements as a tree of [id] lines (and a picture when screenshot is true); scroll scrolls \
+      a list, table or other area by its id; choose selects a row, cell, tab or disclosure triangle by \
+      its id. Look first; ids come from the latest look. It cannot type, press buttons or open apps. \
+      The person can stop it at any time; if it was stopped, do not go on, ask them. Apps it may read:
+      """
+    var text = intro
+    for app in apps {
+      let line = "\n- \(app.name) (\(app.bundleID))"
+      guard text.count + line.count <= descriptionLimit else { break }
+      text += line
+    }
+    return text
+  }
+
+  static func inputSchema(apps: [DeskStatus.ListedApp]) -> [String: Any] {
+    [
+      "type": "object",
+      "properties": [
+        "app": ["type": "string", "enum": apps.map(\.bundleID), "description": "The app's bundle ID, from the list."],
+        "step": ["type": "string", "enum": ["look", "scroll", "choose"]],
+        "element": ["type": "integer", "description": "An id from the latest look. Needed by scroll and choose."],
+        "direction": ["type": "string", "enum": ["up", "down", "left", "right"], "description": "Needed by scroll."],
+        "screenshot": ["type": "boolean", "description": "Also return a picture of the window."],
+      ] as [String: Any],
+      "required": ["app", "step"],
+      "additionalProperties": false,
+    ]
+  }
+
+  /// The assistant's arguments as a step for AMATE Desk, with AMATE's own deadline. Nil when they do
+  /// not fit the schema: an unknown field, a wrong type, or a missing app or step.
+  static func request(from arguments: Data, seenAt: Date) -> DeskReadRequest? {
+    struct Arguments: Decodable {
+      var app: String
+      var step: DeskReadRequest.Step
+      var element: Int?
+      var direction: DeskReadRequest.Direction?
+      var screenshot: Bool?
+    }
+    let known: Set<String> = ["app", "step", "element", "direction", "screenshot"]
+    guard let object = try? JSONSerialization.jsonObject(with: arguments) as? [String: Any],
+      Set(object.keys).isSubset(of: known),
+      let decoded = try? JSONDecoder().decode(Arguments.self, from: arguments)
+    else { return nil }
+    return DeskReadRequest(
+      app: decoded.app, step: decoded.step, element: decoded.element, direction: decoded.direction,
+      screenshot: decoded.screenshot, deadline: seenAt.addingTimeInterval(stepSeconds))
+  }
+}
+
+/// A call of the tool, read from a run's event stream.
+struct DeskToolCall: Equatable, Sendable {
+  var callID: String
+  var name: String
+  /// The arguments as JSON.
+  var arguments: Data
+}
+
+/// Reads tool calls and inserted messages from one run's event stream (GET api/runs/<id>/events).
+/// AMATE writes a call as one `TOOL_CALL_START` carrying `args`; the AG-UI form, where `TOOL_CALL_ARGS`
+/// deltas follow until `TOOL_CALL_END`, is read too. Neither has been seen from the real server yet.
+struct DeskCallReader {
+  private var started: [String: (name: String, arguments: String)] = [:]
+  /// Set once the run shows a message inserted while it ran.
+  private(set) var sawInsertedMessage = false
+
+  /// The call this event completes, if any.
+  mutating func read(_ data: Data) -> DeskToolCall? {
+    guard let event = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+      let type = event["type"] as? String
+    else { return nil }
+    switch type {
+    case "TOOL_CALL_START":
+      guard let id = event["toolCallId"] as? String, let name = event["toolCallName"] as? String else { return nil }
+      guard let args = event["args"] else {
+        started[id] = (name, "")
+        return nil
+      }
+      return DeskToolCall(callID: id, name: name, arguments: Self.arguments(in: args))
+    case "TOOL_CALL_ARGS":
+      guard let id = event["toolCallId"] as? String, let delta = event["delta"] as? String else { return nil }
+      started[id]?.arguments += delta
+      return nil
+    case "TOOL_CALL_END":
+      guard let id = event["toolCallId"] as? String, let call = started.removeValue(forKey: id) else { return nil }
+      return DeskToolCall(callID: id, name: call.name, arguments: Data(call.arguments.utf8))
+    case "CUSTOM":
+      if event["name"] as? String == "run", let value = event["value"] as? [String: Any],
+        let activity = value["activity"], Self.holdsInsertedMessage(activity)
+      {
+        sawInsertedMessage = true
+      }
+      return nil
+    default:
+      return nil
+    }
+  }
+
+  /// AMATE's call record is `{tool, client, args}`; the tool's own arguments are under `args`.
+  private static func arguments(in args: Any) -> Data {
+    if let text = args as? String { return Data(text.utf8) }
+    var inner = args
+    if let record = args as? [String: Any], record["tool"] is String, let nested = record["args"] { inner = nested }
+    if let text = inner as? String { return Data(text.utf8) }
+    return (try? JSONSerialization.data(withJSONObject: inner)) ?? Data()
+  }
+
+  /// The run's activity lists a `SteeringMessage` for a message inserted into it. Its exact shape is
+  /// not known yet, so any string equal to that kind, at any depth, counts.
+  private static func holdsInsertedMessage(_ value: Any) -> Bool {
+    switch value {
+    case let text as String: text == "SteeringMessage"
+    case let list as [Any]: list.contains { holdsInsertedMessage($0) }
+    case let object as [String: Any]: object.values.contains { holdsInsertedMessage($0) }
+    default: false
+    }
+  }
+}

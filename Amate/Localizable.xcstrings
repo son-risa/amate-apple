@@ -4633,6 +4633,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件のワーカをすべて止めますか？" } }
       }
     },
+    "Stop AMATE Desk Reading" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk の読み取りを止める" } }
+      }
+    },
     "Stop Reading" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読むのを止める" } }

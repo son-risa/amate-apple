@@ -15,7 +15,7 @@ struct AmateMacApp: App {
 private struct AccountMenu: View {
   let account: MacAccount
   let delegate: MacAppDelegate
-  @State private var desk = DeskLinkClient()
+  private var desk: DeskLinkClient { delegate.desk }
 
   var body: some View {
     switch account.status {
@@ -43,6 +43,15 @@ private struct AccountMenu: View {
     Divider()
     Text(deskLine)
     Button("Check AMATE Desk") { Task { await desk.refresh() } }
+    if case .ready = desk.state {
+      // AMATE Desk pauses after a stop until the person resumes it there.
+      Button("Stop AMATE Desk Reading") {
+        Task {
+          _ = await DeskLinkClient.stop(team: DeskLink.team)
+          await desk.refresh()
+        }
+      }
+    }
     Divider()
     Button("Quit AMATE") { NSApplication.shared.terminate(nil) }
       .keyboardShortcut("q")
