@@ -46,6 +46,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の仕事の場所" } }
       }
     },
+    "AMATE is in the menu bar" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はメニューバーにいます" } }
+      }
+    },
     "About" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアプリについて" } }
@@ -825,7 +830,17 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペースのアドレスを消す" } }
       }
     },
+    "Click its icon at the top right of the screen to sign in or out. When the menu bar is full, the icon can be hidden behind the camera housing." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面の右上のアイコンをクリックすると、サインイン・サインアウトができます。メニューバーがいっぱいのときは、アイコンが画面上部の切り欠きの裏に隠れることがあります。" } }
+      }
+    },
     "Close" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "閉じる" } }
+      }
+    },
+    "Close Window" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "閉じる" } }
       }

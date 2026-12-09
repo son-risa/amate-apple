@@ -2,20 +2,11 @@ import SwiftUI
 
 @main
 struct AmateMacApp: App {
-  @State private var account: MacAccount
-
-  init() {
-    let account = MacAccount.configured()
-    _account = State(initialValue: account)
-    // As the unit tests' host, the app stays offline whatever the keychain holds.
-    if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
-      Task { await account.restore() }
-    }
-  }
+  @NSApplicationDelegateAdaptor(MacAppDelegate.self) private var delegate
 
   var body: some Scene {
     MenuBarExtra("AMATE", systemImage: "bubble.left.and.bubble.right") {
-      AccountMenu(account: account)
+      AccountMenu(account: delegate.account)
     }
     .menuBarExtraStyle(.menu)
   }
