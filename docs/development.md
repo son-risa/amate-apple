@@ -20,9 +20,10 @@ The portal the app signs in to is `QM_BASE_URL` in `Configuration.xcconfig`.
 
 ## The Mac app
 
-The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. For now it signs in to the same portal and signs out; it has no window.
+The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. For now it signs in to the same portal and signs out. Its only window is a small welcome window (`AmateMac/WelcomeView.swift`).
 
 - Its own code is in `AmateMac/`, its tests in `AmateMacTests/`.
+- The welcome window opens when the running app is opened again (from Finder, Launchpad or Spotlight), and at launch when no session is saved. It points to the menu bar icon, which can be hidden behind the camera housing, and offers sign-in. `MacAppDelegate` decides when; it stays closed when the app hosts the unit tests.
 - It builds seven of qm's files from `Generated/qm/QM/`: `APIClient.swift`, `SignIn.swift`, `WebAuthentication.swift`, `SessionVault.swift`, `Models.swift`, `Log.swift` and `EventStreamDecoder.swift`. This set (AmateKit) is listed under `includes` in `project.yml`. The same files are in both targets rather than in a framework or package, because qm's types are internal and a module of their own would need a large patch making them public. `0010` (see [upstream.md](upstream.md)) leaves out the parts of three of them that need the iOS screens.
 - The test target also builds the iOS tests that use only those files (listed under `includes`); a test that needs the iOS app is inside `#if os(iOS)`.
 - It is sandboxed and may connect to the network (outgoing only). It has no App Group yet.
