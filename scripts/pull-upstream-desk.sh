@@ -22,7 +22,7 @@ git rm -rq --cached --ignore-unmatch upstream/qm-desk
 rm -rf upstream/qm-desk
 git read-tree --prefix=upstream/qm-desk/ -u "$want"
 test "$(git write-tree --prefix=upstream/qm-desk/)" = "$want"
-if [ "$(git rev-parse HEAD:upstream/qm-desk)" = "$want" ]; then
+if [ "$(git rev-parse HEAD:upstream/qm-desk 2>/dev/null)" = "$want" ]; then
   echo "upstream/qm-desk is already at yc-software/qm ${upstream:0:9}."
   exit 0
 fi
