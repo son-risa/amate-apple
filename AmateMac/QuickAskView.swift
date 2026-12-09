@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct QuickAskView: View {
   @Bindable var quickAsk: QuickAsk
@@ -23,6 +24,9 @@ struct QuickAskView: View {
           Button("Send Request", action: submit)
             .disabled(!quickAsk.canSend)
         }
+      }
+      if !quickAsk.attachments.isEmpty || quickAsk.selection != nil || quickAsk.preparingImages > 0 {
+        attached
       }
       if !quickAsk.asked.isEmpty || quickAsk.failure != nil {
         Divider()
@@ -56,8 +60,76 @@ struct QuickAskView: View {
     .padding(16)
     .frame(width: 600)
     .onExitCommand(perform: close)
+    .onDrop(of: [.image, .fileURL], isTargeted: nil) { Self.drop($0, into: quickAsk) }
     .onAppear { fieldFocused = true }
     .onChange(of: quickAsk.focusRequest) { fieldFocused = true }
+  }
+
+  /// What goes with the next request, each with a button to take it off.
+  private var attached: some View {
+    ScrollView(.horizontal, showsIndicators: false) {
+      HStack(spacing: 8) {
+        if let selection = quickAsk.selection {
+          chip(systemImage: "text.quote", remove: { quickAsk.removeSelection() }) {
+            if selection.shortened {
+              Text("Selected text, first \(selection.text.count) of \(selection.originalCount) characters")
+            } else {
+              Text("Selected text, \(selection.text.count) characters")
+            }
+          }
+        }
+        ForEach(quickAsk.attachments) { attachment in
+          chip(systemImage: "photo", remove: { quickAsk.remove(attachment) }) {
+            Text(verbatim: attachment.name)
+          }
+        }
+        if quickAsk.preparingImages > 0 {
+          ProgressView().controlSize(.small)
+        }
+      }
+    }
+    .font(.callout)
+  }
+
+  private func chip<Content: View>(
+    systemImage: String, remove: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Content
+  ) -> some View {
+    HStack(spacing: 4) {
+      Image(systemName: systemImage).foregroundStyle(.secondary)
+      label().lineLimit(1)
+      Button(action: remove) {
+        Image(systemName: "xmark.circle.fill")
+      }
+      .buttonStyle(.plain)
+      .foregroundStyle(.secondary)
+      .accessibilityLabel(Text("Remove from Request"))
+    }
+    .padding(.horizontal, 8)
+    .padding(.vertical, 4)
+    .background(.quaternary, in: Capsule())
+  }
+
+  /// Images dropped from Finder or another app. Each arrives as a file that is gone once the
+  /// handler returns, so it is read there, off the main thread.
+  static func drop(_ providers: [NSItemProvider], into quickAsk: QuickAsk) -> Bool {
+    let images = providers.filter { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+    guard !images.isEmpty else {
+      quickAsk.refuse(AttachRefusal(message: String(localized: "Only images can be attached.")))
+      return false
+    }
+    for provider in images {
+      let name = provider.suggestedName ?? "image"
+      _ = provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+        let read = url.map { ImageShrink.readFile($0) } ?? .failure(.unreadable)
+        Task { @MainActor in
+          switch read {
+          case .success(let data): await quickAsk.attachImage(data, name: name)
+          case .failure(let refusal): quickAsk.refuse(refusal)
+          }
+        }
+      }
+    }
+    return true
   }
 
   @ViewBuilder private var replyText: some View {

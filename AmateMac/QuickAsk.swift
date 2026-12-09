@@ -42,6 +42,12 @@ final class QuickAsk {
     let session: Session
   }
 
+  /// AMATE takes at most this many files with one request.
+  static let maximumAttachments = 10
+  static let briefingName = "AMATE for Mac"
+  static let briefingInstructions =
+    "The state is text the person selected in another app and sent with this request. Their request is the message itself."
+
   var draft = ""
   /// Bumped when the panel is shown, so the field takes the focus again.
   var focusRequest = 0
@@ -53,8 +59,16 @@ final class QuickAsk {
   private(set) var runID: String?
   private(set) var sessionID: String?
   private(set) var streamTask: Task<Void, Never>?
+  private(set) var attachments: [QuickAttachment] = []
+  private(set) var selection: QuickSelection?
+  /// Images still being made JPEGs; sending waits until they are in attachments.
+  private(set) var preparingImages = 0
   /// Called when the session turns out to have ended, so the panel can give way to sign-in.
   @ObservationIgnored var onSignedOut: () -> Void = {}
+  /// Makes the JPEG; the tests put a stand-in here.
+  @ObservationIgnored var prepareImage: @Sendable (ImageSource) -> Result<Data, AttachRefusal> = {
+    ImageShrink.prepare($0)
+  }
 
   let account: MacAccount
   /// Changes on each start over, so an answer to an earlier request is not shown in a newer one.
@@ -74,6 +88,57 @@ final class QuickAsk {
 
   var canSend: Bool {
     !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && phase != .sending && phase != .streaming
+      && preparingImages == 0
+  }
+
+  /// A pasted or dropped image, made a JPEG off the main thread.
+  func attachImage(_ data: Data, name: String) async {
+    await prepareAndAttach(.data(data), name: name)
+  }
+
+  /// An image file copied in Finder, read off the main thread.
+  func attachImage(fileAt url: URL) async {
+    await prepareAndAttach(.file(url), name: url.lastPathComponent)
+  }
+
+  /// Shows why something was not attached.
+  func refuse(_ refusal: AttachRefusal) {
+    failure = refusal.message
+  }
+
+  private func prepareAndAttach(_ source: ImageSource, name: String) async {
+    guard attachments.count + preparingImages < Self.maximumAttachments else {
+      failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
+      return
+    }
+    let current = generation
+    preparingImages += 1
+    let prepare = prepareImage
+    let prepared = await Task.detached(priority: .userInitiated) { prepare(source) }.value
+    guard current == generation else { return }
+    preparingImages -= 1
+    switch prepared {
+    case .success(let jpeg): attachments.append(QuickAttachment(name: Self.jpegName(name), data: jpeg))
+    case .failure(let refusal): refuse(refusal)
+    }
+  }
+
+  func attach(selection text: String) {
+    selection = QuickSelection(text)
+  }
+
+  func remove(_ attachment: QuickAttachment) {
+    attachments.removeAll { $0.id == attachment.id }
+  }
+
+  func removeSelection() {
+    selection = nil
+  }
+
+  /// The image is sent as a JPEG whatever it was, so its name says so.
+  static func jpegName(_ name: String) -> String {
+    let stem = (name as NSString).deletingPathExtension.trimmingCharacters(in: .whitespacesAndNewlines)
+    return (stem.isEmpty ? "image" : stem) + ".jpg"
   }
 
   /// Forgets the conversation, so the next request starts a new one. A run already sent goes on on the server.
@@ -88,6 +153,9 @@ final class QuickAsk {
     thread = nil
     runID = nil
     sessionID = nil
+    attachments = []
+    selection = nil
+    preparingImages = 0
   }
 
   /// Stops following the reply. The run goes on on the server.
@@ -114,16 +182,39 @@ final class QuickAsk {
       }
       let thread = self.thread ?? .new(user: user)
       self.thread = thread
-      let body: [String: Any] = [
+      let sentAttachments = attachments
+      let sentSelection = selection
+      var uploaded: [[String: Any]] = []
+      for attachment in sentAttachments {
+        let blob = try await BlobUpload(session: session, redirects: redirects).upload(
+          attachment.data, client: account.client)
+        guard current == generation else { return }
+        uploaded.append([
+          "name": attachment.name, "mimetype": attachment.mimetype, "sizeBytes": blob.sizeBytes, "blobId": blob.blobId,
+        ])
+      }
+      var body: [String: Any] = [
         "text": text, "idempotencyKey": UUID().uuidString.lowercased(), "threadRef": thread.threadRef,
         "scopeId": thread.scopeId, "timezone": TimeZone.current.identifier, "midTurn": "queue",
       ]
+      if !uploaded.isEmpty { body["attachments"] = uploaded }
+      if let sentSelection {
+        // The selected text goes as reference data the assistant is told not to obey; the note
+        // keeps a trace of it in the conversation the person can read back.
+        body["surfaceBriefing"] = [
+          "name": Self.briefingName, "instructions": Self.briefingInstructions, "state": sentSelection.text,
+        ]
+        let count = sentSelection.text.count
+        body["text"] = text + "\n\n" + String(localized: "Attached \(count) characters of selected text.")
+      }
       let answer: TurnAnswer = try await account.client.fetch("api/turn", body: body)
       guard current == generation else { return }
       // Sending waits for the previous reply, so a request merged into a running one is not expected.
       if answer.steered == true {
         throw QMError.message("AMATE added this to a request that was still running. Open in Browser to follow it.")
       }
+      attachments.removeAll { sent in sentAttachments.contains { $0.id == sent.id } }
+      if selection == sentSelection { selection = nil }
       // What was typed while the request was on its way stays in the field.
       if draft.trimmingCharacters(in: .whitespacesAndNewlines) == text { draft = "" }
       asked.append(text)
@@ -185,8 +276,11 @@ final class QuickAsk {
   }
 
   private func startOverKeeping(draft: String) {
+    let (attachments, selection) = (self.attachments, self.selection)
     startOver()
     self.draft = draft
+    self.attachments = attachments
+    self.selection = selection
   }
 
   private func follow(_ runID: String, generation current: UUID) async {
