@@ -55,6 +55,8 @@ nav:
   - Sign-in and data: sign-in-and-data.md
   - Privacy: privacy.md
   - In development: in-development.md
+  # The plan page is in Japanese only; it lives under ja/.
+  - Plans (Japanese): ja/plan/
   # The requirements page is built outside Zensical and is in Japanese only.
   - Requirements (Japanese): requirements/
   - For developers: developers.md
