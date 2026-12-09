@@ -373,14 +373,33 @@ final class QuickAskTests: XCTestCase {
     XCTAssertEqual(quickAsk.reply.end, .stopped)
   }
 
-  func testThePanelHasNoBandAboveTheField() throws {
+  private func contentHeight(_ panel: NSWindow) -> CGFloat {
+    panel.contentRect(forFrameRect: panel.frame).height
+  }
+
+  /// The panel takes the height of its content after layout, without a band above the field, and
+  /// further layout passes leave it as it is.
+  func testThePanelSettlesAtItsContentHeightWithNoBandAboveTheField() async throws {
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
     let panel = QuickAskWindow(quickAsk: quickAsk).makePanel()
-    let content = try XCTUnwrap(panel.contentViewController?.view)
-    content.layoutSubtreeIfNeeded()
+    defer { panel.close() }
     let alone = NSHostingView(rootView: QuickAskView(quickAsk: quickAsk, close: {}, openInBrowser: {}, addScreen: {}))
-    XCTAssertEqual(content.fittingSize.height, alone.fittingSize.height, accuracy: 1)
-    XCTAssertLessThan(content.fittingSize.height, 80)
+    let wanted = alone.fittingSize.height.rounded()
+    XCTAssertLessThan(wanted, 80)
+    panel.orderFront(nil)
+    for _ in 0..<5 {
+      panel.layoutIfNeeded()
+      await Task.yield()
+    }
+    try await waitUntil { abs(contentHeight(panel) - wanted) < 1 }
+    let settled = panel.frame
+    for _ in 0..<20 {
+      panel.contentView?.needsLayout = true
+      panel.layoutIfNeeded()
+      await Task.yield()
+    }
+    XCTAssertEqual(panel.frame, settled)
+    XCTAssertEqual(panel.frame.width, 600)
   }
 
   private func waitUntil(_ condition: () -> Bool) async throws {
