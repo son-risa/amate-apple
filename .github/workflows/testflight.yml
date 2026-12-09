@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
 
+# Shared with testflight-mac.yml, so the two never revoke each other's certificate mid-run.
 concurrency:
   group: testflight
   cancel-in-progress: false

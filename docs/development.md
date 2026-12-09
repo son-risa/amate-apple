@@ -25,9 +25,10 @@ The `AmateMac` target (scheme `AmateMac`, macOS 15 or later) is a menu bar app. 
 - Its own code is in `AmateMac/`, its tests in `AmateMacTests/`.
 - It builds seven of qm's files from `Generated/qm/QM/`: `APIClient.swift`, `SignIn.swift`, `WebAuthentication.swift`, `SessionVault.swift`, `Models.swift`, `Log.swift` and `EventStreamDecoder.swift`. This set (AmateKit) is listed under `includes` in `project.yml`. The same files are in both targets rather than in a framework or package, because qm's types are internal and a module of their own would need a large patch making them public. `0010` (see [upstream.md](upstream.md)) leaves out the parts of three of them that need the iOS screens.
 - The test target also builds the iOS tests that use only those files (listed under `includes`); a test that needs the iOS app is inside `#if os(iOS)`.
-- It is sandboxed and may connect to the network. It keeps the session in the file-based keychain for now; the data protection keychain needs a signed application identifier, which CI's ad-hoc build lacks (`KeychainProbeTests` prints the status it gets, as a `KEYCHAIN-PROBE` line in the CI log).
-- An item in the file-based keychain is tied to the app's code signature. When the session moves to the data protection keychain with TestFlight signing, decide whether to delete the old item or move it.
-- It has the iOS app's bundle identifier, so the two are one purchase on the App Store.
+- It is sandboxed and may connect to the network (outgoing only). It has no App Group yet.
+- It keeps the session in the data protection keychain, as iOS does (`0011`, see [upstream.md](upstream.md)). That keychain needs the application identifier that App Store signing gives; an ad-hoc build gets -34018 (`errSecMissingEntitlement`). CI's test build therefore sets `AMATE_KEYCHAIN_CONDITION=AMATE_FILE_KEYCHAIN`, which keeps the session in the file-based keychain, so the tests run that path. The Release build in CI compiles the data protection path, and only a TestFlight build runs it. A local build signed without a provisioning profile needs the same setting. `KeychainProbeTests` prints the status a data protection keychain write gets, as a `KEYCHAIN-PROBE` line in the CI log.
+- An item the file-based keychain may hold from an earlier build is left alone: the app neither reads, moves nor deletes it. Only ad-hoc builds on CI runners ever wrote one, and touching an item made under another signature can make macOS ask for the login password.
+- It has the iOS app's bundle identifier, so the two are one purchase on the App Store. Its icon (`AmateMac/Assets.xcassets`) is the iOS placeholder in the Mac shape.
 - It sends `X-QM-Client: ios`, as the iOS app does.
 
 ## Tests

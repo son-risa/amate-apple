@@ -20,6 +20,7 @@ The license of the copied code is in `upstream/LICENSE-qm`.
 - `0008` stops showing a bare error code from the server (such as `not_found`): a 404 `not_found` says the item is no longer available, the other codes fall back to the status's sentence, and a conversation that answers 404 offers the conversation list instead of a retry.
 - `0009` sends `Accept-Language` with every request to AMATE, in the language the app itself runs in (Japanese or English), so the server can word its error messages in it.
 - `0010` puts `#if os(iOS)` around the parts of three files that the Mac app does not build: `storeFile`, `upload` and `stream` in `APIClient.swift`, everything in `Models.swift` but `QMError`, and the iOS window lookup in `WebAuthentication.swift` (the Mac app uses its key window). It only adds lines, so iOS builds the same code as before. It ends at the last line of `Models.swift`, so a change there in upstream stops it from applying.
+- `0011` puts the session in the data protection keychain on macOS, as on iOS, unless the build sets `AMATE_FILE_KEYCHAIN` (CI's ad-hoc test build; see [development.md](development.md)). It turns the keychain query into a variable and adds the macOS lines after it; the lines that name the service and account stay as they are.
 
 A patch that no longer applies stops the build.
 

@@ -118,6 +118,14 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        # The Mac App Store refuses an upload without a category.
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The session is in the data protection keychain (patches/qm-ios/0011), which needs the
+        # application identifier that App Store signing gives. CI's ad-hoc test build sets this to
+        # AMATE_FILE_KEYCHAIN to keep it in the file-based keychain instead.
+        AMATE_KEYCHAIN_CONDITION: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(AMATE_KEYCHAIN_CONDITION)
     info:
       path: AmateMac/Info.plist
       properties:
