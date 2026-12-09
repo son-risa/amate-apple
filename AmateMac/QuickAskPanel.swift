@@ -31,6 +31,32 @@ final class QuickAskPanel: NSPanel {
     super.setContentSize(size)
     setFrameTopLeftPoint(NSPoint(x: frame.minX, y: top))
   }
+
+  static let width: CGFloat = 600
+  private var requestedHeight: CGFloat?
+
+  /// Takes the height SwiftUI measured for the panel's content and applies the latest one on the
+  /// next turn of the main queue, so the frame changes only outside layout.
+  func requestHeight(_ height: CGFloat) {
+    let scheduled = requestedHeight != nil
+    requestedHeight = height
+    guard !scheduled else { return }
+    Task { @MainActor [weak self] in
+      guard let self, let height = self.requestedHeight else { return }
+      self.requestedHeight = nil
+      self.fit(height: height)
+    }
+  }
+
+  /// Sets the content height, rounded to a whole point, unless it is within half a point of the
+  /// current one. Returns whether the frame changed.
+  @discardableResult func fit(height: CGFloat) -> Bool {
+    let target = height.rounded()
+    let current = contentRect(forFrameRect: frame).size
+    guard abs(target - current.height) >= 0.5 || current.width != Self.width else { return false }
+    setContentSize(NSSize(width: Self.width, height: target))
+    return true
+  }
 }
 
 @MainActor
@@ -102,7 +128,7 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
 
   func makePanel() -> QuickAskPanel {
     let panel = QuickAskPanel(
-      contentRect: NSRect(x: 0, y: 0, width: 600, height: 80),
+      contentRect: NSRect(x: 0, y: 0, width: QuickAskPanel.width, height: 80),
       styleMask: [.nonactivatingPanel, .titled, .closable, .fullSizeContentView], backing: .buffered, defer: true)
     panel.titleVisibility = .hidden
     panel.titlebarAppearsTransparent = true
@@ -128,16 +154,29 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
       }
       return true
     }
-    let controller = NSHostingController(
-      rootView: QuickAskView(
-        quickAsk: quickAsk, close: { [weak self] in self?.close() },
-        openInBrowser: { [weak self] in self?.openInBrowser() },
-        addScreen: { [weak self] in self?.addScreen() }))
-    controller.sizingOptions = [.preferredContentSize]
+    let content = QuickAskView(
+      quickAsk: quickAsk, close: { [weak self] in self?.close() },
+      openInBrowser: { [weak self] in self?.openInBrowser() },
+      addScreen: { [weak self] in self?.addScreen() }
+    )
+    // The content's own height, whatever the window's, passed to the panel to apply after layout.
+    .fixedSize(horizontal: false, vertical: true)
+    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [weak panel] in panel?.requestHeight($0) }
+    .frame(maxHeight: .infinity, alignment: .top)
+    // A plain content view holds the hosting view by its autoresizing mask. As the window's own
+    // content view, or with sizing options, the hosting view sets the window's size limits while
+    // constraints are updated, and the window resized itself during layout until AppKit threw.
+    let hosting = NSHostingView(rootView: content)
+    hosting.sizingOptions = []
     // The title bar is transparent and hidden, but SwiftUI would still keep its height clear as a
     // safe area, leaving an empty band above the field.
-    controller.safeAreaRegions = []
-    panel.contentViewController = controller
+    hosting.safeAreaRegions = []
+    let container = NSView(frame: NSRect(x: 0, y: 0, width: QuickAskPanel.width, height: 80))
+    hosting.frame = container.bounds
+    hosting.translatesAutoresizingMaskIntoConstraints = true
+    hosting.autoresizingMask = [.width, .height]
+    container.addSubview(hosting)
+    panel.contentView = container
     return panel
   }
 

@@ -373,14 +373,68 @@ final class QuickAskTests: XCTestCase {
     XCTAssertEqual(quickAsk.reply.end, .stopped)
   }
 
-  func testThePanelHasNoBandAboveTheField() throws {
+  private func contentHeight(_ panel: NSWindow) -> CGFloat {
+    panel.contentRect(forFrameRect: panel.frame).height
+  }
+
+  /// The panel takes the height of its content after layout, without a band above the field, and
+  /// further layout passes leave it as it is.
+  func testThePanelSettlesAtItsContentHeightWithNoBandAboveTheField() async throws {
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
     let panel = QuickAskWindow(quickAsk: quickAsk).makePanel()
-    let content = try XCTUnwrap(panel.contentViewController?.view)
-    content.layoutSubtreeIfNeeded()
+    defer { panel.close() }
     let alone = NSHostingView(rootView: QuickAskView(quickAsk: quickAsk, close: {}, openInBrowser: {}, addScreen: {}))
-    XCTAssertEqual(content.fittingSize.height, alone.fittingSize.height, accuracy: 1)
-    XCTAssertLessThan(content.fittingSize.height, 80)
+    let wanted = alone.fittingSize.height.rounded()
+    XCTAssertLessThan(wanted, 80)
+    panel.orderFront(nil)
+    for _ in 0..<5 {
+      panel.layoutIfNeeded()
+      await Task.yield()
+    }
+    try await waitUntil { abs(contentHeight(panel) - wanted) < 1 }
+    let settled = panel.frame
+    for _ in 0..<20 {
+      panel.contentView?.needsLayout = true
+      panel.layoutIfNeeded()
+      await Task.yield()
+    }
+    XCTAssertEqual(panel.frame, settled)
+    XCTAssertEqual(panel.frame.width, QuickAskPanel.width)
+  }
+
+  /// A panel with the quick request panel's style and no content of its own to measure.
+  private func barePanel() -> QuickAskPanel {
+    let panel = QuickAskPanel(
+      contentRect: NSRect(x: 0, y: 0, width: QuickAskPanel.width, height: 80),
+      styleMask: [.nonactivatingPanel, .titled, .closable, .fullSizeContentView], backing: .buffered, defer: true)
+    panel.isReleasedWhenClosed = false
+    return panel
+  }
+
+  func testAHeightWithinHalfAPointLeavesTheFrameAlone() {
+    let panel = barePanel()
+    defer { panel.close() }
+    XCTAssertTrue(panel.fit(height: 120))
+    XCTAssertEqual(contentHeight(panel), 120)
+    let top = panel.frame.maxY
+    XCTAssertFalse(panel.fit(height: 119.6))
+    XCTAssertFalse(panel.fit(height: 120.4))
+    XCTAssertEqual(contentHeight(panel), 120)
+    XCTAssertTrue(panel.fit(height: 200.2))
+    XCTAssertEqual(contentHeight(panel), 200)
+    XCTAssertEqual(panel.frame.maxY, top)
+  }
+
+  func testOnlyTheLatestRequestedHeightIsAppliedAndNotDuringTheCall() async throws {
+    let panel = barePanel()
+    defer { panel.close() }
+    panel.fit(height: 100)
+    panel.requestHeight(300)
+    panel.requestHeight(150)
+    XCTAssertEqual(contentHeight(panel), 100)
+    try await waitUntil { contentHeight(panel) == 150 }
+    for _ in 0..<5 { await Task.yield() }
+    XCTAssertEqual(contentHeight(panel), 150)
   }
 
   private func waitUntil(_ condition: () -> Bool) async throws {
