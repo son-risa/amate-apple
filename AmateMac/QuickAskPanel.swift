@@ -36,9 +36,7 @@ final class QuickAskPanel: NSPanel {
   private var requestedHeight: CGFloat?
 
   /// Takes the height SwiftUI measured for the panel's content and applies the latest one on the
-  /// next turn of the main queue. Resizing the window from its constraints during layout (the
-  /// hosting controller's preferred content size) made AppKit lay the window out again and again
-  /// until it threw, so the frame changes only outside layout.
+  /// next turn of the main queue, so the frame changes only outside layout.
   func requestHeight(_ height: CGFloat) {
     let scheduled = requestedHeight != nil
     requestedHeight = height
@@ -165,14 +163,20 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
     .fixedSize(horizontal: false, vertical: true)
     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { [weak panel] in panel?.requestHeight($0) }
     .frame(maxHeight: .infinity, alignment: .top)
-    let controller = NSHostingController(rootView: content)
-    // No size options: the window is not resized from the hosting view's constraints.
-    controller.sizingOptions = []
+    // A plain content view holds the hosting view by its autoresizing mask. As the window's own
+    // content view, or with sizing options, the hosting view sets the window's size limits while
+    // constraints are updated, and the window resized itself during layout until AppKit threw.
+    let hosting = NSHostingView(rootView: content)
+    hosting.sizingOptions = []
     // The title bar is transparent and hidden, but SwiftUI would still keep its height clear as a
     // safe area, leaving an empty band above the field.
-    controller.safeAreaRegions = []
-    controller.view.frame = NSRect(x: 0, y: 0, width: QuickAskPanel.width, height: 80)
-    panel.contentViewController = controller
+    hosting.safeAreaRegions = []
+    let container = NSView(frame: NSRect(x: 0, y: 0, width: QuickAskPanel.width, height: 80))
+    hosting.frame = container.bounds
+    hosting.translatesAutoresizingMaskIntoConstraints = true
+    hosting.autoresizingMask = [.width, .height]
+    container.addSubview(hosting)
+    panel.contentView = container
     return panel
   }
 
