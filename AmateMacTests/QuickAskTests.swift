@@ -85,6 +85,31 @@ final class QuickAskTests: XCTestCase {
       server.calls(to: "GET /api/runs/r1/events").first?.headers["Accept"], "text/event-stream")
   }
 
+  func testOnlyAReplyThatHasStoppedComingCanBeCopied() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    let quickAsk = try makeQuickAsk(server)
+    XCTAssertNil(quickAsk.finishedReply)
+    quickAsk.draft = "Hello"
+    await quickAsk.send()
+    XCTAssertEqual(quickAsk.phase, .streaming)
+    XCTAssertNil(quickAsk.finishedReply)
+    await quickAsk.streamTask?.value
+    XCTAssertEqual(quickAsk.finishedReply, "Hi there")
+    quickAsk.startOver()
+    XCTAssertNil(quickAsk.finishedReply)
+  }
+
+  func testCopyingReplacesThePasteboardWithPlainText() {
+    let pasteboard = NSPasteboard.withUniqueName()
+    defer { pasteboard.releaseGlobally() }
+    pasteboard.setData(Data([0x89, 0x50, 0x4e, 0x47]), forType: .png)
+    QuickAskView.write("A\tB\n1\t2", to: pasteboard)
+    XCTAssertEqual(pasteboard.string(forType: .string), "A\tB\n1\t2")
+    XCTAssertNil(pasteboard.data(forType: .png))
+  }
+
   func testDeltasExtendThePartialReplyWithoutRepeatingOverlaps() {
     var reply = RunReply()
     func event(_ json: String) -> RunEvent { try! JSONDecoder().decode(RunEvent.self, from: Data(json.utf8)) }

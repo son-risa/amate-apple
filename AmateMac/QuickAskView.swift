@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -7,6 +8,8 @@ struct QuickAskView: View {
   let openInBrowser: () -> Void
   let addScreen: () -> Void
   @FocusState private var fieldFocused: Bool
+  @State private var copied = false
+  @State private var hideCopied: Task<Void, Never>?
 
   var body: some View {
     VStack(alignment: .leading, spacing: 12) {
@@ -57,6 +60,7 @@ struct QuickAskView: View {
         HStack {
           status
           Spacer()
+          copyButtons
           if quickAsk.thread != nil {
             Button("Open in Browser", action: openInBrowser)
           }
@@ -148,6 +152,37 @@ struct QuickAskView: View {
         Text(verbatim: text)
       }
     }
+  }
+
+  /// Shown once the reply has stopped coming. Shift-Command-C leaves Command-C to the field.
+  @ViewBuilder private var copyButtons: some View {
+    if let text = quickAsk.finishedReply {
+      if copied {
+        Text("Copied to Clipboard").foregroundStyle(.secondary)
+      }
+      Button("Copy") { copy(text) }
+        .keyboardShortcut("c", modifiers: [.command, .shift])
+        .help("Copy the reply (⇧⌘C)")
+      if let table = ReplyTable.tsv(text) {
+        Button("Copy as Table") { copy(table) }
+          .help("Copy only the tables, with tabs between cells, to paste into a spreadsheet")
+      }
+    }
+  }
+
+  private func copy(_ text: String) {
+    Self.write(text, to: .general)
+    copied = true
+    hideCopied?.cancel()
+    hideCopied = Task {
+      try? await Task.sleep(for: .seconds(2))
+      if !Task.isCancelled { copied = false }
+    }
+  }
+
+  static func write(_ text: String, to pasteboard: NSPasteboard) {
+    pasteboard.clearContents()
+    pasteboard.setString(text, forType: .string)
   }
 
   @ViewBuilder private var status: some View {
