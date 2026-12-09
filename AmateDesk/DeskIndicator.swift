@@ -51,7 +51,7 @@ private struct IndicatorView: View {
     HStack(spacing: 12) {
       Image(systemName: "eye")
       Text("AMATE is reading \(appName)")
-      Button("Stop", action: stop)
+      Button("Stop Reading", action: stop)
         .keyboardShortcut(.cancelAction)
     }
     .padding(.horizontal, 14)

@@ -132,6 +132,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を足す" } }
       }
     },
+    "Add %@ Anyway" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "それでも %@ を足す" } }
+      }
+    },
     "Add a model" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルを足す" } }
@@ -1666,6 +1671,11 @@
     "Documents" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "書類" } }
+      }
+    },
+    "Don't Add" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "足さない" } }
       }
     },
     "Done" : {
@@ -3767,6 +3777,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱から外す" } }
       }
     },
+    "Remove from List" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧から外す" } }
+      }
+    },
     "Remove from Request" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
@@ -4616,6 +4631,11 @@
     "Stop all %lld workers?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件のワーカをすべて止めますか？" } }
+      }
+    },
+    "Stop Reading" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読むのを止める" } }
       }
     },
     "Stop Reading %@ (%@)" : {

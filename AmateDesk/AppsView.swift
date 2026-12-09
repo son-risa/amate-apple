@@ -19,7 +19,7 @@ struct AppsView: View {
               Text(verbatim: entry.path).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
-            Button("Remove") { model.remove(bundleID: entry.bundleID) }
+            Button("Remove from List") { model.remove(bundleID: entry.bundleID) }
           }
         }
       }
@@ -41,8 +41,8 @@ struct AppsView: View {
       "Browsers, mail and messages can carry instructions and can send things out.", isPresented: warningShown,
       presenting: warning
     ) { entry in
-      Button("Add \(entry.name)") { model.add(entry) }
-      Button("Cancel", role: .cancel) {}
+      Button("Add \(entry.name) Anyway") { model.add(entry) }
+      Button("Don't Add", role: .cancel) {}
     }
   }
 
