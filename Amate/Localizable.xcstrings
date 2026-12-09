@@ -46,9 +46,29 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の仕事の場所" } }
       }
     },
+    "AMATE could not finish this request." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はこの依頼を終えられませんでした。" } }
+      }
+    },
+    "AMATE added this to a request that was still running. Open in Browser to follow it." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まだ動いている依頼に、この文が足されました。ブラウザで開いて続きを見てください。" } }
+      }
+    },
+    "AMATE did not confirm this request. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が依頼を受け取ったか確かめられませんでした。もう一度送ってください。" } }
+      }
+    },
     "AMATE is in the menu bar" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はメニューバーにいます" } }
+      }
+    },
+    "AMATE is replying…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が返事を書いています…" } }
       }
     },
     "About" : {
@@ -100,6 +120,81 @@
     "Action" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "操作" } }
+      }
+    },
+    "Sign in to AMATE to ask." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むには AMATE にサインインしてください。" } }
+      }
+    },
+    "The reply stopped coming. Open in Browser to see the rest." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事が途中で届かなくなりました。ブラウザで開いて続きを見てください。" } }
+      }
+    },
+    "Another app already uses %@. Choose another shortcut in the menu." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ はほかのアプリが使っています。メニューで別のキーを選んでください。" } }
+      }
+    },
+    "The shortcut %@ could not be set (error %lld)." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キー %@ を設定できませんでした（エラー %lld）。" } }
+      }
+    },
+    "Ask AMATE anything" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む" } }
+      }
+    },
+    "Stop Reply" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止める" } }
+      }
+    },
+    "Send Request" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送る" } }
+      }
+    },
+    "Open in Browser" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブラウザで開く" } }
+      }
+    },
+    "This needs your approval. Open in Browser to answer." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認が要ります。ブラウザで開いて答えてください。" } }
+      }
+    },
+    "Reply stopped." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事を止めました。" } }
+      }
+    },
+    "Sending your request…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送っています…" } }
+      }
+    },
+    "Press %@ to ask AMATE from any app." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を押すと、どのアプリからでも AMATE に頼めます。" } }
+      }
+    },
+    "Ask Now" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今すぐ頼む" } }
+      }
+    },
+    "Ask AMATE… (%@)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む…（%@）" } }
+      }
+    },
+    "Shortcut to Ask" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むときのキー" } }
       }
     },
     "actioned" : {

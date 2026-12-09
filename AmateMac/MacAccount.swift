@@ -22,6 +22,8 @@ final class MacAccount {
   private let browserSignIn: SignIn
   private(set) var status: Status
   private(set) var failure: String?
+  /// The account's user name from /me, which conversation addresses are made from.
+  private(set) var user: String?
 
   init(baseURL: URL, configuration: URLSessionConfiguration = .ephemeral, signIn: SignIn = SignIn()) {
     client = APIClient(baseURL: baseURL, configuration: configuration)
@@ -41,6 +43,12 @@ final class MacAccount {
   func restore() async {
     guard client.hasSession else { return }
     await loadName()
+  }
+
+  /// The user name, asking /me first when it has not answered yet. Nil when signed out.
+  func currentUser() async -> String? {
+    if user == nil, client.hasSession { await loadName() }
+    return user
   }
 
   /// The sign-in in progress. Its id lets a late answer from a cancelled attempt leave a newer one alone.
@@ -69,6 +77,7 @@ final class MacAccount {
     cancelSignIn()
     client.signOut()
     status = .signedOut
+    user = nil
     failure = nil
   }
 
@@ -90,6 +99,7 @@ final class MacAccount {
     do {
       let me: Me = try await client.fetch("me")
       let name = me.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+      user = me.user
       status = .signedIn(name: name.isEmpty ? me.user : name)
       failure = nil
     } catch QMError.signedOut {
