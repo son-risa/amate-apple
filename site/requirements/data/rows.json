@@ -1410,7 +1410,7 @@
    ],
    "note": "5,000,000 バイト以下・長い辺 2,000 画素以下の JPEG にして送る。PDF は受けない（RD-91）",
    "at": [
-    "AmateMac/QuickAsk.swift:96"
+    "AmateMac/QuickAsk.swift:98"
    ]
   },
   {
