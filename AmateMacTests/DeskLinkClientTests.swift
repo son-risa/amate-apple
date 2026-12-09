@@ -10,7 +10,7 @@ final class DeskLinkClientTests: XCTestCase {
   func testAMissingPermissionNeedsSettingUp() {
     let status = DeskStatus(
       linkVersion: DeskLink.version, appVersion: "0.1.0",
-      permissions: DeskPermissions(accessibility: true, screenRecording: false, inputMonitoring: true),
+      permissions: DeskPermissions(accessibility: true, screenRecording: false),
       runsInBackground: true)
     XCTAssertEqual(DeskLinkClient.state(for: status), .needsSetup(status))
   }
@@ -18,7 +18,7 @@ final class DeskLinkClientTests: XCTestCase {
   func testEverythingGrantedIsReady() {
     let status = DeskStatus(
       linkVersion: DeskLink.version, appVersion: "0.1.0",
-      permissions: DeskPermissions(accessibility: true, screenRecording: true, inputMonitoring: true),
+      permissions: DeskPermissions(accessibility: true, screenRecording: true),
       runsInBackground: true)
     XCTAssertEqual(DeskLinkClient.state(for: status), .ready(status))
   }

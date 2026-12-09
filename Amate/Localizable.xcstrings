@@ -2151,11 +2151,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "入力" } }
       }
     },
-    "Input Monitoring" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "入力監視" } }
-      }
-    },
     "Instructions" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "指示" } }

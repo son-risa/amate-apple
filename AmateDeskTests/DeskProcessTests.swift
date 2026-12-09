@@ -17,7 +17,14 @@ final class DeskProcessTests: XCTestCase {
   }
 
   func testTheCommandsAreExactlyThese() {
-    XCTAssertEqual(DeskCommand.allCases.map(\.arguments), [["permissions"], ["permissions", "--prompt"]])
+    XCTAssertEqual(DeskCommand.allCases.map(\.arguments), [["permissions"]])
+  }
+
+  /// desk's `--prompt` also asks for Input Monitoring, which AMATE Desk does not use.
+  func testNoCommandAsksDeskForPermissions() {
+    for command in DeskCommand.allCases {
+      XCTAssertFalse(command.arguments.contains("--prompt"), "\(command) passes --prompt")
+    }
   }
 
   func testDeskIsInTheApp() {
@@ -26,7 +33,7 @@ final class DeskProcessTests: XCTestCase {
 
   /// Runs the desk in the app. On CI nothing is granted, so only the shape of the reply is checked.
   func testDeskReportsItsPermissions() async throws {
-    _ = try await DeskProcess.permissions(asking: false)
+    _ = try await DeskProcess.permissions()
   }
 
   func testAMissingDeskIsReported() async {
@@ -51,8 +58,17 @@ final class DeskProcessTests: XCTestCase {
       }
       """.utf8)
     XCTAssertEqual(
-      try DeskProcess.decodePermissions(reply),
-      DeskPermissions(accessibility: true, screenRecording: false, inputMonitoring: true))
+      try DeskProcess.decodePermissions(reply), DeskPermissions(accessibility: true, screenRecording: false))
+  }
+
+  /// Input Monitoring is neither asked for nor needed: without it, the other two still make the app ready.
+  func testInputMonitoringIsNotNeeded() throws {
+    let reply = Data(
+      #"{"type": "permissions", "accessibility": true, "screen_recording": true, "input_monitoring": false}"#.utf8)
+    let permissions = try DeskProcess.decodePermissions(reply)
+    XCTAssertTrue(permissions.allGranted)
+    let status = DeskStatus(linkVersion: DeskLink.version, appVersion: "0.1.0", permissions: permissions, runsInBackground: true)
+    XCTAssertTrue(status.isReady)
   }
 
   func testAnotherReplyIsRefused() {

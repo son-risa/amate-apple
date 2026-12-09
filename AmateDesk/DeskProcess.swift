@@ -2,17 +2,16 @@ import Foundation
 
 /// The commands AMATE Desk may give desk (upstream/qm-desk). desk can also type, click, listen to
 /// the microphone and transcribe; AMATE Desk starts it only with the arguments listed here, and
-/// `DeskProcessTests` fails when a command outside the reading ones is added.
+/// `DeskProcessTests` fails when a command outside the reading ones is added. desk's `--prompt` is
+/// never passed: it would also ask for Input Monitoring, which AMATE Desk does not use.
+/// AMATE Desk asks for its permissions itself (`DeskModel.askForPermissions`).
 enum DeskCommand: CaseIterable, Sendable {
   /// Reports the permissions without asking for them.
   case permissions
-  /// Reports the permissions and shows the system's requests for those not yet given.
-  case requestPermissions
 
   var arguments: [String] {
     switch self {
     case .permissions: ["permissions"]
-    case .requestPermissions: ["permissions", "--prompt"]
     }
   }
 }
@@ -46,8 +45,8 @@ enum DeskProcess {
     }.value
   }
 
-  static func permissions(asking: Bool) async throws -> DeskPermissions {
-    try decodePermissions(await output(of: asking ? .requestPermissions : .permissions))
+  static func permissions() async throws -> DeskPermissions {
+    try decodePermissions(await output(of: .permissions))
   }
 
   /// desk prints `{"type": "permissions", "accessibility": …, "screen_recording": …, "input_monitoring": …, …}`.
@@ -56,15 +55,12 @@ enum DeskProcess {
       var type: String
       var accessibility: Bool
       var screenRecording: Bool
-      var inputMonitoring: Bool
     }
     let decoder = JSONDecoder()
     decoder.keyDecodingStrategy = .convertFromSnakeCase
     guard let reply = try? decoder.decode(Reply.self, from: data), reply.type == "permissions" else {
       throw DeskFailure.unreadable
     }
-    return DeskPermissions(
-      accessibility: reply.accessibility, screenRecording: reply.screenRecording,
-      inputMonitoring: reply.inputMonitoring)
+    return DeskPermissions(accessibility: reply.accessibility, screenRecording: reply.screenRecording)
   }
 }

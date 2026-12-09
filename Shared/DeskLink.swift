@@ -4,7 +4,8 @@ import Foundation
 /// service; its name starts with the App Group both apps carry, which is how the sandboxed AMATE may
 /// look it up. Each side checks the other's code signature before a message goes through.
 enum DeskLink {
-  /// Raised when a message changes shape. Each side refuses a peer with another version.
+  /// Raised when a message changes shape. AMATE treats an AMATE Desk with another version as not ready;
+  /// AMATE Desk does not learn AMATE's version over the status call.
   static let version = 1
   static let agentLabel = "jp.co.sonrisa.amate.desk"
   static let deskBundleIdentifier = "jp.co.sonrisa.amate.desk"
@@ -51,11 +52,11 @@ struct DeskStatus: Codable, Equatable, Sendable {
   }
 }
 
-/// The permissions desk reports for the app that starts it (`desk permissions`).
+/// The permissions desk reports for the app that starts it (`desk permissions`). desk also reports
+/// Input Monitoring, which AMATE Desk neither asks for nor needs, so it is not kept.
 struct DeskPermissions: Codable, Equatable, Sendable {
   var accessibility: Bool
   var screenRecording: Bool
-  var inputMonitoring: Bool
 
-  var allGranted: Bool { accessibility && screenRecording && inputMonitoring }
+  var allGranted: Bool { accessibility && screenRecording }
 }

@@ -52,7 +52,6 @@ private struct DeskMenu: View {
     if let permissions = model.permissions {
       row("Accessibility", permissions.accessibility)
       row("Screen Recording", permissions.screenRecording)
-      row("Input Monitoring", permissions.inputMonitoring)
     } else {
       Text("Could not read the permissions.")
     }
@@ -61,7 +60,7 @@ private struct DeskMenu: View {
       Text(verbatim: failure)
     }
     Divider()
-    Button("Ask for Permissions…") { Task { await model.refresh(asking: true) } }
+    Button("Ask for Permissions…") { Task { await model.askForPermissions() } }
     Button("Open Privacy & Security Settings") { model.openPrivacySettings() }
     if !model.allowedInBackground {
       Button("Allow in the Background") { model.allowInBackground() }

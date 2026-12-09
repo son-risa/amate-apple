@@ -1,4 +1,6 @@
 import AppKit
+import ApplicationServices
+import CoreGraphics
 import Observation
 
 /// What the menu shows and what AMATE is told: desk's permissions and whether the agent may run.
@@ -14,10 +16,10 @@ final class DeskModel {
     (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
   }
 
-  func refresh(asking: Bool = false) async {
+  func refresh() async {
     allowedInBackground = BackgroundAgent.isAllowed
     do {
-      permissions = try await DeskProcess.permissions(asking: asking)
+      permissions = try await DeskProcess.permissions()
       failure = nil
     } catch {
       permissions = nil
@@ -30,6 +32,15 @@ final class DeskModel {
     return DeskStatus(
       linkVersion: DeskLink.version, appVersion: Self.appVersion, permissions: permissions,
       runsInBackground: allowedInBackground)
+  }
+
+  /// Shows the system's requests for Accessibility and Screen Recording. desk is started by this app,
+  /// so macOS attributes desk's use of them to this app.
+  func askForPermissions() async {
+    // The value of kAXTrustedCheckOptionPrompt, which Swift 6 imports as a mutable global.
+    _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
+    _ = CGRequestScreenCaptureAccess()
+    await refresh()
   }
 
   /// Registers the agent. macOS may ask the person to allow it in Login Items first.

@@ -47,7 +47,10 @@ final class DeskLinkTests: XCTestCase {
     status.runsInBackground = false
     XCTAssertFalse(status.isReady)
     status = Self.status(ready: true)
-    status.permissions?.inputMonitoring = false
+    status.permissions?.screenRecording = false
+    XCTAssertFalse(status.isReady)
+    status = Self.status(ready: true)
+    status.permissions?.accessibility = false
     XCTAssertFalse(status.isReady)
     status = Self.status(ready: true)
     status.permissions = nil
@@ -81,7 +84,7 @@ final class DeskLinkTests: XCTestCase {
   private static func status(ready: Bool) -> DeskStatus {
     DeskStatus(
       linkVersion: DeskLink.version, appVersion: "0.1.0",
-      permissions: DeskPermissions(accessibility: ready, screenRecording: ready, inputMonitoring: ready),
+      permissions: DeskPermissions(accessibility: ready, screenRecording: ready),
       runsInBackground: ready)
   }
 }
