@@ -1537,6 +1537,80 @@
    "at": [
     "AmateMac/QuickAskView.swift:194"
    ]
+  },
+  {
+   "id": "A-026",
+   "obj": "画面の写し（本人が選んだ窓か画面）",
+   "type": "取得",
+   "verb": "撮る",
+   "orig": "Add Picture of a Window or Screen",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/ScreenPicker.swift",
+     "find": "private nonisolated static func capture("
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "入力欄の窓のボタン（SC-050）",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAskView.swift",
+       "find": "Label(\"Add Picture of a Window or Screen\", systemImage: \"macwindow.badge.plus\")"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "添えた物が 10 個未満のとき",
+     "at": [
+      "AmateMac/QuickAskView.swift:26"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "画面を選ぶ OS の窓（SC-051）",
+     "at_mark": [
+      {
+       "file": "AmateMac/ScreenPicker.swift",
+       "find": "picker.present()"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "画面収録の許可（OS）があるとき。取り消すか Esc で入力欄に戻る",
+     "at": [
+      "AmateMac/ScreenPicker.swift:24"
+     ]
+    }
+   ],
+   "note": "照らし合わせたい画面を見せるため。選んだ窓か画面を 1 回だけ、長い辺 2,000 画素以下で撮り、添付にする。AMATE の窓は選び手に出さず、入力欄は選んでいる間隠す（RD-92）",
+   "at": [
+    "AmateMac/ScreenPicker.swift:64"
+   ]
   }
  ]
 }
