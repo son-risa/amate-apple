@@ -46,7 +46,28 @@ final class QuickAttachTests: XCTestCase {
     return data as Data
   }
 
-  /// The checksum PNG keeps after each chunk.
+  /// Written by hand so that no bitmap of that size is ever drawn: grey, one bit a pixel, all zero.
+  private static func blackPNG(width: Int, height: Int) throws -> Data {
+    let row = 1 + (width + 7) / 8
+    let raw = Data(count: row * height)
+    let deflated = try (raw as NSData).compressed(using: .zlib) as Data
+    // zlib wraps the raw deflate stream; over zeros its Adler-32 is a = 1, b = length mod 65521.
+    let adler = UInt32(raw.count % 65_521) << 16 | 1
+    let idat = Data([0x78, 0x01]) + deflated + bigEndian(adler)
+    let ihdr = bigEndian(UInt32(width)) + bigEndian(UInt32(height)) + Data([1, 0, 0, 0, 0])
+    return Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) + chunk("IHDR", ihdr) + chunk("IDAT", idat)
+      + chunk("IEND", Data())
+  }
+
+  private static func chunk(_ type: String, _ body: Data) -> Data {
+    let typed = Data(type.utf8) + body
+    return bigEndian(UInt32(body.count)) + typed + bigEndian(crc32(typed))
+  }
+
+  private static func bigEndian(_ value: UInt32) -> Data {
+    withUnsafeBytes(of: value.bigEndian) { Data($0) }
+  }
+
   private static func crc32(_ bytes: Data) -> UInt32 {
     var crc: UInt32 = 0xFFFF_FFFF
     for byte in bytes {
@@ -144,15 +165,10 @@ final class QuickAttachTests: XCTestCase {
     XCTAssertEqual([tall.width, tall.height], [400, 2_000])
   }
 
-  /// The header says 10,001 by 10,000 pixels; the data behind it is a few bytes.
-  func testAnImageOverTheLimitInPixelsIsRefusedFromItsHeader() throws {
-    var data = try Self.png(width: 1, height: 1)
-    XCTAssertEqual(String(decoding: data[12..<16], as: UTF8.self), "IHDR")
-    let size = [UInt32(10_001), UInt32(10_000)].flatMap { side in withUnsafeBytes(of: side.bigEndian) { Array($0) } }
-    data.replaceSubrange(16..<24, with: size)
-    let crc = withUnsafeBytes(of: Self.crc32(data[12..<29]).bigEndian) { Array($0) }
-    data.replaceSubrange(29..<33, with: crc)
-    XCTAssertLessThan(data.count, 1_000)
+  /// A valid black PNG of 10,001 by 10,000 pixels: one bit a pixel compresses to a few kilobytes.
+  func testAnImageOverTheLimitInPixelsIsRefusedBeforeItIsDecoded() throws {
+    let data = try Self.blackPNG(width: 10_001, height: 10_000)
+    XCTAssertLessThan(data.count, 100_000)
     XCTAssertEqual(ImageShrink.prepare(.data(data)), .failure(.tooLarge))
   }
 
