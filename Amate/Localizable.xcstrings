@@ -1200,6 +1200,21 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "コピーしました" } }
       }
     },
+    "Copied to Clipboard" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コピーしました" } }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コピー" } }
+      }
+    },
+    "Copy as Table" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "表としてコピー" } }
+      }
+    },
     "Copy code" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "コードをコピー" } }
@@ -1215,9 +1230,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージのリンクをコピー" } }
       }
     },
+    "Copy only the tables, with tabs between cells, to paste into a spreadsheet" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "表だけを、セルの間をタブにしてコピーします。表計算に貼れます" } }
+      }
+    },
     "Copy signing secret" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "署名の秘密の値をコピー" } }
+      }
+    },
+    "Copy the reply (⇧⌘C)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事をコピーします（⇧⌘C）" } }
       }
     },
     "Copy the signing secret now. It will not be shown again." : {

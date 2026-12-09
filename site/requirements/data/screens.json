@@ -783,12 +783,13 @@
    },
    "ops": [
     "A-023",
-    "A-024"
+    "A-024",
+    "A-025"
    ],
    "show_when": [
     "サインインしているときに、決めたキーかメニューの Ask AMATE… を使ったとき"
    ],
-   "file": "AmateMac/QuickAskView.swift:4"
+   "file": "AmateMac/QuickAskView.swift:5"
   }
  ],
  "CHECK": {}

@@ -102,6 +102,15 @@ final class QuickAsk {
     await prepareAndAttach(.file(url), name: url.lastPathComponent)
   }
 
+  /// The reply once it has stopped coming, for copying; nil while it streams.
+  var finishedReply: String? {
+    Self.copyable(phase: phase, reply: reply)
+  }
+
+  static func copyable(phase: Phase, reply: RunReply) -> String? {
+    phase == .ended && !reply.text.isEmpty ? reply.text : nil
+  }
+
   var canAttachMore: Bool {
     attachments.count + preparingImages < Self.maximumAttachments
   }

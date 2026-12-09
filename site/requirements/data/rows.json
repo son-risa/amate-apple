@@ -1404,7 +1404,7 @@
      "doubt": "",
      "cond": "画像か画像の file",
      "at": [
-      "AmateMac/QuickAskView.swift:70"
+      "AmateMac/QuickAskView.swift:74"
      ]
     }
    ],
@@ -1462,6 +1462,80 @@
    "note": "文字は頼みではなく参考の資料として送る（RD-90）",
    "at": [
     "AmateMac/ServicesProvider.swift:17"
+   ]
+  },
+  {
+   "id": "A-025",
+   "obj": "クリップボードの文字（答え・答えの表）",
+   "type": "置換",
+   "verb": "答えを写す",
+   "orig": "Copy",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/QuickAskView.swift",
+     "find": "pasteboard.setString(text, forType: .string)"
+    }
+   ],
+   "cells": [
+    "口無し",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "答えの下の Copy・⇧⌘C（SC-050）",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAskView.swift",
+       "find": "Button(\"Copy\") { copy(Self.plainText(text)) }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "答えが届き終わったとき。画面に見える文を写す",
+     "at": [
+      "AmateMac/QuickAskView.swift:167"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "答えの下の Copy as Table（SC-050）",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAskView.swift",
+       "find": "Button(\"Copy as Table\") { copy(table) }"
+      }
+     ],
+     "cells": [
+      "口無し",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "答えに markdown の表があるとき。表だけをタブ区切りで写す",
+     "at": [
+      "AmateMac/QuickAskView.swift:171"
+     ]
+    }
+   ],
+   "note": "流れている途中は出さない。式として読まれるセルには先頭に ' を付ける",
+   "at": [
+    "AmateMac/QuickAskView.swift:194"
    ]
   }
  ]
