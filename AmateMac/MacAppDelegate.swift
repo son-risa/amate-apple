@@ -27,17 +27,23 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
       showWelcome: { window.show() })
   }
 
-  static func opensWelcomeAtLaunch(hasSession: Bool, isTestHost: Bool) -> Bool {
-    !hasSession && !isTestHost
+  /// The sign-in at launch, kept so the tests can wait for it.
+  private(set) var restoreTask: Task<Void, Never>?
+
+  static func opensWelcomeAtLaunch(hasSession: Bool) -> Bool {
+    !hasSession
   }
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     // As the unit tests' host, the app stays offline whatever the keychain holds.
     guard !isTestHost else { return }
-    if Self.opensWelcomeAtLaunch(hasSession: account.client.hasSession, isTestHost: isTestHost) {
-      showWelcome()
+    let shownAtLaunch = Self.opensWelcomeAtLaunch(hasSession: account.client.hasSession)
+    if shownAtLaunch { showWelcome() }
+    restoreTask = Task {
+      await account.restore()
+      // A saved session that has expired turns out signed out only after /me answers.
+      if !shownAtLaunch && account.status == .signedOut { showWelcome() }
     }
-    Task { await account.restore() }
   }
 
   /// Finder sends this when the running app is opened again. A menu bar app has no window to bring
