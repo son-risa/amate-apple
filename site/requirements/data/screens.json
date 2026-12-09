@@ -784,12 +784,31 @@
    "ops": [
     "A-023",
     "A-024",
-    "A-025"
+    "A-025",
+    "A-026"
    ],
    "show_when": [
     "サインインしているときに、決めたキーかメニューの Ask AMATE… を使ったとき"
    ],
    "file": "AmateMac/QuickAskView.swift:5"
+  },
+  {
+   "id": "SC-051",
+   "kind": "画面",
+   "surface": "Mac のアプリ",
+   "name": "画面を選ぶ OS の窓",
+   "parent": "SC-050",
+   "file_mark": {
+    "file": "AmateMac/ScreenPicker.swift",
+    "find": "final class ScreenPicker"
+   },
+   "ops": [
+    "A-026"
+   ],
+   "show_when": [
+    "入力欄の窓のボタンを押したとき。見せたい窓だけを本人が選ぶ"
+   ],
+   "file": "AmateMac/ScreenPicker.swift:7"
   }
  ],
  "CHECK": {}

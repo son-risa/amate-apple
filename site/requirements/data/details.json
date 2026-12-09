@@ -263,6 +263,15 @@
    ],
    "en": "Pasted or dropped images become JPEGs of at most 5,000,000 bytes with the longest side at most 2,000 pixels. Files over 50,000,000 bytes or images over 100,000,000 pixels are refused before they are decoded. One request takes at most 10 files.",
    "ja": "貼った・引き込んだ画像は、5,000,000 バイト以下、長い辺 2,000 画素以下の JPEG にする。50,000,000 バイトを超える file と、100,000,000 画素を超える画像は、読み解く前に断る。1 回の頼みに添えられるのは 10 個まで"
+  },
+  {
+   "id": "RD-92",
+   "from": [
+    "A-026",
+    "SC-051"
+   ],
+   "en": "A screen picture is taken only of the window or display the person chooses in the system's picker. The app does not list or read other windows itself.",
+   "ja": "画面の写しは、OS の窓で本人が選んだ窓か画面だけを撮る。アプリが自分でほかの窓を並べたり読んだりはしない"
   }
  ]
 }
