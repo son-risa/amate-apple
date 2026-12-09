@@ -132,6 +132,41 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事が途中で届かなくなりました。ブラウザで開いて続きを見てください。" } }
       }
     },
+    "AMATE did not receive the whole image. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に画像の全部が届きませんでした。もう一度送ってください。" } }
+      }
+    },
+    "No text was selected." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字が選ばれていません。" } }
+      }
+    },
+    "Attached %lld characters of selected text." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字を添えました。" } }
+      }
+    },
+    "This could not be attached as an image." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像として添えられませんでした。" } }
+      }
+    },
+    "Selected text, first %lld of %lld characters" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %2$lld 字のうち初めの %1$lld 字" } }
+      }
+    },
+    "Selected text, %lld characters" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字" } }
+      }
+    },
+    "Remove from Request" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
+      }
+    },
     "Another app already uses %@. Choose another shortcut in the menu." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ はほかのアプリが使っています。メニューで別のキーを選んでください。" } }

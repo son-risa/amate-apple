@@ -9,17 +9,21 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
   private let isTestHost: Bool
   private let showWelcome: @MainActor @Sendable () -> Void
   private let showQuickAsk: @MainActor @Sendable () -> Void
+  private let attachSelection: @MainActor @Sendable (String) -> Void
+  private var servicesProvider: ServicesProvider?
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
   nonisolated init(
     account: MacAccount, hotKey: HotKey, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
-    showQuickAsk: @escaping @MainActor @Sendable () -> Void = {}
+    showQuickAsk: @escaping @MainActor @Sendable () -> Void = {},
+    attachSelection: @escaping @MainActor @Sendable (String) -> Void = { _ in }
   ) {
     self.account = account
     self.hotKey = hotKey
     self.isTestHost = isTestHost
     self.showWelcome = showWelcome
     self.showQuickAsk = showQuickAsk
+    self.attachSelection = attachSelection
     super.init()
   }
 
@@ -37,7 +41,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     self.init(
       account: account, hotKey: hotKey,
       isTestHost: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
-      showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() })
+      showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() },
+      attachSelection: { quickAsk.quickAsk.attach(selection: $0) })
   }
 
   /// The sign-in at launch, kept so the tests can wait for it.
@@ -52,6 +57,10 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     guard !isTestHost else { return }
     hotKey.onPress = { [weak self] in self?.ask() }
     hotKey.register()
+    let services = ServicesProvider { [weak self] in self?.askAbout($0) }
+    servicesProvider = services
+    NSApp.servicesProvider = services
+    NSUpdateDynamicServices()
     let shownAtLaunch = Self.opensWelcomeAtLaunch(hasSession: account.client.hasSession)
     if shownAtLaunch { showWelcome() }
     restoreTask = Task {
@@ -72,6 +81,13 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     } else {
       showWelcome()
     }
+  }
+
+  /// Services > Ask AMATE: the panel opens with the selected text attached.
+  func askAbout(_ text: String) {
+    guard case .signedIn = account.status else { return showWelcome() }
+    showQuickAsk()
+    attachSelection(text)
   }
 
   /// Finder sends this when the running app is opened again. A menu bar app has no window to bring

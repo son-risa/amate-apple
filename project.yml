@@ -134,6 +134,15 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, ja]
+        # Services > Ask AMATE hands over the text selected in another app (AmateMac/ServicesProvider.swift).
+        # No key equivalent: people can set one in System Settings.
+        NSServices:
+          - NSMenuItem:
+              default: Ask AMATE
+            NSMessage: askAMATE
+            NSPortName: $(PRODUCT_NAME)
+            NSSendTypes: [public.utf8-plain-text]
+            NSRequiredContext: {}
   AmateMacTests:
     type: bundle.unit-test
     platform: macOS
