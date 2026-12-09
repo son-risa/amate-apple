@@ -738,7 +738,7 @@
    "id": "SC-048",
    "kind": "画面",
    "surface": "Mac のアプリ",
-   "name": "メニューバーのメニュー（Mac の根）",
+   "name": "メニューバーのメニューと入力欄のキーの選び（Mac の根）",
    "parent": null,
    "root": true,
    "file_mark": {

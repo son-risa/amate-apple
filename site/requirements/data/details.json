@@ -237,8 +237,8 @@
     "ST-014",
     "A-022"
    ],
-   "en": "A shortcut, Option-Command-A unless the person picks another, opens the request panel in front of any app. The shortcut needs no Accessibility or Input Monitoring permission.",
-   "ja": "決めたキー（選ばなければ ⌥⌘A）で、どの app の前にも入力欄を出す。このキーは、アクセシビリティと入力監視の許可を要しない"
+   "en": "While the person is signed in, a shortcut, Option-Command-A unless the person picks another, opens the request panel in front of any app. Signed out, it shows the small window of RD-87 instead. The shortcut needs no Accessibility or Input Monitoring permission.",
+   "ja": "サインインしている間は、決めたキー（選ばなければ ⌥⌘A）で、どの app の前にも入力欄を出す。サインインしていないときは、入力欄の代わりに RD-87 の小さな窓を出す。このキーは、アクセシビリティと入力監視の許可を要しない"
   },
   {
    "id": "RD-89",
