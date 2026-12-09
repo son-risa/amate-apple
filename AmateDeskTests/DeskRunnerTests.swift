@@ -88,7 +88,8 @@ final class DeskRunnerTests: XCTestCase {
 
   func testStoppingEndsTheStepAndPausesUntilResumed() async throws {
     let (runner, settingsURL) = try runner(desk: try silentDesk())
-    let step = Task { await runner.run(request(.look)) }
+    let look = request(.look)
+    let step = Task { await runner.run(look) }
     try await Task.sleep(for: .milliseconds(500))
     await runner.stop()
     let result = await step.value
@@ -108,7 +109,8 @@ final class DeskRunnerTests: XCTestCase {
 
   func testOneStepAtATime() async throws {
     let (runner, _) = try runner(desk: try silentDesk())
-    let first = Task { await runner.run(request(.look, seconds: 3)) }
+    let look = request(.look, seconds: 3)
+    let first = Task { await runner.run(look) }
     try await Task.sleep(for: .milliseconds(500))
     let second = await runner.run(request(.look))
     XCTAssertEqual(second.outcome, .refused)
