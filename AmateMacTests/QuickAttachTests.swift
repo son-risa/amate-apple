@@ -135,18 +135,45 @@ final class QuickAttachTests: XCTestCase {
 
   func testAPictureOfTheScreenIsAttachedOrItsFailureShown() throws {
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
-    quickAsk.attachCapture(.success(Data("jpeg".utf8)))
-    XCTAssertEqual(quickAsk.attachments.map { $0.name }, ["screen-1.jpg"])
-    XCTAssertEqual(quickAsk.attachments.first?.data, Data("jpeg".utf8))
-    quickAsk.attachCapture(.failure(.screenUnavailable))
+    quickAsk.draft = "What is on screen?"
+    let first = try XCTUnwrap(quickAsk.beginCapture())
+    XCTAssertFalse(quickAsk.canSend)
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: first)
+    XCTAssertTrue(quickAsk.canSend)
+    let failed = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.failure(.screenUnavailable), started: failed)
     XCTAssertEqual(quickAsk.failure, "The picture of the screen could not be taken.")
-    XCTAssertEqual(quickAsk.attachments.count, 1)
-    for _ in 2...QuickAsk.maximumAttachments { quickAsk.attachCapture(.success(Data("jpeg".utf8))) }
+    let cancelled = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(nil, started: cancelled)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    let second = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: second)
+    let firstPicture = try XCTUnwrap(quickAsk.attachments.first)
+    quickAsk.remove(firstPicture)
+    let third = try XCTUnwrap(quickAsk.beginCapture())
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: third)
+    // Numbers keep counting, so a removed picture's name is not reused.
+    XCTAssertEqual(quickAsk.attachments.map { $0.name }, ["screen-2.jpg", "screen-3.jpg"])
+    for _ in 3...QuickAsk.maximumAttachments {
+      let started = try XCTUnwrap(quickAsk.beginCapture())
+      quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: started)
+    }
     XCTAssertFalse(quickAsk.canAttachMore)
-    quickAsk.attachCapture(.success(Data("jpeg".utf8)))
+    XCTAssertNil(quickAsk.beginCapture())
     XCTAssertEqual(quickAsk.attachments.count, 10)
     XCTAssertEqual(
       quickAsk.failure, "Up to 10 files can be attached. Remove an attachment before adding more.")
+  }
+
+  func testAPictureForARequestStartedOverIsDropped() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let started = try XCTUnwrap(quickAsk.beginCapture())
+    XCTAssertEqual(quickAsk.preparingImages, 1)
+    quickAsk.startOver()
+    quickAsk.finishCapture(.success(Data("jpeg".utf8)), started: started)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    XCTAssertNil(quickAsk.failure)
   }
 
   func testDataThatIsNotAnImageIsNotAttached() async throws {

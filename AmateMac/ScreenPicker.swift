@@ -5,9 +5,14 @@ import ScreenCaptureKit
 /// chooses exactly what is captured; AMATE does not list or read other windows itself.
 @MainActor
 final class ScreenPicker: NSObject, SCContentSharingPickerObserver {
-  private var deliver: ((Result<Data, AttachRefusal>) -> Void)?
+  /// Nil when the person cancelled.
+  private var deliver: ((Result<Data, AttachRefusal>?) -> Void)?
+  private(set) var isPicking = false
 
-  func pick(_ deliver: @escaping (Result<Data, AttachRefusal>) -> Void) {
+  /// Does nothing while the picker is already open.
+  func pick(_ deliver: @escaping (Result<Data, AttachRefusal>?) -> Void) {
+    guard !isPicking else { return }
+    isPicking = true
     self.deliver = deliver
     let picker = SCContentSharingPicker.shared
     var configuration = SCContentSharingPickerConfiguration()
@@ -27,14 +32,15 @@ final class ScreenPicker: NSObject, SCContentSharingPickerObserver {
     return (max(1, Int((width * fit).rounded())), max(1, Int((height * fit).rounded())))
   }
 
-  /// Nil when the person cancelled.
   private func finish(_ result: Result<Data, AttachRefusal>?) {
+    guard isPicking else { return }
+    isPicking = false
     let picker = SCContentSharingPicker.shared
     picker.remove(self)
     picker.isActive = false
     let deliver = self.deliver
     self.deliver = nil
-    if let result { deliver?(result) }
+    deliver?(result)
   }
 
   nonisolated func contentSharingPicker(

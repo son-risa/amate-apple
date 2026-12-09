@@ -63,6 +63,7 @@ final class QuickAsk {
   private(set) var selection: QuickSelection?
   /// Images still being made JPEGs; sending waits until they are in attachments.
   private(set) var preparingImages = 0
+  @ObservationIgnored private var screenNumber = 0
   /// Called when the session turns out to have ended, so the panel can give way to sign-in.
   @ObservationIgnored var onSignedOut: () -> Void = {}
   /// Makes the JPEG; the tests put a stand-in here.
@@ -105,17 +106,30 @@ final class QuickAsk {
     attachments.count + preparingImages < Self.maximumAttachments
   }
 
-  /// A picture of a window or display, already a JPEG, or why it could not be taken.
-  func attachCapture(_ captured: Result<Data, AttachRefusal>) {
+  /// Called as the screen picker opens: keeps a place for the picture and holds sending until it
+  /// arrives. Nil when ten are attached already. The token goes back with the picture.
+  func beginCapture() -> UUID? {
+    guard canAttachMore else {
+      failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
+      return nil
+    }
+    preparingImages += 1
+    return generation
+  }
+
+  /// The picture, already a JPEG, why it could not be taken, or nil when the picker was cancelled.
+  /// A picture for a request started over since is dropped.
+  func finishCapture(_ captured: Result<Data, AttachRefusal>?, started: UUID) {
+    guard started == generation else { return }
+    preparingImages -= 1
     switch captured {
-    case .success(let jpeg):
-      guard canAttachMore else {
-        failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
-        return
-      }
-      attachments.append(QuickAttachment(name: "screen-\(attachments.count + 1).jpg", data: jpeg))
-    case .failure(let refusal):
+    case .success(let jpeg)?:
+      screenNumber += 1
+      attachments.append(QuickAttachment(name: "screen-\(screenNumber).jpg", data: jpeg))
+    case .failure(let refusal)?:
       refuse(refusal)
+    case nil:
+      break
     }
   }
 
@@ -174,6 +188,7 @@ final class QuickAsk {
     attachments = []
     selection = nil
     preparingImages = 0
+    screenNumber = 0
   }
 
   /// Stops following the reply. The run goes on on the server.

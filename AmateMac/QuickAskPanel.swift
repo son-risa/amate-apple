@@ -76,8 +76,17 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
     panel?.close()
   }
 
+  /// The panel steps aside while the picker is open, so it neither covers the picker nor shows in
+  /// a picture of the whole screen, and comes back however the picker ends.
   func addScreen() {
-    screenPicker.pick { [weak self] in self?.quickAsk.attachCapture($0) }
+    guard !screenPicker.isPicking, let started = quickAsk.beginCapture() else { return }
+    panel?.orderOut(nil)
+    screenPicker.pick { [weak self] captured in
+      guard let self else { return }
+      self.quickAsk.finishCapture(captured, started: started)
+      self.panel?.makeKeyAndOrderFront(nil)
+      self.quickAsk.focusRequest += 1
+    }
   }
 
   func attach(selection text: String) {

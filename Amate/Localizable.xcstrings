@@ -179,7 +179,7 @@
     },
     "Add Picture of a Window or Screen" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "窓か画面の写真を添える" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ウインドウか画面の写真を添える" } }
       }
     },
     "The picture of the screen could not be taken." : {

@@ -87,7 +87,6 @@ enum ImageShrink {
 
   /// A decoded image, such as a picture of the screen, as a JPEG within the limits.
   static func jpeg(from first: CGImage) throws -> Data {
-    guard first.width * first.height <= maximumPixels else { throw Failure.tooLarge }
     for (side, quality) in [(longestSide, 0.85), (longestSide, 0.6), (1_400, 0.6), (1_000, 0.5)] {
       let image = side >= max(first.width, first.height) ? first : resized(first, longestSide: side)
       guard let image, let jpeg = encode(image, quality: quality) else { throw Failure.notAnImage }
