@@ -65,6 +65,10 @@ final class QuickAsk {
   private(set) var preparingImages = 0
   /// Called when the session turns out to have ended, so the panel can give way to sign-in.
   @ObservationIgnored var onSignedOut: () -> Void = {}
+  /// Makes the JPEG; the tests put a stand-in here.
+  @ObservationIgnored var prepareImage: @Sendable (ImageSource) -> Result<Data, AttachRefusal> = {
+    ImageShrink.prepare($0)
+  }
 
   let account: MacAccount
   /// Changes on each start over, so an answer to an earlier request is not shown in a newer one.
@@ -89,20 +93,34 @@ final class QuickAsk {
 
   /// A pasted or dropped image, made a JPEG off the main thread.
   func attachImage(_ data: Data, name: String) async {
+    await prepareAndAttach(.data(data), name: name)
+  }
+
+  /// An image file copied in Finder, read off the main thread.
+  func attachImage(fileAt url: URL) async {
+    await prepareAndAttach(.file(url), name: url.lastPathComponent)
+  }
+
+  /// Shows why something was not attached.
+  func refuse(_ refusal: AttachRefusal) {
+    failure = refusal.message
+  }
+
+  private func prepareAndAttach(_ source: ImageSource, name: String) async {
     guard attachments.count + preparingImages < Self.maximumAttachments else {
       failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
       return
     }
     let current = generation
     preparingImages += 1
-    let jpeg = await Task.detached(priority: .userInitiated) { ImageShrink.jpeg(from: data) }.value
+    let prepare = prepareImage
+    let prepared = await Task.detached(priority: .userInitiated) { prepare(source) }.value
     guard current == generation else { return }
     preparingImages -= 1
-    guard let jpeg else {
-      failure = String(localized: "This could not be attached as an image.")
-      return
+    switch prepared {
+    case .success(let jpeg): attachments.append(QuickAttachment(name: Self.jpegName(name), data: jpeg))
+    case .failure(let refusal): refuse(refusal)
     }
-    attachments.append(QuickAttachment(name: Self.jpegName(name), data: jpeg))
   }
 
   func attach(selection text: String) {

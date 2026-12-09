@@ -60,7 +60,7 @@ struct QuickAskView: View {
     .padding(16)
     .frame(width: 600)
     .onExitCommand(perform: close)
-    .onDrop(of: [.image, .fileURL], isTargeted: nil) { drop($0) }
+    .onDrop(of: [.image, .fileURL], isTargeted: nil) { Self.drop($0, into: quickAsk) }
     .onAppear { fieldFocused = true }
     .onChange(of: quickAsk.focusRequest) { fieldFocused = true }
   }
@@ -109,17 +109,27 @@ struct QuickAskView: View {
     .background(.quaternary, in: Capsule())
   }
 
-  /// Images dropped from Finder or another app; other files are refused.
-  private func drop(_ providers: [NSItemProvider]) -> Bool {
-    let quickAsk = quickAsk
+  /// Images dropped from Finder or another app. Each arrives as a file that is gone once the
+  /// handler returns, so it is read there, off the main thread.
+  static func drop(_ providers: [NSItemProvider], into quickAsk: QuickAsk) -> Bool {
     let images = providers.filter { $0.hasItemConformingToTypeIdentifier(UTType.image.identifier) }
+    guard !images.isEmpty else {
+      quickAsk.refuse(AttachRefusal(message: String(localized: "Only images can be attached.")))
+      return false
+    }
     for provider in images {
       let name = provider.suggestedName ?? "image"
-      _ = provider.loadDataRepresentation(forTypeIdentifier: UTType.image.identifier) { data, _ in
-        Task { @MainActor in await quickAsk.attachImage(data ?? Data(), name: name) }
+      _ = provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
+        let read = url.map { ImageShrink.readFile($0) } ?? .failure(.unreadable)
+        Task { @MainActor in
+          switch read {
+          case .success(let data): await quickAsk.attachImage(data, name: name)
+          case .failure(let refusal): quickAsk.refuse(refusal)
+          }
+        }
       }
     }
-    return !images.isEmpty
+    return true
   }
 
   @ViewBuilder private var replyText: some View {

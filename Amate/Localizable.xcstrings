@@ -167,6 +167,21 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
       }
     },
+    "This image is too large to attach." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この画像は大きすぎて添えられません。" } }
+      }
+    },
+    "This file could not be read." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このファイルを読めませんでした。" } }
+      }
+    },
+    "Only images can be attached." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "添えられるのは画像だけです。" } }
+      }
+    },
     "Another app already uses %@. Choose another shortcut in the menu." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ はほかのアプリが使っています。メニューで別のキーを選んでください。" } }

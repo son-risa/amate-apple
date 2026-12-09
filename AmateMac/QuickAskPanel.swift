@@ -11,12 +11,14 @@ final class QuickAskPanel: NSPanel {
   override var canBecomeKey: Bool { true }
 
   override func performKeyEquivalent(with event: NSEvent) -> Bool {
-    if event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
-      event.charactersIgnoringModifiers == "v", pasteImages(.general)
-    {
-      return true
-    }
+    if Self.isPaste(event), pasteImages(.general) { return true }
     return super.performKeyEquivalent(with: event)
+  }
+
+  /// Command-V, whatever Caps Lock or the function key add.
+  static func isPaste(_ event: NSEvent) -> Bool {
+    event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command
+      && event.charactersIgnoringModifiers?.lowercased() == "v"
   }
 
   override func cancelOperation(_ sender: Any?) {
@@ -37,6 +39,8 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
   /// Opens the welcome window, set once that window exists.
   var showWelcome: () -> Void = {}
   private var panel: QuickAskPanel?
+  /// Text from Services, attached when the panel next shows (after signing in, if need be).
+  private var pendingSelection: String?
 
   init(quickAsk: QuickAsk) {
     self.quickAsk = quickAsk
@@ -59,12 +63,20 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
       quickAsk.startOver()
       place(panel)
     }
+    if let pendingSelection {
+      quickAsk.attach(selection: pendingSelection)
+      self.pendingSelection = nil
+    }
     panel.makeKeyAndOrderFront(nil)
     quickAsk.focusRequest += 1
   }
 
   func close() {
     panel?.close()
+  }
+
+  func attach(selection text: String) {
+    pendingSelection = text
   }
 
   func openInBrowser() {
@@ -92,11 +104,15 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
     panel.delegate = self
     panel.pasteImages = { [weak self] pasteboard in
       guard let self else { return false }
-      let images = PastedImages.read(pasteboard)
-      for image in images {
-        Task { await self.quickAsk.attachImage(image.data, name: image.name) }
+      switch PastedImages.read(pasteboard) {
+      case .nothing:
+        return false
+      case .files(let urls):
+        for url in urls { Task { await self.quickAsk.attachImage(fileAt: url) } }
+      case .data(let data):
+        Task { await self.quickAsk.attachImage(data, name: "image") }
       }
-      return !images.isEmpty
+      return true
     }
     let controller = NSHostingController(
       rootView: QuickAskView(
@@ -117,20 +133,29 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
   }
 }
 
-/// The images Command-V attaches: image files copied in Finder, or image data when no text is
-/// copied with it (text is pasted into the field as usual).
+/// What Command-V attaches: image files copied in Finder, or image data when no text is copied
+/// with it (text is pasted into the field as usual). The contents are read only when the
+/// pasteboard's types say there is an image.
 enum PastedImages {
-  static func read(_ pasteboard: NSPasteboard) -> [(data: Data, name: String)] {
-    let options: [NSPasteboard.ReadingOptionKey: Any] = [
-      .urlReadingFileURLsOnly: true, .urlReadingContentsConformToTypes: [UTType.image.identifier],
-    ]
-    let files = pasteboard.readObjects(forClasses: [NSURL.self], options: options) as? [URL] ?? []
-    let fromFiles = files.compactMap { url in (try? Data(contentsOf: url)).map { (data: $0, name: url.lastPathComponent) } }
-    if !fromFiles.isEmpty { return fromFiles }
-    if pasteboard.string(forType: .string) != nil { return [] }
-    for type in [NSPasteboard.PasteboardType.png, .tiff] {
-      if let data = pasteboard.data(forType: type) { return [(data, "image")] }
+  enum Content: Equatable {
+    case nothing
+    case files([URL])
+    case data(Data)
+  }
+
+  static func read(_ pasteboard: NSPasteboard) -> Content {
+    let types = pasteboard.types ?? []
+    if types.contains(.fileURL) {
+      let urls =
+        pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
+      // Judged by the name, so an image file that cannot be read is still taken and reported.
+      let images = urls.filter { UTType(filenameExtension: $0.pathExtension)?.conforms(to: .image) == true }
+      if !images.isEmpty { return .files(images) }
     }
-    return []
+    if types.contains(.string) { return .nothing }
+    for type in [NSPasteboard.PasteboardType.png, .tiff] where types.contains(type) {
+      if let data = pasteboard.data(forType: type) { return .data(data) }
+    }
+    return .nothing
   }
 }

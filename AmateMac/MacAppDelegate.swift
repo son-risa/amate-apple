@@ -42,7 +42,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
       account: account, hotKey: hotKey,
       isTestHost: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
       showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() },
-      attachSelection: { quickAsk.quickAsk.attach(selection: $0) })
+      attachSelection: { quickAsk.attach(selection: $0) })
   }
 
   /// The sign-in at launch, kept so the tests can wait for it.
@@ -83,11 +83,11 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     }
   }
 
-  /// Services > Ask AMATE: the panel opens with the selected text attached.
+  /// Services > Ask AMATE: the panel opens with the selected text attached. Signed out, the text
+  /// waits for the panel to open after signing in.
   func askAbout(_ text: String) {
-    guard case .signedIn = account.status else { return showWelcome() }
-    showQuickAsk()
     attachSelection(text)
+    ask()
   }
 
   /// Finder sends this when the running app is opened again. A menu bar app has no window to bring

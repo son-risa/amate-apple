@@ -98,7 +98,7 @@ final class QuickAttachTests: XCTestCase {
   }
 
   func testALargeImageIsShrunkToWhatTheAssistantReads() throws {
-    let jpeg = try XCTUnwrap(ImageShrink.jpeg(from: try Self.png(width: 4_000, height: 3_000, noise: true)))
+    let jpeg = try ImageShrink.jpeg(from: try Self.png(width: 4_000, height: 3_000, noise: true))
     XCTAssertLessThanOrEqual(jpeg.count, ImageShrink.maximumBytes)
     let source = try XCTUnwrap(CGImageSourceCreateWithData(jpeg as CFData, nil))
     XCTAssertEqual(CGImageSourceGetType(source) as String?, UTType.jpeg.identifier)
@@ -110,7 +110,7 @@ final class QuickAttachTests: XCTestCase {
   }
 
   func testDataThatIsNotAnImageIsNotAttached() async throws {
-    XCTAssertNil(ImageShrink.jpeg(from: Data("not an image".utf8)))
+    XCTAssertThrowsError(try ImageShrink.jpeg(from: Data("not an image".utf8)))
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
     await quickAsk.attachImage(Data("not an image".utf8), name: "notes.txt")
     XCTAssertTrue(quickAsk.attachments.isEmpty)
@@ -188,31 +188,169 @@ final class QuickAttachTests: XCTestCase {
     let image = try Self.png(width: 4, height: 4)
     pasteboard.clearContents()
     pasteboard.setData(image, forType: .png)
-    let pasted = PastedImages.read(pasteboard)
-    XCTAssertEqual(pasted.map { $0.data }, [image])
-    XCTAssertEqual(pasted.map { $0.name }, ["image"])
+    XCTAssertEqual(PastedImages.read(pasteboard), .data(image))
     pasteboard.clearContents()
     pasteboard.declareTypes([.string, .png], owner: nil)
     pasteboard.setString("Some text", forType: .string)
     pasteboard.setData(image, forType: .png)
-    XCTAssertTrue(PastedImages.read(pasteboard).isEmpty)
+    XCTAssertEqual(PastedImages.read(pasteboard), .nothing)
+    pasteboard.clearContents()
+    pasteboard.setString("Only text", forType: .string)
+    XCTAssertEqual(PastedImages.read(pasteboard), .nothing)
   }
 
-  func testPastingACopiedImageFileAttachesTheFile() throws {
+  func testPastingACopiedImageFileAttachesTheFile() async throws {
     let pasteboard = NSPasteboard(name: NSPasteboard.Name("AmateMacTests.\(UUID())"))
     defer { pasteboard.releaseGlobally() }
     let image = try Self.png(width: 4, height: 4)
     let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).png")
     try image.write(to: url)
     defer { try? FileManager.default.removeItem(at: url) }
+    let notes = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).txt")
     pasteboard.clearContents()
-    XCTAssertTrue(pasteboard.writeObjects([url as NSURL]))
-    let pasted = PastedImages.read(pasteboard)
-    XCTAssertEqual(pasted.map { $0.data }, [image])
-    XCTAssertEqual(pasted.map { $0.name }, [url.lastPathComponent])
+    XCTAssertTrue(pasteboard.writeObjects([url as NSURL, notes as NSURL]))
+    guard case .files(let urls) = PastedImages.read(pasteboard) else { return XCTFail("no image file read") }
+    XCTAssertEqual(urls.map { $0.lastPathComponent }, [url.lastPathComponent])
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    await quickAsk.attachImage(fileAt: url)
+    XCTAssertEqual(quickAsk.attachments.map { $0.name }, [url.deletingPathExtension().lastPathComponent + ".jpg"])
+    XCTAssertNil(quickAsk.failure)
   }
 
-  func testAskingAboutSelectedTextOpensThePanelOnlyWhenSignedIn() throws {
+  func testAnImageFileThatCannotBeReadIsTakenAndReported() async throws {
+    let pasteboard = NSPasteboard(name: NSPasteboard.Name("AmateMacTests.\(UUID())"))
+    defer { pasteboard.releaseGlobally() }
+    let missing = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).png")
+    pasteboard.clearContents()
+    pasteboard.declareTypes([.fileURL, .string], owner: nil)
+    pasteboard.setString(missing.absoluteString, forType: .fileURL)
+    pasteboard.setString(missing.lastPathComponent, forType: .string)
+    guard case .files(let urls) = PastedImages.read(pasteboard) else { return XCTFail("no image file read") }
+    XCTAssertEqual(urls.map { $0.lastPathComponent }, [missing.lastPathComponent])
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    await quickAsk.attachImage(fileAt: missing)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+    XCTAssertEqual(quickAsk.failure, "This file could not be read.")
+  }
+
+  func testAFileOverTheLimitIsRefusedBeforeItIsRead() async throws {
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).png")
+    XCTAssertTrue(FileManager.default.createFile(atPath: url.path, contents: nil))
+    defer { try? FileManager.default.removeItem(at: url) }
+    let handle = try FileHandle(forWritingTo: url)
+    try handle.truncate(atOffset: UInt64(ImageShrink.maximumFileBytes + 1))
+    try handle.close()
+    XCTAssertEqual(ImageShrink.readFile(url), .failure(.tooLarge))
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    await quickAsk.attachImage(fileAt: url)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+    XCTAssertEqual(quickAsk.failure, "This image is too large to attach.")
+  }
+
+  func testCommandVIsAPasteWhateverCapsLockSays() throws {
+    func key(_ flags: NSEvent.ModifierFlags) throws -> NSEvent {
+      try XCTUnwrap(
+        NSEvent.keyEvent(
+          with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: 0, context: nil,
+          characters: "v", charactersIgnoringModifiers: "v", isARepeat: false, keyCode: 9))
+    }
+    XCTAssertTrue(QuickAskPanel.isPaste(try key(.command)))
+    XCTAssertTrue(QuickAskPanel.isPaste(try key([.command, .capsLock])))
+    XCTAssertTrue(QuickAskPanel.isPaste(try key([.command, .function])))
+    XCTAssertFalse(QuickAskPanel.isPaste(try key([.command, .shift])))
+    XCTAssertFalse(QuickAskPanel.isPaste(try key([.command, .option])))
+    XCTAssertFalse(QuickAskPanel.isPaste(try key([])))
+  }
+
+  func testDroppingSomethingThatIsNotAnImageSaysSo() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let text = NSItemProvider(item: "Some text" as NSString, typeIdentifier: UTType.plainText.identifier)
+    XCTAssertFalse(QuickAskView.drop([text], into: quickAsk))
+    XCTAssertEqual(quickAsk.failure, "Only images can be attached.")
+  }
+
+  /// Stands in for making a JPEG: returns the bytes as they are, and waits for the gate on "slow".
+  private static func fakePrepare(_ gate: DispatchSemaphore) -> @Sendable (ImageSource) -> Result<Data, AttachRefusal> {
+    { source in
+      guard case .data(let data) = source else { return .failure(.unreadable) }
+      if data == Data("slow".utf8) { gate.wait() }
+      return .success(data)
+    }
+  }
+
+  func testSendingWaitsForImagesStillBeingMade() async throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let gate = DispatchSemaphore(value: 0)
+    quickAsk.prepareImage = Self.fakePrepare(gate)
+    quickAsk.draft = "Look at these"
+    for index in 1...9 {
+      await quickAsk.attachImage(Data("\(index)".utf8), name: "\(index).png")
+    }
+    XCTAssertTrue(quickAsk.canSend)
+    let slow = Task { await quickAsk.attachImage(Data("slow".utf8), name: "slow.png") }
+    try await waitUntil { quickAsk.preparingImages == 1 }
+    XCTAssertFalse(quickAsk.canSend)
+    // Nine attached and one on its way make ten.
+    await quickAsk.attachImage(Data("11".utf8), name: "11.png")
+    XCTAssertEqual(
+      quickAsk.failure, "Up to 10 files can be attached. Remove an attachment before adding more.")
+    gate.signal()
+    await slow.value
+    XCTAssertEqual(quickAsk.attachments.count, 10)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    XCTAssertTrue(quickAsk.canSend)
+  }
+
+  func testAnImageAddedWhileSendingWaitsForTheNextRequest() async throws {
+    let server = NativeRouteProtocol.Server()
+    let quickAsk = try makeQuickAsk(server)
+    quickAsk.prepareImage = Self.fakePrepare(DispatchSemaphore(value: 0))
+    await quickAsk.attachImage(Data("abc".utf8), name: "first.png")
+    server.reply("POST /api/blobs", #"{"blobId":"b1","sizeBytes":3}"#)
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    server.hold("POST /api/turn")
+    quickAsk.draft = "Look"
+    let sending = Task { await quickAsk.send() }
+    try await waitUntil { server.isHeld("POST /api/turn") }
+    await quickAsk.attachImage(Data("later".utf8), name: "later.png")
+    server.release("POST /api/turn")
+    await sending.value
+    await quickAsk.streamTask?.value
+    let body = try XCTUnwrap(server.calls(to: "POST /api/turn").first?.json)
+    let sent = try XCTUnwrap(body["attachments"] as? [[String: Any]])
+    XCTAssertEqual(sent.compactMap { $0["name"] as? String }, ["first.jpg"])
+    XCTAssertEqual(quickAsk.attachments.map { $0.name }, ["later.jpg"])
+  }
+
+  func testStartingOverDuringAnUploadSendsNoTurn() async throws {
+    let server = NativeRouteProtocol.Server()
+    let quickAsk = try makeQuickAsk(server)
+    quickAsk.prepareImage = Self.fakePrepare(DispatchSemaphore(value: 0))
+    await quickAsk.attachImage(Data("abc".utf8), name: "first.png")
+    server.reply("POST /api/blobs", #"{"blobId":"b1","sizeBytes":3}"#)
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.hold("POST /api/blobs")
+    quickAsk.draft = "Look"
+    let sending = Task { await quickAsk.send() }
+    try await waitUntil { server.isHeld("POST /api/blobs") }
+    quickAsk.startOver()
+    server.release("POST /api/blobs")
+    await sending.value
+    XCTAssertTrue(server.calls(to: "POST /api/turn").isEmpty)
+    XCTAssertEqual(quickAsk.asked, [])
+    XCTAssertEqual(quickAsk.phase, .idle)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+  }
+
+  private func waitUntil(_ condition: () -> Bool) async throws {
+    for _ in 0..<500 where !condition() {
+      try await Task.sleep(for: .milliseconds(10))
+    }
+    XCTAssertTrue(condition())
+  }
+
+  func testAskingAboutSelectedTextOpensThePanelOrSignIn() throws {
     let server = NativeRouteProtocol.Server()
     let shown = Received()
     let asked = Received()
@@ -226,13 +364,15 @@ final class QuickAttachTests: XCTestCase {
         isTestHost: true, showWelcome: { shown.texts.append("welcome") }, showQuickAsk: { asked.texts.append("panel") },
         attachSelection: { attached.texts.append($0) })
     }
-    try makeDelegate(session: nil).askAbout("Selected")
-    XCTAssertEqual([shown.texts.count, asked.texts.count, attached.texts.count], [1, 0, 0])
+    // Signed out, the text waits for the panel that opens after signing in.
+    try makeDelegate(session: nil).askAbout("First")
+    XCTAssertEqual([shown.texts.count, asked.texts.count], [1, 0])
+    XCTAssertEqual(attached.texts, ["First"])
     let signedIn = try makeDelegate(session: "kept-session")
     defer { signedIn.account.signOut() }
-    signedIn.askAbout("Selected")
+    signedIn.askAbout("Second")
     XCTAssertEqual([shown.texts.count, asked.texts.count], [1, 1])
-    XCTAssertEqual(attached.texts, ["Selected"])
+    XCTAssertEqual(attached.texts, ["First", "Second"])
   }
 }
 
