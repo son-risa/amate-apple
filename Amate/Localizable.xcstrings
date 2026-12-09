@@ -46,31 +46,6 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "共有の仕事の場所" } }
       }
     },
-    "AMATE could not finish this request." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はこの依頼を終えられませんでした。" } }
-      }
-    },
-    "AMATE added this to a request that was still running. Open in Browser to follow it." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まだ動いている依頼に、この文が足されました。ブラウザで開いて続きを見てください。" } }
-      }
-    },
-    "AMATE did not confirm this request. Try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が依頼を受け取ったか確かめられませんでした。もう一度送ってください。" } }
-      }
-    },
-    "AMATE is in the menu bar" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はメニューバーにいます" } }
-      }
-    },
-    "AMATE is replying…" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が返事を書いています…" } }
-      }
-    },
     "About" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このアプリについて" } }
@@ -97,6 +72,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この資格情報に基づくアクセスの許可は、使えなくなります。" } }
       }
     },
+    "Accessibility" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセシビリティ" } }
+      }
+    },
     "Account" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アカウント" } }
@@ -120,141 +100,6 @@
     "Action" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "操作" } }
-      }
-    },
-    "Sign in to AMATE to ask." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むには AMATE にサインインしてください。" } }
-      }
-    },
-    "The reply stopped coming. Open in Browser to see the rest." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事が途中で届かなくなりました。ブラウザで開いて続きを見てください。" } }
-      }
-    },
-    "AMATE did not receive the whole image. Try again." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に画像の全部が届きませんでした。もう一度送ってください。" } }
-      }
-    },
-    "No text was selected." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字が選ばれていません。" } }
-      }
-    },
-    "Attached %lld characters of selected text." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字を添えました。" } }
-      }
-    },
-    "This could not be attached as an image." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像として添えられませんでした。" } }
-      }
-    },
-    "Selected text, first %lld of %lld characters" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %2$lld 字のうち初めの %1$lld 字" } }
-      }
-    },
-    "Selected text, %lld characters" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字" } }
-      }
-    },
-    "Remove from Request" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
-      }
-    },
-    "This image is too large to attach." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この画像は大きすぎて添えられません。" } }
-      }
-    },
-    "This file could not be read." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このファイルを読めませんでした。" } }
-      }
-    },
-    "Add Picture of a Window or Screen" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ウインドウか画面の写真を添える" } }
-      }
-    },
-    "The picture of the screen could not be taken." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面の写真を撮れませんでした。" } }
-      }
-    },
-    "Only images can be attached." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "添えられるのは画像だけです。" } }
-      }
-    },
-    "Another app already uses %@. Choose another shortcut in the menu." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ はほかのアプリが使っています。メニューで別のキーを選んでください。" } }
-      }
-    },
-    "The shortcut %@ could not be set (error %lld)." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キー %@ を設定できませんでした（エラー %lld）。" } }
-      }
-    },
-    "Ask AMATE anything" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む" } }
-      }
-    },
-    "Stop Reply" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止める" } }
-      }
-    },
-    "Send Request" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送る" } }
-      }
-    },
-    "Open in Browser" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブラウザで開く" } }
-      }
-    },
-    "This needs your approval. Open in Browser to answer." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認が要ります。ブラウザで開いて答えてください。" } }
-      }
-    },
-    "Reply stopped." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事を止めました。" } }
-      }
-    },
-    "Sending your request…" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送っています…" } }
-      }
-    },
-    "Press %@ to ask AMATE from any app." : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を押すと、どのアプリからでも AMATE に頼めます。" } }
-      }
-    },
-    "Ask Now" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今すぐ頼む" } }
-      }
-    },
-    "Ask AMATE… (%@)" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む…（%@）" } }
-      }
-    },
-    "Shortcut to Ask" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むときのキー" } }
       }
     },
     "actioned" : {
@@ -305,6 +150,11 @@
     "Add people" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "人を足す" } }
+      }
+    },
+    "Add Picture of a Window or Screen" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ウインドウか画面の写真を添える" } }
       }
     },
     "Add skills from Browse to reuse instructions." : {
@@ -393,9 +243,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべての種類" } }
       }
     },
+    "Allow AMATE Desk in System Settings > General > Login Items." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "システム設定の「一般」>「ログイン項目」で AMATE Desk を許可してください。" } }
+      }
+    },
     "Allow for this session" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このセッションの間は許可" } }
+      }
+    },
+    "Allow in the Background" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バックグラウンドでの実行を許可" } }
       }
     },
     "Allow this action?" : {
@@ -408,6 +268,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "埋め込みを許すサイト" } }
       }
     },
+    "Allowed in the Background" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バックグラウンドでの実行" } }
+      }
+    },
     "Always allow matching actions" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "同じ種類の操作をいつも許可" } }
@@ -418,9 +283,64 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この資格情報をいつも許可" } }
       }
     },
+    "AMATE added this to a request that was still running. Open in Browser to follow it." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まだ動いている依頼に、この文が足されました。ブラウザで開いて続きを見てください。" } }
+      }
+    },
     "AMATE could not complete this request (HTTP %lld). Please try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE がこの求めを終えられませんでした（HTTP %lld）。もう一度お試しください。" } }
+      }
+    },
+    "AMATE could not finish this request." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はこの依頼を終えられませんでした。" } }
+      }
+    },
+    "AMATE Desk %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk %@" } }
+      }
+    },
+    "AMATE Desk is running in the menu bar." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk はメニューバーで動いています。" } }
+      }
+    },
+    "AMATE Desk: needs setting up" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 設定が必要です" } }
+      }
+    },
+    "AMATE Desk: not checked" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 未確認" } }
+      }
+    },
+    "AMATE Desk: not running" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 動いていません" } }
+      }
+    },
+    "AMATE Desk: ready" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 使えます" } }
+      }
+    },
+    "AMATE did not confirm this request. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が依頼を受け取ったか確かめられませんでした。もう一度送ってください。" } }
+      }
+    },
+    "AMATE did not receive the whole image. Try again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に画像の全部が届きませんでした。もう一度送ってください。" } }
+      }
+    },
+    "AMATE is in the menu bar" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はメニューバーにいます" } }
       }
     },
     "AMATE is receiving too many requests. Wait a moment and try again." : {
@@ -428,9 +348,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE への求めが多すぎます。少し待ってから、もう一度お試しください。" } }
       }
     },
+    "AMATE is replying…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が返事を書いています…" } }
+      }
+    },
     "Ambient behavior" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見守りの動き" } }
+      }
+    },
+    "Another app already uses %@. Choose another shortcut in the menu." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ はほかのアプリが使っています。メニューで別のキーを選んでください。" } }
       }
     },
     "Answers without extra thinking. Fastest and cheapest." : {
@@ -629,6 +559,26 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このメッセージについて聞く" } }
       }
     },
+    "Ask AMATE anything" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む" } }
+      }
+    },
+    "Ask AMATE… (%@)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に頼む…（%@）" } }
+      }
+    },
+    "Ask for Permissions…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "許可を求める…" } }
+      }
+    },
+    "Ask Now" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "今すぐ頼む" } }
+      }
+    },
     "Ask QM" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Ask AMATE" } },
@@ -679,6 +629,11 @@
     "Attach files" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ファイルを添付" } }
+      }
+    },
+    "Attached %lld characters of selected text." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字を添えました。" } }
       }
     },
     "Attached image" : {
@@ -887,6 +842,16 @@
     "Check" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "チェック" } }
+      }
+    },
+    "Check Again" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度確かめる" } }
+      }
+    },
+    "Check AMATE Desk" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk を確かめる" } }
       }
     },
     "Check your connection and try again." : {
@@ -1293,6 +1258,11 @@
     "Could not prepare this attachment on the device." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "端末でこの添付を準備できませんでした。" } }
+      }
+    },
+    "Could not read the permissions." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "許可の状態を読めませんでした。" } }
       }
     },
     "Could not resume audio. QM tasks continue in your history." : {
@@ -2181,6 +2151,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "入力" } }
       }
     },
+    "Input Monitoring" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "入力監視" } }
+      }
+    },
     "Instructions" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "指示" } }
@@ -2724,6 +2699,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "待ち行列のメッセージのほかの操作" } }
       }
     },
+    "Move AMATE Desk to the Applications folder first." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "先に AMATE Desk をアプリケーションフォルダに移してください。" } }
+      }
+    },
     "Mute" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "消音" } }
@@ -2974,6 +2954,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "件名なし" } }
       }
     },
+    "No text was selected." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字が選ばれていません。" } }
+      }
+    },
     "No version history available." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "版の履歴はありません。" } }
@@ -3054,6 +3039,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "https の送り元を 1 行に 1 つずつ書きます（例: https://tools.example.com、https://*.example.com）。空にすると、ほかのサイトはこのアプリを埋め込めなくなります。" } }
       }
     },
+    "Only images can be attached." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "添えられるのは画像だけです。" } }
+      }
+    },
     "Only people with access can open." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセスできる人だけが開けます。" } }
@@ -3109,6 +3099,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像を開く" } }
       }
     },
+    "Open in Browser" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブラウザで開く" } }
+      }
+    },
     "Open in browser" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブラウザで開く" } }
@@ -3127,6 +3122,11 @@
     "Open parent conversation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "親の会話を開く" } }
+      }
+    },
+    "Open Privacy & Security Settings" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "プライバシーとセキュリティの設定を開く" } }
       }
     },
     "Open Settings" : {
@@ -3351,6 +3351,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "プリセット" } }
       }
     },
+    "Press %@ to ask AMATE from any app." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を押すと、どのアプリからでも AMATE に頼めます。" } }
+      }
+    },
     "Preview" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "プレビュー" } }
@@ -3510,6 +3515,11 @@
     "Quit AMATE" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE を終了" } }
+      }
+    },
+    "Quit AMATE Desk" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk を終了" } }
       }
     },
     "Ran commands" : {
@@ -3722,6 +3732,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱から外す" } }
       }
     },
+    "Remove from Request" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
+      }
+    },
     "Remove imported theme" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込んだテーマを外す" } }
@@ -3765,6 +3780,11 @@
     "Reply in Slack as %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ として Slack で返信" } }
+      }
+    },
+    "Reply stopped." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事を止めました。" } }
       }
     },
     "Request accepted by QM" : {
@@ -4046,6 +4066,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "範囲" } }
       }
     },
+    "Screen Recording" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面収録" } }
+      }
+    },
     "Search" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索" } }
@@ -4112,6 +4137,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "選択中" } }
       }
     },
+    "Selected text, %lld characters" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %lld 字" } }
+      }
+    },
+    "Selected text, first %lld of %lld characters" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "選んだ文字 %2$lld 字のうち初めの %1$lld 字" } }
+      }
+    },
     "Send dictation" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "音声入力を送る" } }
@@ -4125,6 +4160,11 @@
     "Send reply" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "返信を送る" } }
+      }
+    },
+    "Send Request" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送る" } }
       }
     },
     "Send Slack reply" : {
@@ -4162,6 +4202,11 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Sending your request to AMATE…" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼を AMATE に送っています…" } }
+      }
+    },
+    "Sending your request…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "送っています…" } }
       }
     },
     "Sent actions" : {
@@ -4265,6 +4310,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "盾" } }
       }
     },
+    "Shortcut to Ask" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むときのキー" } }
+      }
+    },
     "Show" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "表示" } }
@@ -4323,6 +4373,11 @@
     "Side chats" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "脇の会話" } }
+      }
+    },
+    "Sign in to AMATE to ask." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "頼むには AMATE にサインインしてください。" } }
       }
     },
     "Sign In to AMATE…" : {
@@ -4521,6 +4576,11 @@
     "Stop all %lld workers?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件のワーカをすべて止めますか？" } }
+      }
+    },
+    "Stop Reply" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止める" } }
       }
     },
     "Stop response" : {
@@ -4724,6 +4784,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を読めませんでした。もう一度撮ってください。" } }
       }
     },
+    "The picture of the screen could not be taken." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面の写真を撮れませんでした。" } }
+      }
+    },
+    "The reply stopped coming. Open in Browser to see the rest." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "返事が途中で届かなくなりました。ブラウザで開いて続きを見てください。" } }
+      }
+    },
     "The result could not be retrieved." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "結果を受け取れませんでした。" } }
@@ -4737,6 +4807,11 @@
     "The server could not confirm this upload. Try attaching the file again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サーバがこのアップロードを確認できませんでした。もう一度ファイルを添付してください。" } }
+      }
+    },
+    "The shortcut %@ could not be set (error %lld)." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "キー %@ を設定できませんでした（エラー %lld）。" } }
       }
     },
     "The task could not be completed." : {
@@ -4854,6 +4929,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この会話は承認を待っています。" } }
       }
     },
+    "This could not be attached as an image." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像として添えられませんでした。" } }
+      }
+    },
     "This email has no text body." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このメールには本文がありません。" } }
@@ -4863,6 +4943,11 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "This email is longer than %@ characters. AMATE will only see the first %@." } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このメールは %@ 文字を超えています。AMATE が読むのは最初の %@ 文字だけです。" } }
+      }
+    },
+    "This file could not be read." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このファイルを読めませんでした。" } }
       }
     },
     "This file or request is too large." : {
@@ -4878,6 +4963,11 @@
     "This image is too large for an inline preview." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この画像は大きすぎて、ここでは表示できません。" } }
+      }
+    },
+    "This image is too large to attach." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この画像は大きすぎて添えられません。" } }
       }
     },
     "This image is unavailable or you no longer have access." : {
@@ -4913,6 +5003,11 @@
     "This message is no longer queued. Copy your draft before closing." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このメッセージはもう待ち行列にありません。閉じる前に下書きをコピーしてください。" } }
+      }
+    },
+    "This needs your approval. Open in Browser to answer." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "承認が要ります。ブラウザで開いて答えてください。" } }
       }
     },
     "This saved attachment needs to be attached again before it can be sent." : {

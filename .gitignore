@@ -4,6 +4,8 @@
 /Amate/Amate.entitlements
 /AmateMac/Info.plist
 /AmateMac/AmateMac.entitlements
+/AmateDesk/Info.plist
+/AmateDesk/AmateDesk.entitlements
 .build/
 .swiftpm/
 DerivedData/

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks Amate/Localizable.xcstrings against the strings the app shows.
 
-Run after scripts/prepare-qm.sh. Keys are taken from string literals in Amate/*.swift, AmateMac/*.swift and in
+Run after scripts/prepare-qm.sh. Keys are taken from string literals in Amate/*.swift, AmateMac/*.swift, AmateDesk/*.swift and in
 Generated/qm/QM/*.swift where SwiftUI or the patched qm parts look them up. Fails when:
 - fewer upstream keys have a Japanese translation than scripts/strings-floor.txt says;
 - a key that shows "QM" lacks an en and a ja value that say AMATE instead;
@@ -113,7 +113,8 @@ def main() -> int:
     strings = json.loads(CATALOG.read_text())["strings"]
     by_norm = {norm(k): k for k in strings}
     # amate's own code also passes LocalizedStringResource values, so every literal there counts.
-    own = keys_in(sorted([*(ROOT / "Amate").glob("*.swift"), *(ROOT / "AmateMac").glob("*.swift")]), re.compile('"'))
+    own = keys_in(
+        sorted(f for d in ("Amate", "AmateMac", "AmateDesk") for f in (ROOT / d).glob("*.swift")), re.compile('"'))
     unreachable: dict[str, str] = {}
     upstream = keys_in((p for p in sorted(UPSTREAM.glob("*.swift")) if p.name not in NOT_COPY), START, unreachable)
     errors = []
