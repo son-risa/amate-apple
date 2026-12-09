@@ -126,6 +126,14 @@ jobs:
           xcodebuild build -project Amate.xcodeproj -scheme AmateMac -configuration Release \
             -onlyUsePackageVersionsFromResolvedFile -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO \
             -derivedDataPath "$RUNNER_TEMP/mac-dd"
+          # The file-based keychain is for CI's test build only; a Release build must not carry it.
+          conditions=$(xcodebuild -showBuildSettings -project Amate.xcodeproj -scheme AmateMac -configuration Release \
+            | grep -E '^ *SWIFT_ACTIVE_COMPILATION_CONDITIONS =')
+          echo "$conditions"
+          if grep -q AMATE_FILE_KEYCHAIN <<< "$conditions"; then
+            echo "The Release configuration sets AMATE_FILE_KEYCHAIN" >&2
+            exit 1
+          fi
           app="$RUNNER_TEMP/mac-dd/Build/Products/Release/Amate.app"
           test -s "$app/Contents/Resources/AppIcon.icns"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"

@@ -34,6 +34,7 @@ jobs:
         run: |
           umask 077
           printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+      # Mac build numbers start at 100001, so they never repeat one the iOS workflow has used.
       - name: Archive
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -45,7 +46,7 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+            CURRENT_PROJECT_VERSION=$((100000 + ${{ github.run_number }}))
       # The same options as iOS: for a Mac app, app-store-connect makes an installer package signed for
       # the Mac App Store and uploads it.
       - name: Export and upload to App Store Connect

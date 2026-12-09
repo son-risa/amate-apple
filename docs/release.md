@@ -21,8 +21,10 @@ The TestFlight workflow (`.github/workflows/testflight.yml`, run by hand) archiv
 
 ## The Mac app
 
-`.github/workflows/testflight-mac.yml` (TestFlight (Mac), run by hand) archives the scheme `AmateMac` and uploads it the same way, with the same key, environment and `ExportOptions.plist`. For a Mac app, the export makes an installer package signed for the Mac App Store. It shares the concurrency group `testflight` with the iOS workflow, so the two never run at once: each revokes the CI development certificates when it ends. Its builds are numbered with its own run number.
+`.github/workflows/testflight-mac.yml` (TestFlight (Mac), run by hand) archives the scheme `AmateMac` and uploads it the same way, with the same key, environment and `ExportOptions.plist`. For a Mac app, the export makes an installer package signed for the Mac App Store. It shares the concurrency group `testflight` with the iOS workflow, so the two never run at once: each revokes the CI development certificates when it ends. The group keeps only one run waiting: a run started while another waits replaces the waiting one, which is then cancelled, so start the second only after the first has begun or ended.
 
+- Its builds are numbered 100000 plus its own run number. The iOS workflow numbers its builds with its run number from 1, and the two platforms share one app record, so the Mac numbers stay clear of them.
+- Automatic signing makes a Mac development profile for the archive, which may need at least one Mac registered under Devices in the developer account. If the first archive fails for lack of devices, register a Mac there and start a new run.
 - The Mac app has the iOS app's bundle identifier (universal purchase), so App Store Connect needs macOS added to the existing app record (Add Platform) before the first upload.
 - The upload needs a category (`LSApplicationCategoryType`) and an icon with the Mac sizes; CI's Release build checks both are in the bundle.
 - A TestFlight build keeps the session in the data protection keychain. If signing in on such a build says it could not save the session, the signature lacks the application identifier.
