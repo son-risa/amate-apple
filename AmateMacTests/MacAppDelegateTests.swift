@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import XCTest
 
 @testable import Amate
@@ -15,7 +16,8 @@ final class MacAppDelegateTests: XCTestCase {
     if let session { try server.client().saveSession(session) }
     let account = MacAccount(baseURL: URL(string: "https://\(server.host)")!, configuration: server.configuration)
     return MacAppDelegate(
-      account: account, hotKey: HotKey(defaults: UserDefaults(suiteName: "AmateMacTests.\(UUID())")!),
+      account: account,
+      hotKey: HotKey(defaults: UserDefaults(suiteName: "AmateMacTests.\(UUID())")!, registrar: { _ in OSStatus(noErr) }),
       isTestHost: isTestHost, showWelcome: { shown.value += 1 }, showQuickAsk: { asked.value += 1 })
   }
 

@@ -31,6 +31,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
       let welcome = WelcomeWindow(account: account, hotKey: hotKey) {
         quickAsk.show()
       }
+      quickAsk.showWelcome = { welcome.show() }
       return (account, hotKey, welcome, quickAsk)
     }
     self.init(
@@ -58,6 +59,10 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
       // A saved session that has expired turns out signed out only after /me answers.
       if !shownAtLaunch && account.status == .signedOut { showWelcome() }
     }
+  }
+
+  func applicationWillTerminate(_ notification: Notification) {
+    hotKey.unregister()
   }
 
   /// The shortcut and the menu open the quick request panel; signed out, the welcome window instead.

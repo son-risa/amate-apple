@@ -15,12 +15,14 @@ final class QuickAsk {
   }
 
   struct ThreadAddress: Equatable {
+    let user: String
     let threadRef: String
     let scopeId: String
 
     /// The same shape as a new conversation in the web app and on iOS.
     static func new(user: String) -> ThreadAddress {
-      ThreadAddress(threadRef: "web:\(user):\(UUID().uuidString.lowercased())", scopeId: "personal:\(user)")
+      ThreadAddress(
+        user: user, threadRef: "web:\(user):\(UUID().uuidString.lowercased())", scopeId: "personal:\(user)")
     }
   }
 
@@ -31,15 +33,13 @@ final class QuickAsk {
     let sessionId: String?
     let reply: String?
     let reason: String?
+    let stopped: Bool?
     let steered: Bool?
   }
 
-  private struct SessionList: Decodable {
-    struct Row: Decodable {
-      let id: String
-      let threadRef: String?
-    }
-    let sessions: [Row]
+  private struct SessionRow: Decodable {
+    struct Session: Decodable { let id: String }
+    let session: Session
   }
 
   var draft = ""
@@ -53,10 +53,14 @@ final class QuickAsk {
   private(set) var runID: String?
   private(set) var sessionID: String?
   private(set) var streamTask: Task<Void, Never>?
+  /// Called when the session turns out to have ended, so the panel can give way to sign-in.
+  @ObservationIgnored var onSignedOut: () -> Void = {}
 
   let account: MacAccount
-  private let session: URLSession
-  private let redirects = SameOriginRedirects()
+  /// Changes on each start over, so an answer to an earlier request is not shown in a newer one.
+  @ObservationIgnored private var generation = UUID()
+  @ObservationIgnored private let session: URLSession
+  @ObservationIgnored private let redirects = SameOriginRedirects()
 
   init(account: MacAccount, configuration: URLSessionConfiguration = .ephemeral) {
     self.account = account
@@ -65,6 +69,7 @@ final class QuickAsk {
     config.httpCookieStorage = nil
     config.urlCache = nil
     session = URLSession(configuration: config)
+    account.didSignOut = { [weak self] in self?.startOver() }
   }
 
   var canSend: Bool {
@@ -73,8 +78,8 @@ final class QuickAsk {
 
   /// Forgets the conversation, so the next request starts a new one. A run already sent goes on on the server.
   func startOver() {
-    streamTask?.cancel()
-    streamTask = nil
+    generation = UUID()
+    stopReading()
     draft = ""
     phase = .idle
     asked = []
@@ -85,47 +90,63 @@ final class QuickAsk {
     sessionID = nil
   }
 
+  /// Stops following the reply. The run goes on on the server.
+  func stopReading() {
+    streamTask?.cancel()
+    streamTask = nil
+    if phase == .streaming { phase = .ended }
+  }
+
   func send() async {
     let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
     guard canSend else { return }
+    var current = generation
     phase = .sending
     failure = nil
-    guard let user = await account.currentUser() else {
-      phase = asked.isEmpty ? .idle : .ended
-      failure = String(localized: "Sign in to AMATE to ask.")
-      return
-    }
-    let thread = self.thread ?? .new(user: user)
-    self.thread = thread
-    let body: [String: Any] = [
-      "text": text, "idempotencyKey": UUID().uuidString.lowercased(), "threadRef": thread.threadRef,
-      "scopeId": thread.scopeId, "timezone": TimeZone.current.identifier, "midTurn": "queue",
-    ]
     do {
+      guard let user = try await account.currentUser() else { throw QMError.signedOut }
+      guard current == generation else { return }
+      if let thread, thread.user != user {
+        // Another account signed in since: its requests do not go to the previous one's conversation.
+        startOverKeeping(draft: draft)
+        current = generation
+        phase = .sending
+      }
+      let thread = self.thread ?? .new(user: user)
+      self.thread = thread
+      let body: [String: Any] = [
+        "text": text, "idempotencyKey": UUID().uuidString.lowercased(), "threadRef": thread.threadRef,
+        "scopeId": thread.scopeId, "timezone": TimeZone.current.identifier, "midTurn": "queue",
+      ]
       let answer: TurnAnswer = try await account.client.fetch("api/turn", body: body)
+      guard current == generation else { return }
       // Sending waits for the previous reply, so a request merged into a running one is not expected.
       if answer.steered == true {
         throw QMError.message("AMATE added this to a request that was still running. Open in Browser to follow it.")
       }
-      draft = ""
+      // What was typed while the request was on its way stays in the field.
+      if draft.trimmingCharacters(in: .whitespacesAndNewlines) == text { draft = "" }
       asked.append(text)
       reply = RunReply()
       if let sessionId = answer.sessionId { sessionID = sessionId }
       if let runId = answer.runId {
         runID = runId
         phase = .streaming
-        streamTask = Task { await self.follow(runId) }
+        streamTask = Task { await self.follow(runId, generation: current) }
         return
       }
       phase = .ended
       if answer.status == RunStatus.pendingApproval.rawValue {
         reply = .approvalNeeded()
       } else if let status = answer.status {
-        reply.finish(.init(status: status, reply: answer.reply, reason: answer.reason, stopped: nil), partial: nil)
+        reply.finish(
+          .init(status: status, reply: answer.reply, reason: answer.reason, stopped: answer.stopped), partial: nil)
       } else {
         throw QMError.message("AMATE did not confirm this request. Try again.")
       }
     } catch {
+      if case QMError.signedOut = error { return show(error) }
+      guard current == generation else { return }
       phase = asked.isEmpty ? .idle : .ended
       show(error)
     }
@@ -133,29 +154,44 @@ final class QuickAsk {
 
   func stop() async {
     guard phase == .streaming, let runID else { return }
+    let current = generation
     do {
-      let request = try account.client.request("api/runs/\(runID)/signal", body: ["kind": "abort"])
+      let request = try account.client.request("api/runs/\(runID.apiComponent)/signal", body: ["kind": "abort"])
       let (data, response) = try await session.data(for: request, delegate: redirects)
+      guard current == generation else { return }
       try check(response, data: data)
     } catch {
+      if case QMError.signedOut = error { return show(error) }
+      guard current == generation else { return }
       show(error)
     }
   }
 
-  /// The conversation in the web app; the workspace's start page until the conversation is listed.
+  /// The conversation in the web app; the workspace's start page when it cannot be found.
   func browserURL() async -> URL {
-    if sessionID == nil, let thread,
-      let list: SessionList = try? await account.client.fetch("api/sessions")
-    {
-      sessionID = list.sessions.first { $0.threadRef == thread.threadRef }?.id
+    let current = generation
+    if sessionID == nil, let thread {
+      do {
+        let row: SessionRow = try await account.client.fetch(
+          "api/sessions/row", query: [.init(name: "threadRef", value: thread.threadRef)])
+        if current == generation { sessionID = row.session.id }
+      } catch {
+        // A conversation the server has not listed yet answers 404; the start page will do then.
+        if current == generation, case QMError.signedOut = error { show(error) }
+      }
     }
     guard let sessionID else { return account.client.baseURL }
-    return account.client.url("s/\(sessionID)")
+    return account.client.url("s/\(sessionID.apiComponent)")
   }
 
-  private func follow(_ runID: String) async {
+  private func startOverKeeping(draft: String) {
+    startOver()
+    self.draft = draft
+  }
+
+  private func follow(_ runID: String, generation current: UUID) async {
     do {
-      var request = try account.client.request("api/runs/\(runID)/events")
+      var request = try account.client.request("api/runs/\(runID.apiComponent)/events")
       request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
       let (bytes, response) = try await session.bytes(for: request, delegate: redirects)
       defer { bytes.task.cancel() }
@@ -165,18 +201,20 @@ final class QuickAsk {
       for try await byte in bytes {
         guard let data = decoder.push(byte) else { continue }
         try Task.checkCancellation()
+        guard current == generation else { return }
         guard let event = try? JSONDecoder().decode(RunEvent.self, from: data) else { continue }
         if reply.apply(event) {
           ended = true
           break
         }
       }
-      guard self.runID == runID else { return }
+      try Task.checkCancellation()
+      guard current == generation else { return }
       phase = .ended
       if !ended { failure = String(localized: "The reply stopped coming. Open in Browser to see the rest.") }
     } catch is CancellationError {
     } catch {
-      guard self.runID == runID else { return }
+      guard current == generation, !Task.isCancelled else { return }
       phase = .ended
       show(error)
     }
@@ -192,7 +230,19 @@ final class QuickAsk {
 
   private func show(_ error: Error) {
     if error is CancellationError { return }
-    if case QMError.signedOut = error { account.signOut() }
+    if case QMError.signedOut = error {
+      // Signing out starts over through didSignOut.
+      account.signOut()
+      onSignedOut()
+      return
+    }
     failure = error.localizedDescription
+  }
+}
+
+extension String {
+  /// One path component, with everything but letters and digits escaped.
+  var apiComponent: String {
+    addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
   }
 }

@@ -45,9 +45,19 @@ final class MacAccount {
     await loadName()
   }
 
+  /// Called after signing out, by hand or because the server ended the session.
+  @ObservationIgnored var didSignOut: () -> Void = {}
+
   /// The user name, asking /me first when it has not answered yet. Nil when signed out.
-  func currentUser() async -> String? {
-    if user == nil, client.hasSession { await loadName() }
+  func currentUser() async throws -> String? {
+    if user == nil, client.hasSession {
+      do {
+        try await fetchName()
+      } catch QMError.signedOut {
+        signOut()
+        throw QMError.signedOut
+      }
+    }
     return user
   }
 
@@ -79,6 +89,7 @@ final class MacAccount {
     status = .signedOut
     user = nil
     failure = nil
+    didSignOut()
   }
 
   private func completeSignIn(_ id: UUID) async {
@@ -95,15 +106,21 @@ final class MacAccount {
     if attempt?.id == id { attempt = nil }
   }
 
+  private func fetchName() async throws {
+    let me: Me = try await client.fetch("me")
+    let name = me.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    user = me.user
+    status = .signedIn(name: name.isEmpty ? me.user : name)
+    failure = nil
+  }
+
   private func loadName() async {
     do {
-      let me: Me = try await client.fetch("me")
-      let name = me.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-      user = me.user
-      status = .signedIn(name: name.isEmpty ? me.user : name)
-      failure = nil
+      try await fetchName()
     } catch QMError.signedOut {
       status = .signedOut
+      user = nil
+      didSignOut()
     } catch is CancellationError {
     } catch {
       failure = error.localizedDescription

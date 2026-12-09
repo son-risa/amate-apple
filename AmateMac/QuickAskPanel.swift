@@ -19,12 +19,24 @@ final class QuickAskPanel: NSPanel {
 }
 
 @MainActor
-final class QuickAskWindow {
+final class QuickAskWindow: NSObject, NSWindowDelegate {
   let quickAsk: QuickAsk
+  /// Opens the welcome window, set once that window exists.
+  var showWelcome: () -> Void = {}
   private var panel: QuickAskPanel?
 
   init(quickAsk: QuickAsk) {
     self.quickAsk = quickAsk
+    super.init()
+    quickAsk.onSignedOut = { [weak self] in
+      self?.close()
+      self?.showWelcome()
+    }
+  }
+
+  /// However the panel closes (Esc, the menu, signing out), the reply stops being read.
+  func windowWillClose(_ notification: Notification) {
+    quickAsk.stopReading()
   }
 
   func show() {
@@ -64,6 +76,7 @@ final class QuickAskWindow {
     panel.isMovableByWindowBackground = true
     panel.isReleasedWhenClosed = false
     panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+    panel.delegate = self
     let controller = NSHostingController(
       rootView: QuickAskView(
         quickAsk: quickAsk, close: { [weak self] in self?.close() },

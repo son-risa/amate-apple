@@ -63,9 +63,7 @@ struct QuickAskView: View {
   @ViewBuilder private var replyText: some View {
     let text = quickAsk.reply.text
     if !text.isEmpty {
-      if let styled = try? AttributedString(
-        markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
-      {
+      if let styled = Self.markdown(text) {
         Text(styled)
       } else {
         Text(verbatim: text)
@@ -88,6 +86,19 @@ struct QuickAskView: View {
       case .idle, .ended: EmptyView()
       }
     }
+  }
+
+  /// The reply's inline Markdown, keeping only https links.
+  static func markdown(_ text: String) -> AttributedString? {
+    guard
+      var styled = try? AttributedString(
+        markdown: text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))
+    else { return nil }
+    let unsafe = styled.runs.compactMap { run in
+      run.link.map { $0.scheme?.lowercased() == "https" } == false ? run.range : nil
+    }
+    for range in unsafe { styled[range].link = nil }
+    return styled
   }
 
   private func submit() {

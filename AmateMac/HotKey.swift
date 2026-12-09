@@ -39,12 +39,15 @@ final class HotKey {
   private(set) var failure: String?
   @ObservationIgnored var onPress: () -> Void = {}
   @ObservationIgnored private let defaults: UserDefaults
+  /// Registers with the system unless replaced, as the tests do, so they hold no real shortcut.
+  @ObservationIgnored private let registrar: ((Choice) -> OSStatus)?
   @ObservationIgnored private var registered = false
   @ObservationIgnored private var hotKeyRef: EventHotKeyRef?
   @ObservationIgnored private var handlerRef: EventHandlerRef?
 
-  init(defaults: UserDefaults = .standard) {
+  init(defaults: UserDefaults = .standard, registrar: ((Choice) -> OSStatus)? = nil) {
     self.defaults = defaults
+    self.registrar = registrar
     choice = defaults.string(forKey: Self.defaultsKey).flatMap(Choice.init(rawValue:)) ?? .optionCommandA
   }
 
@@ -56,17 +59,35 @@ final class HotKey {
 
   func register() {
     registered = true
+    releaseHotKey()
+    let status: OSStatus
+    if let registrar {
+      status = registrar(choice)
+    } else {
+      installHandler()
+      var ref: EventHotKeyRef?
+      status = RegisterEventHotKey(
+        choice.keyCode, choice.modifiers, EventHotKeyID(signature: 0x414D_5445, id: 1), GetApplicationEventTarget(),
+        0, &ref)
+      hotKeyRef = status == OSStatus(noErr) ? ref : nil
+    }
+    failure = Self.failureMessage(status, label: choice.label)
+  }
+
+  func unregister() {
+    registered = false
+    releaseHotKey()
+    if let handlerRef {
+      RemoveEventHandler(handlerRef)
+      self.handlerRef = nil
+    }
+  }
+
+  private func releaseHotKey() {
     if let hotKeyRef {
       UnregisterEventHotKey(hotKeyRef)
       self.hotKeyRef = nil
     }
-    installHandler()
-    var ref: EventHotKeyRef?
-    let status = RegisterEventHotKey(
-      choice.keyCode, choice.modifiers, EventHotKeyID(signature: 0x414D_5445, id: 1), GetApplicationEventTarget(), 0,
-      &ref)
-    hotKeyRef = status == OSStatus(noErr) ? ref : nil
-    failure = Self.failureMessage(status, label: choice.label)
   }
 
   static func failureMessage(_ status: OSStatus, label: String) -> String? {

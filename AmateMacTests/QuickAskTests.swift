@@ -94,6 +94,60 @@ final class QuickAskTests: XCTestCase {
     XCTAssertNil(reply.end)
   }
 
+  private func event(_ json: String) throws -> RunEvent {
+    try JSONDecoder().decode(RunEvent.self, from: Data(json.utf8))
+  }
+
+  func testOffsetsCountSurrogatePairsAsTwo() throws {
+    var reply = RunReply()
+    _ = reply.apply(try event(#"{"type":"CUSTOM","name":"run","value":{"status":"running","partial":"😀"}}"#))
+    _ = reply.apply(try event(#"{"type":"CUSTOM","name":"delta","value":{"offset":2,"delta":"ok"}}"#))
+    _ = reply.apply(try event(#"{"type":"CUSTOM","name":"delta","value":{"offset":3,"delta":"k!"}}"#))
+    XCTAssertEqual(reply.text, "😀ok!")
+  }
+
+  func testFailedAndRefusedRunsShowTheReason() throws {
+    for status in ["failed", "refused"] {
+      var reply = RunReply()
+      XCTAssertTrue(
+        reply.apply(
+          try event(
+            #"{"type":"CUSTOM","name":"run","value":{"status":"done","result":{"status":"\#(status)","reason":"No access"}}}"#
+          )))
+      XCTAssertEqual(reply.end, .failed("No access"), status)
+    }
+    var bare = RunReply()
+    XCTAssertTrue(bare.apply(try event(#"{"type":"CUSTOM","name":"run","value":{"status":"failed"}}"#)))
+    XCTAssertEqual(bare.end, .failed("AMATE could not finish this request."))
+  }
+
+  func testAStoppedRunKeepsThePartialReply() throws {
+    var reply = RunReply()
+    XCTAssertTrue(
+      reply.apply(
+        try event(
+          #"{"type":"CUSTOM","name":"run","value":{"status":"done","partial":"So far","result":{"status":"ok","reply":"ignored","stopped":true}}}"#
+        )))
+    XCTAssertEqual(reply.text, "So far")
+    XCTAssertEqual(reply.end, .stopped)
+  }
+
+  func testAnApprovalAskedMidStreamEndsTheReply() throws {
+    var reply = RunReply()
+    _ = reply.apply(try event(#"{"type":"CUSTOM","name":"run","value":{"status":"running","partial":"Drafting"}}"#))
+    XCTAssertTrue(
+      reply.apply(
+        try event(#"{"type":"CUSTOM","name":"run","value":{"status":"done","result":{"status":"pending_approval"}}}"#)))
+    XCTAssertEqual(reply.end, .needsApproval)
+  }
+
+  func testReplyLinksKeepOnlyHTTPS() throws {
+    let styled = try XCTUnwrap(
+      QuickAskView.markdown("[a](https://example.com) [b](javascript:alert(1)) [c](file:///etc/hosts) [d](http://example.com)"))
+    let links = styled.runs.compactMap { $0.link }
+    XCTAssertEqual(links, [URL(string: "https://example.com")!])
+  }
+
   func testARequestMergedIntoARunningOneIsShownAsAnError() async throws {
     let server = NativeRouteProtocol.Server()
     server.reply("POST /api/turn", #"{"status":"queued","runId":"r1","steered":true}"#)
@@ -120,11 +174,14 @@ final class QuickAskTests: XCTestCase {
     server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
     server.reply("GET /api/runs/r1/events", status: 401, "{}")
     let quickAsk = try makeQuickAsk(server)
+    let signedOut = Count()
+    quickAsk.onSignedOut = { signedOut.value += 1 }
     await ask(quickAsk, "Hello")
     XCTAssertEqual(quickAsk.account.status, .signedOut)
     XCTAssertFalse(quickAsk.account.client.hasSession)
-    XCTAssertNotNil(quickAsk.failure)
-    XCTAssertEqual(quickAsk.phase, .ended)
+    XCTAssertEqual(signedOut.value, 1)
+    XCTAssertEqual(quickAsk.asked, [])
+    XCTAssertNil(quickAsk.thread)
   }
 
   func testStopSendsAnAbortSignalForTheRun() async throws {
@@ -150,11 +207,135 @@ final class QuickAskTests: XCTestCase {
     let quickAsk = try makeQuickAsk(server)
     await ask(quickAsk, "Hello")
     let threadRef = try XCTUnwrap(quickAsk.thread?.threadRef)
-    server.reply(
-      "GET /api/sessions",
-      #"{"sessions":[{"id":"other","threadRef":"web:alice:other"},{"id":"s-1","threadRef":"\#(threadRef)"}]}"#)
+    server.reply("GET /api/sessions/row", #"{"session":{"id":"s/1"}}"#)
     let url = await quickAsk.browserURL()
-    XCTAssertEqual(url.absoluteString, "https://\(server.host)/s/s-1")
+    XCTAssertEqual(url.absoluteString, "https://\(server.host)/s/s%2F1")
+    XCTAssertEqual(server.calls(to: "GET /api/sessions/row").first?.parameters["threadRef"], threadRef)
+  }
+
+  func testOpenInBrowserFallsBackToTheStartPageForAnUnlistedConversation() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    server.reply("GET /api/sessions/row", status: 404, #"{"error":"not_found"}"#)
+    let quickAsk = try makeQuickAsk(server)
+    await ask(quickAsk, "Hello")
+    let url = await quickAsk.browserURL()
+    XCTAssertEqual(url.absoluteString, "https://\(server.host)")
+    XCTAssertNil(quickAsk.failure)
+  }
+
+  func testStartingOverWhileSendingDropsTheLateAnswer() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    server.hold("POST /api/turn")
+    let quickAsk = try makeQuickAsk(server)
+    quickAsk.draft = "Earlier"
+    let sending = Task { await quickAsk.send() }
+    try await waitUntil { server.isHeld("POST /api/turn") }
+    quickAsk.startOver()
+    server.release("POST /api/turn")
+    await sending.value
+    XCTAssertEqual(quickAsk.asked, [])
+    XCTAssertEqual(quickAsk.draft, "")
+    XCTAssertNil(quickAsk.runID)
+    XCTAssertNil(quickAsk.streamTask)
+    XCTAssertEqual(quickAsk.phase, .idle)
+  }
+
+  func testTextTypedWhileSendingStaysInTheField() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    server.hold("POST /api/turn")
+    let quickAsk = try makeQuickAsk(server)
+    quickAsk.draft = "First"
+    let sending = Task { await quickAsk.send() }
+    try await waitUntil { server.isHeld("POST /api/turn") }
+    quickAsk.draft = "Next"
+    server.release("POST /api/turn")
+    await sending.value
+    await quickAsk.streamTask?.value
+    XCTAssertEqual(quickAsk.asked, ["First"])
+    XCTAssertEqual(quickAsk.draft, "Next")
+  }
+
+  func testStoppingReadingCancelsTheStream() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.hold("GET /api/runs/r1/events")
+    let quickAsk = try makeQuickAsk(server)
+    quickAsk.draft = "A long task"
+    await quickAsk.send()
+    let task = try XCTUnwrap(quickAsk.streamTask)
+    quickAsk.stopReading()
+    await task.value
+    XCTAssertEqual(quickAsk.phase, .ended)
+    XCTAssertNil(quickAsk.streamTask)
+    XCTAssertNil(quickAsk.failure)
+    XCTAssertTrue(server.calls(to: "POST /api/runs/r1/signal").isEmpty)
+  }
+
+  func testAFailedNameLookupShowsTheErrorAndSendsNothing() async throws {
+    let server = NativeRouteProtocol.Server()
+    let quickAsk = try makeQuickAsk(server)
+    server.reply("GET /me", status: 500, #"{"message":"Workspace is restarting"}"#)
+    await ask(quickAsk, "Hello")
+    XCTAssertEqual(quickAsk.failure, "Workspace is restarting")
+    XCTAssertEqual(quickAsk.draft, "Hello")
+    XCTAssertTrue(server.calls(to: "POST /api/turn").isEmpty)
+  }
+
+  func testSigningOutForgetsTheConversation() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply("GET /api/runs/r1/events", Self.finished)
+    let quickAsk = try makeQuickAsk(server)
+    await ask(quickAsk, "Hello")
+    XCTAssertNotNil(quickAsk.thread)
+    quickAsk.account.signOut()
+    XCTAssertNil(quickAsk.thread)
+    XCTAssertEqual(quickAsk.asked, [])
+  }
+
+  func testRunIDsAreEscapedInPaths() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"a/b"}"#)
+    server.reply("GET /api/runs/a/b/events", Self.finished)
+    let quickAsk = try makeQuickAsk(server)
+    await ask(quickAsk, "Hello")
+    XCTAssertTrue(
+      server.calls.contains { $0.url.absoluteString.hasSuffix("/api/runs/a%2Fb/events") },
+      server.calls.map(\.url.absoluteString).joined(separator: " "))
+  }
+
+  func testAStreamThatEndsEarlySaysSo() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1"}"#)
+    server.reply(
+      "GET /api/runs/r1/events", Self.events(#"{"type":"CUSTOM","name":"run","value":{"status":"running","partial":"Half"}}"#))
+    let quickAsk = try makeQuickAsk(server)
+    await ask(quickAsk, "Hello")
+    XCTAssertEqual(quickAsk.reply.text, "Half")
+    XCTAssertNil(quickAsk.reply.end)
+    XCTAssertEqual(quickAsk.phase, .ended)
+    XCTAssertEqual(quickAsk.failure, "The reply stopped coming. Open in Browser to see the rest.")
+  }
+
+  func testAStoppedSilentAnswerSaysStopped() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("POST /api/turn", #"{"status":"silent","stopped":true}"#)
+    let quickAsk = try makeQuickAsk(server)
+    await ask(quickAsk, "Hello")
+    XCTAssertEqual(quickAsk.reply.end, .stopped)
+  }
+
+  private func waitUntil(_ condition: () -> Bool) async throws {
+    for _ in 0..<500 where !condition() {
+      try await Task.sleep(for: .milliseconds(10))
+    }
+    XCTAssertTrue(condition())
   }
 }
 
@@ -171,10 +352,28 @@ final class HotKeyTests: XCTestCase {
     XCTAssertEqual(HotKey(defaults: defaults).choice, .optionCommandA)
   }
 
-  func testAShortcutTakenByAnotherAppIsReported() {
-    XCTAssertNil(HotKey.failureMessage(OSStatus(noErr), label: "⌥⌘A"))
-    let taken = HotKey.failureMessage(OSStatus(eventHotKeyExistsErr), label: "⌥⌘A")
-    XCTAssertTrue(taken?.contains("⌥⌘A") == true, taken ?? "nil")
+  func testAShortcutTakenByAnotherAppIsReported() throws {
+    let suite = "AmateMacTests.\(UUID())"
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    var answer = OSStatus(eventHotKeyExistsErr)
+    var tried: [HotKey.Choice] = []
+    let hotKey = HotKey(defaults: defaults) { choice in
+      tried.append(choice)
+      return answer
+    }
+    hotKey.register()
+    let taken = try XCTUnwrap(hotKey.failure)
+    XCTAssertTrue(taken.contains("⌥⌘A"), taken)
     XCTAssertNotEqual(taken, HotKey.failureMessage(-50, label: "⌥⌘A"))
+    answer = OSStatus(noErr)
+    hotKey.select(.optionSpace)
+    XCTAssertNil(hotKey.failure)
+    XCTAssertEqual(tried, [.optionCommandA, .optionSpace])
   }
+}
+
+@MainActor
+private final class Count {
+  var value = 0
 }
