@@ -212,6 +212,57 @@
    ],
    "en": "The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.",
    "ja": "アプリが申告する background の動きは audio と voip だけ。声の通話を、アプリが裏にある間も CallKit の通話として続けるのに要る"
+  },
+  {
+   "id": "RD-86",
+   "from": [
+    "SC-048",
+    "A-020"
+   ],
+   "en": "On Mac, the app lives in the menu bar and has no Dock icon. Its menu shows the signed-in name and lets the person open the request panel, sign out and quit.",
+   "ja": "Mac では、アプリはメニューバーに常駐し、Dock には出ない。メニューには、サインインしている人の名と、入力欄を開く・サインアウト・終了を出す"
+  },
+  {
+   "id": "RD-87",
+   "from": [
+    "SC-049"
+   ],
+   "en": "When the app is opened again while it runs, or starts without a saved session, it shows a small window, because the menu bar icon can be out of sight.",
+   "ja": "動いているアプリを開き直したとき、または保存した session なしで起動したときは、小さな窓を出す。メニューバーの印が見えないことがあるため"
+  },
+  {
+   "id": "RD-88",
+   "from": [
+    "SC-050",
+    "ST-014",
+    "A-022"
+   ],
+   "en": "While the person is signed in, a shortcut, Option-Command-A unless the person picks another, opens the request panel in front of any app. Signed out, it shows the small window of RD-87 instead. The shortcut needs no Accessibility or Input Monitoring permission.",
+   "ja": "サインインしている間は、決めたキー（選ばなければ ⌥⌘A）で、どの app の前にも入力欄を出す。サインインしていないときは、入力欄の代わりに RD-87 の小さな窓を出す。このキーは、アクセシビリティと入力監視の許可を要しない"
+  },
+  {
+   "id": "RD-89",
+   "from": [
+    "SC-050"
+   ],
+   "en": "Each time the panel opens it starts a new conversation; what is typed while it stays open continues that conversation.",
+   "ja": "入力欄を開くたびに新しい会話を始める。開いている間に打った文は、その会話の続きになる"
+  },
+  {
+   "id": "RD-90",
+   "from": [
+    "A-024"
+   ],
+   "en": "Services > Ask AMATE hands text selected in another app to the panel as reference material, not as the request itself, up to 20,000 UTF-16 units.",
+   "ja": "サービスの Ask AMATE は、ほかの app で選んだ文字を、頼みそのものではなく参考の資料として入力欄に渡す。20,000（UTF-16 の単位）まで"
+  },
+  {
+   "id": "RD-91",
+   "from": [
+    "A-023"
+   ],
+   "en": "Pasted or dropped images become JPEGs of at most 5,000,000 bytes with the longest side at most 2,000 pixels. Files over 50,000,000 bytes or images over 100,000,000 pixels are refused before they are decoded. One request takes at most 10 files.",
+   "ja": "貼った・引き込んだ画像は、5,000,000 バイト以下、長い辺 2,000 画素以下の JPEG にする。50,000,000 バイトを超える file と、100,000,000 画素を超える画像は、読み解く前に断る。1 回の頼みに添えられるのは 10 個まで"
   }
  ]
 }

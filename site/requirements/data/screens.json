@@ -733,6 +733,62 @@
     "A-019"
    ],
    "file": "upstream/qm-ios/QM/NativeVoice.swift:793"
+  },
+  {
+   "id": "SC-048",
+   "kind": "画面",
+   "surface": "Mac のアプリ",
+   "name": "メニューバーのメニューと入力欄のキーの選び（Mac の根）",
+   "parent": null,
+   "root": true,
+   "file_mark": {
+    "file": "AmateMac/AmateMacApp.swift",
+    "find": "MenuBarExtra(\"AMATE\", systemImage: \"bubble.left.and.bubble.right\") {"
+   },
+   "ops": [
+    "A-020",
+    "A-021",
+    "A-022"
+   ],
+   "file": "AmateMac/AmateMacApp.swift:8"
+  },
+  {
+   "id": "SC-049",
+   "kind": "画面",
+   "surface": "Mac のアプリ",
+   "name": "開き直しの窓",
+   "parent": "SC-048",
+   "file_mark": {
+    "file": "AmateMac/WelcomeView.swift",
+    "find": "struct WelcomeView: View {"
+   },
+   "ops": [
+    "A-020"
+   ],
+   "show_when": [
+    "動いているアプリを開き直したとき",
+    "保存した session なしで起動したとき"
+   ],
+   "file": "AmateMac/WelcomeView.swift:42"
+  },
+  {
+   "id": "SC-050",
+   "kind": "画面",
+   "surface": "Mac のアプリ",
+   "name": "一言で頼む入力欄",
+   "parent": "SC-048",
+   "file_mark": {
+    "file": "AmateMac/QuickAskView.swift",
+    "find": "struct QuickAskView: View {"
+   },
+   "ops": [
+    "A-023",
+    "A-024"
+   ],
+   "show_when": [
+    "サインインしているときに、決めたキーかメニューの Ask AMATE… を使ったとき"
+   ],
+   "file": "AmateMac/QuickAskView.swift:4"
   }
  ],
  "CHECK": {}
