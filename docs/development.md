@@ -55,6 +55,8 @@ After the tests, `scripts/check-test-count.py` reads the result bundle and fails
 
 The job `mac`, beside it, generates the project, runs `xcodebuild test` for the scheme `AmateMac` on the runner's macOS (`AmateMacTests`, hosted by the Mac app signed to run locally) and builds the Mac app's Release configuration without signing. Its floor of tests run is `scripts/tests-floor-mac.txt`.
 
+The job `desk` runs the tests of the upstream copy of desk (`cargo test --locked` in `upstream/qm-desk/`) and builds its release binary with `scripts/build-desk.sh` (see [upstream.md](upstream.md#desk)).
+
 qm's own tests (`upstream/qm-ios/QMTests/`) are not built.
 
 The requirement lists in `site/requirements/` are checked by `.github/workflows/requirements.yml`. See [`site/requirements/README.md`](../site/requirements/README.md).
