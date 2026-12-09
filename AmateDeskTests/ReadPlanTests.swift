@@ -23,15 +23,33 @@ final class ReadPlanTests: XCTestCase {
       [12] RadioButton "Option"
     """
 
+  /// Rows and cells with a control inside, a table in a web page, a slider, and an id on two lines.
+  private static let nested = """
+    Window "Tasks":
+      [1] Table "Tasks"
+        [2] Row
+          [3] Cell
+            [4] CheckBox [unchecked] <Press>
+        [5] Row
+          [6] Cell = "Plain"
+      [7] WebArea
+        [8] Table
+          [9] Row
+      [10] Slider = "5" [settable]
+      [11] Cell = "see
+        [11](<https://example.test/a>)"
+    """
+
   private func context(
     paused: Bool = false, locked: Bool = false, elements: [Int: ReadPlan.Element] = ReadPlan.elements(in: tree),
-    exists: Bool = true
+    exists: Bool = true, bundleID: String = "com.apple.iWork.Numbers", running: Bool = true
   ) -> ReadPlan.Context {
     var settings = DeskSettings()
     try? settings.apps.add(Self.numbers)
     settings.paused = paused
     return ReadPlan.Context(
-      settings: settings, isLocked: locked, now: Date(), elements: elements, fileExists: { _ in exists })
+      settings: settings, isLocked: locked, now: Date(), elements: elements, bundleID: { _ in exists ? bundleID : nil },
+      isRunning: { _ in running })
   }
 
   private func request(
@@ -112,6 +130,62 @@ final class ReadPlanTests: XCTestCase {
     XCTAssertEqual(ReadPlan.line(for: request(.look), id: 7, in: context(exists: false)), .failure(.appMoved))
   }
 
+  func testAnotherAppAtTheListedPathIsRefused() {
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.look), id: 7, in: context(bundleID: "com.example.other")), .failure(.appMoved))
+    XCTAssertNoThrow(
+      try ReadPlan.line(for: request(.look), id: 7, in: context(bundleID: "COM.APPLE.IWORK.NUMBERS")).get())
+  }
+
+  /// desk would open an app that is not running; reading never does.
+  func testAnAppThatIsNotOpenIsRefused() {
+    XCTAssertEqual(ReadPlan.line(for: request(.look), id: 7, in: context(running: false)), .failure(.notRunning))
+  }
+
+  /// desk clicks a point on a row or cell, and the point may land on what is inside it.
+  func testARowOrCellWithAControlInsideIsNotChosen() throws {
+    let nested = context(elements: ReadPlan.elements(in: Self.nested))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 3), id: 7, in: nested), .failure(.holdsControl))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 2), id: 7, in: nested), .failure(.holdsControl))
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 5), id: 7, in: nested).get())
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 6), id: 7, in: nested).get())
+  }
+
+  func testARowInAWebPageIsNotChosen() {
+    let nested = context(elements: ReadPlan.elements(in: Self.nested))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 9), id: 7, in: nested), .failure(.insideWebPage))
+  }
+
+  func testARowTooDeepToReadIsNotChosen() {
+    let deep = String(repeating: "  ", count: ReadPlan.deepestIndent) + "[1] Row"
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.choose, element: 1), id: 7, in: context(elements: ReadPlan.elements(in: deep))),
+      .failure(.holdsControl))
+  }
+
+  /// Rich text writes a link as `[label](<url>)`, so a line can repeat an id; which one desk means is not known.
+  func testAnIdOnTwoLinesIsNeitherChosenNorScrolled() {
+    let nested = context(elements: ReadPlan.elements(in: Self.nested))
+    XCTAssertEqual(ReadPlan.elements(in: Self.nested)[11], .init(role: "", subrole: nil))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 11), id: 7, in: nested), .failure(.notReadable(role: "")))
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.scroll, element: 11, direction: .down), id: 7, in: nested),
+      .failure(.notScrollable(role: "")))
+  }
+
+  func testOnlyContainersAreScrolled() {
+    let nested = context(elements: ReadPlan.elements(in: Self.nested))
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.scroll, element: 7, direction: .down), id: 7, in: nested).get())
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.scroll, element: 10, direction: .up), id: 7, in: nested),
+      .failure(.notScrollable(role: "Slider")))
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.scroll, element: 7, direction: .down), id: 7, in: context()),
+      .failure(.notScrollable(role: "Button")))
+    XCTAssertEqual(
+      ReadPlan.line(for: request(.scroll, direction: .down), id: 7, in: nested), .failure(.noScrollTarget))
+  }
+
   func testAStepPastItsDeadlineIsRefused() {
     XCTAssertEqual(
       ReadPlan.line(for: request(.look, deadline: Date(timeIntervalSinceNow: -1)), id: 7, in: context()),
@@ -122,7 +196,9 @@ final class ReadPlanTests: XCTestCase {
   func testALineBreakInThePathStaysInsideTheOneLine() throws {
     var settings = DeskSettings()
     try settings.apps.add(.init(name: "Odd", bundleID: "com.example.odd", path: "/Applications/a\n{\"id\":1}.app"))
-    let context = ReadPlan.Context(settings: settings, isLocked: false, now: Date(), elements: [:], fileExists: { _ in true })
+    let context = ReadPlan.Context(
+      settings: settings, isLocked: false, now: Date(), elements: [:], bundleID: { _ in "com.example.odd" },
+      isRunning: { _ in true })
     let line = try ReadPlan.line(for: request(.look, app: "com.example.odd"), id: 7, in: context).get()
     XCTAssertEqual(try command(line)["app"] as? String, "/Applications/a\n{\"id\":1}.app")
   }

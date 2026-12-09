@@ -12,6 +12,7 @@ final class DeskRunnerTests: XCTestCase {
   }
 
   override func tearDownWithError() throws {
+    try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.appending(path: "locked").path)
     try? FileManager.default.removeItem(at: folder)
   }
 
@@ -22,6 +23,26 @@ final class DeskRunnerTests: XCTestCase {
       while IFS= read -r line; do
         id=$(printf '%s' "$line" | sed 's/.*"id":\([0-9]*\).*/\1/')
         printf '{"id":%s,"reply":{"type":"observation","app":"Numbers","bundle_id":"\#(bundleID)","pid":1,"window":"Budget","window_id":1,"frame":{"x":0,"y":0,"w":1,"h":1},"elements":2,"truncated":false,"diffed":false,"tree":"[1] Row\\n[2] Button \\"Delete\\"","removed":[]}}\n' "$id"
+      done
+      """#)
+  }
+
+  /// Answers the first line with a look and ends.
+  private func onceDesk() throws -> URL {
+    try script(
+      #"""
+      IFS= read -r line
+      id=$(printf '%s' "$line" | sed 's/.*"id":\([0-9]*\).*/\1/')
+      printf '{"id":%s,"reply":{"type":"observation","app":"Numbers","bundle_id":"com.apple.iWork.Numbers","pid":1,"window":"Budget","window_id":1,"frame":{"x":0,"y":0,"w":1,"h":1},"elements":1,"truncated":false,"diffed":false,"tree":"[1] Row","removed":[]}}\n' "$id"
+      """#)
+  }
+
+  /// Answers every line with a look carrying another request's id.
+  private func wrongIDDesk() throws -> URL {
+    try script(
+      #"""
+      while IFS= read -r line; do
+        printf '{"id":999,"reply":{"type":"observation","app":"Numbers","bundle_id":"com.apple.iWork.Numbers","pid":1,"window":"Budget","window_id":1,"frame":{"x":0,"y":0,"w":1,"h":1},"elements":1,"truncated":false,"diffed":false,"tree":"[1] Row","removed":[]}}\n'
       done
       """#)
   }
@@ -38,12 +59,17 @@ final class DeskRunnerTests: XCTestCase {
     return url
   }
 
-  private func runner(desk: URL, locked: Bool = false) throws -> (DeskRunner, URL) {
-    let settingsURL = folder.appending(path: "settings.json")
+  private func runner(
+    desk: URL, locked: Bool = false, settingsURL: URL? = nil, longestStep: TimeInterval = 30
+  ) throws -> (DeskRunner, URL) {
+    let settingsURL = settingsURL ?? folder.appending(path: "settings.json")
     var settings = DeskSettings()
     try settings.apps.add(.init(name: "Numbers", bundleID: "com.apple.iWork.Numbers", path: folder.path))
     try settings.save(to: settingsURL)
-    return (DeskRunner(desk: desk, settingsURL: settingsURL, isLocked: { locked }), settingsURL)
+    let runner = DeskRunner(
+      desk: desk, settingsURL: settingsURL, isLocked: { locked }, bundleID: { _ in "com.apple.iWork.Numbers" },
+      isRunning: { _ in true }, longestStep: longestStep)
+    return (runner, settingsURL)
   }
 
   private func request(_ step: DeskReadRequest.Step, element: Int? = nil, seconds: TimeInterval = 20) -> DeskReadRequest {
@@ -127,5 +153,70 @@ final class DeskRunnerTests: XCTestCase {
       }
       XCTAssertEqual(try JSONDecoder().decode(DeskRunResult.self, from: reply).outcome, outcome)
     }
+  }
+
+  func testAFarDeadlineIsCutToTheLongestStep() {
+    let now = Date()
+    let far = DeskReadRequest(
+      app: "com.apple.iWork.Numbers", step: .look, deadline: now.addingTimeInterval(3600))
+    XCTAssertEqual(DeskRunner.deadline(for: far, now: now, longest: 30), now.addingTimeInterval(30))
+    let near = DeskReadRequest(app: "com.apple.iWork.Numbers", step: .look, deadline: now.addingTimeInterval(5))
+    XCTAssertEqual(DeskRunner.deadline(for: near, now: now, longest: 30), now.addingTimeInterval(5))
+  }
+
+  func testAStepWithAFarDeadlineStillRunsOutOfTime() async throws {
+    let (runner, _) = try runner(desk: try silentDesk(), longestStep: 1)
+    let result = await runner.run(request(.look, seconds: 3600))
+    XCTAssertEqual(result.outcome, .timedOut)
+  }
+
+  /// AMATE closed the connection the step came on: the step stops, but a step from another connection does not.
+  func testAStepStopsWhenTheConnectionThatSentItCloses() async throws {
+    let (runner, settingsURL) = try runner(desk: try silentDesk())
+    let sender = UUID()
+    let look = request(.look)
+    let step = Task { await runner.run(look, sender: sender) }
+    try await Task.sleep(for: .milliseconds(500))
+    await runner.senderGone(UUID())
+    await runner.senderGone(sender)
+    let result = await step.value
+    XCTAssertEqual(result.outcome, .stopped)
+    XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
+  }
+
+  func testAStopHoldsEvenWhenThePauseCannotBeSaved() async throws {
+    let locked = folder.appending(path: "locked")
+    try FileManager.default.createDirectory(at: locked, withIntermediateDirectories: true)
+    let (runner, settingsURL) = try runner(desk: try answeringDesk(), settingsURL: locked.appending(path: "settings.json"))
+    try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: locked.path)
+    await runner.stop()
+    XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
+    let notSaved = await runner.pauseNotSaved
+    XCTAssertTrue(notSaved)
+    let next = await runner.run(request(.look))
+    XCTAssertEqual(next.outcome, .refused)
+    XCTAssertEqual(next.message, ReadPlan.Refusal.paused.message)
+    await runner.resume()
+    let resumed = await runner.run(request(.look))
+    XCTAssertEqual(resumed.outcome, .done, resumed.message)
+  }
+
+  /// A desk that ended is started again rather than written to.
+  func testADeskThatEndedIsStartedAgain() async throws {
+    let (runner, _) = try runner(desk: try onceDesk())
+    let first = await runner.run(request(.look))
+    XCTAssertEqual(first.outcome, .done, first.message)
+    try await Task.sleep(for: .milliseconds(500))
+    let second = await runner.run(request(.look))
+    XCTAssertEqual(second.outcome, .done, second.message)
+  }
+
+  func testAReplyForAnotherStepIsNotTaken() async throws {
+    let (runner, _) = try runner(desk: try wrongIDDesk())
+    let look = await runner.run(request(.look))
+    XCTAssertEqual(look.outcome, .failed)
+    XCTAssertNil(look.tree)
+    let choice = await runner.run(request(.choose, element: 1))
+    XCTAssertEqual(choice.outcome, .refused)
   }
 }

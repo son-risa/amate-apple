@@ -1,5 +1,5 @@
+import AppKit
 import CoreGraphics
-import Foundation
 
 /// Runs AMATE's reading steps through one `desk serve`, one step at a time. desk keeps element ids
 /// between looks only within one process, so the process stays up between steps until a step is
@@ -8,20 +8,42 @@ actor DeskRunner {
   private let desk: URL
   private let settingsURL: URL
   private let isLocked: @Sendable () -> Bool
+  private let bundleID: @Sendable (String) -> String?
+  private let isRunning: @Sendable (String) -> Bool
+  private let longestStep: TimeInterval
   private var session: DeskSession?
   private var nextID: UInt64 = 1
   /// From the latest look at each listed app, by lowercased bundle ID.
   private var elements: [String: [Int: ReadPlan.Element]] = [:]
-  private var running = false
+  /// The id of the step that is running, and the connection that sent it.
+  private var current: (id: UInt64, sender: UUID)?
   private var ending: DeskRunResult.Outcome?
+  /// Kept here as well as in the settings file, so a stop holds even when the file cannot be written.
+  private(set) var paused = false
+  private(set) var pauseNotSaved = false
 
   init(
     desk: URL = DeskProcess.executableURL, settingsURL: URL = DeskSettings.defaultURL,
-    isLocked: @escaping @Sendable () -> Bool = { DeskRunner.screenIsLocked() }
+    isLocked: @escaping @Sendable () -> Bool = { DeskRunner.screenIsLocked() },
+    bundleID: @escaping @Sendable (String) -> String? = { Bundle(path: $0)?.bundleIdentifier },
+    isRunning: @escaping @Sendable (String) -> Bool = {
+      !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty
+    },
+    longestStep: TimeInterval = 30
   ) {
+    // A write to a desk that has ended must fail, not end AMATE Desk.
+    signal(SIGPIPE, SIG_IGN)
     self.desk = desk
     self.settingsURL = settingsURL
     self.isLocked = isLocked
+    self.bundleID = bundleID
+    self.isRunning = isRunning
+    self.longestStep = longestStep
+  }
+
+  /// AMATE's deadline, but never further off than `longest` seconds, whatever AMATE sent.
+  static func deadline(for request: DeskReadRequest, now: Date, longest: TimeInterval) -> Date {
+    min(request.deadline, now.addingTimeInterval(longest))
   }
 
   /// Without a login session's dictionary the screen counts as locked.
@@ -30,21 +52,31 @@ actor DeskRunner {
     return info["CGSSessionScreenIsLocked"] as? Bool ?? false
   }
 
-  func run(_ request: DeskReadRequest) async -> DeskRunResult {
-    guard !running else { return .refused("Another step is still running.") }
+  /// `sender` names the connection the step came on; when it closes, the step stops.
+  func run(_ request: DeskReadRequest, sender: UUID = UUID()) async -> DeskRunResult {
+    guard current == nil else { return .refused("Another step is still running.") }
+    if let session, !session.isRunning {
+      // A desk that has ended forgot its element ids.
+      self.session = nil
+      elements = [:]
+    }
     let key = request.app.lowercased()
     let id = nextID
     nextID += 1
+    var settings = DeskSettings.load(from: settingsURL)
+    settings.paused = settings.paused || paused
+    // The lock is checked before the step only; a step already sent to desk runs on if the screen locks.
     let context = ReadPlan.Context(
-      settings: DeskSettings.load(from: settingsURL), isLocked: isLocked(), now: Date(), elements: elements[key] ?? [:])
+      settings: settings, isLocked: isLocked(), now: Date(), elements: elements[key] ?? [:], bundleID: bundleID,
+      isRunning: isRunning)
     let line: String
     switch ReadPlan.line(for: request, id: id, in: context) {
     case .failure(let refusal): return .refused(refusal.message)
     case .success(let built): line = built
     }
-    running = true
+    current = (id, sender)
     ending = nil
-    defer { running = false }
+    defer { current = nil }
     let session: DeskSession
     do {
       session = try self.session ?? DeskSession(desk: desk)
@@ -52,10 +84,11 @@ actor DeskRunner {
       return DeskRunResult(outcome: .failed, message: "desk could not be started.")
     }
     self.session = session
+    let deadline = Self.deadline(for: request, now: Date(), longest: longestStep)
     let timer = Task { [weak self] in
-      try? await Task.sleep(for: .seconds(max(0, request.deadline.timeIntervalSinceNow)))
+      try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow)))
       guard !Task.isCancelled else { return }
-      await self?.end(.timedOut)
+      await self?.end(.timedOut, step: id)
     }
     defer { timer.cancel() }
     let data = await Task.detached { try? session.exchange(line) }.value
@@ -63,11 +96,11 @@ actor DeskRunner {
       return DeskRunResult(
         outcome: ending,
         message: ending == .stopped
-          ? "The person stopped AMATE Desk. Do not go on; ask them what to do."
+          ? "AMATE Desk was stopped. Do not go on; ask the person what to do."
           : "The step ran out of time and was stopped.")
     }
     guard let data, let reply = try? DeskReply.decode(data), reply.id == id else {
-      end(.failed)
+      end(.failed, step: id)
       return DeskRunResult(outcome: .failed, message: "desk gave no answer AMATE Desk could read.")
     }
     return take(reply, app: key)
@@ -75,14 +108,34 @@ actor DeskRunner {
 
   /// Pauses AMATE Desk and ends the step that is running, if any.
   func stop() {
+    paused = true
     var settings = DeskSettings.load(from: settingsURL)
     settings.paused = true
-    try? settings.save(to: settingsURL)
+    do {
+      try settings.save(to: settingsURL)
+      pauseNotSaved = false
+    } catch {
+      pauseNotSaved = true
+    }
     end(.stopped)
   }
 
-  private func end(_ outcome: DeskRunResult.Outcome) {
-    if running { ending = outcome }
+  /// Only AMATE Desk's own window or menu calls this, after it has cleared the file's pause.
+  func resume() {
+    paused = false
+    pauseNotSaved = false
+  }
+
+  /// AMATE closed the connection (it quit, crashed or gave up waiting): the step it sent stops.
+  func senderGone(_ sender: UUID) {
+    guard let current, current.sender == sender else { return }
+    end(.stopped, step: current.id)
+  }
+
+  /// With `step`, only that step is ended, so a timer that fires late cannot end the next one.
+  private func end(_ outcome: DeskRunResult.Outcome, step: UInt64? = nil) {
+    if let step, current?.id != step { return }
+    if current != nil { ending = outcome }
     session?.terminate()
     session = nil
     elements = [:]
@@ -169,6 +222,8 @@ final class DeskSession: @unchecked Sendable {
   private let input = Pipe()
   private let output = Pipe()
   private var buffer = Data()
+
+  var isRunning: Bool { process.isRunning }
 
   init(desk: URL) throws {
     guard FileManager.default.isExecutableFile(atPath: desk.path) else { throw DeskFailure.missing }

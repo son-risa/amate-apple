@@ -98,6 +98,8 @@ struct DeskStatus: Codable, Equatable, Sendable {
   var runsInBackground: Bool
   /// Paused after the person stopped a step, until they resume it in AMATE Desk.
   var paused = false
+  /// AMATE Desk could not write the pause to its settings; it holds until AMATE Desk quits.
+  var pauseNotSaved = false
   /// The apps the person let AMATE read.
   var listedApps: [ListedApp] = []
 
