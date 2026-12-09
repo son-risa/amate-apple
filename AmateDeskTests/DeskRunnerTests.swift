@@ -102,6 +102,17 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertEqual(button.outcome, .refused)
   }
 
+  func testTheIndicatorIsToldWhichAppIsReadAndWhenItEnds() async throws {
+    let seen = Seen()
+    let settingsURL = folder.appending(path: "settings.json")
+    var settings = DeskSettings()
+    try settings.apps.add(.init(name: "Numbers", bundleID: "com.apple.iWork.Numbers", path: folder.path))
+    try settings.save(to: settingsURL)
+    let runner = DeskRunner(desk: try answeringDesk(), settingsURL: settingsURL, isLocked: { false }) { seen.add($0) }
+    _ = await runner.run(request(.look))
+    XCTAssertEqual(seen.names, ["Numbers", nil])
+  }
+
   func testNothingIsChosenBeforeALook() async throws {
     let (runner, _) = try runner(desk: try answeringDesk())
     let result = await runner.run(request(.choose, element: 1))
@@ -245,4 +256,15 @@ final class DeskRunnerTests: XCTestCase {
     let choice = await runner.run(request(.choose, element: 1))
     XCTAssertEqual(choice.outcome, .refused)
   }
+}
+
+private final class Seen: @unchecked Sendable {
+  private let lock = NSLock()
+  private var all: [String?] = []
+
+  func add(_ name: String?) {
+    lock.withLock { all.append(name) }
+  }
+
+  var names: [String?] { lock.withLock { all } }
 }

@@ -7,7 +7,7 @@ struct AmateDeskApp: App {
 
   var body: some Scene {
     MenuBarExtra("AMATE Desk", systemImage: "macwindow") {
-      DeskMenu(model: delegate.model)
+      DeskMenu(model: delegate.model, delegate: delegate)
     }
     .menuBarExtraStyle(.menu)
   }
@@ -19,6 +19,10 @@ struct AmateDeskApp: App {
 final class DeskAppDelegate: NSObject, NSApplicationDelegate {
   let model: DeskModel
   private var listener: DeskLinkListener?
+  private var runner: DeskRunner?
+  private var indicator: DeskIndicator?
+  private var stopKey: DeskStopKey?
+  private var appsWindow: NSWindow?
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
   nonisolated override init() {
@@ -30,7 +34,15 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
     if BackgroundAgent.isRunningAsAgent {
       let model = model
-      listener = DeskLinkListener(team: DeskLink.team, runner: DeskRunner()) { await model.status() }
+      // The delegate lives as long as the app, so the runner may hold it.
+      let runner = DeskRunner { name in
+        Task { @MainActor in self.showActivity(name) }
+      }
+      self.runner = runner
+      indicator = DeskIndicator { [weak self] in self?.stopStep() }
+      stopKey = DeskStopKey { [weak self] in self?.stopStep() }
+      stopKey?.register()
+      listener = DeskLinkListener(team: DeskLink.team, runner: runner) { await model.status() }
       listener?.start()
     } else if BackgroundAgent.isAllowed {
       let alert = NSAlert()
@@ -41,10 +53,36 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     }
     Task { await model.refresh() }
   }
+
+  /// The indicator's button, the stop key and the menu all come here.
+  func stopStep() {
+    Task {
+      await runner?.stop()
+      model.reloadSettings()
+    }
+  }
+
+  func showApps() {
+    model.reloadSettings()
+    let window =
+      appsWindow
+      ?? NSWindow(contentViewController: NSHostingController(rootView: AppsView(model: model)))
+    window.title = String(localized: "Apps AMATE May Read")
+    window.isReleasedWhenClosed = false
+    appsWindow = window
+    NSApp.activate()
+    window.makeKeyAndOrderFront(nil)
+  }
+
+  private func showActivity(_ name: String?) {
+    model.reading = name
+    if let name { indicator?.show(name) } else { indicator?.hide() }
+  }
 }
 
 private struct DeskMenu: View {
   let model: DeskModel
+  let delegate: DeskAppDelegate
 
   var body: some View {
     Text("AMATE Desk \(DeskModel.appVersion)")
@@ -59,6 +97,15 @@ private struct DeskMenu: View {
     if let failure = model.backgroundFailure {
       Text(verbatim: failure)
     }
+    Divider()
+    if let reading = model.reading {
+      Button("Stop Reading \(reading) (\(DeskStopKey.label))") { delegate.stopStep() }
+    }
+    if model.settings.paused {
+      Text("Paused after a stop")
+      Button("Resume") { model.resume() }
+    }
+    Button("Apps AMATE May Read…") { delegate.showApps() }
     Divider()
     Button("Ask for Permissions…") { Task { await model.askForPermissions() } }
     Button("Open Privacy & Security Settings") { model.openPrivacySettings() }

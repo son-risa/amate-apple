@@ -11,6 +11,67 @@ final class DeskModel {
   private(set) var failure: DeskFailure?
   private(set) var allowedInBackground = false
   private(set) var backgroundFailure: String?
+  private(set) var settings: DeskSettings
+  /// The listed app's name while a step runs.
+  var reading: String?
+  private let settingsURL: URL
+
+  init(settingsURL: URL = DeskSettings.defaultURL) {
+    self.settingsURL = settingsURL
+    settings = DeskSettings.load(from: settingsURL)
+  }
+
+  enum Choice: Equatable {
+    case add(AppList.Entry)
+    /// Allowed after the person confirms the warning.
+    case warn(AppList.Entry)
+    case refuse(String)
+  }
+
+  /// What choosing the app at `url` would do. Bundle IDs are read from the app itself.
+  static func choice(forAppAt url: URL) -> Choice {
+    guard let bundle = Bundle(url: url) else { return .refuse(String(localized: "This is not an app.")) }
+    let name =
+      (bundle.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String)
+      ?? (bundle.object(forInfoDictionaryKey: "CFBundleName") as? String) ?? url.deletingPathExtension().lastPathComponent
+    switch AppList.refusal(for: bundle.bundleIdentifier) {
+    case .noBundleID?:
+      return .refuse(String(localized: "This app has no bundle ID, so AMATE Desk cannot tell it apart."))
+    case .neverListed?:
+      return .refuse(String(localized: "AMATE Desk never lets AMATE read \(name)."))
+    case nil:
+      let entry = AppList.Entry(name: name, bundleID: bundle.bundleIdentifier ?? "", path: url.standardizedFileURL.path)
+      return AppList.needsWarning(entry.bundleID) ? .warn(entry) : .add(entry)
+    }
+  }
+
+  func add(_ entry: AppList.Entry) {
+    reloadSettings()
+    try? settings.apps.add(entry)
+    saveSettings()
+  }
+
+  func remove(bundleID: String) {
+    reloadSettings()
+    settings.apps.remove(bundleID: bundleID)
+    saveSettings()
+  }
+
+  /// Only here, in AMATE Desk's own window or menu, does a pause end.
+  func resume() {
+    reloadSettings()
+    settings.paused = false
+    saveSettings()
+  }
+
+  /// The agent's runner writes the pause; read it again before showing or changing anything.
+  func reloadSettings() {
+    settings = DeskSettings.load(from: settingsURL)
+  }
+
+  private func saveSettings() {
+    try? settings.save(to: settingsURL)
+  }
 
   static var appVersion: String {
     (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? ""
@@ -29,7 +90,7 @@ final class DeskModel {
 
   func status() async -> DeskStatus {
     await refresh()
-    let settings = DeskSettings.load()
+    reloadSettings()
     return DeskStatus(
       linkVersion: DeskLink.version, appVersion: Self.appVersion, permissions: permissions,
       runsInBackground: allowedInBackground, paused: settings.paused,

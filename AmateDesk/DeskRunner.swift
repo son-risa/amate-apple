@@ -11,6 +11,8 @@ actor DeskRunner {
   private let bundleID: @Sendable (String) -> String?
   private let isRunning: @Sendable (String, String) -> Bool
   private let longestStep: TimeInterval
+  /// Told the listed app's name when a step starts, and nil when it ends, for the indicator.
+  private let onActivity: @Sendable (String?) -> Void
   private var session: DeskSession?
   private var nextID: UInt64 = 1
   /// From the latest look at each listed app, by lowercased bundle ID.
@@ -27,7 +29,8 @@ actor DeskRunner {
     isLocked: @escaping @Sendable () -> Bool = { DeskRunner.screenIsLocked() },
     bundleID: @escaping @Sendable (String) -> String? = { ReadPlan.bundleID(at: $0) },
     isRunning: @escaping @Sendable (String, String) -> Bool = { ReadPlan.isRunning(bundleID: $0, at: $1) },
-    longestStep: TimeInterval = 30
+    longestStep: TimeInterval = 30,
+    onActivity: @escaping @Sendable (String?) -> Void = { _ in }
   ) {
     // A write to a desk that has ended must fail, not end AMATE Desk.
     signal(SIGPIPE, SIG_IGN)
@@ -37,6 +40,7 @@ actor DeskRunner {
     self.bundleID = bundleID
     self.isRunning = isRunning
     self.longestStep = longestStep
+    self.onActivity = onActivity
   }
 
   /// AMATE's deadline, but never further off than `longest` seconds, whatever AMATE sent.
@@ -74,7 +78,11 @@ actor DeskRunner {
     }
     current = (id, sender)
     ending = nil
-    defer { current = nil }
+    onActivity(context.settings.apps.entry(for: request.app)?.name ?? request.app)
+    defer {
+      current = nil
+      onActivity(nil)
+    }
     let session: DeskSession
     do {
       session = try self.session ?? DeskSession(desk: desk)
