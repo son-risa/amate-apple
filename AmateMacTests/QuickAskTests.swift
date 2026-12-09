@@ -101,6 +101,21 @@ final class QuickAskTests: XCTestCase {
     XCTAssertNil(quickAsk.finishedReply)
   }
 
+  func testAReplyStillComingOrWithoutTextIsNotCopyable() throws {
+    var partial = RunReply()
+    _ = partial.apply(try event(#"{"type":"CUSTOM","name":"run","value":{"status":"running","partial":"So far"}}"#))
+    XCTAssertNil(QuickAsk.copyable(phase: .streaming, reply: partial))
+    XCTAssertNil(QuickAsk.copyable(phase: .sending, reply: partial))
+    XCTAssertEqual(QuickAsk.copyable(phase: .ended, reply: partial), "So far")
+    XCTAssertNil(QuickAsk.copyable(phase: .ended, reply: .approvalNeeded()))
+  }
+
+  func testCopyTakesTheReplyAsThePanelShowsIt() {
+    XCTAssertEqual(
+      QuickAskView.plainText("**Total** is [here](https://example.com) and `x`.\n\n| a \\| b |"),
+      "Total is here and x.\n\n| a | b |")
+  }
+
   func testCopyingReplacesThePasteboardWithPlainText() {
     let pasteboard = NSPasteboard.withUniqueName()
     defer { pasteboard.releaseGlobally() }

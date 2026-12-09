@@ -74,6 +74,10 @@ struct QuickAskView: View {
     .onDrop(of: [.image, .fileURL], isTargeted: nil) { Self.drop($0, into: quickAsk) }
     .onAppear { fieldFocused = true }
     .onChange(of: quickAsk.focusRequest) { fieldFocused = true }
+    .onChange(of: quickAsk.finishedReply) {
+      hideCopied?.cancel()
+      copied = false
+    }
   }
 
   /// What goes with the next request, each with a button to take it off.
@@ -160,7 +164,7 @@ struct QuickAskView: View {
       if copied {
         Text("Copied to Clipboard").foregroundStyle(.secondary)
       }
-      Button("Copy") { copy(text) }
+      Button("Copy") { copy(Self.plainText(text)) }
         .keyboardShortcut("c", modifiers: [.command, .shift])
         .help("Copy the reply (⇧⌘C)")
       if let table = ReplyTable.tsv(text) {
@@ -178,6 +182,11 @@ struct QuickAskView: View {
       try? await Task.sleep(for: .seconds(2))
       if !Task.isCancelled { copied = false }
     }
+  }
+
+  /// The reply's text as the panel shows it, without the Markdown marks.
+  static func plainText(_ text: String) -> String {
+    markdown(text).map { String($0.characters) } ?? text
   }
 
   static func write(_ text: String, to pasteboard: NSPasteboard) {

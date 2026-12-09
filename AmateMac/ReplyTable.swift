@@ -19,17 +19,17 @@ enum ReplyTable {
     let lines = markdown.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
       .map { $0.trimmingCharacters(in: .whitespaces) }
     var tables: [[[String]]] = []
-    var fence: String?
+    var open: Fence?
     var i = 0
     while i < lines.count {
       let line = lines[i]
-      if let open = fence {
-        if line.hasPrefix(open) { fence = nil }
+      if let fence = open {
+        if fence.isClosed(by: line) { open = nil }
         i += 1
         continue
       }
-      if line.hasPrefix("```") || line.hasPrefix("~~~") {
-        fence = String(line.prefix(3))
+      if let fence = Fence(line) {
+        open = fence
         i += 1
         continue
       }
@@ -39,10 +39,10 @@ enum ReplyTable {
         i += 1
         continue
       }
-      var rows = [header]
+      var rows = [header.map(cell)]
       i += 2
       while i < lines.count, let cells = row(lines[i]) {
-        rows.append(cells + Array(repeating: "", count: max(0, width - cells.count)))
+        rows.append(cells.map(cell) + Array(repeating: "", count: max(0, width - cells.count)))
         i += 1
       }
       tables.append(rows)
@@ -50,19 +50,43 @@ enum ReplyTable {
     return tables
   }
 
-  /// The cells of a line, or nil when it has no `|` other than an escaped one.
+  /// The opening of a code block: three or more backticks or tildes. Only a line of the same mark,
+  /// at least as long and with nothing after it, closes it.
+  private struct Fence {
+    let mark: Character
+    let count: Int
+
+    init?(_ line: String) {
+      guard let mark = line.first, mark == "`" || mark == "~" else { return nil }
+      count = line.prefix { $0 == mark }.count
+      self.mark = mark
+      guard count >= 3 else { return nil }
+    }
+
+    func isClosed(by line: String) -> Bool {
+      line.count >= count && line.allSatisfy { $0 == mark }
+    }
+  }
+
+  /// The cells of a line as written, or nil when it has no unescaped `|`. As in GitHub's
+  /// Markdown, `\|` is a `|` in the cell and other escapes are left to the inline Markdown, so a
+  /// `|` after `\\` ends the cell.
   private static func row(_ line: String) -> [String]? {
     var cells: [String] = []
     var cell = ""
     var pipes = 0
+    var endsWithPipe = false
     var rest = Substring(line)
     while let c = rest.popFirst() {
-      if c == "\\", rest.first == "|" {
-        cell.append(rest.removeFirst())
+      endsWithPipe = false
+      if c == "\\", let next = rest.popFirst() {
+        if next != "|" { cell.append(c) }
+        cell.append(next)
       } else if c == "|" {
         cells.append(cell)
         cell = ""
         pipes += 1
+        endsWithPipe = true
       } else {
         cell.append(c)
       }
@@ -70,8 +94,8 @@ enum ReplyTable {
     cells.append(cell)
     guard pipes > 0 else { return nil }
     if line.hasPrefix("|") { cells.removeFirst() }
-    if line.hasSuffix("|") && !line.hasSuffix("\\|") { cells.removeLast() }
-    return cells.map(clean)
+    if endsWithPipe { cells.removeLast() }
+    return cells.map { $0.trimmingCharacters(in: .whitespaces) }
   }
 
   /// The number of cells when the line is an alignment row such as `| :--- | :---: |`.
@@ -82,10 +106,30 @@ enum ReplyTable {
     return cells.count
   }
 
-  /// A tab or a line break (`<br>` in a cell) would start a new cell or row in the spreadsheet.
-  private static func clean(_ cell: String) -> String {
-    cell.replacing(#/<br\s*/?>/#.ignoresCase(), with: " ")
-      .replacing("\t", with: " ")
-      .trimmingCharacters(in: .whitespaces)
+  /// The cell's text as the reply shows it, without the Markdown marks. A tab or a line break
+  /// (`<br>`) would start a new cell or row in the spreadsheet, so it becomes a space.
+  private static func cell(_ written: String) -> String {
+    let flat = written.replacing(#/<br\s*/?>/#.ignoresCase(), with: " ").replacing("\t", with: " ")
+    let shown =
+      (try? AttributedString(markdown: flat, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
+      .map { String($0.characters) } ?? flat
+    return asText(shown.trimmingCharacters(in: .whitespaces))
+  }
+
+  /// A spreadsheet takes a cell starting with `=` or `@`, or with `+` or `-` before anything but a
+  /// number, as a formula. The reply can carry text from other apps, so such a cell gets a
+  /// leading `'`, which keeps it text.
+  static func asText(_ cell: String) -> String {
+    guard let first = cell.first, cell.count > 1 else { return cell }
+    switch first {
+    case "=", "@":
+      return "'" + cell
+    case "+", "-":
+      var number = String(cell.dropFirst()).replacingOccurrences(of: ",", with: "")
+      if number.hasSuffix("%") { number.removeLast() }
+      return Double(number) == nil ? "'" + cell : cell
+    default:
+      return cell
+    }
   }
 }

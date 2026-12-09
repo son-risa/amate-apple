@@ -62,9 +62,36 @@ final class ReplyTableTests: XCTestCase {
       |---|---|
       | a \\| b | first<br>second<BR/>third |
       | tab\tinside | `x \\| y` |
+      | ends | with \\|
+      | c:\\\\| d |
       """
     XCTAssertEqual(
-      ReplyTable.tsv(reply), "Rule\tNote\na | b\tfirst second third\ntab inside\t`x | y`")
+      ReplyTable.tsv(reply),
+      "Rule\tNote\na | b\tfirst second third\ntab inside\tx | y\nends\twith |\nc:\\\td")
+  }
+
+  func testMarkdownInACellIsCopiedAsTheReplyShowsIt() {
+    let reply = """
+      | Item | Quote |
+      |---|---|
+      | **Total** | [Estimate](https://example.com/q) _final_ |
+      """
+    XCTAssertEqual(ReplyTable.tsv(reply), "Item\tQuote\nTotal\tEstimate final")
+  }
+
+  func testCellsASpreadsheetWouldTakeAsFormulasStayText() {
+    let reply = """
+      | A | B | C | D | E | F | G |
+      |---|---|---|---|---|---|---|
+      | =HYPERLINK("https://example.com","x") | @SUM(A1) | -abc | +1 | -5 | +1,000 | -12.5% |
+      | - | = | 1-2 | a=b | | | |
+      """
+    XCTAssertEqual(
+      ReplyTable.tables(in: reply)[0][1...],
+      [
+        ["'=HYPERLINK(\"https://example.com\",\"x\")", "'@SUM(A1)", "'-abc", "+1", "-5", "+1,000", "-12.5%"],
+        ["-", "=", "1-2", "a=b", "", "", ""],
+      ])
   }
 
   func testRowsWithOtherNumbersOfCellsKeepTheColumnsInLine() {
@@ -89,7 +116,16 @@ final class ReplyTableTests: XCTestCase {
       | c | d |
       |---|---|
       ~~~
+      ````
+      ```
+      | e | f |
+      |---|---|
+      ````
+
+      | Shown | Too |
+      |---|---|
+      | 3 | 4 |
       """
-    XCTAssertNil(ReplyTable.tsv(reply))
+    XCTAssertEqual(ReplyTable.tsv(reply), "Shown\tToo\n3\t4")
   }
 }
