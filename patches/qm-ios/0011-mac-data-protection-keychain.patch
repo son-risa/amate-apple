@@ -1,0 +1,19 @@
+--- a/QM/SessionVault.swift
++++ b/QM/SessionVault.swift
+@@ -5,11 +5,15 @@
+   let account: String
+ 
+   private var query: [String: Any] {
+-    [
++    var query: [String: Any] = [
+       kSecClass as String: kSecClassGenericPassword,
+       kSecAttrService as String: "org.qm.portal-session",
+       kSecAttrAccount as String: account,
+     ]
++    #if os(macOS) && !AMATE_FILE_KEYCHAIN
++    query[kSecUseDataProtectionKeychain as String] = true
++    #endif
++    return query
+   }
+ 
+   func read() -> String? {

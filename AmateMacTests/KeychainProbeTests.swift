@@ -2,8 +2,8 @@ import Security
 import XCTest
 
 /// Records whether this build can write to the data protection keychain, without failing.
-/// The Mac app keeps its session in the file-based keychain until it is signed for TestFlight;
-/// the data protection keychain needs a signed application identifier, which CI's ad-hoc build lacks.
+/// The Mac app keeps its session in the data protection keychain, which needs a signed application
+/// identifier; CI's ad-hoc build lacks one, so its tests use the file-based keychain (AMATE_FILE_KEYCHAIN).
 final class KeychainProbeTests: XCTestCase {
   func testRecordDataProtectionKeychainWrite() {
     let query: [String: Any] = [

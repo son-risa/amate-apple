@@ -103,19 +103,38 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+      # The ad-hoc signature has no application identifier, so the data protection keychain refuses
+      # it (-34018). The tests keep the session in the file-based keychain; TestFlight builds don't.
       - name: Build and test the Mac app
         run: |
           set -o pipefail
           status=0
           xcodebuild test -project Amate.xcodeproj -scheme AmateMac -onlyUsePackageVersionsFromResolvedFile \
             -destination 'platform=macOS,arch=arm64' -resultBundlePath "$RUNNER_TEMP/AmateMac.xcresult" \
+            -derivedDataPath "$RUNNER_TEMP/mac-dd" \
             CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
+            AMATE_KEYCHAIN_CONDITION=AMATE_FILE_KEYCHAIN \
             | tee "$RUNNER_TEMP/AmateMac-test.log" || status=$?
           grep 'KEYCHAIN-PROBE' "$RUNNER_TEMP/AmateMac-test.log" || true
           exit $status
       - name: Check the number of tests run
         run: python3 scripts/check-test-count.py "$RUNNER_TEMP/AmateMac.xcresult" scripts/tests-floor-mac.txt
+      # Compiles the data protection keychain path that TestFlight ships, and checks what the
+      # Mac App Store asks of the bundle: an icon and a category.
       - name: Build the Release configuration
         run: |
           xcodebuild build -project Amate.xcodeproj -scheme AmateMac -configuration Release \
-            -onlyUsePackageVersionsFromResolvedFile -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
+            -onlyUsePackageVersionsFromResolvedFile -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath "$RUNNER_TEMP/mac-dd"
+          # The file-based keychain is for CI's test build only; a Release build must not carry it.
+          conditions=$(xcodebuild -showBuildSettings -project Amate.xcodeproj -scheme AmateMac -configuration Release \
+            | grep -E '^ *SWIFT_ACTIVE_COMPILATION_CONDITIONS =')
+          echo "$conditions"
+          if grep -q AMATE_FILE_KEYCHAIN <<< "$conditions"; then
+            echo "The Release configuration sets AMATE_FILE_KEYCHAIN" >&2
+            exit 1
+          fi
+          app="$RUNNER_TEMP/mac-dd/Build/Products/Release/Amate.app"
+          test -s "$app/Contents/Resources/AppIcon.icns"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :LSApplicationCategoryType' "$app/Contents/Info.plist"
