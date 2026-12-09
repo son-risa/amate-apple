@@ -5,6 +5,7 @@ struct QuickAskView: View {
   @Bindable var quickAsk: QuickAsk
   let close: () -> Void
   let openInBrowser: () -> Void
+  let addScreen: () -> Void
   @FocusState private var fieldFocused: Bool
 
   var body: some View {
@@ -18,6 +19,12 @@ struct QuickAskView: View {
           .lineLimit(1...6)
           .focused($fieldFocused)
           .onSubmit(submit)
+        Button(action: addScreen) {
+          Label("Add Picture of a Window or Screen", systemImage: "macwindow.badge.plus")
+        }
+        .labelStyle(.iconOnly)
+        .help("Add Picture of a Window or Screen")
+        .disabled(!quickAsk.canAttachMore)
         if quickAsk.phase == .streaming {
           Button("Stop Reply") { Task { await quickAsk.stop() } }
         } else {

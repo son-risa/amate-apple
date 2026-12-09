@@ -101,13 +101,31 @@ final class QuickAsk {
     await prepareAndAttach(.file(url), name: url.lastPathComponent)
   }
 
+  var canAttachMore: Bool {
+    attachments.count + preparingImages < Self.maximumAttachments
+  }
+
+  /// A picture of a window or display, already a JPEG, or why it could not be taken.
+  func attachCapture(_ captured: Result<Data, AttachRefusal>) {
+    switch captured {
+    case .success(let jpeg):
+      guard canAttachMore else {
+        failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
+        return
+      }
+      attachments.append(QuickAttachment(name: "screen-\(attachments.count + 1).jpg", data: jpeg))
+    case .failure(let refusal):
+      refuse(refusal)
+    }
+  }
+
   /// Shows why something was not attached.
   func refuse(_ refusal: AttachRefusal) {
     failure = refusal.message
   }
 
   private func prepareAndAttach(_ source: ImageSource, name: String) async {
-    guard attachments.count + preparingImages < Self.maximumAttachments else {
+    guard canAttachMore else {
       failure = String(localized: "Up to 10 files can be attached. Remove an attachment before adding more.")
       return
     }
