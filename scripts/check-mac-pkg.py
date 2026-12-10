@@ -6,8 +6,13 @@ The data protection keychain (patches/qm-ios/0011) honours com.apple.application
 when a profile authorizes it; without one every session write fails with -34018. Fails when:
 - the package holds no Amate.app, or the app has no Contents/embedded.provisionprofile;
 - the profile's application identifier is not RA5A5W7PJB.jp.co.sonrisa.amate;
-- the app's signature claims a different application identifier.
+- the app's signature claims a different application identifier;
+- the app claims an App Group the profile does not authorize. taskgated then reports "Unsatisfied
+  entitlements" and clears the app's entitlements-validated flag, and the data protection keychain
+  stops honouring the application identifier too. The profile authorizes `<team>.*` once the App ID
+  has the App Groups capability.
 """
+import fnmatch
 import pathlib
 import plistlib
 import subprocess
@@ -16,6 +21,7 @@ import tempfile
 
 APP_ID = "RA5A5W7PJB.jp.co.sonrisa.amate"
 KEY = "com.apple.application-identifier"
+GROUPS = "com.apple.security.application-groups"
 
 
 def main() -> int:
@@ -30,6 +36,13 @@ def main() -> int:
         app = apps[0]
         problems = []
 
+        signed = subprocess.run(
+            ["codesign", "-d", "--entitlements", "-", "--xml", str(app)], check=True, capture_output=True
+        ).stdout
+        claims = plistlib.loads(signed) if signed.strip() else {}
+        if claims.get(KEY) != APP_ID:
+            problems.append(f"the app's signature claims {KEY} {claims.get(KEY)!r}, not {APP_ID!r}")
+
         profile = app / "Contents/embedded.provisionprofile"
         if not profile.is_file():
             problems.append(f"{profile.relative_to(out)} is missing")
@@ -43,13 +56,10 @@ def main() -> int:
                 problems.append(f"the profile {info.get('Name')!r} grants {KEY} {granted!r}, not {APP_ID!r}")
             else:
                 print(f"profile {info.get('Name')!r} grants {KEY} {granted}, expires {info.get('ExpirationDate')}")
-
-        signed = subprocess.run(
-            ["codesign", "-d", "--entitlements", "-", "--xml", str(app)], check=True, capture_output=True
-        ).stdout
-        claimed = (plistlib.loads(signed) if signed.strip() else {}).get(KEY)
-        if claimed != APP_ID:
-            problems.append(f"the app's signature claims {KEY} {claimed!r}, not {APP_ID!r}")
+            allowed = info.get("Entitlements", {}).get(GROUPS, [])
+            for group in claims.get(GROUPS, []):
+                if not any(fnmatch.fnmatchcase(group, pattern) for pattern in allowed):
+                    problems.append(f"the app claims the App Group {group!r}, which the profile does not authorize ({allowed!r})")
 
     for p in problems:
         print(p, file=sys.stderr)
