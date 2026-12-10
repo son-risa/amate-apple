@@ -18,7 +18,7 @@ description: AMATE の AI は、メールや書類、表、社内のデータを
   <ul class="rh-status" aria-label="いまの状態">
     <li><code>v0.1.0</code></li>
     <li>iPhone・Mac は TestFlight だけ</li>
-    <li>AMATE Desk 0.1.0 は GitHub Releases</li>
+    <li>AMATE Desk 0.1.1 は GitHub Releases</li>
     <li>MIT License</li>
   </ul>
 </header>
@@ -257,7 +257,7 @@ open Amate.xcodeproj</code></pre>
   <h2 id="status">状態と今後</h2>
   <ul class="rh-list">
     <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、TestFlight で試す人に配っています。</li>
-    <li>AMATE Desk 0.1.0 を GitHub Releases で配っています。Developer ID で署名し、Apple の公証を通しています。選んだアプリを読むだけです。</li>
+    <li>AMATE Desk 0.1.1 を GitHub Releases で配っています。Developer ID で署名し、Apple の公証を通しています。選んだアプリを読むだけです。</li>
     <li>次は、Mac の操作の記録を AMATE のサーバへ送ること、その後に書き込む操作です。書き込む操作は、そのたびに本人の iPhone でパスキーを使って先に承認します。</li>
     <li>App Store へは、AMATE のアプリのデザインが決まってから出します。時期は知らせていません。</li>
   </ul>

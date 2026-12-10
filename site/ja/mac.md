@@ -26,7 +26,7 @@ macOS 15.0 以降で動きます。
 
 ## AMATE Desk {#amate-desk}
 
-AMATE Desk は、2 つめのメニューバーのアプリです。版 0.1.0 を GitHub Releases で配っています。読むだけです。
+AMATE Desk は、2 つめのメニューバーのアプリです。版 0.1.1 を GitHub Releases で配っています。読むだけです。
 
 ### 読むもの
 
