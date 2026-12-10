@@ -64,9 +64,19 @@ final class DeskModel {
 
   /// Only here, in AMATE Desk's own window or menu, does a pause end.
   func resume() async {
-    guard await update({ $0.paused = false }) else { return }
+    if let runner {
+      do {
+        settings = try await runner.resume()
+        saveFailure = nil
+      } catch {
+        reloadSettings()
+        saveFailure = String(localized: "The change could not be saved.")
+        return
+      }
+    } else {
+      guard await update({ $0.paused = false }) else { return }
+    }
     pauseHeld = false
-    await runner?.resume()
   }
 
   /// The agent's runner writes the pause; read it again before showing or changing anything.

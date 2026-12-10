@@ -108,8 +108,10 @@ struct DeskSettings: Codable, Equatable, Sendable {
 
   /// Reads, changes and writes the file under an exclusive lock on a file beside it. The agent and a
   /// copy of AMATE Desk opened from Finder both write the settings, so a change made between another
-  /// writer's read and write is never lost. A file that cannot be read is kept beside it as
-  /// `.damaged`, and the change starts from an empty, paused list rather than from what it held.
+  /// writer's read and write is never lost. A file whose contents cannot be decoded is kept beside it as
+  /// `.damaged`, and the change starts from an empty, paused list rather than from what it held. A file
+  /// that cannot be read at all (its permissions, say) is left where it is and the change fails, so the
+  /// window says the change was not saved instead of quietly starting the list again.
   static func update(at url: URL = defaultURL, _ change: (inout DeskSettings) -> Void) throws -> DeskSettings {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     let lock = open(url.path + ".lock", O_RDWR | O_CREAT | O_CLOEXEC, 0o600)
@@ -119,7 +121,8 @@ struct DeskSettings: Codable, Equatable, Sendable {
     guard flock(lock, LOCK_EX) == 0 else { throw CocoaError(.fileLocking) }
     var settings = DeskSettings()
     if FileManager.default.fileExists(atPath: url.path) {
-      if let data = try? Data(contentsOf: url), let read = try? JSONDecoder().decode(Self.self, from: data) {
+      let data = try Data(contentsOf: url)
+      if let read = try? JSONDecoder().decode(Self.self, from: data) {
         settings = read
       } else {
         let damaged = url.appendingPathExtension("damaged")

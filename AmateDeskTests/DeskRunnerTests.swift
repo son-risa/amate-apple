@@ -143,6 +143,33 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertEqual(saved.apps.entries, [])
   }
 
+  /// Another process holding the lock and never letting go must not keep the stop key from working: the
+  /// step ends and the menu is told before the stop waits to write the file.
+  func testAStopEndsTheStepBeforeItWaitsForTheLock() async throws {
+    let seen = Seen()
+    let (_, settingsURL) = try runner(desk: try silentDesk())
+    let runner = DeskRunner(
+      desk: try silentDesk(), settingsURL: settingsURL, isLocked: { false }, bundleID: { _ in "com.apple.iWork.Numbers" },
+      isRunning: { _, _ in true }, onPause: { seen.add("paused") })
+    let look = request(.look)
+    let step = Task { await runner.run(look) }
+    try await Task.sleep(for: .milliseconds(300))
+    let lock = open(settingsURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+    XCTAssertGreaterThanOrEqual(lock, 0)
+    XCTAssertEqual(flock(lock, LOCK_EX), 0)
+    let stop = Task { await runner.stop() }
+    for _ in 0..<50 where seen.names.isEmpty {
+      try await Task.sleep(for: .milliseconds(100))
+    }
+    XCTAssertEqual(seen.names, ["paused"])
+    XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
+    close(lock)
+    await stop.value
+    let result = await step.value
+    XCTAssertEqual(result.outcome, .stopped)
+    XCTAssertTrue(DeskSettings.load(from: settingsURL).paused)
+  }
+
   func testNothingIsChosenBeforeALook() async throws {
     let (runner, _) = try runner(desk: try answeringDesk())
     let result = await runner.run(request(.choose, element: 1))
@@ -263,7 +290,14 @@ final class DeskRunnerTests: XCTestCase {
     let next = await runner.run(request(.look))
     XCTAssertEqual(next.outcome, .refused)
     XCTAssertEqual(next.message, ReadPlan.Refusal.paused.message)
-    await runner.resume()
+    do {
+      try await runner.resume()
+      XCTFail("resumed although the file could not be written")
+    } catch {}
+    let stillPaused = await runner.paused
+    XCTAssertTrue(stillPaused)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: locked.path)
+    try await runner.resume()
     let resumed = await runner.run(request(.look))
     XCTAssertEqual(resumed.outcome, .done, resumed.message)
   }

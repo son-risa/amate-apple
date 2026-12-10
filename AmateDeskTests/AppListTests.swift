@@ -69,6 +69,34 @@ final class AppListTests: XCTestCase {
     XCTAssertTrue(settings.apps.entries.isEmpty)
   }
 
+  /// A change made to a damaged file starts from an empty list that stays paused.
+  func testAChangeToADamagedSettingsFileStaysPaused() throws {
+    let url = temporaryURL()
+    addTeardownBlock {
+      try? FileManager.default.removeItem(at: url.appendingPathExtension("damaged"))
+      try? FileManager.default.removeItem(at: URL(fileURLWithPath: url.path + ".lock"))
+    }
+    try Data("{not json".utf8).write(to: url)
+    let changed = try DeskSettings.update(at: url) {
+      try? $0.apps.add(.init(name: "Numbers", bundleID: "com.apple.iWork.Numbers", path: "/Applications/Numbers.app"))
+    }
+    XCTAssertTrue(changed.paused)
+    XCTAssertTrue(DeskSettings.load(from: url).paused)
+    XCTAssertEqual(DeskSettings.load(from: url).apps.entries.map(\.bundleID), ["com.apple.iWork.Numbers"])
+  }
+
+  /// A file that cannot be read is not taken for a damaged one: it stays, and the change fails.
+  func testASettingsFileThatCannotBeReadIsLeftWhereItIs() throws {
+    let url = temporaryURL()
+    addTeardownBlock { try? FileManager.default.removeItem(at: URL(fileURLWithPath: url.path + ".lock")) }
+    try DeskSettings().save(to: url)
+    try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+    defer { try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path) }
+    XCTAssertThrowsError(try DeskSettings.update(at: url) { $0.paused = true })
+    XCTAssertFalse(FileManager.default.fileExists(atPath: url.appendingPathExtension("damaged").path))
+    XCTAssertTrue(DeskSettings.load(from: url).paused)
+  }
+
   func testThePauseIsKeptInTheFile() throws {
     let url = temporaryURL()
     var settings = DeskSettings()
