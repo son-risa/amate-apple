@@ -20,6 +20,11 @@ private func call(_ id: String = "c1", name: String = DeskTool.name, _ arguments
   DeskToolCall(callID: id, name: name, arguments: Data(arguments.utf8))
 }
 
+private func readRequest(_ arguments: Data, seenAt: Date = Date()) -> DeskReadRequest? {
+  guard case .read(let request) = DeskTool.request(from: arguments, seenAt: seenAt) else { return nil }
+  return request
+}
+
 /// `count` lines that pass DeskJournal's checks: each an entry carrying the hash of the line before.
 private func chain(_ count: Int) throws -> Data {
   let encoder = JSONEncoder()
@@ -74,8 +79,7 @@ final class DeskToolTests: XCTestCase {
   func testArgumentsBecomeAStepWithAMATEsOwnDeadline() throws {
     let seen = Date()
     let request = try XCTUnwrap(
-      DeskTool.request(
-        from: Data(#"{"app":"com.apple.iWork.Numbers","step":"scroll","element":3,"direction":"down"}"#.utf8), seenAt: seen))
+      readRequest(Data(#"{"app":"com.apple.iWork.Numbers","step":"scroll","element":3,"direction":"down"}"#.utf8), seenAt: seen))
     XCTAssertEqual(
       request,
       DeskReadRequest(
@@ -89,11 +93,38 @@ final class DeskToolTests: XCTestCase {
       #"{"app":"com.apple.iWork.Numbers","step":"type"}"#,
       #"{"app":"com.apple.iWork.Numbers","step":"choose","element":"3"}"#,
       #"{"step":"look"}"#,
+      #"{"app":"com.apple.iWork.Numbers"}"#,
+      #"{"step":"list","app":"com.apple.iWork.Numbers"}"#,
+      #"{"step":"list","screenshot":true}"#,
+      #"{"step":"list","deadline":"2099-01-01"}"#,
       #"{"code":"desk.click()"}"#,
       "not json",
     ] {
       XCTAssertNil(DeskTool.request(from: Data(arguments.utf8), seenAt: Date()), arguments)
     }
+  }
+
+  /// list needs no app, so only step is required; the description sends the assistant to it.
+  func testListIsAStepWithoutAnApp() throws {
+    let tool = try XCTUnwrap(DeskTool.declaration(for: .ready(readyStatus())))
+    let schema = try XCTUnwrap(tool["inputSchema"] as? [String: Any])
+    XCTAssertEqual(schema["required"] as? [String], ["step"])
+    XCTAssertEqual(schema["additionalProperties"] as? Bool, false)
+    let step = try XCTUnwrap((schema["properties"] as? [String: Any])?["step"] as? [String: Any])
+    XCTAssertEqual(step["enum"] as? [String], ["list", "look", "scroll", "choose"])
+    XCTAssertTrue((tool["description"] as? String ?? "").contains("To know which apps are running on the Mac, use step list"))
+    XCTAssertEqual(DeskTool.request(from: Data(#"{"step":"list"}"#.utf8), seenAt: Date()), .list)
+  }
+
+  /// Only listed apps are named, by their listed name, whatever case the system gives the bundle ID.
+  func testListNamesOnlyListedAppsThatAreRunning() {
+    let pages = DeskStatus.ListedApp(name: "Pages", bundleID: "com.apple.iWork.Pages")
+    let found = DeskTool.running(
+      [numbers, pages], among: ["com.apple.finder", "COM.APPLE.IWORK.NUMBERS", "com.example.secret"])
+    XCTAssertEqual(found, DeskRunResult(outcome: .done, message: "Listed apps running now:\n- Numbers (com.apple.iWork.Numbers)"))
+    XCTAssertEqual(
+      DeskTool.running([numbers], among: ["com.apple.finder"]),
+      DeskRunResult(outcome: .done, message: "None of the listed apps is running."))
   }
 
   /// AMATE sends a call as one start event whose args are its record without the tool's name
@@ -107,7 +138,7 @@ final class DeskToolTests: XCTestCase {
             .utf8)))
     XCTAssertEqual(found.callID, "c1")
     XCTAssertEqual(found.name, DeskTool.name)
-    XCTAssertNotNil(DeskTool.request(from: found.arguments, seenAt: Date()))
+    XCTAssertNotNil(readRequest(found.arguments))
   }
 
   func testARetriedCallIsReadToo() throws {
@@ -117,7 +148,7 @@ final class DeskToolTests: XCTestCase {
         Data(
           #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"client":true,"args":{"app":"com.google.Chrome","step":"look","screenshot":true},"retrySafe":false}}"#
             .utf8)))
-    let request = try XCTUnwrap(DeskTool.request(from: found.arguments, seenAt: Date()))
+    let request = try XCTUnwrap(readRequest(found.arguments))
     XCTAssertEqual(request.app, "com.google.Chrome")
     XCTAssertEqual(request.screenshot, true)
   }
@@ -128,7 +159,7 @@ final class DeskToolTests: XCTestCase {
     XCTAssertNil(reader.read(Data(#"{"type":"TOOL_CALL_ARGS","toolCallId":"c2","delta":"{\"app\":\"com.apple.iWork.Numbers\","}"#.utf8)))
     XCTAssertNil(reader.read(Data(#"{"type":"TOOL_CALL_ARGS","toolCallId":"c2","delta":"\"step\":\"look\"}"}"#.utf8)))
     let found = try XCTUnwrap(reader.read(Data(#"{"type":"TOOL_CALL_END","toolCallId":"c2"}"#.utf8)))
-    XCTAssertNotNil(DeskTool.request(from: found.arguments, seenAt: Date()))
+    XCTAssertNotNil(readRequest(found.arguments))
   }
 
   func testAnInsertedMessageIsSeenInTheRunsActivity() {
@@ -368,6 +399,61 @@ final class DeskStepsTests: XCTestCase {
     XCTAssertEqual(
       (second["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.endedBefore.message)
     XCTAssertEqual(runs.value, 1)
+  }
+
+  /// list is answered here without asking AMATE Desk to take a step, under the same run table, and
+  /// recorded like the other steps.
+  func testListIsAnsweredHereAndRecorded() async throws {
+    let runs = Counter()
+    let steps = DeskSteps(
+      link: DeskLinkClient { readyStatus() }, journal: try DeskJournal(url: url),
+      runStep: { _ in
+        runs.add()
+        return DeskRunResult(outcome: .done, message: "")
+      },
+      runningApps: { ["com.apple.finder", "com.apple.iWork.Numbers", "com.example.secret"] })
+    steps.sent("r1")
+    let answered = await steps.answer(call("c1", #"{"step":"list"}"#), in: "r1")
+    let result = try XCTUnwrap(answered?["result"] as? [String: Any])
+    XCTAssertNil(result["isError"])
+    XCTAssertEqual(result["content"] as? String, "Listed apps running now:\n- Numbers (com.apple.iWork.Numbers)")
+    XCTAssertEqual(runs.value, 0)
+
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
+    let written = try DeskJournal.lines(at: url).map { try decoder.decode(DeskJournal.Entry.self, from: $0) }
+    XCTAssertEqual(written.map(\.phase), [.before, .after])
+    XCTAssertEqual(written.map(\.step), ["list", nil])
+    XCTAssertEqual(written.map(\.app), [nil, nil])
+    XCTAssertEqual(written.map(\.outcome), [nil, "done"])
+    XCTAssertFalse(String(decoding: try Data(contentsOf: url), as: UTF8.self).contains("finder"))
+
+    let again = await steps.answer(call("c1", #"{"step":"list"}"#), in: "r1")
+    XCTAssertNil(again)
+    let elsewhere = await steps.answer(call("c2", #"{"step":"list"}"#), in: "r2")
+    XCTAssertEqual(
+      (elsewhere?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.notSentHere.message)
+    XCTAssertEqual(try DeskJournal.lines(at: url).count, 2)
+  }
+
+  /// AMATE Desk was paused after the tool was sent: the running apps are not read, and the run goes on.
+  func testListIsRefusedWhileAMATEDeskIsPaused() async throws {
+    let reads = Counter()
+    let steps = DeskSteps(
+      link: DeskLinkClient { readyStatus(paused: true) }, journal: try DeskJournal(url: url),
+      runningApps: {
+        reads.add()
+        return ["com.apple.iWork.Numbers"]
+      })
+    steps.sent("r1")
+    let answered = await steps.answer(call("c1", #"{"step":"list"}"#), in: "r1")
+    let result = try XCTUnwrap(answered?["result"] as? [String: Any])
+    XCTAssertEqual(result["isError"] as? Bool, true)
+    XCTAssertEqual((result["structured"] as? [String: String])?["outcome"], "refused")
+    XCTAssertEqual(reads.value, 0)
+    let next = await steps.answer(call("c2", #"{"step":"list"}"#), in: "r1")
+    XCTAssertNotEqual(
+      (next?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.endedBefore.message)
   }
 
   func testWithoutAJournalNoToolIsOffered() async {

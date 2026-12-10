@@ -103,6 +103,13 @@ final class DeskJournal {
         direction: request.direction?.rawValue, previous: ""))
   }
 
+  /// Written and synced before the running apps are read. list names no app.
+  func beforeList(runID: String, callID: String) throws {
+    guard !isFull else { throw Failure.full }
+    try append(
+      Entry(seq: 0, time: Date(), phase: .before, runID: runID, callID: callID, step: "list", previous: ""))
+  }
+
   /// Written and synced before the result goes back. The app's name is the one desk saw.
   func after(_ result: DeskRunResult, runID: String, callID: String) throws {
     try append(

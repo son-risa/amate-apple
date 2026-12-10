@@ -22,7 +22,8 @@ struct ThisMac: Equatable, Sendable {
 }
 
 /// The tool AMATE for Mac sends with a request when AMATE Desk is ready: it reads an app the person
-/// listed in AMATE Desk. The server accepts tools whose names start with `ui__`.
+/// listed in AMATE Desk, or says which of those apps are running. The server accepts tools whose names
+/// start with `ui__`.
 enum DeskTool {
   static let name = "ui__mac_desk_read"
   /// How long the server waits for the result.
@@ -45,10 +46,12 @@ enum DeskTool {
 
   static func description(apps: [DeskStatus.ListedApp], mac: String = ThisMac.current.name) -> String {
     let intro = """
-      Reads an app on the person's Mac named "\(quotable(mac))", through AMATE Desk. It only reads: look returns the front \
-      window's elements as a tree of [id] lines (and a picture when screenshot is true); scroll scrolls \
-      a list, table or other area by its id; choose selects a row, cell, tab or disclosure triangle by \
-      its id. Look first; ids come from the latest look. It cannot type, press buttons or open apps. \
+      Reads an app on the person's Mac named "\(quotable(mac))", through AMATE Desk. It only reads. To know which \
+      apps are running on the Mac, use step list: it needs no app and returns which of the apps below \
+      are running now. look returns the front window's elements as a tree of [id] lines (and a picture \
+      when screenshot is true); scroll scrolls a list, table or other area by its id; choose selects a \
+      row, cell, tab or disclosure triangle by its id. look, scroll and choose need app. Look before \
+      scroll or choose; ids come from the latest look. It cannot type, press buttons or open apps. \
       The person can stop it at any time; if it was stopped, do not go on, ask them. Apps it may read:
       """
     var text = intro
@@ -73,23 +76,34 @@ enum DeskTool {
     [
       "type": "object",
       "properties": [
-        "app": ["type": "string", "enum": apps.map(\.bundleID), "description": "The app's bundle ID, from the list."],
-        "step": ["type": "string", "enum": ["look", "scroll", "choose"]],
+        "app": [
+          "type": "string", "enum": apps.map(\.bundleID),
+          "description": "The app's bundle ID, from the list. Needed by look, scroll and choose; not given with list.",
+        ],
+        "step": ["type": "string", "enum": ["list", "look", "scroll", "choose"]],
         "element": ["type": "integer", "description": "An id from the latest look. Needed by scroll and choose."],
         "direction": ["type": "string", "enum": ["up", "down", "left", "right"], "description": "Needed by scroll."],
         "screenshot": ["type": "boolean", "description": "Also return a picture of the window."],
       ] as [String: Any],
-      "required": ["app", "step"],
+      "required": ["step"],
       "additionalProperties": false,
     ]
   }
 
-  /// The assistant's arguments as a step for AMATE Desk, with AMATE's own deadline. Nil when they do
-  /// not fit the schema: an unknown field, a wrong type, or a missing app or step.
-  static func request(from arguments: Data, seenAt: Date) -> DeskReadRequest? {
+  /// What a call asks for: a step AMATE Desk takes, or which listed apps are running, which AMATE
+  /// answers itself.
+  enum Request: Equatable {
+    case read(DeskReadRequest)
+    case list
+  }
+
+  /// The assistant's arguments as a step for AMATE Desk, with AMATE's own deadline, or as list. Nil
+  /// when they do not fit the schema: an unknown field, a wrong type, a missing step, a read step
+  /// without app, or list with anything beside it.
+  static func request(from arguments: Data, seenAt: Date) -> Request? {
     struct Arguments: Decodable {
-      var app: String
-      var step: DeskReadRequest.Step
+      var app: String?
+      var step: String
       var element: Int?
       var direction: DeskReadRequest.Direction?
       var screenshot: Bool?
@@ -99,9 +113,22 @@ enum DeskTool {
       Set(object.keys).isSubset(of: known),
       let decoded = try? JSONDecoder().decode(Arguments.self, from: arguments)
     else { return nil }
-    return DeskReadRequest(
-      app: decoded.app, step: decoded.step, element: decoded.element, direction: decoded.direction,
-      screenshot: decoded.screenshot, deadline: seenAt.addingTimeInterval(stepSeconds))
+    if decoded.step == "list" { return object.keys.count == 1 ? .list : nil }
+    guard let step = DeskReadRequest.Step(rawValue: decoded.step), let app = decoded.app else { return nil }
+    return .read(
+      DeskReadRequest(
+        app: app, step: step, element: decoded.element, direction: decoded.direction,
+        screenshot: decoded.screenshot, deadline: seenAt.addingTimeInterval(stepSeconds)))
+  }
+
+  /// The listed apps among those running, in the list's order. Only the listed name and bundle ID go
+  /// back; an app that is running but not listed is not named.
+  static func running(_ listed: [DeskStatus.ListedApp], among bundleIDs: [String]) -> DeskRunResult {
+    let open = Set(bundleIDs.map { $0.lowercased() })
+    let apps = listed.filter { open.contains($0.bundleID.lowercased()) }
+    guard !apps.isEmpty else { return DeskRunResult(outcome: .done, message: "None of the listed apps is running.") }
+    let lines = apps.map { "- \($0.name) (\($0.bundleID))" }
+    return DeskRunResult(outcome: .done, message: (["Listed apps running now:"] + lines).joined(separator: "\n"))
   }
 }
 
