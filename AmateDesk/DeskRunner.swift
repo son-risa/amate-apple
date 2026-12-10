@@ -9,7 +9,7 @@ actor DeskRunner {
   private let settingsURL: URL
   private let isLocked: @Sendable () -> Bool
   private let bundleID: @Sendable (String) -> String?
-  private let isRunning: @Sendable (String) -> Bool
+  private let isRunning: @Sendable (String, String) -> Bool
   private let longestStep: TimeInterval
   private var session: DeskSession?
   private var nextID: UInt64 = 1
@@ -25,10 +25,8 @@ actor DeskRunner {
   init(
     desk: URL = DeskProcess.executableURL, settingsURL: URL = DeskSettings.defaultURL,
     isLocked: @escaping @Sendable () -> Bool = { DeskRunner.screenIsLocked() },
-    bundleID: @escaping @Sendable (String) -> String? = { Bundle(path: $0)?.bundleIdentifier },
-    isRunning: @escaping @Sendable (String) -> Bool = {
-      !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty
-    },
+    bundleID: @escaping @Sendable (String) -> String? = { ReadPlan.bundleID(at: $0) },
+    isRunning: @escaping @Sendable (String, String) -> Bool = { ReadPlan.isRunning(bundleID: $0, at: $1) },
     longestStep: TimeInterval = 30
   ) {
     // A write to a desk that has ended must fail, not end AMATE Desk.

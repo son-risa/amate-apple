@@ -28,7 +28,7 @@ enum ReadPlan {
       case .notRunning: "The app is not open. Ask the person to open it; AMATE Desk does not open apps."
       case .notReadable(let role):
         "Only rows, cells, tabs and disclosure triangles can be chosen; element is \(role)."
-      case .holdsControl: "That row or cell holds a button, a field or another control, so it cannot be chosen."
+      case .holdsControl: "That row or cell holds a button, a field or another control, or not all of it was shown, so it cannot be chosen."
       case .insideWebPage: "Rows and cells inside a web page cannot be chosen."
       case .notScrollable(let role):
         "Only lists, tables, outlines, scroll areas, web areas, text areas and groups can be scrolled; element is \(role)."
@@ -49,12 +49,14 @@ enum ReadPlan {
     }
   }
 
-  /// What a click on a row or cell might set off. desk selects a row or cell by clicking a point on it,
-  /// and that point may land on anything inside it. One string, because scripts/check-strings.py
-  /// counts every literal as a key and some of these names are upstream keys.
-  static let controls = Set(
-    "Button CheckBox Link PopUpButton MenuButton Switch Slider Incrementor ComboBox TextField TextArea RadioButton"
-      .split(separator: " ").map(String.init))
+  /// What a row or cell may hold and still be chosen. desk selects a row or cell by clicking a point on
+  /// it, and that point may land on anything inside it, so everything else inside (a toggle, a level
+  /// indicator, a colour well and roles not named here) keeps it from being chosen. An image that can
+  /// be pressed shows no mark in the tree (desk leaves out the plain press action), so it cannot be told
+  /// from a picture and is let through. One string, because scripts/check-strings.py counts every
+  /// literal as a key and some of these names are upstream keys.
+  static let harmless = Set("StaticText Image Group Row Cell Column Heading".split(separator: " ").map(String.init))
+    .union([""])
 
   /// Containers `scroll` may be pointed at. Parts whose value changes when scrolled (a slider, a pop-up
   /// button, an incrementor) are not among them.
@@ -65,7 +67,7 @@ enum ReadPlan {
   struct Element: Equatable, Sendable {
     var role: String
     var subrole: String?
-    /// A row or cell with a control somewhere inside it.
+    /// A row or cell with something inside it that a click might work, or with part of its inside left out.
     var holdsControl = false
     var insideWebArea = false
   }
@@ -75,16 +77,29 @@ enum ReadPlan {
 
   /// Reads `[id] Role:Subrole …` from each line of a whole tree (desk is always asked for whole trees),
   /// with what sits inside each row or cell. Headings (`[id] ## …`), list items (`[id] - …`) and notes are
-  /// kept with no role, so they cannot be chosen. An id on two lines (rich text writes links as
-  /// `[label](<url>)`, and a value can hold lines of its own) is kept with no role, so it cannot be chosen
-  /// or scrolled either: which line desk means is not known.
+  /// kept with no role, so they cannot be chosen. An id on two lines is kept with no role, so it cannot be
+  /// chosen or scrolled either: rich text after `markdown:` runs on over lines of its own and writes a link
+  /// as `[label](<url>)`, so a line there can start with another element's id, and which line desk means
+  /// is not known.
   static func elements(in tree: String) -> [Int: Element] {
     var found: [Int: Element] = [:]
     var repeated: Set<Int> = []
     var open: [(indent: Int, id: Int)] = []
+    func holdOpenRowsAndCells() {
+      for outer in open where found[outer.id].map({ ["Row", "Cell"].contains($0.role) }) == true {
+        found[outer.id]?.holdsControl = true
+      }
+    }
     for line in tree.split(separator: "\n") {
       let text = line.drop { $0 == " " }
       let indent = (line.count - text.count) / 2
+      // A note in place of what was left out (`… 3 more not shown`, `… nothing readable inside`): the rows
+      // and cells around it may hold anything.
+      if text.first == "…" {
+        while let last = open.last, last.indent >= indent { open.removeLast() }
+        holdOpenRowsAndCells()
+        continue
+      }
       guard text.first == "[", let close = text.firstIndex(of: "]"), let id = Int(text[text.index(after: text.startIndex)..<close])
       else { continue }
       if found[id] != nil { repeated.insert(id) }
@@ -97,17 +112,20 @@ enum ReadPlan {
         element = Element(role: role, subrole: parts.count > 1 ? parts[1] : nil)
       }
       element.insideWebArea = open.contains { found[$0.id]?.role == "WebArea" }
-      if controls.contains(element.role) {
-        for outer in open where found[outer.id].map({ ["Row", "Cell"].contains($0.role) }) == true {
-          found[outer.id]?.holdsControl = true
-        }
-      }
+      if !harmless.contains(element.role) || canBeWorked(rest) { holdOpenRowsAndCells() }
       if indent >= deepestIndent { element.holdsControl = true }
       found[id] = element
       open.append((indent, id))
     }
     for id in repeated { found[id] = Element(role: "", subrole: nil) }
     return found
+  }
+
+  /// desk marks a part that takes a value with `settable` among the states in `[…]`, and actions other
+  /// than a plain press as `<…>`.
+  private static func canBeWorked(_ line: Substring) -> Bool {
+    line.range(of: #"\[[^\]]*\bsettable\b[^\]]*\]"#, options: .regularExpression) != nil
+      || line.range(of: #" <[A-Za-z][A-Za-z,]*>"#, options: .regularExpression) != nil
   }
 
   struct Context {
@@ -117,9 +135,31 @@ enum ReadPlan {
     /// From the latest look at this app; empty before the first.
     var elements: [Int: Element]
     /// The bundle ID of the app at a path, nil when nothing is there.
-    var bundleID: (String) -> String? = { Bundle(path: $0)?.bundleIdentifier }
-    /// Whether an app with this bundle ID is open. desk would open one that is not.
-    var isRunning: (String) -> Bool = { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty }
+    var bundleID: (String) -> String? = ReadPlan.bundleID(at:)
+    /// Whether the app with this bundle ID at this path is open. desk would open one that is not.
+    var isRunning: (String, String) -> Bool = ReadPlan.isRunning(bundleID:at:)
+  }
+
+  /// Read from the Info.plist each time: `Bundle(path:)` keeps what it first read at a path, so an app
+  /// swapped in there later would pass as the one listed.
+  static func bundleID(at path: String) -> String? {
+    let plist = URL(fileURLWithPath: path).appending(path: "Contents/Info.plist")
+    return NSDictionary(contentsOf: plist)?["CFBundleIdentifier"] as? String
+  }
+
+  /// desk finds the app by its path and opens it if nothing is running from there, so a copy with the
+  /// same bundle ID running from elsewhere does not count.
+  static func isRunning(bundleID: String, at path: String) -> Bool {
+    guard let wanted = realPath(path) else { return false }
+    return NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).contains {
+      $0.bundleURL.flatMap { realPath($0.path) } == wanted
+    }
+  }
+
+  private static func realPath(_ path: String) -> String? {
+    guard let resolved = realpath(path, nil) else { return nil }
+    defer { free(resolved) }
+    return String(cString: resolved)
   }
 
   /// The checks, in order, then desk's command. `id` is the serve request's id.
@@ -131,7 +171,7 @@ enum ReadPlan {
     guard let found = context.bundleID(entry.path), found.lowercased() == entry.bundleID.lowercased() else {
       return .failure(.appMoved)
     }
-    guard context.isRunning(found) else { return .failure(.notRunning) }
+    guard context.isRunning(found, entry.path) else { return .failure(.notRunning) }
     let screenshot = request.screenshot ?? false
     let command: Command
     switch request.step {

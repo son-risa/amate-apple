@@ -52,6 +52,18 @@ final class DeskRunnerTests: XCTestCase {
     try script("while IFS= read -r line; do :; done")
   }
 
+  /// Answers each line with a look a second later.
+  private func slowDesk() throws -> URL {
+    try script(
+      #"""
+      while IFS= read -r line; do
+        id=$(printf '%s' "$line" | sed 's/.*"id":\([0-9]*\).*/\1/')
+        sleep 1
+        printf '{"id":%s,"reply":{"type":"observation","app":"Numbers","bundle_id":"com.apple.iWork.Numbers","pid":1,"window":"Budget","window_id":1,"frame":{"x":0,"y":0,"w":1,"h":1},"elements":1,"truncated":false,"diffed":false,"tree":"[1] Row","removed":[]}}\n' "$id"
+      done
+      """#)
+  }
+
   private func script(_ body: String) throws -> URL {
     let url = folder.appending(path: "desk")
     try Data("#!/bin/sh\n\(body)\n".utf8).write(to: url)
@@ -68,7 +80,7 @@ final class DeskRunnerTests: XCTestCase {
     try settings.save(to: settingsURL)
     let runner = DeskRunner(
       desk: desk, settingsURL: settingsURL, isLocked: { locked }, bundleID: { _ in "com.apple.iWork.Numbers" },
-      isRunning: { _ in true }, longestStep: longestStep)
+      isRunning: { _, _ in true }, longestStep: longestStep)
     return (runner, settingsURL)
   }
 
@@ -164,10 +176,13 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertEqual(DeskRunner.deadline(for: near, now: now, longest: 30), now.addingTimeInterval(5))
   }
 
+  /// Without the longest step the step would run its whole 10 seconds.
   func testAStepWithAFarDeadlineStillRunsOutOfTime() async throws {
     let (runner, _) = try runner(desk: try silentDesk(), longestStep: 1)
-    let result = await runner.run(request(.look, seconds: 3600))
+    let started = Date()
+    let result = await runner.run(request(.look, seconds: 10))
     XCTAssertEqual(result.outcome, .timedOut)
+    XCTAssertLessThan(Date().timeIntervalSince(started), 5)
   }
 
   /// AMATE closed the connection the step came on: the step stops, but a step from another connection does not.
@@ -182,6 +197,17 @@ final class DeskRunnerTests: XCTestCase {
     let result = await step.value
     XCTAssertEqual(result.outcome, .stopped)
     XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
+  }
+
+  /// Another connection closing (an earlier AMATE that quit, say) leaves this step running.
+  func testAStepGoesOnWhenAnotherConnectionCloses() async throws {
+    let (runner, _) = try runner(desk: try slowDesk())
+    let look = request(.look)
+    let step = Task { await runner.run(look, sender: UUID()) }
+    try await Task.sleep(for: .milliseconds(300))
+    await runner.senderGone(UUID())
+    let result = await step.value
+    XCTAssertEqual(result.outcome, .done, result.message)
   }
 
   func testAStopHoldsEvenWhenThePauseCannotBeSaved() async throws {
