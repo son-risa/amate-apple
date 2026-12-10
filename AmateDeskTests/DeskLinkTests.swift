@@ -19,6 +19,13 @@ final class DeskLinkTests: XCTestCase {
     }
   }
 
+  /// AMATE Desk 0.1.0 asked only for the App Store's certificate and turned TestFlight's AMATE away.
+  func testAMATEFromTestFlightAndTheAppStoreIsAccepted() {
+    let text = DeskLink.amateRequirement(team: team)
+    XCTAssertTrue(text.contains("certificate leaf[field.1.2.840.113635.100.6.1.25.1]"), text)
+    XCTAssertTrue(text.contains("certificate leaf[field.1.2.840.113635.100.6.1.9]"), text)
+  }
+
   func testEachRequirementNamesItsApp() {
     XCTAssertTrue(DeskLink.amateRequirement(team: team).hasPrefix(#"identifier "jp.co.sonrisa.amate" "#))
     XCTAssertTrue(DeskLink.deskRequirement(team: team).hasPrefix(#"identifier "jp.co.sonrisa.amate.desk" "#))
