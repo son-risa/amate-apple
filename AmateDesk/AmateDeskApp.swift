@@ -101,13 +101,15 @@ private struct DeskMenu: View {
   var body: some View {
     Text("AMATE Desk \(DeskModel.appVersion)")
     Divider()
-    if let permissions = model.permissions {
-      row("Accessibility", permissions.accessibility)
-      row("Screen Recording", permissions.screenRecording)
-    } else {
+    if model.permissions == nil {
       Text("Could not read the permissions.")
     }
-    row("Allowed in the Background", model.allowedInBackground)
+    ForEach(PermissionLines.lines(model.permissions, allowedInBackground: model.allowedInBackground), id: \.key) {
+      Text($0)
+    }
+    if let hint = PermissionLines.hint(model.permissions) {
+      Text(hint)
+    }
     if let failure = model.backgroundFailure {
       Text(verbatim: failure)
     }
@@ -137,9 +139,5 @@ private struct DeskMenu: View {
     Divider()
     Button("Quit AMATE Desk") { NSApplication.shared.terminate(nil) }
       .keyboardShortcut("q")
-  }
-
-  private func row(_ title: LocalizedStringKey, _ on: Bool) -> some View {
-    Label(title, systemImage: on ? "checkmark.circle.fill" : "circle")
   }
 }
