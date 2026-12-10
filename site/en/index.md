@@ -18,7 +18,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <ul class="rh-status" aria-label="Project status">
     <li><code>v0.1.0</code></li>
     <li>iPhone and Mac: TestFlight only</li>
-    <li>AMATE Desk 0.1.0: GitHub Releases</li>
+    <li>AMATE Desk 0.1.1: GitHub Releases</li>
     <li>MIT License</li>
   </ul>
 </header>
@@ -257,7 +257,7 @@ open Amate.xcodeproj</code></pre>
   <h2 id="status">Status and next steps</h2>
   <ul class="rh-list">
     <li>Version 0.1.0. The AMATE app for iPhone and for Mac goes to testers through TestFlight.</li>
-    <li>AMATE Desk 0.1.0 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
+    <li>AMATE Desk 0.1.1 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
     <li>Next: send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
     <li>The App Store comes after the AMATE app's design is settled. We do not announce dates.</li>
   </ul>
