@@ -1,6 +1,6 @@
 # 日本語版。英語版の出力の下（site/public/ja/）へ出す。site/build.sh が英語版の後に build する。
 site_name: amate for Apple platforms
-site_description: AMATE の iPhone アプリ。
+site_description: AMATE の iPhone と Mac のアプリ。
 site_url: !ENV [SITE_URL_JA, "https://docs.amate.ai/apple/ja/"]
 repo_url: https://github.com/son-risa/amate-apple
 repo_name: son-risa/amate-apple
@@ -14,21 +14,30 @@ use_directory_urls: true
 theme:
   name: material
   variant: modern
+  custom_dir: overrides
   language: ja
   font: false
   features:
     - navigation.footer
+    - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: lucide/moon
         name: 暗い表示へ
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: lucide/sun
         name: 明るい表示へ
+
+extra_css:
+  - assets/site.css
 
 extra:
   generator: false
@@ -43,14 +52,16 @@ extra:
 markdown_extensions:
   - tables
   - attr_list
+  - md_in_html
   - admonition
   - toc:
       permalink: true
 
 nav:
-  - 概要: index.md
-  - できること: features.md
+  - ホーム: index.md
+  - iPhone 版でできること: features.md
   - サインインとデータ: sign-in-and-data.md
+  - Mac 版と AMATE Desk: mac.md
   - プライバシー: privacy.md
   - 開発中のもの: in-development.md
   - これからの計画: plan.md

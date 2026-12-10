@@ -1,12 +1,12 @@
 ---
-title: できること
-description: amate のいまの版の機能。
+title: iPhone 版でできること
+description: amate の iPhone 版の、いまの版の機能。
 ---
 
-# できること
+# iPhone 版でできること
 
-この頁には、いまの版にある機能だけを書きます。
-開発中の機能は[開発中のもの](in-development.md)にあります。
+この頁には、iPhone 版のいまの版にある機能だけを書きます。
+Mac 版は[Mac 版と AMATE Desk](mac.md)に、開発中の機能は[開発中のもの](in-development.md)にあります。
 
 ## 会話
 

@@ -1,29 +1,26 @@
 ---
 title: In development
-description: The Mac version of amate and computer use are in development.
+description: What is in development for amate on the Mac, such as sending the record of steps and steps that write.
 ---
 
 # In development
 
-The features on this page are in development.
-They are not in the current version.
+The features on this page are not in the apps given out today.
 We do not announce dates for them.
 
-## Mac version
+## Sending the record of steps
 
-- A Mac version of amate is in development.
-- It is a Mac app built from the same source as the iPhone app.
-- It is planned to be shared through TestFlight, as the iPhone app is.
+- Today the Mac keeps the record of the steps AMATE Desk takes.
+- It is planned to send the record to AMATE's server, so that a copy is kept outside the Mac.
 
-## Computer use
+## Steps that write
 
-- Computer use is in development.
-- With it, AMATE operates apps on your Mac.
-- AMATE acts only with your permission.
-- It is planned for the Mac only.
-- It is planned as a separate helper, not as part of the main app.
+- Today AMATE Desk only reads.
+- Steps that type, send, register, confirm, delete or pay are planned for later.
+- Before such a step, the person who asked will approve it on their iPhone with a passkey. The approval will show which Mac, which app and what will be done.
 
 ## What this page will show
 
-When a feature is released, it moves to [What it does](features.md).
-How it handles your data will be added to [Sign-in and data](sign-in-and-data.md) and [Privacy](privacy.md).
+When a feature is released, it moves to [Mac app and AMATE Desk](mac.md) or [iPhone app](features.md).
+How it handles your data will be added there and to [Privacy](privacy.md).
+The full plan is on [Plans](../ja/plan/) (Japanese).

@@ -5,6 +5,8 @@ description: amate のサインインのしかた、端末に残すもの、デ�
 
 # サインインとデータ
 
+この頁は iPhone 版について書きます。Mac 版も同じしかたでサインインします。Mac 版が送るものは[Mac 版と AMATE Desk](mac.md#data)にあります。
+
 ## サインイン
 
 サインインは、AMATE の portal のサインインの頁で行います。

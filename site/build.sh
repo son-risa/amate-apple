@@ -17,3 +17,19 @@ zensical build --strict -f mkdocs.ja.yml
 mkdir -p public/requirements
 node requirements/details.ts --page requirements/index.html --out public/requirements/index.html
 node requirements/nonfunctional.ts --page public/requirements/index.html --out public/requirements/index.html
+# site.css keeps its name, and the host lets browsers cache it for hours; a content hash in the link makes a changed file load at once.
+python3 - <<'PY'
+import hashlib, pathlib
+pub = pathlib.Path("public")
+v = hashlib.sha256((pub / "assets/site.css").read_bytes()).hexdigest()[:10]
+n = 0
+for page in pub.rglob("*.html"):
+    text = page.read_text(encoding="utf-8")
+    new = text.replace('assets/site.css"', f'assets/site.css?v={v}"')
+    if new != text:
+        page.write_text(new, encoding="utf-8")
+        n += 1
+if n == 0:
+    raise SystemExit("no page links assets/site.css")
+print(f"site.css?v={v} in {n} pages")
+PY
