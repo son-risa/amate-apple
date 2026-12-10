@@ -115,7 +115,7 @@ struct DeskToolCall: Equatable, Sendable {
 
 /// Reads tool calls and inserted messages from one run's event stream (GET api/runs/<id>/events).
 /// AMATE writes a call as one `TOOL_CALL_START` carrying `args`; the AG-UI form, where `TOOL_CALL_ARGS`
-/// deltas follow until `TOOL_CALL_END`, is read too. Neither has been seen from the real server yet.
+/// deltas follow until `TOOL_CALL_END`, is read too.
 struct DeskCallReader {
   private var started: [String: (name: String, arguments: String)] = [:]
   /// Set once the run shows a message inserted while it ran.
@@ -153,11 +153,12 @@ struct DeskCallReader {
     }
   }
 
-  /// AMATE's call record is `{tool, client, args}`; the tool's own arguments are under `args`.
+  /// AMATE sends its call record without the tool's name, which is `toolCallName`: `{client, args}`,
+  /// with `retrySafe` and `rerun` beside them on a retried call. The tool's own arguments are under `args`.
   private static func arguments(in args: Any) -> Data {
     if let text = args as? String { return Data(text.utf8) }
     var inner = args
-    if let record = args as? [String: Any], record["tool"] is String, let nested = record["args"] { inner = nested }
+    if let record = args as? [String: Any], record["client"] as? Bool == true, let nested = record["args"] { inner = nested }
     if let text = inner as? String { return Data(text.utf8) }
     return (try? JSONSerialization.data(withJSONObject: inner)) ?? Data()
   }
