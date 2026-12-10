@@ -27,13 +27,14 @@ struct AccountMenu: View {
     case accountFailure
     case desk
     case checkDesk
+    case stopDesk
     case quit
     case divider
   }
 
   let account: MacAccount
   let delegate: MacAppDelegate
-  @State private var desk = DeskLinkClient()
+  private var desk: DeskLinkClient { delegate.desk }
 
   static func items(for status: MacAccount.Status) -> [Item] {
     let top: [Item] =
@@ -42,7 +43,7 @@ struct AccountMenu: View {
       case .signingIn: [.signingIn, .cancelSignIn]
       case .signedIn(let name): [.name(name), .signOut, .divider, .ask, .shortcut, .shortcutFailure]
       }
-    return top + [.accountFailure, .divider, .desk, .checkDesk, .divider, .quit]
+    return top + [.accountFailure, .divider, .desk, .checkDesk, .stopDesk, .divider, .quit]
   }
 
   var body: some View {
@@ -72,6 +73,16 @@ struct AccountMenu: View {
       if let failure = account.failure { Text(verbatim: failure) }
     case .desk: Text(deskLine)
     case .checkDesk: Button("Check AMATE Desk") { Task { await desk.refresh() } }
+    case .stopDesk:
+      if case .ready = desk.state {
+        // AMATE Desk pauses after a stop until the person resumes it there.
+        Button("Stop AMATE Desk Reading") {
+          Task {
+            _ = await DeskLinkClient.stop(team: DeskLink.team)
+            await desk.refresh()
+          }
+        }
+      }
     case .quit:
       Button("Quit AMATE") { NSApplication.shared.terminate(nil) }
         .keyboardShortcut("q")

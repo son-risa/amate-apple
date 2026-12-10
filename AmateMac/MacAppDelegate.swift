@@ -6,6 +6,8 @@ import AppKit
 final class MacAppDelegate: NSObject, NSApplicationDelegate {
   let account: MacAccount
   let hotKey: HotKey
+  /// How AMATE Desk stands, for the menu; the quick request panel offers the tool from the same one.
+  let desk: DeskLinkClient
   private let isTestHost: Bool
   private let showWelcome: @MainActor @Sendable () -> Void
   private let showQuickAsk: @MainActor @Sendable () -> Void
@@ -14,12 +16,14 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
   nonisolated init(
-    account: MacAccount, hotKey: HotKey, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
+    account: MacAccount, hotKey: HotKey, desk: DeskLinkClient? = nil, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
     showQuickAsk: @escaping @MainActor @Sendable () -> Void = {},
     attachSelection: @escaping @MainActor @Sendable (String) -> Void = { _ in }
   ) {
     self.account = account
     self.hotKey = hotKey
+    // The tests make the delegate on the main thread, as AppKit does.
+    self.desk = desk ?? MainActor.assumeIsolated { DeskLinkClient() }
     self.isTestHost = isTestHost
     self.showWelcome = showWelcome
     self.showQuickAsk = showQuickAsk
@@ -28,19 +32,23 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
   }
 
   nonisolated override convenience init() {
-    let (account, hotKey, welcome, quickAsk) = MainActor.assumeIsolated {
+    let isTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+    let (account, hotKey, desk, welcome, quickAsk) = MainActor.assumeIsolated {
       let account = MacAccount.configured()
       let hotKey = HotKey()
-      let quickAsk = QuickAskWindow(quickAsk: QuickAsk(account: account))
+      let desk = DeskLinkClient()
+      let ask = QuickAsk(account: account)
+      // Opening the journal closes steps a previous launch left open. The test host keeps none.
+      ask.desk = DeskSteps(link: desk, journal: isTestHost ? nil : try? DeskJournal())
+      let quickAsk = QuickAskWindow(quickAsk: ask)
       let welcome = WelcomeWindow(account: account, hotKey: hotKey) {
         quickAsk.show()
       }
       quickAsk.showWelcome = { welcome.show() }
-      return (account, hotKey, welcome, quickAsk)
+      return (account, hotKey, desk, welcome, quickAsk)
     }
     self.init(
-      account: account, hotKey: hotKey,
-      isTestHost: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil,
+      account: account, hotKey: hotKey, desk: desk, isTestHost: isTestHost,
       showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() },
       attachSelection: { quickAsk.attach(selection: $0) })
   }
