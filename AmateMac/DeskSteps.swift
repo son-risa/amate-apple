@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 /// Answers the tool's calls in runs this Mac sent: checks each against the run table, writes the
 /// journal's "before", asks AMATE Desk, writes the "after", and gives back what to return to the run.
@@ -8,6 +8,8 @@ final class DeskSteps {
   private let journal: DeskJournal?
   private let mac: ThisMac
   private let runStep: @Sendable (DeskReadRequest) async -> DeskRunResult?
+  /// The bundle IDs of the apps running now, for list.
+  private let runningApps: @MainActor () -> [String]
   /// The run table's ages, on a clock the wall clock's changes do not move.
   private let clock: () -> ContinuousClock.Instant
   private var table = DeskRunTable()
@@ -22,13 +24,17 @@ final class DeskSteps {
       await DeskLinkClient.run($0, team: DeskLink.team, timeout: DeskTool.stepSeconds + 5)
     },
     clock: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now },
-    mac: ThisMac = .current
+    mac: ThisMac = .current,
+    runningApps: @escaping @MainActor () -> [String] = {
+      NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)
+    }
   ) {
     self.link = link
     self.journal = journal
     self.mac = mac
     self.runStep = runStep
     self.clock = clock
+    self.runningApps = runningApps
   }
 
   /// The tool to send with a request, after asking AMATE Desk how it stands; nil when it should not go.
@@ -66,20 +72,29 @@ final class DeskSteps {
     }
     guard let journal else { return Self.body(call.callID, refused: .noJournal) }
     guard !journal.isFull else { return Self.body(call.callID, refused: .journalFull) }
-    let app = request.app.lowercased()
     do {
-      try journal.before(
-        request, runID: runID, callID: call.callID,
-        elementLine: request.element.flatMap { Self.elementLine($0, in: trees[app]) })
+      switch request {
+      case .list:
+        try journal.beforeList(runID: runID, callID: call.callID)
+      case .read(let read):
+        try journal.before(
+          read, runID: runID, callID: call.callID,
+          elementLine: read.element.flatMap { Self.elementLine($0, in: trees[read.app.lowercased()]) })
+      }
     } catch DeskJournal.Failure.full {
       return Self.body(call.callID, refused: .journalFull)
     } catch {
       return Self.body(call.callID, refused: .unwritable)
     }
-    let result =
-      await runStep(request) ?? DeskRunResult(outcome: .failed, message: "AMATE Desk did not answer.")
+    let result: DeskRunResult
+    switch request {
+    case .list:
+      result = await listRunning()
+    case .read(let read):
+      result = await runStep(read) ?? DeskRunResult(outcome: .failed, message: "AMATE Desk did not answer.")
+      if let tree = result.tree { trees[read.app.lowercased()] = tree }
+    }
     table.stepEnded(result.outcome, in: runID)
-    if let tree = result.tree { trees[app] = tree }
     do {
       try journal.after(result, runID: runID, callID: call.callID)
     } catch {
@@ -88,6 +103,16 @@ final class DeskSteps {
         call.callID, result: DeskRunResult(outcome: .failed, message: "The step could not be recorded on this Mac."))
     }
     return Self.body(call.callID, result: result)
+  }
+
+  /// The list is read only while AMATE Desk is ready and not paused, as for the other steps; the apps
+  /// are the ones listed in AMATE Desk as it answers now, not as it was when the tool was sent.
+  private func listRunning() async -> DeskRunResult {
+    await link.refresh()
+    guard case .ready(let status) = link.state, !status.paused, !status.pauseNotSaved else {
+      return .refused("AMATE Desk is not ready or is paused, so the running apps were not read. Ask the person.")
+    }
+    return DeskTool.running(status.listedApps, among: runningApps())
   }
 
   static func body(_ callID: String, refused refusal: DeskRunTable.Refusal) -> [String: Any] {
