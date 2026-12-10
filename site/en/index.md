@@ -2,14 +2,14 @@
 template: home.html
 hide:
   - footer
-title: The AMATE app for iPhone and Mac
-description: The AMATE app for iPhone and Mac. On the Mac, you can ask AMATE without leaving the app you are working in, such as Mail or a spreadsheet. AMATE reads only the apps you choose. You sign in with a passkey, so there is no password to remember.
+title: Ask AMATE's AI to do the work, from your iPhone and Mac
+description: AMATE's AI looks through your mail, documents, tables and company data, and drafts replies and documents, even while you are away. This app lets you ask it from your iPhone and Mac.
 ---
 
 <header class="rh-hero">
   <p class="rh-eyebrow">amate for Apple platforms <span aria-hidden="true">·</span> the AMATE app, open source <a class="rh-lang" href="ja/" hreflang="ja" lang="ja">日本語</a></p>
-  <h1>The AMATE app for iPhone and Mac</h1>
-  <p class="rh-lead">The AMATE app for iPhone and Mac. On the Mac, you can ask AMATE without leaving the app you are working in, such as Mail or a spreadsheet. AMATE reads only the apps you choose. You sign in with a passkey, so there is no password to remember.</p>
+  <h1>Ask AMATE's AI to do the work, from your iPhone and Mac</h1>
+  <p class="rh-lead">AMATE's AI looks through your mail, documents, tables and company data, and drafts replies and documents. It keeps working while you are away, at the times you set or when a notice comes in. This app is where you ask it, from your iPhone and Mac. On the Mac, you can ask without leaving the app you are working in, such as Mail or a spreadsheet. The AI reads only the screens of the apps you choose. You sign in with a passkey, so there is no password to remember.</p>
   <p class="rh-actions">
     <a class="rh-button rh-button--primary" href="#start">Get started</a>
     <a class="rh-button" href="mac/">Mac app and AMATE Desk</a>
@@ -25,45 +25,66 @@ description: The AMATE app for iPhone and Mac. On the Mac, you can ask AMATE wit
 
 <section class="rh-section" aria-labelledby="usecases">
   <h2 id="usecases">Use cases</h2>
-  <div class="rh-grid rh-grid--3">
+  <div class="rh-grid rh-grid--2x2">
     <article class="rh-card">
-      <h3>Work with AMATE from an iPhone</h3>
-      <p>Read and continue your conversations, attach photos and files, talk to AMATE by voice, and get a notice when it replies.</p>
+      <h3>Ask while you are out, and hear back when it is done</h3>
+      <p>On your iPhone, ask "collect last month's invoice emails into a list". The AI looks them up and puts the list together, and you get a notice when it replies. Check the result in the conversation and ask for more.</p>
       <p class="rh-scope">Today. Through TestFlight.</p>
     </article>
     <article class="rh-card">
-      <h3>Ask AMATE on the Mac while you use other apps</h3>
-      <p>Press a shortcut over the other app you are using and ask. Add a picture of a window, or send the selected text. Copy a table in the reply straight into a spreadsheet.</p>
+      <h3>Ask without leaving the screen you are working on</h3>
+      <p>With an email open on the Mac, press a key to bring up the request field. Add the text you selected or a picture of the window, and ask for a draft reply or a fix to a table.</p>
       <p class="rh-scope">Today. Through TestFlight.</p>
     </article>
     <article class="rh-card">
-      <h3>Let AMATE read the apps you choose</h3>
-      <p>With AMATE Desk, AMATE can look at an app you chose, scroll it, and choose a row or a tab, so you do not have to copy what is on the screen.</p>
-      <p class="rh-scope">In development. Not given out yet. It only reads.</p>
+      <h3>The AI keeps working while you are away</h3>
+      <p>Sorting the inbox and drafting replies every morning, a morning summary: the AI keeps doing the work you scheduled. The AMATE app shows what is running.</p>
+      <p class="rh-scope">Today. Through TestFlight.</p>
+    </article>
+    <article class="rh-card">
+      <h3>Let the AI read your business screens</h3>
+      <p>The AI reads the screens of apps such as accounting or sales management, and prepares the copying and checking of figures. It only reads; it does not press or type.</p>
+      <p class="rh-scope">In development.</p>
     </article>
   </div>
+</section>
+
+<section class="rh-section" aria-labelledby="ai">
+  <h2 id="ai">What AMATE's AI does</h2>
+  <ul class="rh-list">
+    <li>The AI is always running, each with its own place to work and its own memory. It keeps working while people are away, at the times you set or when a notice comes in from outside.</li>
+    <li>It looks through company notes, mail, documents, databases and the web together.</li>
+    <li>It learns how you write from the mail you have sent, sorts the inbox at set times, and drafts replies.</li>
+    <li>It builds small web apps for use inside the company and shares them with the people who need them.</li>
+    <li>Besides each person's own workspace, teams can use it in channels and projects.</li>
+  </ul>
+  <ul class="rh-list">
+    <li><strong>AMATE</strong> is the service where this work happens. It runs on the server; in a browser it is at <code>https://app.amate.ai</code>. Your conversations, files and settings are kept there, in your workspace.</li>
+    <li><strong>The AMATE app</strong> (amate for Apple platforms) is the window to that workspace from your iPhone and Mac. It is open source under the MIT License.</li>
+    <li><strong>Sign-in</strong> goes through <a href="https://docs.amate.ai/idp/">rust-idp</a>, a passkey-first OpenID Provider at <code>https://id.amate.ai</code>. AMATE's server is its OpenID client and proves who it is with <code>private_key_jwt</code>.</li>
+  </ul>
 </section>
 
 <section class="rh-section" aria-labelledby="principles">
   <h2 id="principles">Design principles</h2>
   <div class="rh-grid rh-grid--3">
     <article class="rh-card">
-      <h3>Sign in with a passkey; the AMATE app never holds it</h3>
-      <p>The AMATE app opens the AMATE portal's sign-in page in a browser sheet, and the portal sends you to rust-idp, where you use a passkey. The AMATE app never sees the passkey and never talks to rust-idp. What it receives is a portal session, which it keeps in the keychain.</p>
-      <p class="rh-gaveup"><span>Gave up</span> a sign-in screen inside the AMATE app. Every sign-in goes through the browser sheet.</p>
-      <p class="rh-src"><a href="sign-in-and-data/">Sign-in and data</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
+      <h3>AMATE's AI does the work; the app is the window</h3>
+      <p>The AI has its own place to work and its own memory, and requests and results stay in your workspace. Pick up a conversation from the iPhone or the browser. It works for one person or for a team.</p>
+      <p class="rh-gaveup"><span>Gave up</span> anything that works on the device alone. Conversations are not kept on the device, so the AMATE app needs a connection.</p>
+      <p class="rh-src"><a href="features/">What the iPhone app does</a> <a href="sign-in-and-data/">Sign-in and data</a></p>
     </article>
     <article class="rh-card">
-      <h3>Reading the screen is a separate app</h3>
-      <p>Reading other apps needs the Accessibility and Screen Recording permissions, which a sandboxed app cannot have. So the AMATE app for Mac stays sandboxed and holds the session, and AMATE Desk holds the permissions but has no network access and keeps no secrets. Each checks the other's code signature.</p>
-      <p class="rh-gaveup"><span>Gave up</span> doing it all in the AMATE app. AMATE Desk is a second app to install, given out outside the App Store.</p>
-      <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/docs/development.md#amate-desk">docs/development.md</a></p>
-    </article>
-    <article class="rh-card">
-      <h3>The person decides what AMATE may read</h3>
-      <p>AMATE Desk reads only the apps the person chose in its own window; AMATE cannot add to the list. While it reads, a mark with a stop button stays on the screen, and a key stops it from any other app. It refuses while the screen is locked.</p>
-      <p class="rh-gaveup"><span>Gave up</span> writing, for now. AMATE Desk does not type, press buttons or open apps.</p>
+      <h3>You decide what the AI sees, and can stop it at any time</h3>
+      <p>The AI reads only the apps you chose. While it reads, a mark stays on the screen, and one key stops it. It does not read while the screen is locked.</p>
+      <p class="rh-gaveup"><span>Gave up</span> writing and pressing buttons, for now.</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/ReadPlan.swift">AmateDesk/ReadPlan.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/AppList.swift">AmateDesk/AppList.swift</a></p>
+    </article>
+    <article class="rh-card">
+      <h3>No passwords</h3>
+      <p>You sign in only with a passkey, so there is no password to be stolen and used again elsewhere. The AMATE app never sees the passkey; it receives a session from the AMATE portal and keeps it in the keychain.</p>
+      <p class="rh-gaveup"><span>Gave up</span> a sign-in screen inside the AMATE app. Every sign-in goes through a browser sheet.</p>
+      <p class="rh-src"><a href="sign-in-and-data/">Sign-in and data</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
     </article>
   </div>
 </section>
@@ -108,16 +129,6 @@ description: The AMATE app for iPhone and Mac. On the Mac, you can ask AMATE wit
       <p class="rh-src"><a href="sign-in-and-data/">Sign-in and data</a></p>
     </article>
   </div>
-</section>
-
-<section class="rh-section" aria-labelledby="amate">
-  <h2 id="amate">AMATE and the AMATE app</h2>
-  <ul class="rh-list">
-    <li><strong>AMATE</strong> is the service where conversations and work happen. It runs on the server; people use it in a browser at <code>https://app.amate.ai</code>. Your conversations, files and settings are kept there, in your workspace.</li>
-    <li><strong>The AMATE app</strong> (amate for Apple platforms) is the iPhone and Mac window to the same workspace. It is open source under the MIT License. What you do in the AMATE app goes to the workspace, and what you see comes from it.</li>
-    <li><strong>Sign-in</strong> goes through <a href="https://docs.amate.ai/idp/">rust-idp</a>, a passkey-first OpenID Provider at <code>https://id.amate.ai</code>. AMATE's server is the OpenID client of rust-idp and proves who it is with <code>private_key_jwt</code>. The AMATE app only opens the portal's sign-in page and receives a portal session at the end.</li>
-    <li>This site describes the AMATE app. How the workspace keeps your data is decided by the workspace's operator.</li>
-  </ul>
 </section>
 
 <section class="rh-section" aria-labelledby="architecture">
@@ -214,7 +225,7 @@ description: The AMATE app for iPhone and Mac. On the Mac, you can ask AMATE wit
         <text x="116" y="431">in development</text>
       </g>
     </svg>
-    <figcaption>To sign in, the AMATE app opens the portal's page in a browser sheet; the portal sends you to rust-idp, where you use a passkey. The AMATE app never talks to rust-idp itself. During a live voice call, the iPhone also connects to OpenAI directly.</figcaption>
+    <figcaption>To sign in, the AMATE app opens the portal's page in a browser sheet; the portal sends you to rust-idp, where you use a passkey. The AMATE app never talks to rust-idp itself. AMATE Desk is a second app because reading other apps needs the Accessibility and Screen Recording permissions, which the sandboxed AMATE app cannot have; AMATE Desk has no network access of its own (see <a href="mac/">Mac app and AMATE Desk</a>). During a live voice call, the iPhone also connects to OpenAI directly.</figcaption>
   </figure>
 </section>
 

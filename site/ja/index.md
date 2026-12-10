@@ -2,14 +2,14 @@
 template: home.html
 hide:
   - footer
-title: iPhone と Mac の AMATE のアプリ
-description: AMATE を iPhone と Mac で使うためのアプリです。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに AMATE に頼めます。AMATE に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。
+title: AMATE の AI に、iPhone と Mac から仕事を頼む
+description: AMATE の AI は、メールや書類、表、社内のデータを調べ、返信の下書きや資料を作ります。決めた時刻や届いた知らせに合わせて、あなたがいない間も仕事を続けます。このアプリは、その AI に iPhone と Mac から頼むための窓口です。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに頼めます。AI に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。
 ---
 
 <header class="rh-hero">
   <p class="rh-eyebrow">amate for Apple platforms <span aria-hidden="true">·</span> AMATE のアプリ、open source <a class="rh-lang" href="../" hreflang="en" lang="en">English</a></p>
-  <h1>iPhone と Mac の AMATE のアプリ</h1>
-  <p class="rh-lead">AMATE を iPhone と Mac で使うためのアプリです。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに AMATE に頼めます。AMATE に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。</p>
+  <h1>AMATE の AI に、iPhone と Mac から仕事を頼む</h1>
+  <p class="rh-lead">AMATE の AI は、メールや書類、表、社内のデータを調べ、返信の下書きや資料を作ります。決めた時刻や届いた知らせに合わせて、あなたがいない間も仕事を続けます。このアプリは、その AI に iPhone と Mac から頼むための窓口です。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに頼めます。AI に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。</p>
   <p class="rh-actions">
     <a class="rh-button rh-button--primary" href="#start">使い始める</a>
     <a class="rh-button" href="mac/">Mac 版と AMATE Desk</a>
@@ -25,45 +25,66 @@ description: AMATE を iPhone と Mac で使うためのアプリです。Mac �
 
 <section class="rh-section" aria-labelledby="usecases">
   <h2 id="usecases">ユースケース</h2>
-  <div class="rh-grid rh-grid--3">
+  <div class="rh-grid rh-grid--2x2">
     <article class="rh-card">
-      <h3>iPhone から AMATE と仕事をする</h3>
-      <p>会話を読んで続け、写真や file を添付し、声で AMATE と話します。AMATE が返事をすると通知が来ます。</p>
+      <h3>外出先から頼み、終わったら知らせを受ける</h3>
+      <p>iPhone で「先月の請求のメールを集めて一覧にして」と頼みます。AI が調べてまとめ、返事をすると通知が来ます。結果は会話で確かめ、続けて頼めます。</p>
       <p class="rh-scope">いま。TestFlight で配っています。</p>
     </article>
     <article class="rh-card">
-      <h3>Mac でほかのアプリを使いながら AMATE に頼む</h3>
-      <p>使っているほかのアプリの上でキーを押して頼みます。窓の写しを添えたり、選んだ文を送ったりできます。答えの中の表は、そのまま表計算に貼れます。</p>
+      <h3>作業中の画面から離れずに頼む</h3>
+      <p>Mac でメールを開いたまま、キーで入力欄を出します。選んだ文や画面の写しを添えて、返信の下書きや表の直しを頼みます。</p>
       <p class="rh-scope">いま。TestFlight で配っています。</p>
     </article>
     <article class="rh-card">
-      <h3>選んだアプリを AMATE に読ませる</h3>
-      <p>AMATE Desk を入れると、AMATE は選んだアプリを見て、スクロールし、行やタブを選べます。画面の中身を人が写して渡さずに済みます。</p>
-      <p class="rh-scope">開発中で、まだ配っていません。読むだけです。</p>
+      <h3>いない間も AI が仕事を続ける</h3>
+      <p>毎朝の受信箱の仕分けと返信の下書き、朝のまとめなど、決めた時刻の仕事を AI が続けます。何が動いているかは AMATE のアプリで見られます。</p>
+      <p class="rh-scope">いま。TestFlight で配っています。</p>
+    </article>
+    <article class="rh-card">
+      <h3>業務の画面を AI に読ませる</h3>
+      <p>会計や販売管理などのアプリの画面を AI が読み、転記や照合の下準備をします。読むだけで、押す・打つはしません。</p>
+      <p class="rh-scope">開発中です。</p>
     </article>
   </div>
+</section>
+
+<section class="rh-section" aria-labelledby="ai">
+  <h2 id="ai">AMATE の AI がすること</h2>
+  <ul class="rh-list">
+    <li>AI は常に動いていて、それぞれ自分の作業場と記憶を持ちます。決めた時刻や外から届いた知らせに合わせて、人がいない間も仕事を続けます。</li>
+    <li>社内のメモ・メール・書類・データベース・Web をまとめて調べます。</li>
+    <li>過去に送ったメールから書き方を覚え、受信箱を決まった時刻に仕分けて、返信の下書きを作ります。</li>
+    <li>社内向けの小さな Web アプリを作り、必要な人に公開します。</li>
+    <li>人ごとの workspace に加え、チャンネルやプロジェクトでチームでも使えます。</li>
+  </ul>
+  <ul class="rh-list">
+    <li><strong>AMATE</strong> は、この仕事をするサービスです。サーバで動き、ブラウザでは <code>https://app.amate.ai</code> で使います。会話・file・設定は、そこの workspace に置かれます。</li>
+    <li><strong>AMATE のアプリ</strong>（amate for Apple platforms）は、その workspace を iPhone と Mac から使うための窓口です。MIT License の open source です。</li>
+    <li><strong>サインイン</strong>は、<a href="https://docs.amate.ai/idp/ja/">rust-idp</a> を通ります。rust-idp は <code>https://id.amate.ai</code> で動く、パスキーでログインする OpenID Provider です。AMATE のサーバが rust-idp の OpenID の client で、<code>private_key_jwt</code> で名乗ります。</li>
+  </ul>
 </section>
 
 <section class="rh-section" aria-labelledby="principles">
   <h2 id="principles">設計方針</h2>
   <div class="rh-grid rh-grid--3">
     <article class="rh-card">
-      <h3>サインインはパスキーで、AMATE のアプリはパスキーを持たない</h3>
-      <p>AMATE のアプリは、AMATE の portal のサインインの頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。AMATE のアプリはパスキーを見ず、rust-idp とも直に通信しません。受け取るのは portal の session で、Keychain に持ちます。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>AMATE のアプリの中のサインインの画面。サインインはいつもブラウザのシートを通ります。</p>
-      <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
+      <h3>仕事をするのは AMATE の AI、アプリは窓口</h3>
+      <p>AI は自分の作業場と記憶を持ち、頼みと結果は workspace に残ります。iPhone からもブラウザからも、会話の続きを頼めます。ひとりでもチームでも使えます。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>端末だけで済む機能。会話を端末に残さないので、AMATE のアプリはつながらない所では使えません。</p>
+      <p class="rh-src"><a href="features/">iPhone 版でできること</a> <a href="sign-in-and-data/">サインインとデータ</a></p>
     </article>
     <article class="rh-card">
-      <h3>画面を読むのは別のアプリ</h3>
-      <p>ほかのアプリを読むには、アクセシビリティと画面収録の許可が要ります。sandbox の中のアプリは、この許可を持てません。そこで Mac の AMATE のアプリは sandbox の中でサインインの session を持ち、AMATE Desk は許可を持つかわりに、自分では通信せず、秘密も持ちません。AMATE のアプリと AMATE Desk は、互いのコード署名を確かめます。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>AMATE のアプリ 1 つで済ませること。AMATE Desk は別に入れるアプリで、App Store の外で配ります。</p>
-      <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/docs/development.md#amate-desk">docs/development.md</a></p>
-    </article>
-    <article class="rh-card">
-      <h3>何を読ませるかは本人が決める</h3>
-      <p>AMATE Desk が読むのは、本人が AMATE Desk の窓で選んだアプリだけです。AMATE からは一覧に足せません。読んでいる間は、止めるボタンの付いた印が画面に出ます。ほかのどのアプリを使っていても、キーで止められます。画面がロックされている間は断ります。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>いまは書き込み。AMATE Desk は文字を打たず、ボタンを押さず、ほかのアプリを開きません。</p>
+      <h3>AI に見せるものは本人が決め、いつでも止められる</h3>
+      <p>AI が読むのは、選んだアプリだけです。読んでいる間は画面に印が出て、キー 1 つで止まります。画面のロック中は読みません。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>書き込みや押す操作は、まだしません。</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/ReadPlan.swift">AmateDesk/ReadPlan.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/AppList.swift">AmateDesk/AppList.swift</a></p>
+    </article>
+    <article class="rh-card">
+      <h3>パスワードを使わない</h3>
+      <p>サインインはパスキーだけです。盗まれて使い回されるパスワードを持ちません。AMATE のアプリはパスキーを見ず、AMATE の portal から session を受け取って Keychain に持ちます。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>サインインは毎回ブラウザのシートを通ります。</p>
+      <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
     </article>
   </div>
 </section>
@@ -108,16 +129,6 @@ description: AMATE を iPhone と Mac で使うためのアプリです。Mac �
       <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a></p>
     </article>
   </div>
-</section>
-
-<section class="rh-section" aria-labelledby="amate">
-  <h2 id="amate">AMATE と AMATE のアプリ</h2>
-  <ul class="rh-list">
-    <li><strong>AMATE</strong> は、会話と仕事をするサービスです。サーバで動き、ブラウザでは <code>https://app.amate.ai</code> で使います。会話・file・設定は、そこの workspace に置かれます。</li>
-    <li><strong>AMATE のアプリ</strong>（amate for Apple platforms）は、同じ workspace を iPhone と Mac から使うためのアプリです。MIT License の open source です。AMATE のアプリでしたことは workspace に送られ、AMATE のアプリに出るものは workspace から来ます。</li>
-    <li><strong>サインイン</strong>は、<a href="https://docs.amate.ai/idp/ja/">rust-idp</a> を通ります。rust-idp は <code>https://id.amate.ai</code> で動く、パスキーでログインする OpenID Provider です。AMATE のサーバが rust-idp の OpenID の client で、<code>private_key_jwt</code> で名乗ります。AMATE のアプリは portal のサインインの頁を開き、最後に portal の session を受け取るだけです。</li>
-    <li>このサイトは AMATE のアプリについて書きます。workspace がデータをどう持つかは、workspace を運用する人が決めます。</li>
-  </ul>
 </section>
 
 <section class="rh-section" aria-labelledby="architecture">
@@ -214,7 +225,7 @@ description: AMATE を iPhone と Mac で使うためのアプリです。Mac �
         <text x="116" y="431">開発中</text>
       </g>
     </svg>
-    <figcaption>サインインでは、AMATE のアプリが portal の頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。AMATE のアプリが rust-idp と直に通信することはありません。音声通話の間は、iPhone が OpenAI とも直に通信します。</figcaption>
+    <figcaption>サインインでは、AMATE のアプリが portal の頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。AMATE のアプリが rust-idp と直に通信することはありません。AMATE Desk が別のアプリなのは、ほかのアプリを読むにはアクセシビリティと画面収録の許可が要り、sandbox の中の AMATE のアプリはこの許可を持てないからです。AMATE Desk は自分では通信しません（<a href="mac/">Mac 版と AMATE Desk</a>）。音声通話の間は、iPhone が OpenAI とも直に通信します。</figcaption>
   </figure>
 </section>
 

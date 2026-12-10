@@ -167,6 +167,9 @@ code, kbd, pre {
 }
 .rh-grid--3 { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .rh-grid--2 { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+/* Four cards as two rows of two, one column on a phone. */
+.rh-grid--2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 40rem) { .rh-grid--2x2 { grid-template-columns: 1fr; } }
 .rh-card {
   display: flex;
   flex-direction: column;
