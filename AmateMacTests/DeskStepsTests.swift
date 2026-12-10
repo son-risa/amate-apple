@@ -20,6 +20,22 @@ private func call(_ id: String = "c1", name: String = DeskTool.name, _ arguments
   DeskToolCall(callID: id, name: name, arguments: Data(arguments.utf8))
 }
 
+/// `count` lines that pass DeskJournal's checks: each an entry carrying the hash of the line before.
+private func chain(_ count: Int) throws -> Data {
+  let encoder = JSONEncoder()
+  encoder.dateEncodingStrategy = .iso8601
+  var previous = ""
+  var out = Data()
+  for seq in 1...count {
+    let line = try encoder.encode(
+      DeskJournal.Entry(
+        seq: seq, time: Date(), phase: .after, runID: "r0", callID: "c\(seq)", outcome: "done", previous: previous))
+    previous = DeskJournal.hash(line)
+    out += line + Data([0x0A])
+  }
+  return out
+}
+
 /// The tool AMATE for Mac declares, and how its calls are read from a run's events.
 final class DeskToolTests: XCTestCase {
   func testTheToolIsOfferedOnlyWhenAMATEDeskIsReadyWithApps() throws {
@@ -105,7 +121,7 @@ final class DeskToolTests: XCTestCase {
 
 /// Which calls this Mac runs at all.
 final class DeskRunTableTests: XCTestCase {
-  private let start = Date()
+  private let start = ContinuousClock.now
 
   func testOnlyRunsSentHereAreAnswered() {
     var table = DeskRunTable()
@@ -117,8 +133,8 @@ final class DeskRunTableTests: XCTestCase {
   func testARunExpiresAfterFiveMinutes() {
     var table = DeskRunTable()
     table.sent("r1", at: start)
-    XCTAssertNil(table.admit(call("c1"), in: "r1", at: start.addingTimeInterval(299)))
-    XCTAssertEqual(table.admit(call("c2"), in: "r1", at: start.addingTimeInterval(301)), .expired)
+    XCTAssertNil(table.admit(call("c1"), in: "r1", at: start + .seconds(299)))
+    XCTAssertEqual(table.admit(call("c2"), in: "r1", at: start + .seconds(301)), .expired)
   }
 
   func testACallRunsOnce() {
@@ -209,10 +225,28 @@ final class DeskJournalTests: XCTestCase {
 
   func testNoStepIsWrittenPastTheLimit() throws {
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-    try Data(String(repeating: "{}\n", count: DeskJournal.limit).utf8).write(to: url)
+    try chain(DeskJournal.lineLimit).write(to: url)
     let journal = try DeskJournal(url: url)
     XCTAssertTrue(journal.isFull)
     XCTAssertThrowsError(try journal.before(request, runID: "r1", callID: "c1", elementLine: nil))
+  }
+
+  /// A record that was changed or cut is not opened, so the tool is not offered.
+  func testABrokenJournalIsNotOpened() throws {
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    let good = try chain(2)
+    let lines = good.split(separator: 0x0A).map { Data($0) }
+    let broken: [String: Data] = [
+      "a line that is not an entry": good + Data("{}\n".utf8),
+      "a line taken out": lines[1] + Data([0x0A]),
+      "a line cut short": good.dropLast(),
+    ]
+    for (what, data) in broken {
+      try data.write(to: url)
+      XCTAssertThrowsError(try DeskJournal(url: url), what)
+    }
+    try good.write(to: url)
+    XCTAssertNoThrow(try DeskJournal(url: url))
   }
 }
 
@@ -312,6 +346,71 @@ final class DeskStepsTests: XCTestCase {
     XCTAssertNil(DeskSteps.elementLine(9, in: tree))
   }
 
+  /// desk's line also carries a description, placeholder and URL (which can hold a token); only the
+  /// role and the name are kept.
+  func testTheJournalKeepsOnlyTheRoleAndNameOfALine() {
+    let tree = #"""
+      Window "Login":
+        [1] TextField:Search "Query" (search box) = "secret value" placeholder "Type the code" url "https://x.example/?token=abc" [focused settable] <AXConfirm>
+        [2] Link (opens the page) url "https://x.example/?token=abc"
+        [3] ## Pay for May
+        [4] Button "OK" <AXPress>
+      """#
+    XCTAssertEqual(DeskSteps.elementLine(1, in: tree), #"TextField:Search "Query""#)
+    XCTAssertEqual(DeskSteps.elementLine(2, in: tree), "Link")
+    XCTAssertEqual(DeskSteps.elementLine(3, in: tree), "##")
+    XCTAssertEqual(DeskSteps.elementLine(4, in: tree), #"Button "OK""#)
+  }
+
+  func testAfterAnInsertedMessageTheNextCallDoesNotRun() async throws {
+    let runs = Counter()
+    let steps = try makeSteps { _ in
+      runs.add()
+      return DeskRunResult(outcome: .done, message: "")
+    }
+    let event = #"{"type":"CUSTOM","name":"run","value":{"status":"running","activity":[{"kind":"SteeringMessage","seq":4}]}}"#
+    XCTAssertNil(steps.read(Data(event.utf8), in: "r1"))
+    let answered = await steps.answer(call(), in: "r1")
+    XCTAssertEqual(
+      (answered?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.messageInserted.message)
+    XCTAssertEqual(runs.value, 0)
+  }
+
+  /// The "after" could not be written: the step's result is not given back, and the run ends.
+  func testAStepWhoseAfterCannotBeWrittenEndsTheRun() async throws {
+    let url = url!
+    let runs = Counter()
+    let steps = try makeSteps { _ in
+      runs.add()
+      try? FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: url.path)
+      return DeskRunResult(outcome: .done, message: "", appName: "Numbers", tree: "[1] Row")
+    }
+    let first = await steps.answer(call("c1"), in: "r1")
+    XCTAssertEqual((first?["result"] as? [String: Any])?["isError"] as? Bool, true)
+    try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+    let second = await steps.answer(call("c2"), in: "r1")
+    XCTAssertEqual(
+      (second?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.endedBefore.message)
+    XCTAssertEqual(runs.value, 1)
+  }
+
+  /// The last write did not finish (no newline at the end), so no "before" can be added after it.
+  func testAJournalThatCannotBeWrittenRefusesTheStep() async throws {
+    let runs = Counter()
+    let steps = try makeSteps { _ in
+      runs.add()
+      return DeskRunResult(outcome: .done, message: "")
+    }
+    let handle = try FileHandle(forWritingTo: url)
+    try handle.seekToEnd()
+    try handle.write(contentsOf: Data(#"{"seq":1"#.utf8))
+    try handle.close()
+    let answered = await steps.answer(call(), in: "r1")
+    XCTAssertEqual(
+      (answered?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.unwritable.message)
+    XCTAssertEqual(runs.value, 0)
+  }
+
   static func png() throws -> Data {
     let context = try XCTUnwrap(
       CGContext(
@@ -373,5 +472,38 @@ final class DeskQuickAskTests: XCTestCase {
     XCTAssertEqual(signal["kind"] as? String, "client_result")
     XCTAssertEqual(signal["callId"] as? String, "c1")
     XCTAssertEqual((signal["result"] as? [String: Any])?["content"] as? String, "Numbers\n[1] Row")
+  }
+
+  /// A request AMATE merged into a run already going is not this Mac's run, so nothing in it runs here.
+  func testNothingRunsInARequestMergedIntoAnotherRun() async throws {
+    let folder = FileManager.default.temporaryDirectory.appending(path: "DeskQuickAskTests-\(UUID().uuidString)")
+    addTeardownBlock { try? FileManager.default.removeItem(at: folder) }
+    let server = NativeRouteProtocol.Server()
+    try server.client().saveSession("mac-session")
+    server.reply("GET /me", #"{"user":"alice","displayName":"Alice Example"}"#)
+    server.reply("POST /api/turn", #"{"status":"queued","runId":"r1","steered":true}"#)
+    server.reply("POST /api/runs/r1/signal", #"{"accepted":true}"#)
+    server.reply(
+      "GET /api/runs/r1/events",
+      [
+        #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"tool":"ui__mac_desk_read","client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#,
+        #"{"type":"RUN_FINISHED","runId":"r1"}"#,
+      ].map { "data: \($0)\n\n" }.joined())
+    let account = MacAccount(baseURL: URL(string: "https://\(server.host)")!, configuration: server.configuration)
+    addTeardownBlock { await account.signOut() }
+    let quickAsk = QuickAsk(account: account, configuration: server.configuration)
+    let runs = Counter()
+    quickAsk.desk = DeskSteps(
+      link: DeskLinkClient { readyStatus() }, journal: try DeskJournal(url: folder.appending(path: "steps.jsonl")),
+      runStep: { _ in
+        runs.add()
+        return DeskRunResult(outcome: .done, message: "", appName: "Numbers", tree: "[1] Row")
+      })
+    quickAsk.draft = "What is in my budget?"
+    await quickAsk.send()
+    await quickAsk.streamTask?.value
+    try await Task.sleep(for: .seconds(1))
+    XCTAssertEqual(runs.value, 0)
+    XCTAssertTrue(server.calls(to: "POST /api/runs/r1/signal").isEmpty)
   }
 }

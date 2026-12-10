@@ -32,10 +32,14 @@ final class DeskJournal {
   enum Failure: Error {
     case full
     case unwritable
+    /// A line could not be read or does not carry the hash of the one before: the record was changed
+    /// or cut, so no step runs until someone looks at it.
+    case broken
   }
 
-  /// Until lines can be sent on (a later change), steps stop when this many are kept.
-  static let limit = 1_000
+  /// Until lines can be sent on (a later change), steps stop when this many lines are kept. A step
+  /// writes two (its "before" and "after"), so this is about 500 steps.
+  static let lineLimit = 1_000
 
   static var defaultURL: URL {
     URL.applicationSupportDirectory.appending(path: "AMATE Desk Journal/steps.jsonl")
@@ -54,10 +58,15 @@ final class DeskJournal {
       guard FileManager.default.createFile(atPath: url.path, contents: nil) else { throw Failure.unwritable }
     }
     var open: [Entry] = []
-    for line in try Self.lines(at: url) {
+    let data = try Data(contentsOf: url)
+    // A line cut short by a write that did not finish.
+    guard data.isEmpty || data.last == 0x0A else { throw Failure.broken }
+    for line in data.split(separator: 0x0A, omittingEmptySubsequences: false).dropLast().map({ Data($0) }) {
+      guard let entry = try? Self.decoder.decode(Entry.self, from: line), entry.previous == lastHash else {
+        throw Failure.broken
+      }
       count += 1
       lastHash = Self.hash(line)
-      guard let entry = try? Self.decoder.decode(Entry.self, from: line) else { continue }
       lastSeq = max(lastSeq, entry.seq)
       switch entry.phase {
       case .before: open.append(entry)
@@ -72,7 +81,7 @@ final class DeskJournal {
     }
   }
 
-  var isFull: Bool { count >= Self.limit }
+  var isFull: Bool { count >= Self.lineLimit }
 
   /// Written and synced before AMATE Desk is asked.
   func before(_ request: DeskReadRequest, runID: String, callID: String, elementLine: String?) throws {
@@ -97,9 +106,14 @@ final class DeskJournal {
     entry.seq = lastSeq + 1
     entry.previous = lastHash
     let line = try Self.encoder.encode(entry)
-    let handle = try FileHandle(forWritingTo: url)
+    let handle = try FileHandle(forUpdating: url)
     defer { try? handle.close() }
-    try handle.seekToEnd()
+    let end = try handle.seekToEnd()
+    if end > 0 {
+      // An earlier write that did not finish left no newline; a line added after it would join it.
+      try handle.seek(toOffset: end - 1)
+      guard try handle.read(upToCount: 1) == Data([0x0A]) else { throw Failure.broken }
+    }
     try handle.write(contentsOf: line + Data([0x0A]))
     try handle.synchronize()
     lastSeq = entry.seq

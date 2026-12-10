@@ -7,7 +7,8 @@ final class DeskSteps {
   let link: DeskLinkClient
   private let journal: DeskJournal?
   private let runStep: @Sendable (DeskReadRequest) async -> DeskRunResult?
-  private let now: () -> Date
+  /// The run table's ages, on a clock the wall clock's changes do not move.
+  private let clock: () -> ContinuousClock.Instant
   private var table = DeskRunTable()
   private var readers: [String: DeskCallReader] = [:]
   /// The latest tree of each app, by lowercased bundle ID, to name in the journal the element a step points at.
@@ -19,12 +20,12 @@ final class DeskSteps {
     runStep: @escaping @Sendable (DeskReadRequest) async -> DeskRunResult? = {
       await DeskLinkClient.run($0, team: DeskLink.team, timeout: DeskTool.stepSeconds + 5)
     },
-    now: @escaping () -> Date = Date.init
+    clock: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now }
   ) {
     self.link = link
     self.journal = journal
     self.runStep = runStep
-    self.now = now
+    self.clock = clock
   }
 
   /// The tool to send with a request, after asking AMATE Desk how it stands; nil when it should not go.
@@ -36,7 +37,7 @@ final class DeskSteps {
 
   /// The server took a request sent with the tool as this run.
   func sent(_ runID: String) {
-    table.sent(runID, at: now())
+    table.sent(runID, at: clock())
     readers[runID] = DeskCallReader()
   }
 
@@ -53,11 +54,11 @@ final class DeskSteps {
   /// (the server runs those), or a call already answered.
   func answer(_ call: DeskToolCall, in runID: String) async -> [String: Any]? {
     guard call.name.hasPrefix("ui__") else { return nil }
-    let seen = now()
-    if let refusal = table.admit(call, in: runID, at: seen) {
+    if let refusal = table.admit(call, in: runID, at: clock()) {
       return refusal == .repeatedCall ? nil : Self.body(call.callID, refused: refusal)
     }
-    guard let request = DeskTool.request(from: call.arguments, seenAt: seen) else {
+    // AMATE Desk compares the deadline with its own wall clock, so it goes as a Date.
+    guard let request = DeskTool.request(from: call.arguments, seenAt: Date()) else {
       return Self.body(call.callID, refused: .badArguments)
     }
     guard let journal, !journal.isFull else { return Self.body(call.callID, refused: .journalFull) }
@@ -66,8 +67,10 @@ final class DeskSteps {
       try journal.before(
         request, runID: runID, callID: call.callID,
         elementLine: request.element.flatMap { Self.elementLine($0, in: trees[app]) })
-    } catch {
+    } catch DeskJournal.Failure.full {
       return Self.body(call.callID, refused: .journalFull)
+    } catch {
+      return Self.body(call.callID, refused: .unwritable)
     }
     let result =
       await runStep(request) ?? DeskRunResult(outcome: .failed, message: "AMATE Desk did not answer.")
@@ -104,14 +107,22 @@ final class DeskSteps {
     return ["kind": "client_result", "callId": callID, "result": answer]
   }
 
-  /// The element's own line from the look before, without its value: role, subrole and name only.
+  /// What the journal keeps of an element: from its line in the look before, the role (with subrole)
+  /// and the first quoted text, which is its name. desk's line goes on with the description, value,
+  /// placeholder and URL (`[id] Role:Subrole "name" (description) = "value" placeholder "…" url "…"`,
+  /// upstream/qm-desk/PROTOCOL.md), and none of those is kept. A heading or list item keeps its mark only,
+  /// since its text and the rest of the line cannot be told apart.
   static func elementLine(_ id: Int, in tree: String?) -> String? {
     guard let tree else { return nil }
     let mark = "[\(id)] "
     guard let line = tree.split(separator: "\n").lazy.map({ $0.drop { $0 == " " } }).first(where: { $0.hasPrefix(mark) })
     else { return nil }
-    var text = String(line.dropFirst(mark.count))
-    if let value = text.range(of: " = ") { text = String(text[..<value.lowerBound]) }
-    return String(text.prefix(120))
+    let text = line.dropFirst(mark.count)
+    let role = text.prefix { $0 != " " }
+    if role == "-" || (!role.isEmpty && role.allSatisfy { $0 == "#" }) { return String(role) }
+    guard !role.isEmpty, role.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == ":") }) else { return nil }
+    let rest = text.dropFirst(role.count)
+    guard rest.hasPrefix(" \""), let close = rest.dropFirst(2).firstIndex(of: "\"") else { return String(role) }
+    return "\(role) \"\(rest.dropFirst(2)[..<close].prefix(80))\""
   }
 }

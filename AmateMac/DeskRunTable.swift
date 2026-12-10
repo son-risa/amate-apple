@@ -16,6 +16,7 @@ struct DeskRunTable {
     case wrongTool
     case badArguments
     case journalFull
+    case unwritable
 
     var message: String {
       switch self {
@@ -29,14 +30,15 @@ struct DeskRunTable {
       case .wrongTool: "This Mac does not know that tool."
       case .badArguments: "The step does not fit the tool's schema."
       case .journalFull: "This Mac's record of steps is full, so no more steps run until it is sent."
+      case .unwritable: "This Mac could not write its record of steps, so the step did not run."
       }
     }
   }
 
-  static let lifetime: TimeInterval = 5 * 60
+  static let lifetime: Duration = .seconds(5 * 60)
 
   private struct Run {
-    var sent: Date
+    var sent: ContinuousClock.Instant
     var endedBefore = false
     var messageInserted = false
     var calls: Set<String> = []
@@ -44,9 +46,9 @@ struct DeskRunTable {
 
   private var runs: [String: Run] = [:]
 
-  mutating func sent(_ runID: String, at date: Date) {
-    runs[runID] = Run(sent: date)
-    runs = runs.filter { date.timeIntervalSince($0.value.sent) <= Self.lifetime }
+  mutating func sent(_ runID: String, at instant: ContinuousClock.Instant) {
+    runs[runID] = Run(sent: instant)
+    runs = runs.filter { instant - $0.value.sent <= Self.lifetime }
   }
 
   mutating func messageInserted(into runID: String) {
@@ -59,9 +61,9 @@ struct DeskRunTable {
   }
 
   /// Checks a call; when it passes, the call id is taken, so the same call never runs twice.
-  mutating func admit(_ call: DeskToolCall, in runID: String, at date: Date) -> Refusal? {
+  mutating func admit(_ call: DeskToolCall, in runID: String, at instant: ContinuousClock.Instant) -> Refusal? {
     guard var run = runs[runID] else { return .notSentHere }
-    guard date.timeIntervalSince(run.sent) <= Self.lifetime else { return .expired }
+    guard instant - run.sent <= Self.lifetime else { return .expired }
     guard !run.calls.contains(call.callID) else { return .repeatedCall }
     run.calls.insert(call.callID)
     runs[runID] = run
