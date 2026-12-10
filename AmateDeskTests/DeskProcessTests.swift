@@ -7,7 +7,8 @@ final class DeskProcessTests: XCTestCase {
   /// desk's subcommands that only report or read. Adding a command to `DeskCommand` that starts any
   /// other (`act`, `serve`, `microphone`, `whisper`, `press-menu` …) fails here, so the change is
   /// reviewed with this list.
-  private static let readingSubcommands: Set<String> = ["permissions"]
+  /// `serve` takes any command on its input; `ReadPlanTests` checks the only lines AMATE Desk writes to it.
+  private static let readingSubcommands: Set<String> = ["permissions", "serve"]
 
   func testEveryCommandOnlyReads() {
     for command in DeskCommand.allCases {
@@ -17,7 +18,7 @@ final class DeskProcessTests: XCTestCase {
   }
 
   func testTheCommandsAreExactlyThese() {
-    XCTAssertEqual(DeskCommand.allCases.map(\.arguments), [["permissions"]])
+    XCTAssertEqual(DeskCommand.allCases.map(\.arguments), [["permissions"], ["serve"]])
   }
 
   /// desk's `--prompt` also asks for Input Monitoring, which AMATE Desk does not use.
