@@ -1,0 +1,15 @@
+{
+  "_why": [
+    "amate-apple を ratchet の走らせ役の対象にする宣言（2026-12-07）。**この台帳の形と中身を公開の場に出さない**（2026-10-02 の決め A1）",
+    "台帳は amate-apple の repo の外（req-lists の systems/amate-apple/ledger/）に置く。amate-apple は公開の repo なので",
+    "promises.json・tests.json・mutations.json・runners.json・unbound.json・このファイルは手で書く（生成物は無い）",
+    "synced（2026-12-07、12-09 に #41 の merge ebb4d22 へ進めた）: 台帳を amate-apple のコードに最後に合わせた commit。drift.ts が、この後に drift.json の code（Amate/・patches/・upstream/qm-ios/QM/）を変えた commit（merge を除く）を「台帳にまだ結ばれていないもの」に並べる。requirements-seed の元の main（9e44e08）にした。requirements-seed の head（888a424）は squash で merge されると main の履歴に残らないため"
+  ],
+  "name": "amate-apple",
+  "synced": {
+    "repo": "son-risa/amate-apple",
+    "commit": "ebb4d221c4556f8399b58bcdeb0dd13ba83110d0",
+    "date": "2026-12-09",
+    "subject": "#41 の merge（RD-66〜82・84・85 の単体試験を足した時の main）。試験を TST-76〜124 として PRM-66〜82・84・85 に結んだ"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_why": [
+    "drift.ts の「台帳にまだ結ばれていないもの」から外すもの（2026-12-07）。約束にしないと決めた試験・経路を、理由と日付を付けて書く",
+    "tests: 鍵は tests.json の name と同じ `<dir>/<class>/<func>`。routes: 鍵は site/requirements/routes.md の道（例: `/api/sessions`）",
+    "外した試験・経路が amate-apple から消えたら、drift.ts が食い違い（赤）として出す。ここからも消す"
+  ],
+  "tests": {
+    "AmateUITests/AmateScreensUITests/testTourAmateScreens": "2026-12-07: 巡回は画面が開くことだけを見る。画面の英語の上限は CI の照らし（NF-4）が受け持ち、この試験が言い表す要件詳細が無い"
+  },
+  "routes": {}
+}

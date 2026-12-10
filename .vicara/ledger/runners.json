@@ -1,0 +1,33 @@
+{
+ "_why": [
+  "xctest: amate-apple の AmateTests（Xcode の単体試験）。drift.ts は名前だけを使い、drift.json の runner xctest が Swift の file から名前を拾う",
+  "cmd は xctest-tap.sh（xcodebuild の単体試験を tap に訳す）。2026-12-08 の試しで決めた",
+  "xctest-tap.sh は 2026-12-09 から毎回 xcodegen で project を作り直す（project.yml を壊す的を build に届かせるため）。run 48137871615（12-09、的 0〜39）で 1 本 44.9〜130.7 秒、40 本で 49 分。timeout_s 900 は 1 本の上限",
+  "xcuitest: UI 試験 testRemovedConversation（PRM-83、TST-75）だけを走らせる（2026-12-09）。cmd は xcuitest-tap.sh で、偽の workspace（scripts/fake-qm-server.py）を port 8765 で回ごとに起こして止める。8765 は試験に書き込まれているので、的を並べない（-j 1。MAYNAE_MUT_JOBS を置かず、--production も使わない）。timeout_s は xctest と同じ 900。どの assert で落ちたかは LEDGER_UI_ERRORS の file に残す（tap には混ぜない）",
+  "xctest-mac: Mac の単体試験（AmateMacTests、scheme AmateMac）。2026-12-10 に PRM-87〜91 を結ぶため足した。cmd は xctest-mac-tap.sh。この Mac（8GB）では xcodebuild を走らせないので、M5 で 1 回走らせるまで試していない。的はまだ無い"
+ ],
+ "xctest": {
+  "cmd": [
+   "bash",
+   ".ratchet-ledger/xctest-tap.sh"
+  ],
+  "timeout_s": 900,
+  "output": "tap"
+ },
+ "xcuitest": {
+  "cmd": [
+   "bash",
+   ".ratchet-ledger/xcuitest-tap.sh"
+  ],
+  "timeout_s": 900,
+  "output": "tap"
+ },
+ "xctest-mac": {
+  "cmd": [
+   "bash",
+   ".ratchet-ledger/xctest-mac-tap.sh"
+  ],
+  "timeout_s": 900,
+  "output": "tap"
+ }
+}

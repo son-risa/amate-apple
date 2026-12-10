@@ -1,0 +1,464 @@
+[
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+    case 404 where object?[\"error\"] as? String == \"not_found\":",
+  "replace": "+    case 404 where object?[\"error\"] as? String == \"not_found_x\":",
+  "expect_red": [
+   "TST-65"
+  ],
+  "why": "404 の not_found を見分けず、消えたものにも「この場では使えない」の文を出す",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-62"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+    if case .rejected(_, 404) = self { return true }",
+  "replace": "+    if case .rejected(_, 403) = self { return true }",
+  "expect_red": [
+   "TST-67"
+  ],
+  "why": "404 でなく 403 を「もう無い」と読む（やり直しの button を出す・出さないの切り替え）",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-83"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+      !message.allSatisfy(",
+  "replace": "+      message.allSatisfy(",
+  "expect_red": [
+   "TST-68"
+  ],
+  "why": "サーバの文を捨て、符号だけの語を人に見せる",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-63"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+      return String(localized: \"AMATE could not complete",
+  "replace": "+      return String(localized: \"QM could not complete",
+  "expect_red": [
+   "TST-69"
+  ],
+  "why": "知らない status の文で QM と名乗る",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-63"
+ },
+ {
+  "file": "patches/qm-ios/0009-accept-language.patch",
+  "find": "forHTTPHeaderField: \"Accept-Language\")",
+  "replace": "forHTTPHeaderField: \"X-Accept-Language\")",
+  "expect_red": [
+   "TST-73"
+  ],
+  "why": "要求に Accept-Language を付けない",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-64"
+ },
+ {
+  "file": "patches/qm-ios/0009-accept-language.patch",
+  "find": "forPreferences: preferences).first",
+  "replace": "forPreferences: [\"en\"]).first",
+  "expect_red": [
+   "TST-70"
+  ],
+  "why": "本人の言語の順を見ず、いつも英語を選ぶ",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-64"
+ },
+ {
+  "file": "Amate/AppDelegate.swift",
+  "find": "userInfo[\"sessionId\"] is String || userInfo[\"threadRef\"] is String",
+  "replace": "userInfo[\"sessionId\"] != nil || userInfo[\"threadRef\"] is String",
+  "expect_red": [
+   "TST-74"
+  ],
+  "why": "sessionId が文字列でない通知も出す",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-65"
+ },
+ {
+  "file": "Amate/AppDelegate.swift",
+  "find": "userInfo[\"sessionId\"] is String || userInfo[\"threadRef\"] is String",
+  "replace": "!userInfo.isEmpty",
+  "expect_red": [
+   "TST-74"
+  ],
+  "why": "会話を持たない通知（前の承認の求めなど）も出す",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-65"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+    case 404 where object?[\"error\"] as? String == \"not_found\":",
+  "replace": "+    case 404 where object?[\"error\"] != nil:",
+  "expect_red": [
+   "TST-66"
+  ],
+  "why": "404 なら not_found でない code（feature_disabled など）も「もう無い」の文にする",
+  "by": "ledger-2026-12-08",
+  "promise": "PRM-62"
+ },
+ {
+  "file": "upstream/qm-ios/QM/SessionVault.swift",
+  "find": "kSecAttrAccessibleWhenUnlockedThisDeviceOnly",
+  "replace": "kSecAttrAccessibleAfterFirstUnlock",
+  "expect_red": [
+   "TST-76"
+  ],
+  "why": "session の keychain の項目を、鍵を開ける前・別の端末でも読める AfterFirstUnlock にする",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-66"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "vault = SessionVault(account: baseURL.absoluteString)",
+  "replace": "vault = SessionVault(account: \"shared\")",
+  "expect_red": [
+   "TST-77"
+  ],
+  "why": "どの workspace の session も同じ keychain の項目に書く",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-66"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "if persistSession { signOut() }",
+  "replace": "if persistSession { _ = 0 }",
+  "expect_red": [
+   "TST-79"
+  ],
+  "why": "401 の答えで session を消さず、誤りを投げるだけにする",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-67"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "if case QMError.signedOut = error {",
+  "replace": "if case QMError.signedOut = error, false {",
+  "expect_red": [
+   "TST-80"
+  ],
+  "why": "読み込みで 401 を受けても、画面の model を外した状態に戻さない（本人と会話の一覧が残る）",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-67"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "value: pushToken)], method: \"DELETE\")",
+  "replace": "value: pushToken)], method: \"GET\")",
+  "expect_red": [
+   "TST-82"
+  ],
+  "why": "サインアウトで、通知の token を忘れる DELETE を AMATE に送らない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-68"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "DraftStore.removeAccount(client.baseURL.absoluteString + identity.user)",
+  "replace": "_ = (client, identity)",
+  "expect_red": [
+   "TST-82"
+  ],
+  "why": "サインアウトで、その account の下書きと保存した添付を消さない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-68"
+ },
+ {
+  "file": "patches/qm-ios/0005-fresh-sign-in.patch",
+  "find": "ephemeral: true))",
+  "replace": "ephemeral: false))",
+  "expect_red": [
+   "TST-84"
+  ],
+  "why": "サインインの browser の画面を、Safari の cookie を分け合う形で開く",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-69"
+ },
+ {
+  "file": "upstream/qm-ios/QM/SignIn.swift",
+  "find": "query.first(where: { $0.name == \"state\" })?.value == state,",
+  "replace": "query.first(where: { $0.name == \"state\" })?.value != nil,",
+  "expect_red": [
+   "TST-86"
+  ],
+  "why": "サインインの答えで state を比べない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-69"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "portal_session=\\(token)",
+  "replace": "session=\\(token)",
+  "expect_red": [
+   "TST-87"
+  ],
+  "why": "session を portal_session でない名の cookie で送る",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-70"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "config.httpCookieStorage = nil",
+  "replace": "config.httpCookieStorage = .shared",
+  "expect_red": [
+   "TST-88"
+  ],
+  "why": "URLSession の cookie の置き場を共有の HTTPCookieStorage に戻す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-70"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "completionHandler(nil)",
+  "replace": "completionHandler(request)",
+  "expect_red": [
+   "TST-92"
+  ],
+  "why": "AMATE の答えの redirect をたどる",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-71"
+ },
+ {
+  "file": "upstream/qm-ios/QM/DraftStore.swift",
+  "find": "resources.isExcludedFromBackup = true",
+  "replace": "resources.isExcludedFromBackup = false",
+  "expect_red": [
+   "TST-93"
+  ],
+  "why": "下書きの置き場を backup に含める",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-72"
+ },
+ {
+  "file": "upstream/qm-ios/QM/DraftStore.swift",
+  "find": "try FileManager.default.moveItem(at: file, to: destination)",
+  "replace": "try Data().write(to: destination)",
+  "expect_red": [
+   "TST-95"
+  ],
+  "why": "読めない下書きを脇へ移さず、中身の無い file を脇に置く（元の中身は次の保存で上書きされる）",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-72"
+ },
+ {
+  "file": "upstream/qm-ios/QM/UploadAttachment.swift",
+  "find": "values.isExcludedFromBackup = true",
+  "replace": "values.isExcludedFromBackup = false",
+  "expect_red": [
+   "TST-96"
+  ],
+  "why": "保存した添付の置き場を backup に含める",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-73"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "try DraftStore.pruneAttachments(account)",
+  "replace": "_ = account",
+  "expect_red": [
+   "TST-98"
+  ],
+  "why": "サインインしている account が変わっても、どの下書きも指していない添付を消さない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-73"
+ },
+ {
+  "file": "upstream/qm-ios/QM/NativeDictation.swift",
+  "find": "if let file { try? FileManager.default.removeItem(at: file) }",
+  "replace": "if let file { _ = file }",
+  "expect_red": [
+   "TST-100"
+  ],
+  "why": "音声入力をやめたときに、録音の一時 file を消さない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-74"
+ },
+ {
+  "file": "project.yml",
+  "find": "CFBundleURLSchemes: [qm, qm-desktop]",
+  "replace": "CFBundleURLSchemes: [qm, qm-desktop, amate]",
+  "expect_red": [
+   "TST-102"
+  ],
+  "why": "qm・qm-desktop のほかの URL scheme を登録する",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-75"
+ },
+ {
+  "file": "Amate/AppDelegate.swift",
+  "find": "  func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {",
+  "replace": "  func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool { true }\n  func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {",
+  "expect_red": [
+   "TST-103"
+  ],
+  "why": "AppDelegate が外から開かれた link を受け取る",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-75"
+ },
+ {
+  "file": "upstream/qm-ios/QM/NativeConnectedApps.swift",
+  "find": "[\"connect.composio.dev\", \"app.composio.dev\"].contains(url.host ?? \"\"), url.port == nil",
+  "replace": "url.port == nil",
+  "expect_red": [
+   "TST-104"
+  ],
+  "why": "接続の画面を connect.composio.dev・app.composio.dev のほかの host でも開く",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-76"
+ },
+ {
+  "file": "upstream/qm-ios/QM/ConnectionAuthorization.swift",
+  "find": "outer[\"state\"] == state",
+  "replace": "outer[\"state\"] != nil",
+  "expect_red": [
+   "TST-106"
+  ],
+  "why": "接続の答えで state を比べない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-76"
+ },
+ {
+  "file": "Amate/AppDelegate.swift",
+  "find": "threadRef != nil && threadRef == openThread ?",
+  "replace": "false ?",
+  "expect_red": [
+   "TST-110"
+  ],
+  "why": "画面で開いている会話の通知も banner に出す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-77"
+ },
+ {
+  "file": "upstream/qm-ios/QM/PushNotifications.swift",
+  "find": "notifiedConversation = response.session",
+  "replace": "_ = response.session",
+  "expect_red": [
+   "TST-109"
+  ],
+  "why": "押した通知が名指す会話を開かない",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-77"
+ },
+ {
+  "file": "upstream/qm-ios/QM/NativeConnectedApps.swift",
+  "find": "url.host == \"logos.composio.dev\"",
+  "replace": "url.host != nil",
+  "expect_red": [
+   "TST-111"
+  ],
+  "why": "logo を logos.composio.dev のほかの host からも取る",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-78"
+ },
+ {
+  "file": "project.yml",
+  "find": "CFBundleLocalizations: [en, ja]\n  AmateTests:",
+  "replace": "CFBundleLocalizations: [en, ja]\n        OPENAI_API_KEY: sk-test\n  AmateTests:",
+  "expect_red": [
+   "TST-112"
+  ],
+  "why": "OpenAI の鍵をアプリの Info.plist に置く",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-79"
+ },
+ {
+  "file": "upstream/qm-ios/QM/PushNotifications.swift",
+  "find": "guard let client, identity?.permissions?.contains(\"push\") == true else { return }",
+  "replace": "guard let client else { return }",
+  "expect_red": [
+   "TST-114"
+  ],
+  "why": "push の権限の有無を見ずに、端末の token を AMATE に送る",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-80"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "url.password == nil, url.query == nil,",
+  "replace": "url.password == nil,",
+  "expect_red": [
+   "TST-117"
+  ],
+  "why": "query の付いた workspace の address を受ける",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-81"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "return url.scheme == \"http\" && isLocalDevelopmentHost(host)",
+  "replace": "return url.scheme == \"http\"",
+  "expect_red": [
+   "TST-119"
+  ],
+  "why": "開発の build で、手元・私的な host でない http の address も受ける",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-81"
+ },
+ {
+  "file": "project.yml",
+  "find": "CFBundleDevelopmentRegion: en\n        CFBundleLocalizations: [en, ja]\n  AmateTests:",
+  "replace": "CFBundleDevelopmentRegion: en\n        NSAppTransportSecurity:\n          NSAllowsArbitraryLoads: true\n        CFBundleLocalizations: [en, ja]\n  AmateTests:",
+  "expect_red": [
+   "TST-121"
+  ],
+  "why": "Info.plist に ATS の例外（NSAllowsArbitraryLoads）を足す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-82"
+ },
+ {
+  "file": "project.yml",
+  "find": "transcribed by OpenAI",
+  "replace": "transcribed",
+  "expect_red": [
+   "TST-122"
+  ],
+  "why": "マイクの用途の英語の文から、録音を OpenAI が文字にすることを消す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-84"
+ },
+ {
+  "file": "Amate/InfoPlist.xcstrings",
+  "find": "OpenAI が文字にします",
+  "replace": "文字にします",
+  "expect_red": [
+   "TST-122"
+  ],
+  "why": "マイクの用途の日本語の文から、録音を OpenAI が文字にすることを消す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-84"
+ },
+ {
+  "file": "project.yml",
+  "find": "UIBackgroundModes: [audio, voip]",
+  "replace": "UIBackgroundModes: [audio, voip, fetch]",
+  "expect_red": [
+   "TST-124"
+  ],
+  "why": "UIBackgroundModes に fetch を足す",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-85"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+      gone = (failure as? QMError)?.isNotFound == true",
+  "replace": "+      gone = false",
+  "expect_red": [
+   "TST-75"
+  ],
+  "why": "404 の会話でも gone を立てない（一覧に戻る button の代わりに、やり直しの button を出す）",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-83"
+ },
+ {
+  "file": "patches/qm-ios/0008-not-found-notice.patch",
+  "find": "+              if isPresented { dismiss() } else { openConversationList?() }",
+  "replace": "+              _ = isPresented",
+  "expect_red": [
+   "TST-75"
+  ],
+  "why": "一覧に戻る button を押しても、何もしない（一覧が開かない）",
+  "by": "ledger-2026-12-09",
+  "promise": "PRM-83"
+ }
+]
