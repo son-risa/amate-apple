@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import Observation
 
 /// Asks AMATE Desk how it stands, over the Mach service its agent vends. AMATE Desk's code signature
@@ -8,21 +8,42 @@ import Observation
 final class DeskLinkClient {
   enum State: Equatable {
     case unchecked
-    /// Not installed, not allowed to run in the background, or not signed as AMATE Desk.
+    /// No answer, and LaunchServices knows no app with AMATE Desk's bundle ID.
+    case notInstalled
+    /// Installed but no answer: not allowed to run in the background, not started since it was
+    /// installed, or not signed as AMATE Desk.
     case unreachable
     case needsSetup(DeskStatus)
     case ready(DeskStatus)
   }
 
   private(set) var state: State = .unchecked
+  /// While a check waits for AMATE Desk, which may take up to its timeout.
+  private(set) var isChecking = false
+  private(set) var lastChecked: Date?
   private let fetch: @Sendable () async -> DeskStatus?
+  private let isInstalled: @MainActor () -> Bool
 
-  init(fetch: @escaping @Sendable () async -> DeskStatus? = { await DeskLinkClient.fetchStatus(team: DeskLink.team) }) {
+  init(
+    fetch: @escaping @Sendable () async -> DeskStatus? = { await DeskLinkClient.fetchStatus(team: DeskLink.team) },
+    isInstalled: @escaping @MainActor () -> Bool = { DeskLinkClient.deskIsInstalled() }
+  ) {
     self.fetch = fetch
+    self.isInstalled = isInstalled
   }
 
   func refresh() async {
-    state = Self.state(for: await fetch())
+    isChecking = true
+    let status = await fetch()
+    state = status == nil && !isInstalled() ? .notInstalled : Self.state(for: status)
+    lastChecked = Date()
+    isChecking = false
+  }
+
+  /// Asks LaunchServices, which answers inside the app sandbox, for an app with AMATE Desk's bundle ID.
+  /// It finds one in any folder Finder has seen, not only in Applications.
+  static func deskIsInstalled() -> Bool {
+    NSWorkspace.shared.urlForApplication(withBundleIdentifier: DeskLink.deskBundleIdentifier) != nil
   }
 
   nonisolated static func state(for status: DeskStatus?) -> State {

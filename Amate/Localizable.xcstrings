@@ -313,6 +313,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk %@" } }
       }
     },
+    "AMATE Desk is not offered: this Mac's record of steps could not be opened." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この Mac の操作の記録を開けないため、AMATE Desk は使いません。" } }
+      }
+    },
     "AMATE Desk is running in the menu bar." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk はメニューバーで動いています。" } }
@@ -321,6 +326,11 @@
     "AMATE Desk never lets AMATE read %@." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk は、AMATE に %@ を読ませません。" } }
+      }
+    },
+    "AMATE Desk: installed, not answering" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 入っていますが、応答がありません" } }
       }
     },
     "AMATE Desk: needs setting up" : {
@@ -333,9 +343,9 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 未確認" } }
       }
     },
-    "AMATE Desk: not running" : {
+    "AMATE Desk: not installed" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 動いていません" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 入っていません" } }
       }
     },
     "AMATE Desk: ready" : {
@@ -904,9 +914,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントを確かめました" } }
       }
     },
+    "Checked at %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ に確かめました" } }
+      }
+    },
     "Checking agents" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントを確かめています" } }
+      }
+    },
+    "Checking AMATE Desk…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk を確かめています…" } }
       }
     },
     "Checking voice availability…" : {
