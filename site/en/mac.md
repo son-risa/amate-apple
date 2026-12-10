@@ -26,7 +26,7 @@ Each time the panel opens, it starts a new conversation. Approvals are answered 
 
 ## AMATE Desk {#amate-desk}
 
-AMATE Desk is a second menu bar app. Version 0.1.1 is given out on GitHub Releases. It only reads.
+AMATE Desk is a second menu bar app. Version 0.1.2 is given out on GitHub Releases. It only reads.
 
 ### What it reads
 
