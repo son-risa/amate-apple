@@ -1,6 +1,6 @@
 ---
 title: Mac 版と AMATE Desk
-description: amate の Mac 版は、どのアプリからでも AMATE に頼めます。開発中の 2 つめのアプリ AMATE Desk を入れると、一覧に入れた Mac のアプリを AMATE が読めます。
+description: amate の Mac 版は、どのアプリからでも AMATE に頼めます。2 つめのアプリ AMATE Desk を入れると、一覧に入れた Mac のアプリを AMATE が読めます。
 ---
 
 # Mac 版と AMATE Desk
@@ -8,7 +8,7 @@ description: amate の Mac 版は、どのアプリからでも AMATE に頼め�
 Mac には 2 つのアプリがあります。
 
 - **Mac 版**（AMATE）は、メニューバーに住み、どのアプリからでも頼みを受けます。TestFlight で試す人に配っています。
-- **AMATE Desk** は、Mac のほかのアプリを AMATE に読ませます。開発中で、まだ配っていません。
+- **AMATE Desk** は、Mac のほかのアプリを AMATE に読ませます。[GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest)で配っています。
 
 アプリが 2 つなのは、ほかのアプリを読むにはアクセシビリティと画面収録の許可が要り、App Store や TestFlight のアプリは sandbox の中で動くので、この許可を持てないからです。
 
@@ -20,13 +20,13 @@ macOS 15.0 以降で動きます。
 - **すぐ頼む**: Option-Command-A で、前にあるアプリの上に入力欄が開きます。前のアプリは、位置も選んでいる所もそのままです。キーはメニューで替えられます。
 - **画像**: 入力欄に画像を貼るか、落とします。窓のボタンで窓か画面を選ぶと、その写しを 1 枚添えます。AMATE 自身の窓は、選ぶ一覧に出ません。
 - **選んだ文**: ほかのアプリで文を選び、「サービス」の Ask AMATE を選ぶと、その文を持って入力欄が開きます。AMATE は、この文を指示ではなく参考の資料として受け取ります。
-- **答え**: 答えは入力欄に流れて出ます。「止める」で頼みを止め、「ブラウザで開く」で Web のアプリにその会話を開きます。「写す」は、見えているとおりの文で写します。「表として写す」は、答えの中の表を、表計算に貼ると列に分かれる形で写します。
+- **答え**: 答えは入力欄に流れて出ます。「止める」で頼みを止め、「ブラウザで開く」で Web のアプリにその会話を開きます。「コピー」は、答えを飾りのない文でコピーします。「表としてコピー」は、答えの中の表を、表計算に貼ると列に分かれる形でコピーします。
 
 入力欄を開くたびに、新しい会話を始めます。承認はブラウザで答えます。
 
 ## AMATE Desk {#amate-desk}
 
-AMATE Desk は、2 つめのメニューバーのアプリです。開発中で、下に書くのはいまの動きです。まだ配っていません。
+AMATE Desk は、2 つめのメニューバーのアプリです。版 0.1.0 を GitHub Releases で配っています。読むだけです。
 
 ### 読むもの
 
@@ -57,7 +57,7 @@ Mac 版は、AMATE Desk に操作を頼む前に、Mac の中の記録に 1 行�
 
 - AMATE Desk は、自分では通信せず、秘密も、サインインの session も持ちません。
 - 2 つのアプリは、同じ Mac の中でだけ話します。互いのコード署名を確かめます。Mac 版が AMATE Desk にできるのは、状態を聞くことと、読む操作を頼むことだけです。一覧や設定は変えられません。
-- AMATE Desk は、Developer ID で署名し、Apple の公証を通して、GitHub Releases で配る予定です。自分で更新する仕組みはまだありません。
+- AMATE Desk は、Developer ID で署名し、Apple の公証を通して、[GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest)で配っています。zip を開き、`AmateDesk.app` をアプリケーションのフォルダへ移します。自分で更新する仕組みはまだありません。
 
 AMATE Desk は、iPhone 版と同じ上流の project にある小さな program、desk を中で動かします（[上流とライセンス](credits.md)）。desk は文字を打つ・押す・マイクを聞くこともできますが、AMATE Desk は読む命令だけで desk を動かし、マイクの許可も求めません。
 

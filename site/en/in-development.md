@@ -1,18 +1,12 @@
 ---
 title: In development
-description: What is in development for amate on the Mac, such as AMATE Desk, sending the record of steps, and steps that write.
+description: What is in development for amate on the Mac, such as sending the record of steps and steps that write.
 ---
 
 # In development
 
 The features on this page are not in the apps given out today.
 We do not announce dates for them.
-
-## AMATE Desk
-
-- AMATE Desk lets AMATE read the Mac apps you list. What it does today is on [Mac app and AMATE Desk](mac.md#amate-desk).
-- It will be given out on GitHub Releases, signed with Developer ID and notarized by Apple, not through TestFlight.
-- You unzip it and move it to the Applications folder. It does not update itself yet.
 
 ## Sending the record of steps
 

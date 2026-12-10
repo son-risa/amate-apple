@@ -18,7 +18,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <ul class="rh-status" aria-label="Project status">
     <li><code>v0.1.0</code></li>
     <li>iPhone and Mac: TestFlight only</li>
-    <li>AMATE Desk: in development</li>
+    <li>AMATE Desk 0.1.0: GitHub Releases</li>
     <li>MIT License</li>
   </ul>
 </header>
@@ -43,8 +43,8 @@ description: AMATE's AI looks through your mail, documents, tables and company d
     </article>
     <article class="rh-card">
       <h3>Let the AI read your business screens</h3>
-      <p>The AI reads the screens of apps such as accounting or sales management, and prepares the copying and checking of figures. It only reads; it does not press or type.</p>
-      <p class="rh-scope">In development.</p>
+      <p>The AI reads the screens of apps such as accounting or sales management, and prepares the copying and checking of figures. It only reads and chooses rows, cells and tabs; it does not press buttons or type.</p>
+      <p class="rh-scope">Today. Through GitHub Releases.</p>
     </article>
   </div>
 </section>
@@ -77,7 +77,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
     <article class="rh-card">
       <h3>You decide what the AI sees, and can stop it at any time</h3>
       <p>The AI reads only the apps you chose. While it reads, a mark stays on the screen, and one key stops it. It does not read while the screen is locked.</p>
-      <p class="rh-gaveup"><span>Gave up</span> writing and pressing buttons, for now.</p>
+      <p class="rh-gaveup"><span>Gave up</span> typing and pressing buttons, for now.</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/ReadPlan.swift">AmateDesk/ReadPlan.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/AppList.swift">AmateDesk/AppList.swift</a></p>
     </article>
     <article class="rh-card">
@@ -119,7 +119,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
     <article class="rh-card rh-feature">
       <h3>Reading the apps you chose (AMATE Desk)</h3>
       <p>AMATE can look at the front window of an app you chose, scroll a list or table, and choose a row, cell or tab. Each step is written to a record on the Mac before it runs.</p>
-      <p class="rh-scope">Scope: in development. Reads only. The record stays on the Mac for now.</p>
+      <p class="rh-scope">Scope: reads only. The record stays on the Mac for now.</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/DeskTool.swift">AmateMac/DeskTool.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/DeskJournal.swift">AmateMac/DeskJournal.swift</a></p>
     </article>
     <article class="rh-card rh-feature">
@@ -135,7 +135,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <h2 id="architecture">Architecture</h2>
   <figure class="rh-figure">
     <svg class="rh-diagram rh-diagram--wide" viewBox="0 0 720 330" role="img" aria-labelledby="arch-wide-title">
-      <title id="arch-wide-title">The AMATE app on iPhone and on Mac talks to AMATE's server. AMATE's server signs people in through rust-idp and uses AI models. On the Mac, AMATE Desk, in development, talks only to the AMATE app on the same Mac and reads the apps the person chose.</title>
+      <title id="arch-wide-title">The AMATE app on iPhone and on Mac talks to AMATE's server. AMATE's server signs people in through rust-idp and uses AI models. On the Mac, AMATE Desk talks only to the AMATE app on the same Mac and reads the apps the person chose.</title>
       <g class="d-node">
         <rect x="10" y="20" width="180" height="56" rx="6"/>
         <text x="100" y="44" class="d-title">AMATE app</text>
@@ -147,7 +147,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
         <text x="380" y="274" class="d-title">Apps you chose</text>
         <text x="380" y="293" class="d-sub">on the same Mac</text>
       </g>
-      <g class="d-swap">
+      <g class="d-node">
         <rect x="10" y="250" width="180" height="56" rx="6"/>
       </g>
       <g class="d-text">
@@ -178,13 +178,9 @@ description: AMATE's AI looks through your mail, documents, tables and company d
         <text x="642" y="144" class="d-title">AI models</text>
         <text x="642" y="163" class="d-sub">used by the workspace</text>
       </g>
-      <g class="d-legend">
-        <rect class="d-swap-key" x="560" y="270" width="28" height="16" rx="3"/>
-        <text x="596" y="283">in development</text>
-      </g>
     </svg>
     <svg class="rh-diagram rh-diagram--tall" viewBox="0 0 340 450" role="img" aria-labelledby="arch-tall-title">
-      <title id="arch-tall-title">AMATE Desk, in development, reads the apps the person chose and talks only to the AMATE app for Mac. The AMATE app on iPhone and on Mac talks to AMATE's server, which signs people in through rust-idp and uses AI models.</title>
+      <title id="arch-tall-title">AMATE Desk reads the apps the person chose and talks only to the AMATE app for Mac. The AMATE app on iPhone and on Mac talks to AMATE's server, which signs people in through rust-idp and uses AI models.</title>
       <g class="d-node">
         <rect x="4" y="8" width="160" height="56" rx="6"/>
         <text x="84" y="32" class="d-title">Apps you chose</text>
@@ -196,7 +192,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
         <text x="256" y="134" class="d-title">AMATE app</text>
         <text x="256" y="152" class="d-sub">Mac · menu bar</text>
       </g>
-      <g class="d-swap">
+      <g class="d-node">
         <rect x="176" y="8" width="160" height="56" rx="6"/>
       </g>
       <g class="d-text">
@@ -220,10 +216,6 @@ description: AMATE's AI looks through your mail, documents, tables and company d
         <text x="256" y="354" class="d-title">AI models</text>
         <text x="256" y="372" class="d-sub">used by the workspace</text>
       </g>
-      <g class="d-legend">
-        <rect class="d-swap-key" x="80" y="418" width="28" height="16" rx="3"/>
-        <text x="116" y="431">in development</text>
-      </g>
     </svg>
     <figcaption>To sign in, the AMATE app opens the portal's page in a browser sheet; the portal sends you to rust-idp, where you use a passkey. The AMATE app never talks to rust-idp itself. AMATE Desk is a second app because reading other apps needs the Accessibility and Screen Recording permissions, which the sandboxed AMATE app cannot have; AMATE Desk has no network access of its own (see <a href="mac/">Mac app and AMATE Desk</a>). During a live voice call, the iPhone also connects to OpenAI directly.</figcaption>
   </figure>
@@ -235,7 +227,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
     <article class="rh-card">
       <h3>Try the AMATE app</h3>
       <p>The AMATE app for iPhone and for Mac is shared with testers through TestFlight. It is not on the App Store. You need an AMATE account and a passkey for it.</p>
-      <p class="rh-scope">iPhone: iOS 18.0 or later. Mac: macOS 15.0 or later. AMATE Desk is not given out yet.</p>
+      <p class="rh-scope">iPhone: iOS 18.0 or later. Mac: macOS 15.0 or later. AMATE Desk is given out on GitHub Releases: unzip it and move it to the Applications folder.</p>
     </article>
     <article class="rh-card">
       <h3>Build from source</h3>
@@ -265,8 +257,8 @@ open Amate.xcodeproj</code></pre>
   <h2 id="status">Status and next steps</h2>
   <ul class="rh-list">
     <li>Version 0.1.0. The AMATE app for iPhone and for Mac goes to testers through TestFlight.</li>
-    <li>AMATE Desk can read the apps you choose. A signed and notarized build is ready as a draft on GitHub Releases and is not published yet.</li>
-    <li>Next: give out AMATE Desk on GitHub Releases, send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
+    <li>AMATE Desk 0.1.0 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
+    <li>Next: send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
     <li>The App Store comes after the AMATE app's design is settled. We do not announce dates.</li>
   </ul>
   <p class="rh-src"><a href="in-development/">In development</a> <a href="ja/plan/">Plans (Japanese)</a></p>

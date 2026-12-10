@@ -1,6 +1,6 @@
 ---
 title: Mac app and AMATE Desk
-description: The Mac app of amate takes a quick request from any app. AMATE Desk, a second app in development, lets AMATE read the Mac apps you list.
+description: The Mac app of amate takes a quick request from any app. AMATE Desk, a second app, lets AMATE read the Mac apps you list.
 ---
 
 # Mac app and AMATE Desk
@@ -8,11 +8,11 @@ description: The Mac app of amate takes a quick request from any app. AMATE Desk
 On a Mac there are two apps.
 
 - **The Mac app** (AMATE) lives in the menu bar and takes a quick request from any app. It goes to testers through TestFlight.
-- **AMATE Desk** lets AMATE read other apps on the Mac. It is in development and not given out yet.
+- **AMATE Desk** lets AMATE read other apps on the Mac. It is given out on [GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest).
 
 They are two apps because reading other apps needs the Accessibility and Screen Recording permissions, and an app from the App Store or TestFlight runs in a sandbox, which cannot have them.
 
-## The Mac app
+## The Mac app {#mac-app}
 
 It runs on macOS 15.0 or later.
 
@@ -24,9 +24,9 @@ It runs on macOS 15.0 or later.
 
 Each time the panel opens, it starts a new conversation. Approvals are answered in the browser.
 
-## AMATE Desk
+## AMATE Desk {#amate-desk}
 
-AMATE Desk is a second menu bar app. It is in development: what it does today is below, and it is not given out yet.
+AMATE Desk is a second menu bar app. Version 0.1.0 is given out on GitHub Releases. It only reads.
 
 ### What it reads
 
@@ -57,11 +57,11 @@ For now the record stays on the Mac. Until it can be sent to AMATE's server, ste
 
 - AMATE Desk has no network access of its own, keeps no secrets, and does not hold the session.
 - The two apps talk only on the same Mac. Each checks the other's code signature. The Mac app can ask AMATE Desk for its status and send it reading steps; it cannot change AMATE Desk's list or settings.
-- AMATE Desk will be signed with Developer ID, notarized by Apple, and given out on GitHub Releases. It does not update itself yet.
+- AMATE Desk is signed with Developer ID, notarized by Apple, and given out on [GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest). Unzip it and move `AmateDesk.app` to the Applications folder. It does not update itself yet.
 
 AMATE Desk runs desk, a small program from the same upstream project as the iPhone app (see [Upstream and license](credits.md)). desk can also type, click and listen to the microphone; AMATE Desk starts it only with the commands that read, and asks for no microphone permission.
 
-## Where data goes
+## Where data goes {#where-data-goes}
 
 | What | Where it goes |
 |---|---|

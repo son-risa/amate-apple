@@ -1,18 +1,12 @@
 ---
 title: 開発中のもの
-description: amate の Mac で開発中のもの。AMATE Desk、操作の記録を送ること、書き込む操作。
+description: amate の Mac で開発中のもの。操作の記録を送ること、書き込む操作。
 ---
 
 # 開発中のもの
 
 この頁の機能は、いま配っているアプリにはありません。
 時期は知らせていません。
-
-## AMATE Desk
-
-- AMATE Desk を入れると、一覧に入れた Mac のアプリを AMATE が読めます。いまの動きは[Mac 版と AMATE Desk](mac.md#amate-desk)にあります。
-- TestFlight ではなく GitHub Releases で配る予定です。Developer ID で署名し、Apple の公証を通します。
-- zip を開いて、アプリケーションのフォルダへ移して使います。自分で更新する仕組みはまだありません。
 
 ## 操作の記録を送る
 
