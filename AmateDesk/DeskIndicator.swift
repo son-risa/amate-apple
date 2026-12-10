@@ -8,7 +8,7 @@ import SwiftUI
 @MainActor
 final class DeskIndicator {
   private(set) var panel: NSPanel?
-  private let stop: () -> Void
+  let stop: () -> Void
 
   init(stop: @escaping () -> Void) {
     self.stop = stop
@@ -18,7 +18,8 @@ final class DeskIndicator {
     let panel = panel ?? makePanel()
     panel.contentView = NSHostingView(rootView: IndicatorView(appName: appName, stop: stop))
     panel.setContentSize(panel.contentView?.fittingSize ?? NSSize(width: 300, height: 44))
-    if let screen = NSScreen.main {
+    // NSScreen.main can be nil; the indicator must still go to a corner, not to (0, 0).
+    if let screen = NSScreen.main ?? NSScreen.screens.first {
       let frame = screen.visibleFrame
       panel.setFrameTopLeftPoint(NSPoint(x: frame.maxX - panel.frame.width - 16, y: frame.maxY - 16))
     }
@@ -67,16 +68,19 @@ final class DeskStopKey {
   private(set) var status = OSStatus(noErr)
   private var hotKeyRef: EventHotKeyRef?
   private var handlerRef: EventHandlerRef?
-  private let onPress: () -> Void
+  let onPress: () -> Void
 
   init(onPress: @escaping () -> Void) {
     self.onPress = onPress
   }
 
+  /// Whether the key now stops a step; false when either part could not be set.
+  var isRegistered: Bool { hotKeyRef != nil }
+
   func register() {
     guard hotKeyRef == nil else { return }
     var pressed = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
-    InstallEventHandler(
+    status = InstallEventHandler(
       GetApplicationEventTarget(),
       { _, _, userData in
         guard let userData else { return OSStatus(eventNotHandledErr) }
@@ -85,11 +89,19 @@ final class DeskStopKey {
         MainActor.assumeIsolated { key.onPress() }
         return OSStatus(noErr)
       }, 1, &pressed, Unmanaged.passUnretained(self).toOpaque(), &handlerRef)
+    guard status == OSStatus(noErr) else {
+      handlerRef = nil
+      return
+    }
     var ref: EventHotKeyRef?
     status = RegisterEventHotKey(
       UInt32(kVK_ANSI_Period), UInt32(controlKey | optionKey | cmdKey), EventHotKeyID(signature: 0x414D_4453, id: 1),
       GetApplicationEventTarget(), 0, &ref)
-    hotKeyRef = status == OSStatus(noErr) ? ref : nil
+    guard status == OSStatus(noErr) else {
+      unregister()
+      return
+    }
+    hotKeyRef = ref
   }
 
   func unregister() {

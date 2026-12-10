@@ -19,7 +19,7 @@ struct AppsView: View {
               Text(verbatim: entry.path).font(.caption).foregroundStyle(.secondary)
             }
             Spacer()
-            Button("Remove from List") { model.remove(bundleID: entry.bundleID) }
+            Button("Remove from List") { Task { await model.remove(bundleID: entry.bundleID) } }
           }
         }
       }
@@ -31,7 +31,7 @@ struct AppsView: View {
           Button("Resume") { Task { await model.resume() } }
         }
       }
-      if let refusal {
+      if let refusal = refusal ?? model.saveFailure {
         Text(verbatim: refusal).foregroundStyle(.red)
       }
     }
@@ -41,7 +41,7 @@ struct AppsView: View {
       "Browsers, mail and messages can carry instructions and can send things out.", isPresented: warningShown,
       presenting: warning
     ) { entry in
-      Button("Add \(entry.name) Anyway") { model.add(entry) }
+      Button("Add \(entry.name) Anyway") { Task { await model.add(entry) } }
       Button("Don't Add", role: .cancel) {}
     }
   }
@@ -58,7 +58,7 @@ struct AppsView: View {
     guard panel.runModal() == .OK, let url = panel.url else { return }
     refusal = nil
     switch DeskModel.choice(forAppAt: url) {
-    case .add(let entry): model.add(entry)
+    case .add(let entry): Task { await model.add(entry) }
     case .warn(let entry): warning = entry
     case .refuse(let message): refusal = message
     }

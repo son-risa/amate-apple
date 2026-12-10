@@ -4638,6 +4638,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読むのを止める" } }
       }
     },
+    "Stop Reading %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を読むのを止める" } }
+      }
+    },
     "Stop Reading %@ (%@)" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を読むのを止める（%@）" } }
@@ -4792,6 +4797,11 @@
     "The attachment reference is invalid. Attach the file again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "添付の参照が正しくありません。もう一度ファイルを添付してください。" } }
+      }
+    },
+    "The change could not be saved." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存できませんでした。" } }
       }
     },
     "The clipboard does not contain a supported image." : {

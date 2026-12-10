@@ -119,16 +119,19 @@ actor DeskRunner {
   /// Pauses AMATE Desk and ends the step that is running, if any.
   func stop() {
     paused = true
-    var settings = DeskSettings.load(from: settingsURL)
-    settings.paused = true
     do {
-      try settings.save(to: settingsURL)
+      _ = try updateSettings { $0.paused = true }
       pauseNotSaved = false
     } catch {
       pauseNotSaved = true
     }
     onPause()
     end(.stopped)
+  }
+
+  /// In the agent every change to the settings file goes through here, one at a time.
+  func updateSettings(_ change: @Sendable (inout DeskSettings) -> Void) throws -> DeskSettings {
+    try DeskSettings.update(at: settingsURL, change)
   }
 
   /// Only AMATE Desk's own window or menu calls this, after it has cleared the file's pause.
