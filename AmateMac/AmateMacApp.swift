@@ -26,6 +26,8 @@ struct AccountMenu: View {
     case shortcutFailure
     case accountFailure
     case desk
+    case deskChecked
+    case deskJournal
     case checkDesk
     case stopDesk
     case quit
@@ -43,7 +45,7 @@ struct AccountMenu: View {
       case .signingIn: [.signingIn, .cancelSignIn]
       case .signedIn(let name): [.name(name), .signOut, .divider, .ask, .shortcut, .shortcutFailure]
       }
-    return top + [.accountFailure, .divider, .desk, .checkDesk, .stopDesk, .divider, .quit]
+    return top + [.accountFailure, .divider, .desk, .deskChecked, .deskJournal, .checkDesk, .stopDesk, .divider, .quit]
   }
 
   var body: some View {
@@ -72,7 +74,18 @@ struct AccountMenu: View {
     case .accountFailure:
       if let failure = account.failure { Text(verbatim: failure) }
     case .desk: Text(deskLine)
-    case .checkDesk: Button("Check AMATE Desk") { Task { await desk.refresh() } }
+    case .deskChecked:
+      if !desk.isChecking, let checked = desk.lastChecked {
+        Text("Checked at \(checked.formatted(date: .omitted, time: .standard))")
+      }
+    case .deskJournal:
+      if let failure = delegate.deskJournalFailure { Text(verbatim: failure) }
+    case .checkDesk:
+      if desk.isChecking {
+        Text("Checking AMATE Desk…")
+      } else {
+        Button("Check AMATE Desk") { Task { await desk.refresh() } }
+      }
     case .stopDesk:
       if case .ready = desk.state {
         // AMATE Desk pauses after a stop until the person resumes it there.
@@ -94,7 +107,8 @@ struct AccountMenu: View {
   private var deskLine: LocalizedStringKey {
     switch desk.state {
     case .unchecked: "AMATE Desk: not checked"
-    case .unreachable: "AMATE Desk: not running"
+    case .notInstalled: "AMATE Desk: not installed"
+    case .unreachable: "AMATE Desk: installed, not answering"
     case .needsSetup: "AMATE Desk: needs setting up"
     case .ready: "AMATE Desk: ready"
     }

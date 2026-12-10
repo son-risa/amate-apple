@@ -13,9 +13,9 @@ final class ReadPlanTests: XCTestCase {
         [2] Row
           [3] Cell = "Rent"
         [4] Row:OutlineRow
-      [5] RadioButton:TabButton "Sheet 2" [selected] <Press>
-      [6] DisclosureTriangle [collapsed] <Press>
-      [7] Button "Delete" <Press>
+      [5] RadioButton:TabButton "Sheet 2" [selected]
+      [6] DisclosureTriangle [collapsed]
+      [7] Button "Delete"
       [8] ## Summary
       [9] - Item
       [10] Link "Open"
@@ -29,7 +29,7 @@ final class ReadPlanTests: XCTestCase {
       [1] Table "Tasks"
         [2] Row
           [3] Cell
-            [4] CheckBox [unchecked] <Press>
+            [4] CheckBox [unchecked]
         [5] Row
           [6] Cell = "Plain"
       [7] WebArea
@@ -241,7 +241,7 @@ final class ReadPlanTests: XCTestCase {
                 [10] StaticText "Rent"
                 [11] Image "Paid"
             [12] Row
-              [13] Image "Menu" <ShowMenu>
+              [13] Image "Rating" <Increment,Decrement>
             [14] Row
               [15] Group [focused settable]
           """))
@@ -251,6 +251,53 @@ final class ReadPlanTests: XCTestCase {
     }
     XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 8), id: 7, in: rows).get())
     XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 9), id: 7, in: rows).get())
+  }
+
+  /// An app's own actions are written as the app names them, and keep a row from being chosen like any other.
+  func testARowHoldingAPartWithTheAppsOwnActionIsNotChosen() {
+    let rows = context(
+      elements: ReadPlan.elements(
+        in: """
+          [1] Table
+            [2] Row
+              [3] StaticText "Invoice" <Name:Archive>
+            [4] Row
+              [5] StaticText "Plain"
+          """))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 2), id: 7, in: rows), .failure(.holdsControl))
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 4), id: 7, in: rows).get())
+  }
+
+  /// A click on a row or cell that itself takes a value may start editing it.
+  func testARowOrCellThatTakesAValueItselfIsNotChosen() {
+    let rows = context(
+      elements: ReadPlan.elements(
+        in: """
+          [1] Table
+            [2] Row
+              [3] Cell = "a" [settable]
+              [4] Cell = "b"
+            [5] Row [selected settable]
+          """))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 3), id: 7, in: rows), .failure(.holdsControl))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 2), id: 7, in: rows), .failure(.holdsControl))
+    XCTAssertEqual(ReadPlan.line(for: request(.choose, element: 5), id: 7, in: rows), .failure(.holdsControl))
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 4), id: 7, in: rows).get())
+  }
+
+  /// Outline rows in Mail and Notes carry the triangle that opens them.
+  func testARowWithItsDisclosureTriangleIsChosen() {
+    let rows = context(
+      elements: ReadPlan.elements(
+        in: """
+          [1] Outline
+            [2] Row:OutlineRow
+              [3] Cell
+                [4] DisclosureTriangle [collapsed]
+                [5] StaticText "Inbox"
+          """))
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 2), id: 7, in: rows).get())
+    XCTAssertNoThrow(try ReadPlan.line(for: request(.choose, element: 3), id: 7, in: rows).get())
   }
 
   /// A control next to a row, not inside it, does not keep the row from being chosen.

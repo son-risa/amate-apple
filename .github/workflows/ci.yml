@@ -99,6 +99,9 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Show Xcode
         run: xcodebuild -version
+      # The check TestFlight (Mac) runs on the package, against stand-ins for pkgutil, codesign and security.
+      - name: Test the package check
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
       - name: Generate the Xcode project
         run: |
           brew install xcodegen

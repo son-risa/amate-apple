@@ -116,17 +116,18 @@ actor DeskRunner {
     return take(reply, app: key)
   }
 
-  /// Pauses AMATE Desk and ends the step that is running, if any.
+  /// Pauses AMATE Desk and ends the step that is running, if any. The file is written last: another
+  /// process holding its lock makes the write wait, and the step must have ended by then.
   func stop() {
     paused = true
+    end(.stopped)
+    onPause()
     do {
       _ = try updateSettings { $0.paused = true }
       pauseNotSaved = false
     } catch {
       pauseNotSaved = true
     }
-    onPause()
-    end(.stopped)
   }
 
   /// In the agent every change to the settings file goes through here, one at a time.
@@ -134,10 +135,14 @@ actor DeskRunner {
     try DeskSettings.update(at: settingsURL, change)
   }
 
-  /// Only AMATE Desk's own window or menu calls this, after it has cleared the file's pause.
-  func resume() {
+  /// Only AMATE Desk's own window or menu calls this. The file and the pause held here are cleared in
+  /// one call, so a stop cannot land between the two and be lost.
+  @discardableResult
+  func resume() throws -> DeskSettings {
+    let settings = try updateSettings { $0.paused = false }
     paused = false
     pauseNotSaved = false
+    return settings
   }
 
   /// AMATE closed the connection (it quit, crashed or gave up waiting): the step it sent stops.

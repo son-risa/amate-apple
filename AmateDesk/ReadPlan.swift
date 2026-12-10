@@ -53,10 +53,21 @@ enum ReadPlan {
   /// it, and that point may land on anything inside it, so everything else inside (a toggle, a level
   /// indicator, a colour well and roles not named here) keeps it from being chosen. An image that can
   /// be pressed shows no mark in the tree (desk leaves out the plain press action), so it cannot be told
-  /// from a picture and is let through. One string, because scripts/check-strings.py counts every
-  /// literal as a key and some of these names are upstream keys.
-  static let harmless = Set("StaticText Image Group Row Cell Column Heading".split(separator: " ").map(String.init))
-    .union([""])
+  /// from a picture and is let through. A disclosure triangle opens or closes the row it sits in, as a
+  /// choice of the row would. One string, because scripts/check-strings.py counts every literal as a key
+  /// and some of these names are upstream keys.
+  ///
+  /// What the tree cannot show, so the rules here cannot see:
+  /// - a group or a piece of text that takes only the plain press (desk leaves that action out), which
+  ///   is let through like a picture;
+  /// - parts deeper than desk's 200 levels, which desk drops without a note (deeper than `deepestIndent`
+  ///   is refused anyway);
+  /// - a row wider than the window: desk's `… offscreen` note in it keeps it from being chosen;
+  /// - iPad apps, which run from a wrapper and are refused as `appMoved`.
+  static let harmless = Set(
+    "StaticText Image Group Row Cell Column Heading DisclosureTriangle".split(separator: " ").map(String.init)
+  )
+  .union([""])
 
   /// Containers `scroll` may be pointed at. Parts whose value changes when scrolled (a slider, a pop-up
   /// button, an incrementor) are not among them.
@@ -112,7 +123,9 @@ enum ReadPlan {
         element = Element(role: role, subrole: parts.count > 1 ? parts[1] : nil)
       }
       element.insideWebArea = open.contains { found[$0.id]?.role == "WebArea" }
-      if !harmless.contains(element.role) || canBeWorked(rest) { holdOpenRowsAndCells() }
+      if !harmless.contains(element.role) || takesValue(rest) || hasOtherActions(rest) { holdOpenRowsAndCells() }
+      // A row or cell that itself takes a value is edited, not only selected, by a click on it.
+      if ["Row", "Cell"].contains(element.role) && takesValue(rest) { element.holdsControl = true }
       if indent >= deepestIndent { element.holdsControl = true }
       found[id] = element
       open.append((indent, id))
@@ -121,11 +134,15 @@ enum ReadPlan {
     return found
   }
 
-  /// desk marks a part that takes a value with `settable` among the states in `[…]`, and actions other
-  /// than a plain press as `<…>`.
-  private static func canBeWorked(_ line: Substring) -> Bool {
+  /// desk marks a part that takes a value with `settable` among the states in `[…]`.
+  private static func takesValue(_ line: Substring) -> Bool {
     line.range(of: #"\[[^\]]*\bsettable\b[^\]]*\]"#, options: .regularExpression) != nil
-      || line.range(of: #" <[A-Za-z][A-Za-z,]*>"#, options: .regularExpression) != nil
+  }
+
+  /// desk writes actions other than a plain press as `<…>`. An app's own actions are written as the app
+  /// names them (`<Name:Archive…>`), so only the first character after `<` is looked at.
+  private static func hasOtherActions(_ line: Substring) -> Bool {
+    line.range(of: #" <[^\s>]"#, options: .regularExpression) != nil
   }
 
   struct Context {

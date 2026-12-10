@@ -16,6 +16,7 @@ struct DeskRunTable {
     case wrongTool
     case badArguments
     case journalFull
+    case noJournal
     case unwritable
 
     var message: String {
@@ -30,6 +31,7 @@ struct DeskRunTable {
       case .wrongTool: "This Mac does not know that tool."
       case .badArguments: "The step does not fit the tool's schema."
       case .journalFull: "This Mac's record of steps is full, so no more steps run until it is sent."
+      case .noJournal: "This Mac could not open its record of steps, so no steps run here."
       case .unwritable: "This Mac could not write its record of steps, so the step did not run."
       }
     }
