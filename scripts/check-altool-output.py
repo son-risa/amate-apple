@@ -3,10 +3,13 @@
 
 usage: scripts/check-altool-output.py <altool.json>
 Some versions of altool report App Store Connect's refusal (ITMS-…) and still exit 0, so the exit code
-alone is not enough. Apple does not document the JSON's keys. The success this looks for is the
-sentence altool prints for an upload that was taken ("No errors uploading …", seen in this
-workflow's runs before it asked for JSON); anything else fails, including output with no errors and
-no success either. Any product-errors or tool-error fails even beside a success.
+alone is not enough. Apple does not document the JSON's keys. An upload that was taken looked like
+this in the workflow's run of 2026-12-10 (altool 26.40.1):
+  {"details": {"delivery-uuid": "…", "transferred": "…"}, "os-version": "…",
+   "success-message": "No errors uploading archive at '…/Amate.pkg'.", "tool-path": "…", "tool-version": "…"}
+So this passes only when the top-level success-message holds "No errors uploading". Any top-level key
+whose name holds "error" (product-errors, tool-error, errors, …) fails when it is not empty, even
+beside a success.
 
 scripts/test_check_altool_output.py runs this against outputs of each shape.
 """
@@ -14,17 +17,6 @@ import json
 import sys
 
 SUCCESS = "No errors uploading"
-
-
-def strings(value):
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, dict):
-        for item in value.values():
-            yield from strings(item)
-    elif isinstance(value, list):
-        for item in value:
-            yield from strings(item)
 
 
 def problems(text: str) -> list[str]:
@@ -41,12 +33,13 @@ def problems(text: str) -> list[str]:
     errors = output.get("product-errors")
     if errors is not None and not isinstance(errors, list):
         found.append(f"product-errors is {errors!r}, not a list")
-    elif errors:
-        found += [json.dumps(error, ensure_ascii=False) for error in errors]
-    if "tool-error" in output:
-        found.append(f"tool-error: {json.dumps(output['tool-error'], ensure_ascii=False)}")
-    if not found and not any(SUCCESS in s for s in strings(output)):
-        found.append(f"altool's JSON does not say {SUCCESS!r}, so the upload is not known to have been taken")
+    for key, value in output.items():
+        if "error" in key.lower() and value not in (None, "", [], {}):
+            items = value if isinstance(value, list) else [value]
+            found += [f"{key}: {json.dumps(item, ensure_ascii=False)}" for item in items]
+    message = output.get("success-message")
+    if not found and not (isinstance(message, str) and SUCCESS in message):
+        found.append(f"altool's success-message does not say {SUCCESS!r}, so the upload is not known to have been taken")
     return found
 
 

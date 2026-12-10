@@ -12,6 +12,14 @@ import unittest
 
 SCRIPT = pathlib.Path(__file__).resolve().parent / "check-altool-output.py"
 TAKEN = {"success-message": "No errors uploading archive at '/tmp/export/Amate.pkg'."}
+# The shape of the workflow's run of 2026-12-10 (altool 26.40.1), with the values shortened.
+REAL = {
+    "details": {"delivery-uuid": "00000000-0000-0000-0000-000000000000", "transferred": "1357007 bytes"},
+    "os-version": "Version 26.7.2 (Build 25G332)",
+    **TAKEN,
+    "tool-path": "/Applications/Xcode.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources",
+    "tool-version": "26.40.1 (174001)",
+}
 
 
 class CheckAltoolOutputTests(unittest.TestCase):
@@ -30,8 +38,18 @@ class CheckAltoolOutputTests(unittest.TestCase):
         result = self.run_check("Running altool at path '/x/altool'...\n" + json.dumps(TAKEN))
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_the_success_may_sit_deeper_in_the_output(self):
-        result = self.run_check(json.dumps({"details": [{"message": TAKEN["success-message"]}]}))
+    def test_the_shape_altool_printed_in_ci_passes(self):
+        result = self.run_check("Running altool at path '/x/altool'...\n" + json.dumps(REAL, indent=2))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_the_success_only_counts_in_success_message(self):
+        self.assertFails(json.dumps({"details": [{"message": TAKEN["success-message"]}]}), "not known to have been taken")
+
+    def test_errors_fail_even_beside_a_success(self):
+        self.assertFails(json.dumps({**TAKEN, "errors": [{"code": 1}]}), '"code": 1')
+
+    def test_an_empty_errors_field_beside_a_success_passes(self):
+        result = self.run_check(json.dumps({**TAKEN, "product-errors": [], "errors": []}))
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_no_json_fails(self):
