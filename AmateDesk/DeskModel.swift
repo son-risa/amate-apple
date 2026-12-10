@@ -74,7 +74,7 @@ final class DeskModel {
         return
       }
       // A stop while the resume was written keeps the pause.
-      pauseHeld = await runner.paused
+      pauseHeld = false
     } else {
       guard await update({ $0.paused = false }) else { return }
       pauseHeld = false
