@@ -1,11 +1,11 @@
 {
   "_schema": 2,
   "_why": [
-    "amate-apple（公開の repo son-risa/amate-apple。amate の iOS）の約束（2026-12-07 に作った）。**この台帳の形と中身を公開の場（amate-apple・rust-idp の repo・PR・issue・紹介サイト）に出さない**（2026-10-02 の決め A1）。例外は有効な約束の文だけで、amate-apple の要件詳細として出す",
+    "amate-apple（公開の repo son-risa/amate-apple。amate の iOS）の約束（2026-12-07 に作った）。台帳は amate-apple の repo の .vicara/ledger/ に置き、公開する（2026-12-10 のオーナーの決め。特許の出願をやめ、前の決め A1 の「公開の場に出さない」を外した）。有効な約束の文は amate-apple の要件詳細として出す",
     "detail は文の原本の在りか: amate-apple の site/requirements/data/details.json の RD-<同じ数>（英日）。有効な約束は text を持たない。番号は使い回さない",
-    "番号は PRM-62 から振る。PRM-1〜61 は spec-qa #27 の下書きの番号で、held 31・candidate 20 を archive-27.json に元の番号のまま控えてある。取り違えを防ぐため、新しい約束に 1〜61 を使わない",
-    "from は amate-apple の要件の 7 覧の行（A-xxx は端末の中の操作、X-xx は外部システム、ST-xxx は設定、SC-xxx は画面）。amate の A-xxx ではない（amate との対応は amate-map.json）",
-    "category は #27 と同じ語（照合・結び・認可・一度きり・失効・保存先・漏らさない・見せ方・言葉・通知・常駐・遠隔操作・上流・配布）。check は約束を言い表す試験 1 本（tests.json の name）。break は壊し方の文。的は mutations.json（README.md の「変異」）"
+    "番号は PRM-62 から振る。PRM-1〜61 は前の下書き（非公開）の番号で、held 31・candidate 20 を非公開の req-tools の systems/amate-apple/archive-27.json に元の番号のまま控えてある。取り違えを防ぐため、新しい約束に 1〜61 を使わない",
+    "from は amate-apple の要件の 7 覧の行（A-xxx は端末の中の操作、X-xx は外部システム、ST-xxx は設定、SC-xxx は画面）。amate の A-xxx ではない（amate との対応は非公開の req-tools の systems/amate-apple/amate-map.json）",
+    "category は前の下書きと同じ語（照合・結び・認可・一度きり・失効・保存先・漏らさない・見せ方・言葉・通知・常駐・遠隔操作・上流・配布）。check は約束を言い表す試験 1 本（tests.json の name）。break は壊し方の文。的は mutations.json（req-tools の systems/amate-apple/README.md の「変異」）"
   ],
   "PRM-62": {
     "detail": "RD-62",

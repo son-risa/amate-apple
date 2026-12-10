@@ -1,7 +1,7 @@
 {
   "_why": [
     "amate-apple の試験の名前（`<dir>/<class>/<func>`）。runner xctest は AmateTests、xcuitest は AmateUITests。drift.json の同じ名の runner が、Swift の file から grep（awk）で拾った名前と完全一致で照らす。xcodebuild は走らせない",
-    "番号は TST-65 から振る。TST-1〜64 は spec-qa #27 の下書きの試験の番号で、取り違えを防ぐため使わない",
+    "番号は TST-65 から振る。TST-1〜64 は前の下書き（非公開）の試験の番号で、取り違えを防ぐため使わない",
     "AmateUITests の testRemovedConversation は PRM-83 に結んだ（2026-12-07、段 3）。12-09 に runner を xcuitest に替えた（変異で走らせるため）。testTourAmateScreens は約束にしないと決め、unbound.json に理由を書いた",
     "TST-76〜124 は amate-apple #41（ebb4d22）で足した単体試験。class の上の注記が名指す RD-<数> を、PRM-<同じ数> に結んだ（2026-12-09）"
   ],

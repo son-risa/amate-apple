@@ -9,7 +9,7 @@
  "xctest": {
   "cmd": [
    "bash",
-   ".ratchet-ledger/xctest-tap.sh"
+   ".vicara/xctest-tap.sh"
   ],
   "timeout_s": 900,
   "output": "tap"
@@ -17,7 +17,7 @@
  "xcuitest": {
   "cmd": [
    "bash",
-   ".ratchet-ledger/xcuitest-tap.sh"
+   ".vicara/xcuitest-tap.sh"
   ],
   "timeout_s": 900,
   "output": "tap"
@@ -25,7 +25,7 @@
  "xctest-mac": {
   "cmd": [
    "bash",
-   ".ratchet-ledger/xctest-mac-tap.sh"
+   ".vicara/xctest-mac-tap.sh"
   ],
   "timeout_s": 900,
   "output": "tap"
