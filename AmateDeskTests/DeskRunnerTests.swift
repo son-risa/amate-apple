@@ -115,6 +115,34 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertEqual(seen.names, ["Numbers", nil])
   }
 
+  /// The menu offers Resume only because the runner says a stop paused it.
+  func testAStopTellsThatItPaused() async throws {
+    let seen = Seen()
+    let runner = DeskRunner(settingsURL: folder.appending(path: "settings.json"), onPause: { seen.add("paused") })
+    await runner.stop()
+    XCTAssertEqual(seen.names, ["paused"])
+  }
+
+  /// Another writer (AMATE Desk's window, or a copy opened from Finder) holds the lock: the stop waits,
+  /// then reads what that writer saved instead of writing over it.
+  func testAStopWaitsForAnotherWriterAndKeepsItsChange() async throws {
+    let (runner, settingsURL) = try runner(desk: try answeringDesk())
+    let lock = open(settingsURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+    XCTAssertGreaterThanOrEqual(lock, 0)
+    XCTAssertEqual(flock(lock, LOCK_EX), 0)
+    let stop = Task { await runner.stop() }
+    try await Task.sleep(for: .milliseconds(300))
+    XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
+    var other = DeskSettings.load(from: settingsURL)
+    other.apps.remove(bundleID: "com.apple.iWork.Numbers")
+    try other.save(to: settingsURL)
+    close(lock)
+    await stop.value
+    let saved = DeskSettings.load(from: settingsURL)
+    XCTAssertTrue(saved.paused)
+    XCTAssertEqual(saved.apps.entries, [])
+  }
+
   func testNothingIsChosenBeforeALook() async throws {
     let (runner, _) = try runner(desk: try answeringDesk())
     let result = await runner.run(request(.choose, element: 1))

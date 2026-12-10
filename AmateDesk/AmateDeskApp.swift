@@ -42,9 +42,11 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
         onPause: { Task { @MainActor in model.pauseHeld = true } })
       self.runner = runner
       model.runner = runner
-      indicator = DeskIndicator { [weak self] in self?.stopStep() }
-      stopKey = DeskStopKey { [weak self] in self?.stopStep() }
-      stopKey?.register()
+      let (indicator, stopKey) = Self.stopControls(runner: runner, model: model)
+      self.indicator = indicator
+      self.stopKey = stopKey
+      stopKey.register()
+      model.stopKeyWorks = stopKey.isRegistered
       listener = DeskLinkListener(team: DeskLink.team, runner: runner) { await model.status() }
       listener?.start()
     } else if BackgroundAgent.isAllowed {
@@ -57,12 +59,21 @@ final class DeskAppDelegate: NSObject, NSApplicationDelegate {
     Task { await model.refresh() }
   }
 
-  /// The indicator's button, the stop key and the menu all come here.
+  /// The menu's stop.
   func stopStep() {
-    Task {
-      await runner?.stop()
-      model.reloadSettings()
-    }
+    Task { await Self.stop(runner: runner, model: model) }
+  }
+
+  /// The indicator's button, the stop key and the menu all stop through here.
+  static func stop(runner: DeskRunner?, model: DeskModel) async {
+    await runner?.stop()
+    model.reloadSettings()
+  }
+
+  /// The indicator and the stop key, each wired to `stop(runner:model:)`.
+  static func stopControls(runner: DeskRunner, model: DeskModel) -> (DeskIndicator, DeskStopKey) {
+    let stop = { _ = Task { await Self.stop(runner: runner, model: model) } }
+    return (DeskIndicator(stop: stop), DeskStopKey(onPress: stop))
   }
 
   func showApps() {
@@ -102,11 +113,18 @@ private struct DeskMenu: View {
     }
     Divider()
     if let reading = model.reading {
-      Button("Stop Reading \(reading) (\(DeskStopKey.label))") { delegate.stopStep() }
+      if model.stopKeyWorks {
+        Button("Stop Reading \(reading) (\(DeskStopKey.label))") { delegate.stopStep() }
+      } else {
+        Button("Stop Reading \(reading)") { delegate.stopStep() }
+      }
     }
     if model.isPaused {
       Text("Paused after a stop")
       Button("Resume") { Task { await model.resume() } }
+    }
+    if let failure = model.saveFailure {
+      Text(verbatim: failure)
     }
     Button("Apps AMATE May Read…") { delegate.showApps() }
     Divider()

@@ -12,12 +12,16 @@ final class DeskModel {
   private(set) var allowedInBackground = false
   private(set) var backgroundFailure: String?
   private(set) var settings: DeskSettings
+  /// Set when a change to the list or the pause could not be written.
+  private(set) var saveFailure: String?
   /// The listed app's name while a step runs.
   var reading: String?
   /// The agent's runner. It keeps a stop's pause even when the settings file could not be written.
   var runner: DeskRunner?
   /// Set when the runner paused; the file may not say so.
   var pauseHeld = false
+  /// False when the stop key could not be set, so the menu does not offer it.
+  var stopKeyWorks = false
   var isPaused: Bool { settings.paused || pauseHeld }
   private let settingsURL: URL
 
@@ -50,23 +54,17 @@ final class DeskModel {
     }
   }
 
-  func add(_ entry: AppList.Entry) {
-    reloadSettings()
-    try? settings.apps.add(entry)
-    saveSettings()
+  func add(_ entry: AppList.Entry) async {
+    await update { try? $0.apps.add(entry) }
   }
 
-  func remove(bundleID: String) {
-    reloadSettings()
-    settings.apps.remove(bundleID: bundleID)
-    saveSettings()
+  func remove(bundleID: String) async {
+    await update { $0.apps.remove(bundleID: bundleID) }
   }
 
   /// Only here, in AMATE Desk's own window or menu, does a pause end.
   func resume() async {
-    reloadSettings()
-    settings.paused = false
-    saveSettings()
+    guard await update({ $0.paused = false }) else { return }
     pauseHeld = false
     await runner?.resume()
   }
@@ -76,8 +74,23 @@ final class DeskModel {
     settings = DeskSettings.load(from: settingsURL)
   }
 
-  private func saveSettings() {
-    try? settings.save(to: settingsURL)
+  /// Through the runner in the agent, so its writes and the window's never cross. When the change
+  /// cannot be saved, what is shown goes back to the file, which is what AMATE's steps are checked against.
+  @discardableResult
+  private func update(_ change: @escaping @Sendable (inout DeskSettings) -> Void) async -> Bool {
+    do {
+      if let runner {
+        settings = try await runner.updateSettings(change)
+      } else {
+        settings = try DeskSettings.update(at: settingsURL, change)
+      }
+      saveFailure = nil
+      return true
+    } catch {
+      reloadSettings()
+      saveFailure = String(localized: "The change could not be saved.")
+      return false
+    }
   }
 
   static var appVersion: String {

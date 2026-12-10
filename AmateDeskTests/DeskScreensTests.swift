@@ -86,4 +86,61 @@ final class DeskScreensTests: XCTestCase {
     XCTAssertFalse(held)
     XCTAssertFalse(model.isPaused)
   }
+
+  func testTheIndicatorAndTheStopKeyBothStop() async throws {
+    for which in ["indicator", "key"] {
+      let url = folder.appending(path: "settings-\(which).json")
+      let runner = DeskRunner(settingsURL: url)
+      let model = DeskModel(settingsURL: url)
+      let (indicator, key) = DeskAppDelegate.stopControls(runner: runner, model: model)
+      if which == "indicator" { indicator.stop() } else { key.onPress() }
+      for _ in 0..<50 where !model.settings.paused {
+        try await Task.sleep(for: .milliseconds(100))
+      }
+      XCTAssertTrue(model.settings.paused, which)
+      let held = await runner.paused
+      XCTAssertTrue(held, which)
+    }
+  }
+
+  /// The key is already taken (here by another DeskStopKey), so the menu must not offer it.
+  func testAStopKeyThatCannotBeSetSaysSo() {
+    let first = DeskStopKey {}
+    first.register()
+    defer { first.unregister() }
+    let second = DeskStopKey {}
+    second.register()
+    defer { second.unregister() }
+    XCTAssertTrue(first.isRegistered)
+    XCTAssertFalse(second.isRegistered)
+    XCTAssertNotEqual(second.status, OSStatus(noErr))
+  }
+
+  /// What the window shows goes back to the file, so it never shows an app as removed that AMATE can still read.
+  func testARemovalThatCannotBeSavedIsUndoneAndSaid() async throws {
+    let locked = folder.appending(path: "locked")
+    try FileManager.default.createDirectory(at: locked, withIntermediateDirectories: true)
+    let url = locked.appending(path: "settings.json")
+    var settings = DeskSettings()
+    try settings.apps.add(.init(name: "Numbers", bundleID: "com.apple.iWork.Numbers", path: "/Applications/Numbers.app"))
+    try settings.save(to: url)
+    try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: locked.path)
+    defer { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: locked.path) }
+    let model = DeskModel(settingsURL: url)
+    await model.remove(bundleID: "com.apple.iWork.Numbers")
+    XCTAssertEqual(model.settings.apps.entries.map(\.bundleID), ["com.apple.iWork.Numbers"])
+    XCTAssertNotNil(model.saveFailure)
+  }
+
+  /// A damaged file is kept beside the new one, and the list starts empty rather than from a guess.
+  func testADamagedSettingsFileIsKeptAside() async throws {
+    let url = folder.appending(path: "settings.json")
+    try Data("{".utf8).write(to: url)
+    let model = DeskModel(settingsURL: url)
+    XCTAssertTrue(model.isPaused)
+    await model.resume()
+    XCTAssertNil(model.saveFailure)
+    XCTAssertEqual(DeskSettings.load(from: url), DeskSettings())
+    XCTAssertEqual(try Data(contentsOf: url.appendingPathExtension("damaged")), Data("{".utf8))
+  }
 }
