@@ -19,11 +19,20 @@ enum DeskLink {
   static func appGroup(team: String) -> String { "\(team).jp.co.sonrisa.amate" }
   static func serviceName(team: String) -> String { "\(appGroup(team: team)).desk" }
 
-  /// AMATE as TestFlight and the App Store sign it (Apple's Mac App Store certificate), or as the
-  /// team signs it for development.
+  /// The Mac App Store's leaf certificate. Apple's, so it does not name the team.
+  static let appStoreCertificateField = "1.2.840.113635.100.6.1.9"
+  /// TestFlight's leaf certificate ("TestFlight Beta Distribution"). Also Apple's, without the team.
+  static let testFlightCertificateField = "1.2.840.113635.100.6.1.25.1"
+
+  /// AMATE as the App Store or TestFlight signs it, or as the team signs it for development.
+  /// Apple's certificates do not name the team, so those branches check the team-identifier
+  /// entitlement, which the App Store and TestFlight keep in the signature.
   static func amateRequirement(team: String) -> String {
-    #"identifier "\#(amateBundleIdentifier)" and anchor apple generic and "#
-      + #"(certificate leaf[field.1.2.840.113635.100.6.1.9] or certificate leaf[subject.OU] = "\#(team)")"#
+    #"identifier "\#(amateBundleIdentifier)" and anchor apple generic and ((("#
+      + #"certificate leaf[field.\#(appStoreCertificateField)] or "#
+      + #"certificate leaf[field.\#(testFlightCertificateField)]) and "#
+      + #"entitlement["com.apple.developer.team-identifier"] = "\#(team)") or "#
+      + #"certificate leaf[subject.OU] = "\#(team)")"#
   }
 
   /// AMATE Desk as the team signs it: Developer ID for release, a development certificate otherwise.
