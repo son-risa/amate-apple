@@ -87,6 +87,30 @@ final class DeskScreensTests: XCTestCase {
     XCTAssertFalse(model.isPaused)
   }
 
+  /// A stop while the resume is written keeps the runner paused, and the menu must go on showing it paused.
+  func testAStopDuringAResumeStillShowsPaused() async throws {
+    let url = folder.appending(path: "settings.json")
+    try DeskSettings().save(to: url)
+    let gate = WriteGate()
+    let stopped = XCTestExpectation(description: "both stops paused")
+    stopped.expectedFulfillmentCount = 2
+    let runner = DeskRunner(settingsURL: url, onPause: { stopped.fulfill() }, beforeWrite: gate.pass)
+    await runner.stop()
+    let model = DeskModel(settingsURL: url)
+    model.runner = runner
+    model.pauseHeld = true
+    gate.arm()
+    let resume = Task { await model.resume() }
+    await fulfillment(of: [gate.held], timeout: 5)
+    let stop = Task { await runner.stop() }
+    await fulfillment(of: [stopped], timeout: 5)
+    gate.open()
+    await resume.value
+    await stop.value
+    XCTAssertFalse(model.settings.paused)
+    XCTAssertTrue(model.isPaused)
+  }
+
   func testTheIndicatorAndTheStopKeyBothStop() async throws {
     for which in ["indicator", "key"] {
       let url = folder.appending(path: "settings-\(which).json")

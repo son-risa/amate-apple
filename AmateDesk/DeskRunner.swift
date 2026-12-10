@@ -28,6 +28,9 @@ actor DeskRunner {
   /// Counts stops, so a resume can tell that one came while it was writing.
   private var stops = 0
   private let writes = DispatchQueue(label: "jp.co.sonrisa.amate.desk.settings")
+  /// Runs on the write queue before each write of the settings file. Tests hold a write here to fix
+  /// the order of a stop and a resume.
+  private let beforeWrite: @Sendable () -> Void
 
   init(
     desk: URL = DeskProcess.executableURL, settingsURL: URL = DeskSettings.defaultURL,
@@ -36,7 +39,8 @@ actor DeskRunner {
     isRunning: @escaping @Sendable (String, String) -> Bool = { ReadPlan.isRunning(bundleID: $0, at: $1) },
     longestStep: TimeInterval = 30,
     onActivity: @escaping @Sendable (String?) -> Void = { _ in },
-    onPause: @escaping @Sendable () -> Void = {}
+    onPause: @escaping @Sendable () -> Void = {},
+    beforeWrite: @escaping @Sendable () -> Void = {}
   ) {
     // A write to a desk that has ended must fail, not end AMATE Desk.
     signal(SIGPIPE, SIG_IGN)
@@ -48,6 +52,7 @@ actor DeskRunner {
     self.longestStep = longestStep
     self.onActivity = onActivity
     self.onPause = onPause
+    self.beforeWrite = beforeWrite
   }
 
   /// AMATE's deadline, but never further off than `longest` seconds, whatever AMATE sent.
@@ -130,7 +135,9 @@ actor DeskRunner {
       _ = try await updateSettings { $0.paused = true }
       pauseNotSaved = false
     } catch {
-      pauseNotSaved = true
+      // A resume written after this stop may come back to the actor first and end the pause; the file
+      // then says not paused, so nothing is held unsaved.
+      pauseNotSaved = paused
     }
   }
 
@@ -139,8 +146,12 @@ actor DeskRunner {
   func updateSettings(_ change: @escaping @Sendable (inout DeskSettings) -> Void) async throws -> DeskSettings {
     let url = settingsURL
     let writes = writes
+    let beforeWrite = beforeWrite
     return try await withCheckedThrowingContinuation { continuation in
-      writes.async { continuation.resume(with: Result { try DeskSettings.update(at: url, change) }) }
+      writes.async {
+        beforeWrite()
+        continuation.resume(with: Result { try DeskSettings.update(at: url, change) })
+      }
     }
   }
 

@@ -73,7 +73,8 @@ final class DeskRunnerTests: XCTestCase {
   }
 
   private func runner(
-    desk: URL, locked: Bool = false, settingsURL: URL? = nil, longestStep: TimeInterval = 30
+    desk: URL, locked: Bool = false, settingsURL: URL? = nil, longestStep: TimeInterval = 30,
+    onPause: @escaping @Sendable () -> Void = {}, beforeWrite: @escaping @Sendable () -> Void = {}
   ) throws -> (DeskRunner, URL) {
     let settingsURL = settingsURL ?? folder.appending(path: "settings.json")
     var settings = DeskSettings()
@@ -81,7 +82,7 @@ final class DeskRunnerTests: XCTestCase {
     try settings.save(to: settingsURL)
     let runner = DeskRunner(
       desk: desk, settingsURL: settingsURL, isLocked: { locked }, bundleID: { _ in "com.apple.iWork.Numbers" },
-      isRunning: { _, _ in true }, longestStep: longestStep)
+      isRunning: { _, _ in true }, longestStep: longestStep, onPause: onPause, beforeWrite: beforeWrite)
     return (runner, settingsURL)
   }
 
@@ -200,18 +201,20 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertEqual(saved.apps.entries, [])
   }
 
-  /// A stop while a resume waits to write is written after it, so the file and the runner stay paused.
+  /// A stop while a resume's write is held is written after it, so the file and the runner stay paused.
   func testAStopDuringAResumeKeepsThePause() async throws {
-    let (runner, settingsURL) = try runner(desk: try answeringDesk())
+    let gate = WriteGate()
+    let stopped = XCTestExpectation(description: "both stops paused")
+    stopped.expectedFulfillmentCount = 2
+    let (runner, settingsURL) = try runner(
+      desk: try answeringDesk(), onPause: { stopped.fulfill() }, beforeWrite: gate.pass)
     await runner.stop()
-    let lock = open(settingsURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
-    XCTAssertGreaterThanOrEqual(lock, 0)
-    XCTAssertEqual(flock(lock, LOCK_EX), 0)
+    gate.arm()
     let resume = Task { try await runner.resume() }
-    try await Task.sleep(for: .milliseconds(300))
+    await fulfillment(of: [gate.held], timeout: 5)
     let stop = Task { await runner.stop() }
-    try await Task.sleep(for: .milliseconds(300))
-    close(lock)
+    await fulfillment(of: [stopped], timeout: 5)
+    gate.open()
     _ = try await resume.value
     await stop.value
     let held = await runner.paused
@@ -389,4 +392,31 @@ private final class Seen: @unchecked Sendable {
   }
 
   var names: [String?] { lock.withLock { all } }
+}
+
+/// Holds the next write of the settings file once armed, until opened, so a test can act while it is held.
+final class WriteGate: @unchecked Sendable {
+  let held = XCTestExpectation(description: "a write is held")
+  private let lock = NSLock()
+  private var armed = false
+  private let release = DispatchSemaphore(value: 0)
+
+  func arm() {
+    lock.withLock { armed = true }
+  }
+
+  func open() {
+    release.signal()
+  }
+
+  /// DeskRunner's beforeWrite.
+  func pass() {
+    let hold = lock.withLock {
+      defer { armed = false }
+      return armed
+    }
+    guard hold else { return }
+    held.fulfill()
+    release.wait()
+  }
 }
