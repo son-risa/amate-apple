@@ -25,12 +25,13 @@ enum DeskLink {
   static let testFlightCertificateField = "1.2.840.113635.100.6.1.25.1"
 
   /// AMATE as the App Store or TestFlight signs it, or as the team signs it for development.
-  /// The App Store and TestFlight branches rest on the bundle identifier, which only the team can
-  /// ship under; they do not check the team.
+  /// Apple's certificates do not name the team, so those branches check the team-identifier
+  /// entitlement, which the App Store and TestFlight keep in the signature.
   static func amateRequirement(team: String) -> String {
-    #"identifier "\#(amateBundleIdentifier)" and anchor apple generic and ("#
+    #"identifier "\#(amateBundleIdentifier)" and anchor apple generic and ((("#
       + #"certificate leaf[field.\#(appStoreCertificateField)] or "#
-      + #"certificate leaf[field.\#(testFlightCertificateField)] or "#
+      + #"certificate leaf[field.\#(testFlightCertificateField)]) and "#
+      + #"entitlement["com.apple.developer.team-identifier"] = "\#(team)") or "#
       + #"certificate leaf[subject.OU] = "\#(team)")"#
   }
 
