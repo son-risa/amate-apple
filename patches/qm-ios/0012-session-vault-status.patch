@@ -1,0 +1,22 @@
+--- a/QM/SessionVault.swift
++++ b/QM/SessionVault.swift
+@@ -35,11 +35,16 @@
+       var request = query
+       request[kSecValueData as String] = data
+       request[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+-      guard SecItemAdd(request as CFDictionary, nil) == errSecSuccess else {
+-        throw QMError.message("Could not securely save your session.")
++      let added = SecItemAdd(request as CFDictionary, nil)
++      guard added == errSecSuccess else {
++        throw QMError.message(
++          Bundle.main.localizedString(forKey: "Could not securely save your session.", value: nil, table: nil)
++            + " (OSStatus \(added))")
+       }
+     } else if status != errSecSuccess {
+-      throw QMError.message("Could not securely update your session.")
++      throw QMError.message(
++        Bundle.main.localizedString(forKey: "Could not securely update your session.", value: nil, table: nil)
++          + " (OSStatus \(status))")
+     }
+   }
+ 

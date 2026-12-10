@@ -47,18 +47,35 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             CURRENT_PROJECT_VERSION=$((100000 + ${{ github.run_number }}))
-      # The same options as iOS: for a Mac app, app-store-connect makes an installer package signed for
-      # the Mac App Store and uploads it.
-      - name: Export and upload to App Store Connect
+      # ExportOptions.plist (shared with iOS) uploads straight from the export; here the package is
+      # written to disk first, so the one that is checked is the one that is uploaded.
+      # For a Mac app, app-store-connect makes an installer package signed for the Mac App Store.
+      - name: Export
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
+          cp ExportOptions.plist "$RUNNER_TEMP/ExportOptions.plist"
+          plutil -replace destination -string export "$RUNNER_TEMP/ExportOptions.plist"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/AmateMac.xcarchive" \
-            -exportOptionsPlist ExportOptions.plist -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      # Without the profile that authorizes the App ID, the data protection keychain refuses the
+      # session (-34018). The app TestFlight installs has no such file, so this is the last place to see it.
+      - name: Check the profile in the package
+        run: python3 scripts/check-mac-pkg.py "$RUNNER_TEMP/export/Amate.pkg"
+      # altool reads the key as AuthKey_<key id>.p8 from API_PRIVATE_KEYS_DIR.
+      - name: Upload to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -m 700 "$RUNNER_TEMP/private_keys"
+          cp "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          API_PRIVATE_KEYS_DIR="$RUNNER_TEMP/private_keys" xcrun altool --upload-app -f "$RUNNER_TEMP/export/Amate.pkg" \
+            -t macos --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
       - name: Revoke the development certificates made on CI
         if: always()
         env:
@@ -70,4 +87,4 @@ jobs:
           fi
       - name: Remove the key
         if: always()
-        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+        run: rm -rf "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/private_keys"

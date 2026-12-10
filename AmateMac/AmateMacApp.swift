@@ -12,49 +12,82 @@ struct AmateMacApp: App {
   }
 }
 
-private struct AccountMenu: View {
+struct AccountMenu: View {
+  /// One line of the menu, so the tests can read what it holds for each status.
+  enum Item: Equatable {
+    case notSignedIn
+    case signIn
+    case signingIn
+    case cancelSignIn
+    case name(String?)
+    case signOut
+    case ask
+    case shortcut
+    case shortcutFailure
+    case accountFailure
+    case desk
+    case checkDesk
+    case stopDesk
+    case quit
+    case divider
+  }
+
   let account: MacAccount
   let delegate: MacAppDelegate
   private var desk: DeskLinkClient { delegate.desk }
 
+  static func items(for status: MacAccount.Status) -> [Item] {
+    let top: [Item] =
+      switch status {
+      case .signedOut: [.notSignedIn, .signIn]
+      case .signingIn: [.signingIn, .cancelSignIn]
+      case .signedIn(let name): [.name(name), .signOut, .divider, .ask, .shortcut, .shortcutFailure]
+      }
+    return top + [.accountFailure, .divider, .desk, .checkDesk, .stopDesk, .divider, .quit]
+  }
+
   var body: some View {
-    switch account.status {
-    case .signedOut:
-      Text("Not signed in")
-      Button("Sign In to AMATE…") { account.signIn() }
-    case .signingIn:
-      Text("Signing in…")
-      Button("Cancel Sign-In") { account.cancelSignIn() }
-    case .signedIn(let name):
-      if let name { Text(verbatim: name) } else { Text("Signed in") }
-      Button("Sign Out of AMATE") { account.signOut() }
-      Divider()
-      Button("Ask AMATE… (\(delegate.hotKey.choice.label))") { delegate.ask() }
+    ForEach(Array(Self.items(for: account.status).enumerated()), id: \.offset) { _, item in
+      line(item)
+    }
+  }
+
+  @ViewBuilder
+  private func line(_ item: Item) -> some View {
+    switch item {
+    case .notSignedIn: Text("Not signed in")
+    case .signIn: Button("Sign In to AMATE…") { account.signIn() }
+    case .signingIn: Text("Signing in…")
+    case .cancelSignIn: Button("Cancel Sign-In") { account.cancelSignIn() }
+    case .name(let name?): Text(verbatim: name)
+    case .name(nil): Text("Signed in")
+    case .signOut: Button("Sign Out of AMATE") { account.signOut() }
+    case .ask: Button("Ask AMATE… (\(delegate.hotKey.choice.label))") { delegate.ask() }
+    case .shortcut:
       Picker("Shortcut to Ask", selection: shortcut) {
         ForEach(HotKey.Choice.allCases) { Text(verbatim: $0.label).tag($0) }
       }
-      if let failure = delegate.hotKey.failure {
-        Text(verbatim: failure)
-      }
-    }
-    if let failure = account.failure {
-      Text(verbatim: failure)
-    }
-    Divider()
-    Text(deskLine)
-    Button("Check AMATE Desk") { Task { await desk.refresh() } }
-    if case .ready = desk.state {
-      // AMATE Desk pauses after a stop until the person resumes it there.
-      Button("Stop AMATE Desk Reading") {
-        Task {
-          _ = await DeskLinkClient.stop(team: DeskLink.team)
-          await desk.refresh()
+    case .shortcutFailure:
+      if let failure = delegate.hotKey.failure { Text(verbatim: failure) }
+    case .accountFailure:
+      if let failure = account.failure { Text(verbatim: failure) }
+    case .desk: Text(deskLine)
+    case .checkDesk: Button("Check AMATE Desk") { Task { await desk.refresh() } }
+    case .stopDesk:
+      if case .ready = desk.state {
+        // AMATE Desk pauses after a stop until the person resumes it there.
+        Button("Stop AMATE Desk Reading") {
+          Task {
+            _ = await DeskLinkClient.stop(team: DeskLink.team)
+            await desk.refresh()
+          }
         }
       }
+    case .quit:
+      Button("Quit AMATE") { NSApplication.shared.terminate(nil) }
+        .keyboardShortcut("q")
+    case .divider: Divider()
     }
-    Divider()
-    Button("Quit AMATE") { NSApplication.shared.terminate(nil) }
-      .keyboardShortcut("q")
   }
 
   /// AMATE Desk reads other apps' screens for AMATE; it is installed separately.
