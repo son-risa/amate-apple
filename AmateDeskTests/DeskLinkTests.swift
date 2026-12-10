@@ -33,6 +33,17 @@ final class DeskLinkTests: XCTestCase {
     XCTAssertEqual(try JSONDecoder().decode(DeskStatus.self, from: JSONEncoder().encode(status)), status)
   }
 
+  /// An AMATE Desk from before the read steps sends no pause or list; its status is still read.
+  func testAnOlderStatusIsStillRead() throws {
+    let data = Data(#"{"linkVersion":1,"appVersion":"0.1.0","runsInBackground":true}"#.utf8)
+    let status = try JSONDecoder().decode(DeskStatus.self, from: data)
+    XCTAssertEqual(status.linkVersion, 1)
+    XCTAssertFalse(status.paused)
+    XCTAssertFalse(status.pauseNotSaved)
+    XCTAssertEqual(status.listedApps, [])
+    XCTAssertFalse(status.isReady)
+  }
+
   func testTheStatusReplyIsSent() async throws {
     let export = DeskLinkExport(runner: DeskRunner()) { Self.status(ready: true) }
     let data = await withCheckedContinuation { continuation in

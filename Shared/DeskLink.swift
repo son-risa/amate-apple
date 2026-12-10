@@ -114,6 +114,25 @@ struct DeskStatus: Codable, Equatable, Sendable {
   }
 }
 
+extension DeskStatus {
+  private enum CodingKeys: String, CodingKey {
+    case linkVersion, appVersion, permissions, runsInBackground, paused, pauseNotSaved, listedApps
+  }
+
+  /// Fields added after the first link version may be missing from an older AMATE Desk; AMATE then still
+  /// reads its version and shows it as not ready, rather than failing to read the status at all.
+  init(from decoder: any Decoder) throws {
+    let container = try decoder.container(keyedBy: CodingKeys.self)
+    linkVersion = try container.decode(Int.self, forKey: .linkVersion)
+    appVersion = try container.decode(String.self, forKey: .appVersion)
+    permissions = try container.decodeIfPresent(DeskPermissions.self, forKey: .permissions)
+    runsInBackground = try container.decode(Bool.self, forKey: .runsInBackground)
+    paused = try container.decodeIfPresent(Bool.self, forKey: .paused) ?? false
+    pauseNotSaved = try container.decodeIfPresent(Bool.self, forKey: .pauseNotSaved) ?? false
+    listedApps = try container.decodeIfPresent([ListedApp].self, forKey: .listedApps) ?? []
+  }
+}
+
 /// The permissions desk reports for the app that starts it (`desk permissions`). desk also reports
 /// Input Monitoring, which AMATE Desk neither asks for nor needs, so it is not kept.
 struct DeskPermissions: Codable, Equatable, Sendable {
