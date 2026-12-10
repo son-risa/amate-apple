@@ -110,6 +110,22 @@ class CheckMacPkgTests(unittest.TestCase):
         # A string would be read one character at a time, and "*" would match every group.
         self.assertFails(self.run_check(claims(), profile(**{GROUPS: "RA5A5W7PJB.*"})), "not a list")
 
+    def test_a_developer_entitlement_the_profile_gives_as_a_wildcard_passes(self):
+        key = "com.apple.developer.associated-domains"
+        result = self.run_check(claims(**{key: ["applinks:example.com"]}), profile(**{key: "*"}))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_a_developer_entitlement_outside_a_string_in_the_profile_fails(self):
+        key = "com.apple.developer.associated-domains"
+        self.assertFails(
+            self.run_check(claims(**{key: ["applinks:example.com"]}), profile(**{key: "applinks:other.example"})),
+            "applinks:example.com",
+        )
+
+    def test_groups_the_app_does_not_claim_are_not_checked(self):
+        result = self.run_check(claims(), profile(**{KEYCHAIN: "RA5A5W7PJB.*"}))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_unrestricted_entitlements_need_no_profile_entry(self):
         result = self.run_check(claims(**{"com.apple.security.network.client": True}), profile())
         self.assertEqual(result.returncode, 0, result.stderr)
