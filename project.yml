@@ -187,7 +187,7 @@ targets:
       base:
         PRODUCT_NAME: AmateDesk
         PRODUCT_BUNDLE_IDENTIFIER: jp.co.sonrisa.amate.desk
-        MARKETING_VERSION: "0.1.1"
+        MARKETING_VERSION: "0.1.2"
         INFOPLIST_KEY_CFBundleDisplayName: AMATE Desk
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
