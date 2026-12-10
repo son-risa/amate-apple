@@ -19,7 +19,11 @@ final class DeskLinkClient {
 
   private(set) var state: State = .unchecked
   /// While a check waits for AMATE Desk, which may take up to its timeout.
-  private(set) var isChecking = false
+  var isChecking: Bool { running > 0 }
+  private var running = 0
+  private var started = 0
+  /// The check whose answer is shown.
+  private var shown = 0
   private(set) var lastChecked: Date?
   private let fetch: @Sendable () async -> DeskStatus?
   private let isInstalled: @MainActor () -> Bool
@@ -32,12 +36,18 @@ final class DeskLinkClient {
     self.isInstalled = isInstalled
   }
 
+  /// Checks may overlap (the menu's button and a request's declaration). Each shows its answer unless
+  /// a check that began later has already shown its own.
   func refresh() async {
-    isChecking = true
+    started += 1
+    let check = started
+    running += 1
     let status = await fetch()
+    running -= 1
+    guard check > shown else { return }
+    shown = check
     state = status == nil && !isInstalled() ? .notInstalled : Self.state(for: status)
     lastChecked = Date()
-    isChecking = false
   }
 
   /// Asks LaunchServices, which answers inside the app sandbox, for an app with AMATE Desk's bundle ID.

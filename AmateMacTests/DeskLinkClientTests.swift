@@ -52,9 +52,48 @@ final class DeskLinkClientTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(try XCTUnwrap(client.lastChecked), before)
   }
 
+  /// A check that ends first does not clear the sign of one still running, and an older answer arriving
+  /// late does not replace a newer one.
+  @MainActor
+  func testOverlappingChecksShowTheNewestAnswerAndRunUntilBothEnd() async throws {
+    let ready = DeskStatus(
+      linkVersion: DeskLink.version, appVersion: "0.1.0",
+      permissions: DeskPermissions(accessibility: true, screenRecording: true), runsInBackground: true)
+    let calls = Calls()
+    let client = DeskLinkClient(
+      fetch: {
+        if calls.next() == 1 {
+          try? await Task.sleep(for: .milliseconds(800))
+          return nil
+        }
+        try? await Task.sleep(for: .milliseconds(100))
+        return ready
+      }, isInstalled: { true })
+    let older = Task { await client.refresh() }
+    try await Task.sleep(for: .milliseconds(100))
+    await client.refresh()
+    XCTAssertTrue(client.isChecking)
+    XCTAssertEqual(client.state, .ready(ready))
+    await older.value
+    XCTAssertFalse(client.isChecking)
+    XCTAssertEqual(client.state, .ready(ready))
+  }
+
   /// CI's unsigned build has no team, so there is no service to look up.
   func testWithoutATeamNothingIsAsked() async {
     let status = await DeskLinkClient.fetchStatus(team: "")
     XCTAssertNil(status)
+  }
+}
+
+private final class Calls: @unchecked Sendable {
+  private let lock = NSLock()
+  private var count = 0
+
+  func next() -> Int {
+    lock.withLock {
+      count += 1
+      return count
+    }
   }
 }

@@ -25,6 +25,9 @@ actor DeskRunner {
   /// Kept here as well as in the settings file, so a stop holds even when the file cannot be written.
   private(set) var paused = false
   private(set) var pauseNotSaved = false
+  /// Counts stops, so a resume can tell that one came while it was writing.
+  private var stops = 0
+  private let writes = DispatchQueue(label: "jp.co.sonrisa.amate.desk.settings")
 
   init(
     desk: URL = DeskProcess.executableURL, settingsURL: URL = DeskSettings.defaultURL,
@@ -118,30 +121,40 @@ actor DeskRunner {
 
   /// Pauses AMATE Desk and ends the step that is running, if any. The file is written last: another
   /// process holding its lock makes the write wait, and the step must have ended by then.
-  func stop() {
+  func stop() async {
     paused = true
+    stops += 1
     end(.stopped)
     onPause()
     do {
-      _ = try updateSettings { $0.paused = true }
+      _ = try await updateSettings { $0.paused = true }
       pauseNotSaved = false
     } catch {
       pauseNotSaved = true
     }
   }
 
-  /// In the agent every change to the settings file goes through here, one at a time.
-  func updateSettings(_ change: @Sendable (inout DeskSettings) -> Void) throws -> DeskSettings {
-    try DeskSettings.update(at: settingsURL, change)
+  /// In the agent every change to the settings file goes through here, written one at a time in the
+  /// order asked. The lock is waited for off the actor, so a stop is not held up behind it.
+  func updateSettings(_ change: @escaping @Sendable (inout DeskSettings) -> Void) async throws -> DeskSettings {
+    let url = settingsURL
+    let writes = writes
+    return try await withCheckedThrowingContinuation { continuation in
+      writes.async { continuation.resume(with: Result { try DeskSettings.update(at: url, change) }) }
+    }
   }
 
   /// Only AMATE Desk's own window or menu calls this. The file and the pause held here are cleared in
-  /// one call, so a stop cannot land between the two and be lost.
+  /// one call, so a stop cannot land between the two and be lost. A stop that comes while the file is
+  /// written is written after it, and the pause it holds here stays.
   @discardableResult
-  func resume() throws -> DeskSettings {
-    let settings = try updateSettings { $0.paused = false }
-    paused = false
-    pauseNotSaved = false
+  func resume() async throws -> DeskSettings {
+    let stopsBefore = stops
+    let settings = try await updateSettings { $0.paused = false }
+    if stops == stopsBefore {
+      paused = false
+      pauseNotSaved = false
+    }
     return settings
   }
 

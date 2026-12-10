@@ -12,7 +12,7 @@ when a profile authorizes it; without one every session write fails with -34018.
   reports "Unsatisfied entitlements" and clears the app's entitlements-validated flag, and the data
   protection keychain stops honouring the application identifier too. The profile authorizes
   `<team>.*` App Groups once the App ID has the App Groups capability;
-- a list in the profile (App Groups, keychain access groups) is not a list.
+- the profile gives App Groups or keychain access groups the app claims as something other than a list.
 
 scripts/test_check_mac_pkg.py runs this against stand-ins for pkgutil, codesign and security.
 """
@@ -25,12 +25,9 @@ import tempfile
 
 APP_ID = "RA5A5W7PJB.jp.co.sonrisa.amate"
 KEY = "com.apple.application-identifier"
+LISTS = ("com.apple.security.application-groups", "keychain-access-groups")
 # Restricted entitlements a profile must authorize, besides com.apple.developer.* keys.
-RESTRICTED = (
-    "com.apple.security.application-groups",
-    "keychain-access-groups",
-    "com.apple.developer.team-identifier",
-)
+RESTRICTED = (*LISTS, "com.apple.developer.team-identifier")
 
 
 def restricted(key: str) -> bool:
@@ -39,23 +36,23 @@ def restricted(key: str) -> bool:
 
 def unauthorized(key, claimed, granted) -> list[str]:
     """What the app claims under `key` that the profile's value does not cover. Strings in the profile
-    may end in `*`, as `<team>.*` does."""
+    may end in `*`, as `<team>.*` does; a single string (com.apple.developer.* keys given as "*") is one
+    pattern. App Groups and keychain access groups must be lists in the profile."""
+    if key in LISTS and not isinstance(granted, list):
+        return [f"the profile's {key} is {granted!r}, not a list"]
+    patterns = granted if isinstance(granted, list) else [granted]
+
+    def covered(item) -> bool:
+        return isinstance(item, str) and any(isinstance(g, str) and fnmatch.fnmatchcase(item, g) for g in patterns)
+
+    refused = f"which the profile does not authorize ({granted!r})"
     if isinstance(claimed, list):
-        if not isinstance(granted, list):
-            return [f"the profile's {key} is {granted!r}, not a list"]
-        return [
-            f"the app claims {key} {item!r}, which the profile does not authorize ({granted!r})"
-            for item in claimed
-            if not (isinstance(item, str) and any(isinstance(g, str) and fnmatch.fnmatchcase(item, g) for g in granted))
-        ]
+        return [f"the app claims {key} {item!r}, {refused}" for item in claimed if not covered(item)]
     if isinstance(claimed, str):
-        patterns = granted if isinstance(granted, list) else [granted]
-        if any(isinstance(g, str) and fnmatch.fnmatchcase(claimed, g) for g in patterns):
-            return []
-        return [f"the app claims {key} {claimed!r}, which the profile does not authorize ({granted!r})"]
+        return [] if covered(claimed) else [f"the app claims {key} {claimed!r}, {refused}"]
     if claimed is False or claimed == granted:
         return []
-    return [f"the app claims {key} {claimed!r}, which the profile does not authorize ({granted!r})"]
+    return [f"the app claims {key} {claimed!r}, {refused}"]
 
 
 def main() -> int:
@@ -91,9 +88,6 @@ def main() -> int:
             else:
                 print(f"profile {info.get('Name')!r} grants {KEY} {granted}, expires {info.get('ExpirationDate')}")
             granted_all = info.get("Entitlements", {})
-            for key in ("com.apple.security.application-groups", "keychain-access-groups"):
-                if key in granted_all and not isinstance(granted_all[key], list):
-                    problems.append(f"the profile's {key} is {granted_all[key]!r}, not a list")
             for key, claimed in sorted(claims.items()):
                 if restricted(key):
                     if key not in granted_all:

@@ -11,11 +11,13 @@ struct ThisMac: Equatable, Sendable {
 
   static let current = ThisMac(name: computerName(), windowID: UUID().uuidString.lowercased())
 
-  /// The computer name from Sharing, which the person can change and two Macs can share; the host
-  /// name when it cannot be read.
+  /// The computer name from Sharing, which the person can change and two Macs can share; the local
+  /// host name when it cannot be read. Both are read from the system's store, not from DNS, which
+  /// `ProcessInfo.hostName` may wait on while the main thread is held.
   static func computerName() -> String {
-    let name = (SCDynamicStoreCopyComputerName(nil, nil) as String?).flatMap { $0.isEmpty ? nil : $0 }
-    return String((name ?? ProcessInfo.processInfo.hostName).prefix(63))
+    let name = [SCDynamicStoreCopyComputerName(nil, nil) as String?, SCDynamicStoreCopyLocalHostName(nil) as String?]
+      .compactMap { $0 }.first { !$0.isEmpty }
+    return String((name ?? "Mac").prefix(63))
   }
 }
 
@@ -43,7 +45,7 @@ enum DeskTool {
 
   static func description(apps: [DeskStatus.ListedApp], mac: String = ThisMac.current.name) -> String {
     let intro = """
-      Reads an app on the person's Mac named "\(mac)", through AMATE Desk. It only reads: look returns the front \
+      Reads an app on the person's Mac named "\(quotable(mac))", through AMATE Desk. It only reads: look returns the front \
       window's elements as a tree of [id] lines (and a picture when screenshot is true); scroll scrolls \
       a list, table or other area by its id; choose selects a row, cell, tab or disclosure triangle by \
       its id. Look first; ids come from the latest look. It cannot type, press buttons or open apps. \
@@ -56,6 +58,15 @@ enum DeskTool {
       text += line
     }
     return text
+  }
+
+  /// The person names the Mac; a double quote or a line break in the name would end the quotation.
+  static func quotable(_ name: String) -> String {
+    var quoted = String.UnicodeScalarView()
+    for scalar in name.unicodeScalars {
+      quoted.append(scalar == "\"" ? "'" : CharacterSet.controlCharacters.contains(scalar) ? " " : scalar)
+    }
+    return String(quoted)
   }
 
   static func inputSchema(apps: [DeskStatus.ListedApp]) -> [String: Any] {

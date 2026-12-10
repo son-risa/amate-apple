@@ -52,13 +52,14 @@ final class DeskRunnerTests: XCTestCase {
     try script("while IFS= read -r line; do :; done")
   }
 
-  /// Answers each line with a look a second later.
-  private func slowDesk() throws -> URL {
+  /// Answers each line with a look `seconds` later. It waits with the shell's own `read`, not `sleep`,
+  /// so no child process keeps its output open once it is stopped.
+  private func slowDesk(seconds: Int = 1) throws -> URL {
     try script(
       #"""
       while IFS= read -r line; do
         id=$(printf '%s' "$line" | sed 's/.*"id":\([0-9]*\).*/\1/')
-        sleep 1
+        IFS= read -t \#(seconds) -r _
         printf '{"id":%s,"reply":{"type":"observation","app":"Numbers","bundle_id":"com.apple.iWork.Numbers","pid":1,"window":"Budget","window_id":1,"frame":{"x":0,"y":0,"w":1,"h":1},"elements":1,"truncated":false,"diffed":false,"tree":"[1] Row","removed":[]}}\n' "$id"
       done
       """#)
@@ -150,7 +151,7 @@ final class DeskRunnerTests: XCTestCase {
     let (_, settingsURL) = try runner(desk: try silentDesk())
     let runner = DeskRunner(
       desk: try silentDesk(), settingsURL: settingsURL, isLocked: { false }, bundleID: { _ in "com.apple.iWork.Numbers" },
-      isRunning: { _, _ in true }, onPause: { seen.add("paused") })
+      isRunning: { _, _ in true }, onActivity: { seen.add($0) }, onPause: { seen.add("paused") })
     let look = request(.look)
     let step = Task { await runner.run(look) }
     try await Task.sleep(for: .milliseconds(300))
@@ -158,16 +159,73 @@ final class DeskRunnerTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(lock, 0)
     XCTAssertEqual(flock(lock, LOCK_EX), 0)
     let stop = Task { await runner.stop() }
-    for _ in 0..<50 where seen.names.isEmpty {
-      try await Task.sleep(for: .milliseconds(100))
-    }
-    XCTAssertEqual(seen.names, ["paused"])
+    try await waitForTheStepToEnd(seen)
+    // The step has ended, not merely been told to, while the lock is still held.
+    XCTAssertEqual(seen.names, ["Numbers", "paused", nil])
     XCTAssertFalse(DeskSettings.load(from: settingsURL).paused)
     close(lock)
     await stop.value
     let result = await step.value
     XCTAssertEqual(result.outcome, .stopped)
     XCTAssertTrue(DeskSettings.load(from: settingsURL).paused)
+  }
+
+  /// The window's change waits for another process's lock. A stop must not queue behind it: otherwise
+  /// desk's answer would get in first when the lock goes and the step would come back done.
+  func testAStopIsNotHeldUpByAChangeWaitingForTheLock() async throws {
+    let seen = Seen()
+    let (_, settingsURL) = try runner(desk: try silentDesk())
+    let runner = DeskRunner(
+      desk: try slowDesk(seconds: 3), settingsURL: settingsURL, isLocked: { false },
+      bundleID: { _ in "com.apple.iWork.Numbers" }, isRunning: { _, _ in true }, onActivity: { seen.add($0) },
+      onPause: { seen.add("paused") })
+    let look = request(.look)
+    let step = Task { await runner.run(look) }
+    try await Task.sleep(for: .milliseconds(300))
+    let lock = open(settingsURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+    XCTAssertGreaterThanOrEqual(lock, 0)
+    XCTAssertEqual(flock(lock, LOCK_EX), 0)
+    let change = Task { try await runner.updateSettings { $0.apps.remove(bundleID: "com.apple.iWork.Numbers") } }
+    try await Task.sleep(for: .milliseconds(300))
+    let stop = Task { await runner.stop() }
+    try await waitForTheStepToEnd(seen)
+    XCTAssertEqual(seen.names, ["Numbers", "paused", nil])
+    let result = await step.value
+    XCTAssertEqual(result.outcome, .stopped)
+    close(lock)
+    _ = try await change.value
+    await stop.value
+    let saved = DeskSettings.load(from: settingsURL)
+    XCTAssertTrue(saved.paused)
+    XCTAssertEqual(saved.apps.entries, [])
+  }
+
+  /// A stop while a resume waits to write is written after it, so the file and the runner stay paused.
+  func testAStopDuringAResumeKeepsThePause() async throws {
+    let (runner, settingsURL) = try runner(desk: try answeringDesk())
+    await runner.stop()
+    let lock = open(settingsURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+    XCTAssertGreaterThanOrEqual(lock, 0)
+    XCTAssertEqual(flock(lock, LOCK_EX), 0)
+    let resume = Task { try await runner.resume() }
+    try await Task.sleep(for: .milliseconds(300))
+    let stop = Task { await runner.stop() }
+    try await Task.sleep(for: .milliseconds(300))
+    close(lock)
+    _ = try await resume.value
+    await stop.value
+    let held = await runner.paused
+    XCTAssertTrue(held)
+    XCTAssertTrue(DeskSettings.load(from: settingsURL).paused)
+    let next = await runner.run(request(.look))
+    XCTAssertEqual(next.message, ReadPlan.Refusal.paused.message)
+  }
+
+  /// Waits up to 5 seconds for the indicator to be told the step ended.
+  private func waitForTheStepToEnd(_ seen: Seen) async throws {
+    for _ in 0..<50 where !seen.names.contains(nil) {
+      try await Task.sleep(for: .milliseconds(100))
+    }
   }
 
   func testNothingIsChosenBeforeALook() async throws {

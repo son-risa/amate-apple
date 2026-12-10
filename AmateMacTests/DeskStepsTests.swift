@@ -62,6 +62,8 @@ final class DeskToolTests: XCTestCase {
     XCTAssertTrue(DeskTool.description(apps: [numbers], mac: "Studio Mac").contains(#"Mac named "Studio Mac""#))
     XCTAssertFalse(ThisMac.current.name.isEmpty)
     XCTAssertEqual(ThisMac.current.windowID, ThisMac.current.windowID)
+    let quoted = DeskTool.description(apps: [numbers], mac: "Ann's \"Studio\"\nMac")
+    XCTAssertTrue(quoted.contains(#"Mac named "Ann's 'Studio' Mac""#), quoted)
   }
 
   func testTheDescriptionStaysWithinTheServersLimit() {

@@ -73,10 +73,12 @@ final class DeskModel {
         saveFailure = String(localized: "The change could not be saved.")
         return
       }
+      // A stop while the resume was written keeps the pause.
+      pauseHeld = await runner.paused
     } else {
       guard await update({ $0.paused = false }) else { return }
+      pauseHeld = false
     }
-    pauseHeld = false
   }
 
   /// The agent's runner writes the pause; read it again before showing or changing anything.
