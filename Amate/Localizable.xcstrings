@@ -72,9 +72,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この資格情報に基づくアクセスの許可は、使えなくなります。" } }
       }
     },
-    "Accessibility" : {
+    "Accessibility: Allowed" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセシビリティ" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセシビリティ: 許可済み" } }
+      }
+    },
+    "Accessibility: Not Allowed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "アクセシビリティ: 未許可" } }
       }
     },
     "Account" : {
@@ -276,11 +281,6 @@
     "Allowed embedding sites" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "埋め込みを許すサイト" } }
-      }
-    },
-    "Allowed in the Background" : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バックグラウンドでの実行" } }
       }
     },
     "Always allow matching actions" : {
@@ -4091,6 +4091,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "コマンドを実行しています" } }
       }
     },
+    "Running in the Background: Allowed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バックグラウンドでの実行: 許可済み" } }
+      }
+    },
+    "Running in the Background: Not Allowed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "バックグラウンドでの実行: 未許可" } }
+      }
+    },
     "Save" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存" } }
@@ -4141,9 +4151,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "範囲" } }
       }
     },
-    "Screen Recording" : {
+    "Screen Recording: Allowed" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面収録" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面収録: 許可済み" } }
+      }
+    },
+    "Screen Recording: Not Allowed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "画面収録: 未許可" } }
       }
     },
     "Search" : {
@@ -5163,6 +5178,11 @@
     "To" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "宛先" } }
+      }
+    },
+    "To allow, choose “Ask for Permissions…” or “Open Privacy & Security Settings”." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "許可するには、「許可を求める…」か「プライバシーとセキュリティの設定を開く」を選んでください。" } }
       }
     },
     "To: %@" : {
