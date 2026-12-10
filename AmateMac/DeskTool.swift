@@ -1,4 +1,23 @@
 import Foundation
+import SystemConfiguration
+
+/// How this Mac is named to the assistant and in the record of steps, in the way AMATE's Electron app
+/// names a machine: by its computer name, and by an id made afresh for the window. AMATE for Mac has one
+/// window (the quick request panel), made once each time the app starts, so the id is made then. It is
+/// never saved and no list of Macs is kept: the id does not follow the Mac from one launch to the next.
+struct ThisMac: Equatable, Sendable {
+  var name: String
+  var windowID: String
+
+  static let current = ThisMac(name: computerName(), windowID: UUID().uuidString.lowercased())
+
+  /// The computer name from Sharing, which the person can change and two Macs can share; the host
+  /// name when it cannot be read.
+  static func computerName() -> String {
+    let name = (SCDynamicStoreCopyComputerName(nil, nil) as String?).flatMap { $0.isEmpty ? nil : $0 }
+    return String((name ?? ProcessInfo.processInfo.hostName).prefix(63))
+  }
+}
 
 /// The tool AMATE for Mac sends with a request when AMATE Desk is ready: it reads an app the person
 /// listed in AMATE Desk. The server accepts tools whose names start with `ui__`.
@@ -11,20 +30,20 @@ enum DeskTool {
   static let descriptionLimit = 2_000
 
   /// Nil unless AMATE Desk is ready, not paused, and has apps listed.
-  static func declaration(for state: DeskLinkClient.State) -> [String: Any]? {
+  static func declaration(for state: DeskLinkClient.State, mac: String = ThisMac.current.name) -> [String: Any]? {
     guard case .ready(let status) = state, !status.paused, !status.pauseNotSaved, !status.listedApps.isEmpty
     else { return nil }
     return [
       "name": name,
-      "description": description(apps: status.listedApps),
+      "description": description(apps: status.listedApps, mac: mac),
       "inputSchema": inputSchema(apps: status.listedApps),
       "timeoutMs": timeoutMs,
     ]
   }
 
-  static func description(apps: [DeskStatus.ListedApp]) -> String {
+  static func description(apps: [DeskStatus.ListedApp], mac: String = ThisMac.current.name) -> String {
     let intro = """
-      Reads an app on the person's Mac, through AMATE Desk. It only reads: look returns the front \
+      Reads an app on the person's Mac named "\(mac)", through AMATE Desk. It only reads: look returns the front \
       window's elements as a tree of [id] lines (and a picture when screenshot is true); scroll scrolls \
       a list, table or other area by its id; choose selects a row, cell, tab or disclosure triangle by \
       its id. Look first; ids come from the latest look. It cannot type, press buttons or open apps. \

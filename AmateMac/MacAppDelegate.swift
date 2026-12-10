@@ -1,4 +1,5 @@
 import AppKit
+import os
 
 /// Owns the account and the shortcut. Opens the welcome window when the menu bar icon may be out of
 /// sight: when AMATE is opened again while it runs, and at launch without a saved session.
@@ -8,6 +9,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
   let hotKey: HotKey
   /// How AMATE Desk stands, for the menu; the quick request panel offers the tool from the same one.
   let desk: DeskLinkClient
+  /// Why AMATE Desk is not offered to the assistant: the record of steps could not be opened.
+  let deskJournalFailure: String?
   private let isTestHost: Bool
   private let showWelcome: @MainActor @Sendable () -> Void
   private let showQuickAsk: @MainActor @Sendable () -> Void
@@ -16,7 +19,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
   // Nonisolated because NSObject's init() is; NSApplicationDelegateAdaptor makes the delegate on the main thread.
   nonisolated init(
-    account: MacAccount, hotKey: HotKey, desk: DeskLinkClient? = nil, isTestHost: Bool, showWelcome: @escaping @MainActor @Sendable () -> Void,
+    account: MacAccount, hotKey: HotKey, desk: DeskLinkClient? = nil, deskJournalFailure: String? = nil, isTestHost: Bool,
+    showWelcome: @escaping @MainActor @Sendable () -> Void,
     showQuickAsk: @escaping @MainActor @Sendable () -> Void = {},
     attachSelection: @escaping @MainActor @Sendable (String) -> Void = { _ in }
   ) {
@@ -24,6 +28,7 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
     self.hotKey = hotKey
     // The tests make the delegate on the main thread, as AppKit does.
     self.desk = desk ?? MainActor.assumeIsolated { DeskLinkClient() }
+    self.deskJournalFailure = deskJournalFailure
     self.isTestHost = isTestHost
     self.showWelcome = showWelcome
     self.showQuickAsk = showQuickAsk
@@ -33,22 +38,33 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate {
 
   nonisolated override convenience init() {
     let isTestHost = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-    let (account, hotKey, desk, welcome, quickAsk) = MainActor.assumeIsolated {
+    let (account, hotKey, desk, journalFailure, welcome, quickAsk) = MainActor.assumeIsolated {
       let account = MacAccount.configured()
       let hotKey = HotKey()
       let desk = DeskLinkClient()
       let ask = QuickAsk(account: account)
       // Opening the journal closes steps a previous launch left open. The test host keeps none.
-      ask.desk = DeskSteps(link: desk, journal: isTestHost ? nil : try? DeskJournal())
+      var journal: DeskJournal?
+      var journalFailure: String?
+      if !isTestHost {
+        do {
+          journal = try DeskJournal()
+        } catch {
+          Logger(subsystem: DeskLink.amateBundleIdentifier, category: "desk")
+            .error("The record of steps could not be opened: \(String(describing: error), privacy: .public)")
+          journalFailure = String(localized: "AMATE Desk is not offered: this Mac's record of steps could not be opened.")
+        }
+      }
+      ask.desk = DeskSteps(link: desk, journal: journal)
       let quickAsk = QuickAskWindow(quickAsk: ask)
       let welcome = WelcomeWindow(account: account, hotKey: hotKey) {
         quickAsk.show()
       }
       quickAsk.showWelcome = { welcome.show() }
-      return (account, hotKey, desk, welcome, quickAsk)
+      return (account, hotKey, desk, journalFailure, welcome, quickAsk)
     }
     self.init(
-      account: account, hotKey: hotKey, desk: desk, isTestHost: isTestHost,
+      account: account, hotKey: hotKey, desk: desk, deskJournalFailure: journalFailure, isTestHost: isTestHost,
       showWelcome: { welcome.show() }, showQuickAsk: { quickAsk.show() },
       attachSelection: { quickAsk.attach(selection: $0) })
   }

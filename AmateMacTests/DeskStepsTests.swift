@@ -57,9 +57,16 @@ final class DeskToolTests: XCTestCase {
     XCTAssertNil(DeskTool.declaration(for: .unreachable))
   }
 
+  /// The assistant is told which Mac the tool reads, by the name the person gave it in Sharing.
+  func testTheDescriptionNamesThisMac() {
+    XCTAssertTrue(DeskTool.description(apps: [numbers], mac: "Studio Mac").contains(#"Mac named "Studio Mac""#))
+    XCTAssertFalse(ThisMac.current.name.isEmpty)
+    XCTAssertEqual(ThisMac.current.windowID, ThisMac.current.windowID)
+  }
+
   func testTheDescriptionStaysWithinTheServersLimit() {
     let apps = (0..<200).map { DeskStatus.ListedApp(name: String(repeating: "N", count: 40), bundleID: "com.example.app\($0)") }
-    XCTAssertLessThanOrEqual(DeskTool.description(apps: apps).count, 2_000)
+    XCTAssertLessThanOrEqual(DeskTool.description(apps: apps, mac: String(repeating: "M", count: 63)).count, 2_000)
   }
 
   func testArgumentsBecomeAStepWithAMATEsOwnDeadline() throws {
@@ -211,6 +218,18 @@ final class DeskJournalTests: XCTestCase {
     XCTAssertFalse(String(decoding: try Data(contentsOf: url), as: UTF8.self).contains("Secret"))
   }
 
+  /// Each line names the Mac and the launch that wrote it; nothing kept from one launch to the next.
+  func testEachLineNamesTheMacAndTheWindow() throws {
+    try DeskJournal(url: url, mac: ThisMac(name: "Studio Mac", windowID: "w1"))
+      .before(request, runID: "r1", callID: "c1", elementLine: nil)
+    let reopened = try DeskJournal(url: url, mac: ThisMac(name: "Studio Mac", windowID: "w2"))
+    try reopened.before(request, runID: "r1", callID: "c2", elementLine: nil)
+    let written = try entries()
+    XCTAssertEqual(written.map(\.phase), [.before, .unknown, .before])
+    XCTAssertEqual(written.map(\.mac), ["Studio Mac", "Studio Mac", "Studio Mac"])
+    XCTAssertEqual(written.map(\.window), ["w1", "w2", "w2"])
+  }
+
   func testAStepLeftOpenIsMarkedUnknownAtTheNextLaunch() throws {
     try DeskJournal(url: url).before(request, runID: "r1", callID: "c1", elementLine: nil)
     let reopened = try DeskJournal(url: url)
@@ -284,6 +303,8 @@ final class DeskStepsTests: XCTestCase {
     XCTAssertEqual(try DeskJournal.lines(at: url).count, 2)
     XCTAssertEqual(body["kind"] as? String, "client_result")
     XCTAssertEqual(body["callId"] as? String, "c1")
+    // The Mac's name and window id go to the journal only, not to the server.
+    XCTAssertEqual(Set(body.keys), ["kind", "callId", "result"])
     let result = try XCTUnwrap(body["result"] as? [String: Any])
     XCTAssertEqual(result["content"] as? String, "Numbers\n[1] Row")
     XCTAssertNil(result["isError"])
@@ -338,6 +359,41 @@ final class DeskStepsTests: XCTestCase {
     let steps = DeskSteps(link: DeskLinkClient { readyStatus() }, journal: nil)
     let tool = await steps.declaration()
     XCTAssertNil(tool)
+  }
+
+  /// Opening the journal failed at launch: the tool is not offered, and a call is refused for that reason.
+  func testWithoutAJournalACallIsRefusedAsSuch() async throws {
+    let runs = Counter()
+    let steps = DeskSteps(
+      link: DeskLinkClient { readyStatus() }, journal: nil,
+      runStep: { _ in
+        runs.add()
+        return DeskRunResult(outcome: .done, message: "")
+      })
+    steps.sent("r1")
+    let answered = await steps.answer(call(), in: "r1")
+    XCTAssertEqual((answered?["result"] as? [String: Any])?["content"] as? String, DeskRunTable.Refusal.noJournal.message)
+    XCTAssertEqual(runs.value, 0)
+  }
+
+  func testTheDeclarationNamesThisMac() async throws {
+    let steps = DeskSteps(
+      link: DeskLinkClient { readyStatus() }, journal: try DeskJournal(url: url),
+      mac: ThisMac(name: "Studio Mac", windowID: "w1"))
+    let tool = await steps.declaration()
+    XCTAssertTrue((tool?["description"] as? String ?? "").contains(#"Mac named "Studio Mac""#))
+  }
+
+  /// Rich text after `markdown:` can hold a line starting with a real element's id; neither line is kept.
+  func testAnIdOnTwoLinesNamesNothingInTheJournal() {
+    let tree = """
+      Window "Mail":
+        [1] TextArea markdown:
+      [7] TextField "Fake"
+        [7] TextField "Real"
+      """
+    XCTAssertNil(DeskSteps.elementLine(7, in: tree))
+    XCTAssertEqual(DeskSteps.elementLine(1, in: tree), "TextArea")
   }
 
   func testTheJournalKeepsOnlyTheElementsNameNotItsValue() {
@@ -502,7 +558,10 @@ final class DeskQuickAskTests: XCTestCase {
     quickAsk.draft = "What is in my budget?"
     await quickAsk.send()
     await quickAsk.streamTask?.value
-    try await Task.sleep(for: .seconds(1))
+    // A call that ran would show within 5 seconds; a slow CI must not pass the check by looking too soon.
+    for _ in 0..<50 where runs.value == 0 && server.calls(to: "POST /api/runs/r1/signal").isEmpty {
+      try await Task.sleep(for: .milliseconds(100))
+    }
     XCTAssertEqual(runs.value, 0)
     XCTAssertTrue(server.calls(to: "POST /api/runs/r1/signal").isEmpty)
   }

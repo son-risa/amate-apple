@@ -6,6 +6,7 @@ import Foundation
 final class DeskSteps {
   let link: DeskLinkClient
   private let journal: DeskJournal?
+  private let mac: ThisMac
   private let runStep: @Sendable (DeskReadRequest) async -> DeskRunResult?
   /// The run table's ages, on a clock the wall clock's changes do not move.
   private let clock: () -> ContinuousClock.Instant
@@ -20,10 +21,12 @@ final class DeskSteps {
     runStep: @escaping @Sendable (DeskReadRequest) async -> DeskRunResult? = {
       await DeskLinkClient.run($0, team: DeskLink.team, timeout: DeskTool.stepSeconds + 5)
     },
-    clock: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now }
+    clock: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now },
+    mac: ThisMac = .current
   ) {
     self.link = link
     self.journal = journal
+    self.mac = mac
     self.runStep = runStep
     self.clock = clock
   }
@@ -32,7 +35,7 @@ final class DeskSteps {
   func declaration() async -> [String: Any]? {
     guard let journal, !journal.isFull else { return nil }
     await link.refresh()
-    return DeskTool.declaration(for: link.state)
+    return DeskTool.declaration(for: link.state, mac: mac.name)
   }
 
   /// The server took a request sent with the tool as this run.
@@ -61,7 +64,8 @@ final class DeskSteps {
     guard let request = DeskTool.request(from: call.arguments, seenAt: Date()) else {
       return Self.body(call.callID, refused: .badArguments)
     }
-    guard let journal, !journal.isFull else { return Self.body(call.callID, refused: .journalFull) }
+    guard let journal else { return Self.body(call.callID, refused: .noJournal) }
+    guard !journal.isFull else { return Self.body(call.callID, refused: .journalFull) }
     let app = request.app.lowercased()
     do {
       try journal.before(
@@ -111,12 +115,14 @@ final class DeskSteps {
   /// and the first quoted text, which is its name. desk's line goes on with the description, value,
   /// placeholder and URL (`[id] Role:Subrole "name" (description) = "value" placeholder "…" url "…"`,
   /// upstream/qm-desk/PROTOCOL.md), and none of those is kept. A heading or list item keeps its mark only,
-  /// since its text and the rest of the line cannot be told apart.
+  /// since its text and the rest of the line cannot be told apart. An id on two lines gives nothing, as
+  /// in AMATE Desk's ReadPlan.elements: rich text after `markdown:` can hold a line that starts with
+  /// another element's id, and which line desk means is not known.
   static func elementLine(_ id: Int, in tree: String?) -> String? {
     guard let tree else { return nil }
     let mark = "[\(id)] "
-    guard let line = tree.split(separator: "\n").lazy.map({ $0.drop { $0 == " " } }).first(where: { $0.hasPrefix(mark) })
-    else { return nil }
+    let lines = tree.split(separator: "\n").map { $0.drop { $0 == " " } }.filter { $0.hasPrefix(mark) }
+    guard lines.count == 1, let line = lines.first else { return nil }
     let text = line.dropFirst(mark.count)
     let role = text.prefix { $0 != " " }
     if role == "-" || (!role.isEmpty && role.allSatisfy { $0 == "#" }) { return String(role) }

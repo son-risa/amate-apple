@@ -6,6 +6,10 @@ import Foundation
 /// "after" line before the result goes back to the server. Each line carries the hash of the line
 /// before it, so a line taken out or changed shows. Trees and pictures are never written; for an
 /// element only its own line from the look before is kept.
+///
+/// The chain shows changes inside the file only. Lines cut from its end (at a line break) and the
+/// whole file taken away leave a chain that still holds, so neither shows here; that needs a copy
+/// kept elsewhere, which comes when lines are sent on.
 final class DeskJournal {
   struct Entry: Codable, Equatable {
     enum Phase: String, Codable {
@@ -27,6 +31,10 @@ final class DeskJournal {
     var outcome: String?
     /// The hash of the line before; empty for the first.
     var previous: String
+    /// The computer name and the window id of the launch that wrote the line (`ThisMac`). Lines written
+    /// before these were kept have neither.
+    var mac: String?
+    var window: String?
   }
 
   enum Failure: Error {
@@ -46,13 +54,15 @@ final class DeskJournal {
   }
 
   let url: URL
+  private let mac: ThisMac
   private(set) var count = 0
   private var lastSeq = 0
   private var lastHash = ""
 
   /// Reads what is kept and closes steps left open by a previous launch.
-  init(url: URL = DeskJournal.defaultURL) throws {
+  init(url: URL = DeskJournal.defaultURL, mac: ThisMac = .current) throws {
     self.url = url
+    self.mac = mac
     try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
     if !FileManager.default.fileExists(atPath: url.path) {
       guard FileManager.default.createFile(atPath: url.path, contents: nil) else { throw Failure.unwritable }
@@ -105,6 +115,8 @@ final class DeskJournal {
     var entry = entry
     entry.seq = lastSeq + 1
     entry.previous = lastHash
+    entry.mac = mac.name
+    entry.window = mac.windowID
     let line = try Self.encoder.encode(entry)
     let handle = try FileHandle(forUpdating: url)
     defer { try? handle.close() }
