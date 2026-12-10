@@ -21,6 +21,7 @@ The license of the copied code is in `upstream/LICENSE-qm`.
 - `0009` sends `Accept-Language` with every request to AMATE, in the language the app itself runs in (Japanese or English), so the server can word its error messages in it.
 - `0010` puts `#if os(iOS)` around the parts of three files that the Mac app does not build: `storeFile`, `upload` and `stream` in `APIClient.swift`, everything in `Models.swift` but `QMError`, and the iOS window lookup in `WebAuthentication.swift` (the Mac app uses its key window). It only adds lines, so iOS builds the same code as before. It ends at the last line of `Models.swift`, so a change there in upstream stops it from applying.
 - `0011` puts the session in the data protection keychain on macOS, as on iOS, unless the build sets `AMATE_FILE_KEYCHAIN` (CI's ad-hoc test build; see [development.md](development.md)). It turns the keychain query into a variable and adds the macOS lines after it; the lines that name the service and account stay as they are.
+- `0012` adds the keychain's status to the two messages `SessionVault.write` throws when it cannot save or update the session, such as "Could not securely update your session. (OSStatus -34018)". The sentence is still looked up in the string catalog; the status is appended after it.
 
 A patch that no longer applies stops the build.
 

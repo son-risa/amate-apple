@@ -47,6 +47,22 @@ jobs:
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             CURRENT_PROJECT_VERSION=$((100000 + ${{ github.run_number }}))
+      # The same signing as the upload below, written to disk: the package must carry the profile that
+      # authorizes the App ID, or the data protection keychain refuses the session (-34018).
+      # The app TestFlight installs has no such file, so this is the last place to see it.
+      - name: Export and check the profile
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cp ExportOptions.plist "$RUNNER_TEMP/ExportCheck.plist"
+          plutil -replace destination -string export "$RUNNER_TEMP/ExportCheck.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/AmateMac.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportCheck.plist" -exportPath "$RUNNER_TEMP/export-check" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          python3 scripts/check-mac-pkg.py "$RUNNER_TEMP/export-check/Amate.pkg"
       # The same options as iOS: for a Mac app, app-store-connect makes an installer package signed for
       # the Mac App Store and uploads it.
       - name: Export and upload to App Store Connect
