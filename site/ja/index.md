@@ -2,14 +2,14 @@
 template: home.html
 hide:
   - footer
-title: AMATE の iPhone と Mac のアプリ
-description: amate for Apple platforms は、AMATE の iPhone と Mac のアプリで、open source です。rust-idp を通してパスキーでサインインします。Mac では、利用者が選んだアプリだけを AMATE に読ませられます。
+title: iPhone と Mac の AMATE のアプリ
+description: AMATE を iPhone と Mac で使うためのアプリです。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに AMATE に頼めます。AMATE に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。
 ---
 
 <header class="rh-hero">
-  <p class="rh-eyebrow">amate for Apple platforms <span aria-hidden="true">·</span> AMATE の open source のアプリ <a class="rh-lang" href="../" hreflang="en" lang="en">English</a></p>
-  <h1>AMATE の iPhone と Mac のアプリ</h1>
-  <p class="rh-lead">iPhone から AMATE の workspace を使い、Mac ではどのアプリからでも AMATE に頼めます。AMATE に読ませる Mac のアプリは、利用者が選んだものだけです。サインインはパスキーで、アプリはパスキーを見ません。</p>
+  <p class="rh-eyebrow">amate for Apple platforms <span aria-hidden="true">·</span> AMATE のアプリ、open source <a class="rh-lang" href="../" hreflang="en" lang="en">English</a></p>
+  <h1>iPhone と Mac の AMATE のアプリ</h1>
+  <p class="rh-lead">AMATE を iPhone と Mac で使うためのアプリです。Mac では、メールや表計算など、いま使っているほかのアプリから離れずに AMATE に頼めます。AMATE に画面を読ませるのは、あなたが選んだアプリだけです。サインインはパスキーなので、パスワードは要りません。</p>
   <p class="rh-actions">
     <a class="rh-button rh-button--primary" href="#start">使い始める</a>
     <a class="rh-button" href="mac/">Mac 版と AMATE Desk</a>
@@ -32,13 +32,13 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
       <p class="rh-scope">いま。TestFlight で配っています。</p>
     </article>
     <article class="rh-card">
-      <h3>Mac のどのアプリからでも AMATE に頼む</h3>
-      <p>使っているアプリの上でキーを押して頼みます。窓の写しを添えたり、選んだ文を送ったりできます。答えの中の表は、そのまま表計算に貼れます。</p>
+      <h3>Mac でほかのアプリを使いながら AMATE に頼む</h3>
+      <p>使っているほかのアプリの上でキーを押して頼みます。窓の写しを添えたり、選んだ文を送ったりできます。答えの中の表は、そのまま表計算に貼れます。</p>
       <p class="rh-scope">いま。TestFlight で配っています。</p>
     </article>
     <article class="rh-card">
-      <h3>Mac のアプリを AMATE に読ませる</h3>
-      <p>AMATE Desk を入れると、AMATE は一覧に入れたアプリを見て、スクロールし、行やタブを選べます。画面の中身を人が写して渡さずに済みます。</p>
+      <h3>選んだアプリを AMATE に読ませる</h3>
+      <p>AMATE Desk を入れると、AMATE は選んだアプリを見て、スクロールし、行やタブを選べます。画面の中身を人が写して渡さずに済みます。</p>
       <p class="rh-scope">開発中で、まだ配っていません。読むだけです。</p>
     </article>
   </div>
@@ -48,21 +48,21 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
   <h2 id="principles">設計方針</h2>
   <div class="rh-grid rh-grid--3">
     <article class="rh-card">
-      <h3>サインインはパスキーで、アプリはパスキーを持たない</h3>
-      <p>アプリは AMATE の portal のサインインの頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。アプリはパスキーを見ず、rust-idp とも直に通信しません。アプリが受け取るのは portal の session で、Keychain に持ちます。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>アプリだけのサインインの画面。サインインはいつもブラウザのシートを通ります。</p>
+      <h3>サインインはパスキーで、AMATE のアプリはパスキーを持たない</h3>
+      <p>AMATE のアプリは、AMATE の portal のサインインの頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。AMATE のアプリはパスキーを見ず、rust-idp とも直に通信しません。受け取るのは portal の session で、Keychain に持ちます。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>AMATE のアプリの中のサインインの画面。サインインはいつもブラウザのシートを通ります。</p>
       <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
     </article>
     <article class="rh-card">
       <h3>画面を読むのは別のアプリ</h3>
-      <p>ほかのアプリを読むには、アクセシビリティと画面収録の許可が要ります。sandbox の中のアプリは、この許可を持てません。そこで Mac 版は sandbox の中でサインインの session を持ち、AMATE Desk は許可を持つかわりに、自分では通信せず、秘密も持ちません。2 つのアプリは、互いのコード署名を確かめます。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>入れるアプリを 1 つにすること。AMATE Desk は 2 つめのアプリで、App Store の外で配ります。</p>
+      <p>ほかのアプリを読むには、アクセシビリティと画面収録の許可が要ります。sandbox の中のアプリは、この許可を持てません。そこで Mac の AMATE のアプリは sandbox の中でサインインの session を持ち、AMATE Desk は許可を持つかわりに、自分では通信せず、秘密も持ちません。AMATE のアプリと AMATE Desk は、互いのコード署名を確かめます。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>AMATE のアプリ 1 つで済ませること。AMATE Desk は別に入れるアプリで、App Store の外で配ります。</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/docs/development.md#amate-desk">docs/development.md</a></p>
     </article>
     <article class="rh-card">
       <h3>何を読ませるかは本人が決める</h3>
-      <p>AMATE Desk が読むのは、本人が AMATE Desk の窓で一覧に入れたアプリだけです。AMATE からは一覧に足せません。読んでいる間は、止めるボタンの付いた印が画面に出ます。どのアプリからでもキーで止められます。画面がロックされている間は断ります。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>いまは書き込み。AMATE Desk は文字を打たず、ボタンを押さず、アプリを開きません。</p>
+      <p>AMATE Desk が読むのは、本人が AMATE Desk の窓で選んだアプリだけです。AMATE からは一覧に足せません。読んでいる間は、止めるボタンの付いた印が画面に出ます。ほかのどのアプリを使っていても、キーで止められます。画面がロックされている間は断ります。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>いまは書き込み。AMATE Desk は文字を打たず、ボタンを押さず、ほかのアプリを開きません。</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/ReadPlan.swift">AmateDesk/ReadPlan.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateDesk/AppList.swift">AmateDesk/AppList.swift</a></p>
     </article>
   </div>
@@ -74,7 +74,7 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
     <article class="rh-card rh-feature">
       <h3>会話（iPhone）</h3>
       <p>会話の一覧・検索・新しい会話。file・写真・動画の添付、モデルの選択、workspace のほかの機能を開くこと。</p>
-      <p class="rh-scope">範囲: アプリは会話の履歴を持ちません。開くたびに workspace から読みます。</p>
+      <p class="rh-scope">範囲: AMATE のアプリは会話の履歴を持ちません。開くたびに workspace から読みます。</p>
       <p class="rh-src"><a href="features/">iPhone 版でできること</a></p>
     </article>
     <article class="rh-card rh-feature">
@@ -91,32 +91,32 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
     </article>
     <article class="rh-card rh-feature">
       <h3>すぐ頼む（Mac）</h3>
-      <p>Option-Command-A で、前にあるアプリの上に入力欄が開きます。画像を貼る・落とす、窓の写しを添える、ほかのアプリで選んだ文を「サービス」の Ask AMATE で渡す、ができます。答えは欄に流れて出ます。</p>
+      <p>Option-Command-A で、前にあるほかのアプリの上に入力欄が開きます。画像を貼る・落とす、窓の写しを添える、ほかのアプリで選んだ文を「サービス」の Ask AMATE で渡す、ができます。答えは欄に流れて出ます。</p>
       <p class="rh-scope">範囲: 添えられるのは画像だけで、PDF はまだです。承認はブラウザで答えます。</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/QuickAskPanel.swift">AmateMac/QuickAskPanel.swift</a></p>
     </article>
     <article class="rh-card rh-feature">
-      <h3>アプリを読む（AMATE Desk）</h3>
-      <p>AMATE は、一覧のアプリの前の窓を見て、一覧や表をスクロールし、行・セル・タブを選べます。Mac 版は、操作の前に 1 つずつ Mac の中の記録に書きます。</p>
+      <h3>選んだアプリを読む（AMATE Desk）</h3>
+      <p>AMATE は、選んだアプリの前の窓を見て、一覧や表をスクロールし、行・セル・タブを選べます。Mac の AMATE のアプリは、操作の前に 1 つずつ Mac の中の記録に書きます。</p>
       <p class="rh-scope">範囲: 開発中。読むだけです。記録はいまは Mac の中に留まります。</p>
       <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/DeskTool.swift">AmateMac/DeskTool.swift</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/DeskJournal.swift">AmateMac/DeskJournal.swift</a></p>
     </article>
     <article class="rh-card rh-feature">
       <h3>パスキーでサインイン</h3>
-      <p>どちらのアプリも、AMATE の portal のサインインの頁で、パスキーを使ってサインインします。アプリは portal の session を受け取り、Keychain に持ちます。</p>
-      <p class="rh-scope">範囲: アプリはパスキーを見ず、rust-idp とも直に通信しません。session に refresh token はありません。</p>
+      <p>iPhone と Mac の AMATE のアプリは、AMATE の portal のサインインの頁で、パスキーを使ってサインインします。AMATE のアプリは portal の session を受け取り、Keychain に持ちます。</p>
+      <p class="rh-scope">範囲: AMATE のアプリはパスキーを見ず、rust-idp とも直に通信しません。session に refresh token はありません。</p>
       <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a></p>
     </article>
   </div>
 </section>
 
 <section class="rh-section" aria-labelledby="amate">
-  <h2 id="amate">AMATE とこのアプリ</h2>
+  <h2 id="amate">AMATE と AMATE のアプリ</h2>
   <ul class="rh-list">
     <li><strong>AMATE</strong> は、会話と仕事をするサービスです。サーバで動き、ブラウザでは <code>https://app.amate.ai</code> で使います。会話・file・設定は、そこの workspace に置かれます。</li>
-    <li><strong>amate for Apple platforms</strong> は、同じ workspace を iPhone と Mac から使うためのアプリです。MIT License の open source です。アプリでしたことは workspace に送られ、アプリに出るものは workspace から来ます。</li>
-    <li><strong>サインイン</strong>は、<a href="https://docs.amate.ai/idp/ja/">rust-idp</a> を通ります。rust-idp は <code>https://id.amate.ai</code> で動く、パスキーでログインする OpenID Provider です。AMATE のサーバが rust-idp の OpenID の client で、<code>private_key_jwt</code> で名乗ります。アプリは portal のサインインの頁を開き、最後に portal の session を受け取るだけです。</li>
-    <li>このサイトはアプリについて書きます。workspace がデータをどう持つかは、workspace を運用する人が決めます。</li>
+    <li><strong>AMATE のアプリ</strong>（amate for Apple platforms）は、同じ workspace を iPhone と Mac から使うためのアプリです。MIT License の open source です。AMATE のアプリでしたことは workspace に送られ、AMATE のアプリに出るものは workspace から来ます。</li>
+    <li><strong>サインイン</strong>は、<a href="https://docs.amate.ai/idp/ja/">rust-idp</a> を通ります。rust-idp は <code>https://id.amate.ai</code> で動く、パスキーでログインする OpenID Provider です。AMATE のサーバが rust-idp の OpenID の client で、<code>private_key_jwt</code> で名乗ります。AMATE のアプリは portal のサインインの頁を開き、最後に portal の session を受け取るだけです。</li>
+    <li>このサイトは AMATE のアプリについて書きます。workspace がデータをどう持つかは、workspace を運用する人が決めます。</li>
   </ul>
 </section>
 
@@ -124,16 +124,16 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
   <h2 id="architecture">構成</h2>
   <figure class="rh-figure">
     <svg class="rh-diagram rh-diagram--wide" viewBox="0 0 720 330" role="img" aria-labelledby="arch-wide-title">
-      <title id="arch-wide-title">iPhone 版と Mac 版は AMATE のサーバと通信する。AMATE のサーバは rust-idp を通して人をサインインさせ、AI のモデルを使う。Mac では、開発中の AMATE Desk が、同じ Mac の Mac 版とだけ通信し、一覧に入れたアプリを読む。</title>
+      <title id="arch-wide-title">iPhone と Mac の AMATE のアプリは AMATE のサーバと通信する。AMATE のサーバは rust-idp を通して人をサインインさせ、AI のモデルを使う。Mac では、開発中の AMATE Desk が、同じ Mac の AMATE のアプリとだけ通信し、選んだアプリを読む。</title>
       <g class="d-node">
         <rect x="10" y="20" width="180" height="56" rx="6"/>
-        <text x="100" y="44" class="d-title">iPhone 版</text>
-        <text x="100" y="63" class="d-sub">iOS 18 以降</text>
+        <text x="100" y="44" class="d-title">AMATE のアプリ</text>
+        <text x="100" y="63" class="d-sub">iPhone · iOS 18 以降</text>
         <rect x="10" y="120" width="180" height="56" rx="6"/>
-        <text x="100" y="144" class="d-title">Mac 版</text>
-        <text x="100" y="163" class="d-sub">メニューバー · sandbox</text>
+        <text x="100" y="144" class="d-title">AMATE のアプリ</text>
+        <text x="100" y="163" class="d-sub">Mac · メニューバー</text>
         <rect x="290" y="250" width="180" height="56" rx="6"/>
-        <text x="380" y="274" class="d-title">一覧に入れたアプリ</text>
+        <text x="380" y="274" class="d-title">選んだアプリ</text>
         <text x="380" y="293" class="d-sub">同じ Mac の中</text>
       </g>
       <g class="d-swap">
@@ -173,17 +173,17 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
       </g>
     </svg>
     <svg class="rh-diagram rh-diagram--tall" viewBox="0 0 340 450" role="img" aria-labelledby="arch-tall-title">
-      <title id="arch-tall-title">開発中の AMATE Desk は、一覧に入れたアプリを読み、Mac 版とだけ通信する。iPhone 版と Mac 版は AMATE のサーバと通信し、AMATE のサーバは rust-idp を通して人をサインインさせ、AI のモデルを使う。</title>
+      <title id="arch-tall-title">開発中の AMATE Desk は、選んだアプリを読み、Mac の AMATE のアプリとだけ通信する。iPhone と Mac の AMATE のアプリは AMATE のサーバと通信し、AMATE のサーバは rust-idp を通して人をサインインさせ、AI のモデルを使う。</title>
       <g class="d-node">
         <rect x="4" y="8" width="160" height="56" rx="6"/>
-        <text x="84" y="32" class="d-title">一覧のアプリ</text>
+        <text x="84" y="32" class="d-title">選んだアプリ</text>
         <text x="84" y="50" class="d-sub">同じ Mac の中</text>
         <rect x="4" y="110" width="160" height="56" rx="6"/>
-        <text x="84" y="134" class="d-title">iPhone 版</text>
-        <text x="84" y="152" class="d-sub">iOS 18 以降</text>
+        <text x="84" y="134" class="d-title">AMATE のアプリ</text>
+        <text x="84" y="152" class="d-sub">iPhone · iOS 18 以降</text>
         <rect x="176" y="110" width="160" height="56" rx="6"/>
-        <text x="256" y="134" class="d-title">Mac 版</text>
-        <text x="256" y="152" class="d-sub">メニューバー · sandbox</text>
+        <text x="256" y="134" class="d-title">AMATE のアプリ</text>
+        <text x="256" y="152" class="d-sub">Mac · メニューバー</text>
       </g>
       <g class="d-swap">
         <rect x="176" y="8" width="160" height="56" rx="6"/>
@@ -214,7 +214,7 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
         <text x="116" y="431">開発中</text>
       </g>
     </svg>
-    <figcaption>サインインでは、アプリが portal の頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。アプリが rust-idp と直に通信することはありません。音声通話の間は、iPhone が OpenAI とも直に通信します。</figcaption>
+    <figcaption>サインインでは、AMATE のアプリが portal の頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。AMATE のアプリが rust-idp と直に通信することはありません。音声通話の間は、iPhone が OpenAI とも直に通信します。</figcaption>
   </figure>
 </section>
 
@@ -222,8 +222,8 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
   <h2 id="start">使い始める</h2>
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
-      <h3>アプリを試す</h3>
-      <p>iPhone 版と Mac 版は、TestFlight で試す人に配っています。App Store には出していません。AMATE のアカウントと、そのパスキーが要ります。</p>
+      <h3>AMATE のアプリを試す</h3>
+      <p>iPhone と Mac の AMATE のアプリは、TestFlight で試す人に配っています。App Store には出していません。AMATE のアカウントと、そのパスキーが要ります。</p>
       <p class="rh-scope">iPhone は iOS 18.0 以降、Mac は macOS 15.0 以降。AMATE Desk はまだ配っていません。</p>
     </article>
     <article class="rh-card">
@@ -231,7 +231,7 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
       <p>Xcode の project は、<code>project.yml</code> から XcodeGen で作ります。scheme は <code>Amate</code>（iPhone）・<code>AmateMac</code>・<code>AmateDesk</code> です。</p>
       <pre><code>brew install xcodegen && xcodegen generate
 open Amate.xcodeproj</code></pre>
-      <p class="rh-scope">AMATE Desk は、先に <code>scripts/build-desk.sh</code> を走らせます（Rust と CMake が要ります）。provisioning profile なしで組んだ Mac 版には <code>AMATE_KEYCHAIN_CONDITION=AMATE_FILE_KEYCHAIN</code> が要ります。</p>
+      <p class="rh-scope">AMATE Desk は、先に <code>scripts/build-desk.sh</code> を走らせます（Rust と CMake が要ります）。provisioning profile なしで組んだ Mac の AMATE のアプリには <code>AMATE_KEYCHAIN_CONDITION=AMATE_FILE_KEYCHAIN</code> が要ります。</p>
     </article>
   </div>
   <p><a href="developers/">開発者向け</a></p>
@@ -241,11 +241,11 @@ open Amate.xcodeproj</code></pre>
   <h2 id="nongoals">やらないこと</h2>
   <ul class="rh-list">
     <li>App Store では配っていません。TestFlight で試す人に配っています。</li>
-    <li>ほかのサービスからのサインインの承認（CIBA）はしません。アプリから外しました。rust-idp 自身の Web の頁では、いまも承認できます。</li>
+    <li>ほかのサービスからのサインインの承認（CIBA）はしません。AMATE のアプリから外しました。rust-idp 自身の Web の頁では、いまも承認できます。</li>
     <li>会話の中の AMATE の返事のほかは、通知を出しません。</li>
     <li>会話の履歴を端末に持ちません。発行元へは何も送りません。分析・広告・追跡はありません。</li>
-    <li>Mac 版には会話の一覧と声はありません。入力欄を開くたびに新しい会話を始めます。前の会話はブラウザで開きます。</li>
-    <li>AMATE Desk は、文字を打たず、ボタンを押さず、アプリを開かず、一覧にないアプリを読みません。自分で更新もしません。</li>
+    <li>Mac の AMATE のアプリには、会話の一覧と声はありません。入力欄を開くたびに新しい会話を始めます。前の会話はブラウザで開きます。</li>
+    <li>AMATE Desk は、文字を打たず、ボタンを押さず、ほかのアプリを開かず、選んでいないアプリを読みません。自分で更新もしません。</li>
   </ul>
   <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/README.md">README.md</a> <a href="privacy/">プライバシー</a></p>
 </section>
@@ -253,10 +253,10 @@ open Amate.xcodeproj</code></pre>
 <section class="rh-section" aria-labelledby="status">
   <h2 id="status">状態と今後</h2>
   <ul class="rh-list">
-    <li>版は 0.1.0 です。iPhone 版と Mac 版は、TestFlight で試す人に配っています。</li>
-    <li>AMATE Desk は、一覧に入れたアプリを読めます。署名して Apple の公証を通した build は、GitHub Releases の下書きにあり、まだ公開していません。</li>
+    <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、TestFlight で試す人に配っています。</li>
+    <li>AMATE Desk は、選んだアプリを読めます。署名して Apple の公証を通した build は、GitHub Releases の下書きにあり、まだ公開していません。</li>
     <li>次は、AMATE Desk を GitHub Releases で配ること、Mac の操作の記録を AMATE のサーバへ送ること、その後に書き込む操作です。書き込む操作は、そのたびに本人の iPhone でパスキーを使って先に承認します。</li>
-    <li>App Store へは、アプリのデザインが決まってから出します。時期は知らせていません。</li>
+    <li>App Store へは、AMATE のアプリのデザインが決まってから出します。時期は知らせていません。</li>
   </ul>
   <p class="rh-src"><a href="in-development/">開発中のもの</a> <a href="plan/">これからの計画</a></p>
 </section>
