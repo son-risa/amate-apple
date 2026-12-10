@@ -3,7 +3,7 @@ template: home.html
 hide:
   - footer
 title: AMATE の iPhone と Mac のアプリ
-description: amate for Apple platforms は、AMATE の iPhone と Mac のアプリで、open source です。qm の iOS 版から作り、rust-idp を通してパスキーでサインインします。Mac では、利用者が選んだアプリだけを AMATE に読ませられます。
+description: amate for Apple platforms は、AMATE の iPhone と Mac のアプリで、open source です。rust-idp を通してパスキーでサインインします。Mac では、利用者が選んだアプリだけを AMATE に読ませられます。
 ---
 
 <header class="rh-hero">
@@ -48,10 +48,10 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
   <h2 id="principles">設計方針</h2>
   <div class="rh-grid rh-grid--3">
     <article class="rh-card">
-      <h3>上流のアプリから離れない</h3>
-      <p>repo は qm の iOS 版のコードを変えずに写して持ち、小さなパッチをいくつか当てます。パッチは、AMATE の名前・日本語・AMATE の portal へのサインインだけです。上流の新しい版は、写しを入れ替えてパッチを当て直して取り込みます。</p>
-      <p class="rh-gaveup"><span>諦めたこと</span>独自のデザイン。iPhone の画面は qm の画面に、AMATE の名前と日本語を入れたものです。</p>
-      <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/docs/upstream.md">docs/upstream.md</a></p>
+      <h3>サインインはパスキーで、アプリはパスキーを持たない</h3>
+      <p>アプリは AMATE の portal のサインインの頁をブラウザのシートで開き、portal が rust-idp へ送り、そこでパスキーを使います。アプリはパスキーを見ず、rust-idp とも直に通信しません。アプリが受け取るのは portal の session で、Keychain に持ちます。</p>
+      <p class="rh-gaveup"><span>諦めたこと</span>アプリだけのサインインの画面。サインインはいつもブラウザのシートを通ります。</p>
+      <p class="rh-src"><a href="sign-in-and-data/">サインインとデータ</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
     </article>
     <article class="rh-card">
       <h3>画面を読むのは別のアプリ</h3>
@@ -114,7 +114,7 @@ description: amate for Apple platforms は、AMATE の iPhone と Mac のアプ�
   <h2 id="amate">AMATE とこのアプリ</h2>
   <ul class="rh-list">
     <li><strong>AMATE</strong> は、会話と仕事をするサービスです。サーバで動き、ブラウザでは <code>https://app.amate.ai</code> で使います。会話・file・設定は、そこの workspace に置かれます。</li>
-    <li><strong>amate for Apple platforms</strong> は、同じ workspace を iPhone と Mac から使うためのアプリです。MIT License の open source である <a href="https://github.com/yc-software/qm">qm</a> の iOS 版から作っています。アプリでしたことは workspace に送られ、アプリに出るものは workspace から来ます。</li>
+    <li><strong>amate for Apple platforms</strong> は、同じ workspace を iPhone と Mac から使うためのアプリです。MIT License の open source です。アプリでしたことは workspace に送られ、アプリに出るものは workspace から来ます。</li>
     <li><strong>サインイン</strong>は、<a href="https://docs.amate.ai/idp/ja/">rust-idp</a> を通ります。rust-idp は <code>https://id.amate.ai</code> で動く、パスキーでログインする OpenID Provider です。AMATE のサーバが rust-idp の OpenID の client で、<code>private_key_jwt</code> で名乗ります。アプリは portal のサインインの頁を開き、最後に portal の session を受け取るだけです。</li>
     <li>このサイトはアプリについて書きます。workspace がデータをどう持つかは、workspace を運用する人が決めます。</li>
   </ul>

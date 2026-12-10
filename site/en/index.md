@@ -3,7 +3,7 @@ template: home.html
 hide:
   - footer
 title: The iPhone and Mac apps of AMATE
-description: amate for Apple platforms is the open-source iPhone and Mac client of AMATE. It is built from qm's iOS client, signs in with a passkey through rust-idp, and on the Mac can let AMATE read the apps you choose.
+description: amate for Apple platforms is the open-source iPhone and Mac client of AMATE. It signs in with a passkey through rust-idp, and on the Mac can let AMATE read the apps you choose.
 ---
 
 <header class="rh-hero">
@@ -48,10 +48,10 @@ description: amate for Apple platforms is the open-source iPhone and Mac client 
   <h2 id="principles">Design principles</h2>
   <div class="rh-grid rh-grid--3">
     <article class="rh-card">
-      <h3>Stay close to the upstream client</h3>
-      <p>The repository keeps an unmodified copy of qm's iOS client and applies a few small patches: the AMATE name, Japanese, and the AMATE portal. A new upstream version comes in by replacing the copy and applying the patches again.</p>
-      <p class="rh-gaveup"><span>Gave up</span> a design of its own. The iPhone screens are qm's screens with AMATE's name and Japanese.</p>
-      <p class="rh-src"><a href="https://github.com/son-risa/amate-apple/blob/main/docs/upstream.md">docs/upstream.md</a></p>
+      <h3>Sign in with a passkey; the app never holds it</h3>
+      <p>The app opens the AMATE portal's sign-in page in a browser sheet, and the portal sends you to rust-idp, where you use a passkey. The app never sees the passkey and never talks to rust-idp. What it receives is a portal session, which it keeps in the keychain.</p>
+      <p class="rh-gaveup"><span>Gave up</span> a sign-in screen of the app's own. Every sign-in goes through the browser sheet.</p>
+      <p class="rh-src"><a href="sign-in-and-data/">Sign-in and data</a> <a href="https://github.com/son-risa/amate-apple/blob/main/AmateMac/MacAccount.swift">AmateMac/MacAccount.swift</a></p>
     </article>
     <article class="rh-card">
       <h3>Reading the screen is a separate app</h3>
@@ -114,7 +114,7 @@ description: amate for Apple platforms is the open-source iPhone and Mac client 
   <h2 id="amate">AMATE and these apps</h2>
   <ul class="rh-list">
     <li><strong>AMATE</strong> is the service where conversations and work happen. It runs on the server; people use it in a browser at <code>https://app.amate.ai</code>. Your conversations, files and settings are kept there, in your workspace.</li>
-    <li><strong>amate for Apple platforms</strong> is the iPhone and Mac window to the same workspace. It is built from the iOS client of <a href="https://github.com/yc-software/qm">qm</a>, an open-source project under the MIT License. What you do in the app goes to the workspace, and what you see comes from it.</li>
+    <li><strong>amate for Apple platforms</strong> is the iPhone and Mac window to the same workspace. It is open source under the MIT License. What you do in the app goes to the workspace, and what you see comes from it.</li>
     <li><strong>Sign-in</strong> goes through <a href="https://docs.amate.ai/idp/">rust-idp</a>, a passkey-first OpenID Provider at <code>https://id.amate.ai</code>. AMATE's server is the OpenID client of rust-idp and proves who it is with <code>private_key_jwt</code>. The app only opens the portal's sign-in page and receives a portal session at the end.</li>
     <li>This site describes the apps. How the workspace keeps your data is decided by the workspace's operator.</li>
   </ul>
