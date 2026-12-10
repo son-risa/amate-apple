@@ -5,6 +5,8 @@ description: How amate signs in, what it keeps on the device, and where data goe
 
 # Sign-in and data
 
+This page describes the iPhone app. The Mac app signs in the same way; what it sends is on [Mac app and AMATE Desk](mac.md#where-data-goes).
+
 ## Sign-in
 
 You sign in on the AMATE portal's own sign-in page.

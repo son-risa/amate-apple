@@ -5,7 +5,7 @@ description: amate がデータをどう扱うか。
 
 # プライバシー
 
-この頁は、アプリそのものがデータをどう扱うかを書きます。
+この頁は、iPhone 版のアプリそのものがデータをどう扱うかを書きます。Mac 版は[Mac 版と AMATE Desk](mac.md#data)を見てください。
 [qm の iOS 版のプライバシーポリシー](https://github.com/yc-software/qm/blob/main/ios/PRIVACY.md)をもとにし、amate が違う所を挙げます。
 workspace の上でデータをどう持つかは、workspace を運用する人が決めます。
 

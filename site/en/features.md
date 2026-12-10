@@ -1,12 +1,12 @@
 ---
-title: What it does
-description: The features of the current version of amate.
+title: iPhone app
+description: What the current version of the amate iPhone app does.
 ---
 
-# What it does
+# iPhone app
 
-This page lists only what the current version does.
-Features in development are on [In development](in-development.md).
+This page lists only what the current version of the iPhone app does.
+The Mac app is on [Mac app and AMATE Desk](mac.md), and features in development are on [In development](in-development.md).
 
 ## Conversations
 

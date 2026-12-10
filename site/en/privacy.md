@@ -5,7 +5,7 @@ description: What amate does with your data.
 
 # Privacy
 
-This page describes what the app itself does with your data.
+This page describes what the iPhone app itself does with your data. For the Mac app, see [Mac app and AMATE Desk](mac.md#where-data-goes).
 It starts from [qm's privacy policy for iOS](https://github.com/yc-software/qm/blob/main/ios/PRIVACY.md) and lists where amate differs.
 How your data is kept on the workspace is decided by the workspace's operator.
 

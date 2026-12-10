@@ -1,6 +1,6 @@
 # English (default) build. Output goes to site/public/. Built with Zensical (reads mkdocs.yml); see site/build.sh.
 site_name: amate for Apple platforms
-site_description: The iPhone app of AMATE.
+site_description: The iPhone and Mac apps of AMATE.
 # Only canonical links and the sitemap use this. Every link between pages is relative, so the
 # built site works under any path (the GitHub Pages origin, or docs.amate.ai/apple/ in front of it).
 site_url: !ENV [SITE_URL, "https://docs.amate.ai/apple/"]
@@ -16,21 +16,30 @@ use_directory_urls: true
 theme:
   name: material
   variant: modern
+  custom_dir: overrides
   language: en
   font: false
   features:
     - navigation.footer
+    - content.code.copy
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: lucide/moon
         name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: lucide/sun
         name: Light mode
+
+extra_css:
+  - assets/site.css
 
 extra:
   generator: false
@@ -45,14 +54,16 @@ extra:
 markdown_extensions:
   - tables
   - attr_list
+  - md_in_html
   - admonition
   - toc:
       permalink: true
 
 nav:
-  - Overview: index.md
-  - What it does: features.md
+  - Home: index.md
+  - iPhone app: features.md
   - Sign-in and data: sign-in-and-data.md
+  - Mac app and AMATE Desk: mac.md
   - Privacy: privacy.md
   - In development: in-development.md
   # The plan page is in Japanese only; it lives under ja/.
