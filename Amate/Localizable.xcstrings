@@ -132,9 +132,19 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を足す" } }
       }
     },
+    "Add %@ Anyway" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "それでも %@ を足す" } }
+      }
+    },
     "Add a model" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルを足す" } }
+      }
+    },
+    "Add App…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "app を足す…" } }
       }
     },
     "Add credential" : {
@@ -308,6 +318,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk はメニューバーで動いています。" } }
       }
     },
+    "AMATE Desk never lets AMATE read %@." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk は、AMATE に %@ を読ませません。" } }
+      }
+    },
     "AMATE Desk: needs setting up" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE Desk: 設定が必要です" } }
@@ -343,6 +358,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE はメニューバーにいます" } }
       }
     },
+    "AMATE is reading %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が %@ を読んでいます" } }
+      }
+    },
     "AMATE is receiving too many requests. Wait a moment and try again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE への求めが多すぎます。少し待ってから、もう一度お試しください。" } }
@@ -351,6 +371,11 @@
     "AMATE is replying…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が返事を書いています…" } }
+      }
+    },
+    "AMATE may read only these apps, and only to look, scroll and select." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が読めるのはこの app だけで、できるのは見る・スクロール・選ぶだけです。" } }
       }
     },
     "Ambient behavior" : {
@@ -471,6 +496,16 @@
     "Apps" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリ" } }
+      }
+    },
+    "Apps AMATE May Read" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が読んでよい app" } }
+      }
+    },
+    "Apps AMATE May Read…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が読んでよい app…" } }
       }
     },
     "Apps shared with you will appear here." : {
@@ -727,6 +762,11 @@
     "Browse app connections" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アプリのつながりを見る" } }
+      }
+    },
+    "Browsers, mail and messages can carry instructions and can send things out." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ブラウザ・メール・メッセージは、指示が紛れ込むことがあり、外へ送ることもできます。" } }
       }
     },
     "Bug" : {
@@ -1631,6 +1671,11 @@
     "Documents" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "書類" } }
+      }
+    },
+    "Don't Add" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "足さない" } }
       }
     },
     "Done" : {
@@ -3236,6 +3281,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "一時停止中" } }
       }
     },
+    "Paused after a stop" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止めたので一時停止中" } }
+      }
+    },
     "People" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "人" } }
@@ -3727,6 +3777,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "受信箱から外す" } }
       }
     },
+    "Remove from List" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "一覧から外す" } }
+      }
+    },
     "Remove from Request" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "依頼から外す" } }
@@ -3852,6 +3907,11 @@
     "Restricted" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "制限あり" } }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "再開" } }
       }
     },
     "Resume all" : {
@@ -4573,6 +4633,21 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%lld 件のワーカをすべて止めますか？" } }
       }
     },
+    "Stop Reading" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読むのを止める" } }
+      }
+    },
+    "Stop Reading %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を読むのを止める" } }
+      }
+    },
+    "Stop Reading %@ (%@)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ を読むのを止める（%@）" } }
+      }
+    },
     "Stop Reply" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "止める" } }
@@ -4724,6 +4799,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "添付の参照が正しくありません。もう一度ファイルを添付してください。" } }
       }
     },
+    "The change could not be saved." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存できませんでした。" } }
+      }
+    },
     "The clipboard does not contain a supported image." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "クリップボードに使える画像がありません。" } }
@@ -4859,6 +4939,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエージェントは自動で更新されます。この仕事を任せた会話を見てください。" } }
       }
     },
+    "This app has no bundle ID, so AMATE Desk cannot tell it apart." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この app には bundle ID が無いので、AMATE Desk は見分けられません。" } }
+      }
+    },
     "This attachment does not have a downloadable file reference." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この添付には、ダウンロードできるファイルの参照がありません。" } }
@@ -4973,6 +5058,11 @@
     "This is no longer available. It may have been deleted, or you no longer have access." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見られません。消されたか、見る権限が無くなりました。" } }
+      }
+    },
+    "This is not an app." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "これは app ではありません。" } }
       }
     },
     "This item could not be loaded from the photo library." : {
