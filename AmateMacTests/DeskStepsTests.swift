@@ -96,17 +96,30 @@ final class DeskToolTests: XCTestCase {
     }
   }
 
-  /// AMATE sends a call as one start event whose args are its record `{tool, client, args}`.
+  /// AMATE sends a call as one start event whose args are its record without the tool's name
+  /// (amate src/agent/agent-tools/record.ts recordCall, src/api/routes/run-events.ts toolEvent).
   func testACallIsReadFromItsStartEvent() throws {
     var reader = DeskCallReader()
     let found = try XCTUnwrap(
       reader.read(
         Data(
-          #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"tool":"ui__mac_desk_read","client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#
+          #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#
             .utf8)))
     XCTAssertEqual(found.callID, "c1")
     XCTAssertEqual(found.name, DeskTool.name)
     XCTAssertNotNil(DeskTool.request(from: found.arguments, seenAt: Date()))
+  }
+
+  func testARetriedCallIsReadToo() throws {
+    var reader = DeskCallReader()
+    let found = try XCTUnwrap(
+      reader.read(
+        Data(
+          #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"client":true,"args":{"app":"com.google.Chrome","step":"look","screenshot":true},"retrySafe":false}}"#
+            .utf8)))
+    let request = try XCTUnwrap(DeskTool.request(from: found.arguments, seenAt: Date()))
+    XCTAssertEqual(request.app, "com.google.Chrome")
+    XCTAssertEqual(request.screenshot, true)
   }
 
   func testACallIsReadFromArgumentDeltas() throws {
@@ -506,7 +519,7 @@ final class DeskQuickAskTests: XCTestCase {
     server.reply(
       "GET /api/runs/r1/events",
       [
-        #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"tool":"ui__mac_desk_read","client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#,
+        #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#,
         #"{"type":"CUSTOM","name":"run","value":{"status":"done","partial":"Hi","result":{"status":"ok","reply":"Hi"}}}"#,
         #"{"type":"RUN_FINISHED","runId":"r1"}"#,
       ].map { "data: \($0)\n\n" }.joined())
@@ -544,7 +557,7 @@ final class DeskQuickAskTests: XCTestCase {
     server.reply(
       "GET /api/runs/r1/events",
       [
-        #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"tool":"ui__mac_desk_read","client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#,
+        #"{"type":"TOOL_CALL_START","toolCallId":"c1","toolCallName":"ui__mac_desk_read","args":{"client":true,"args":{"app":"com.apple.iWork.Numbers","step":"look"}}}"#,
         #"{"type":"RUN_FINISHED","runId":"r1"}"#,
       ].map { "data: \($0)\n\n" }.joined())
     let account = MacAccount(baseURL: URL(string: "https://\(server.host)")!, configuration: server.configuration)
