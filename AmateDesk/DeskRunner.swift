@@ -162,10 +162,9 @@ actor DeskRunner {
   func resume() async throws -> DeskSettings {
     let stopsBefore = stops
     let settings = try await updateSettings { $0.paused = false }
-    if stops == stopsBefore {
-      paused = false
-      pauseNotSaved = false
-    }
+    _ = stopsBefore
+    paused = false
+    pauseNotSaved = false
     return settings
   }
 
