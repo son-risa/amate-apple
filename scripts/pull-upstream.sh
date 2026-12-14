@@ -1,7 +1,22 @@
 #!/usr/bin/env bash
 # Replace upstream/qm-ios with the ios/ tree of yc-software/qm's main and commit it.
 # Only the tree's objects are copied, so nothing in upstream commit messages is read.
+# Usage: scripts/pull-upstream.sh [full commit id]
+# With a commit id, take that commit instead of main, e.g. the one the server was last merged with.
 set -euo pipefail
+
+ref=main
+if [ $# -gt 1 ]; then
+  echo "Usage: $0 [full commit id]" >&2
+  exit 2
+fi
+if [ $# -eq 1 ]; then
+  if ! printf '%s' "$1" | grep -Eqx '[0-9a-f]{40}'; then
+    echo "Give the full 40-character commit id." >&2
+    exit 2
+  fi
+  ref=$1
+fi
 
 root=$(git rev-parse --show-toplevel)
 cd "$root"
@@ -12,9 +27,11 @@ fi
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-git clone -q --depth 1 --branch main --single-branch --no-tags --no-checkout https://github.com/yc-software/qm "$work/qm"
-upstream=$(git -C "$work/qm" rev-parse HEAD)
-want=$(git -C "$work/qm" rev-parse 'HEAD:ios')
+git init -q "$work/qm"
+git -C "$work/qm" fetch -q --depth 1 --no-tags https://github.com/yc-software/qm "$ref"
+upstream=$(git -C "$work/qm" rev-parse FETCH_HEAD)
+if [ "$ref" != main ]; then test "$upstream" = "$ref"; fi
+want=$(git -C "$work/qm" rev-parse 'FETCH_HEAD:ios')
 git -C "$work/qm" rev-list --objects "$want" | git -C "$work/qm" pack-objects -q --stdout | git unpack-objects -q
 
 before=$(git rev-parse HEAD)
