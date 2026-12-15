@@ -6,6 +6,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@（使えません）" } }
       }
     },
+    "%@, with %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%1$@、参加者 %2$@" } }
+      }
+    },
     "%lld agents, %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェント %lld 件、%@" } }
@@ -24,6 +29,16 @@
     "%lld more" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ほか %lld 件" } }
+      }
+    },
+    "%lld unread mention" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未読のメンション %lld 件" } }
+      }
+    },
+    "%lld unread mentions" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "未読のメンション %lld 件" } }
       }
     },
     "A clear horizon." : {
@@ -758,6 +773,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "答える前にほとんど考えません。とても速く、安いです。" } }
       }
     },
+    "Batch every %@h" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ 時間ごとにまとめる" } }
+      }
+    },
     "Book" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "本" } }
@@ -1039,6 +1059,11 @@
     "Code" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "コード" } }
+      }
+    },
+    "Collapsed" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "閉じています" } }
       }
     },
     "Company access" : {
@@ -1523,6 +1548,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定" } }
       }
     },
+    "Default (off)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定（オフ）" } }
+      }
+    },
+    "Default (on)" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定（オン）" } }
+      }
+    },
     "Default instructions" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "既定の指示" } }
@@ -1925,6 +1960,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "今のリンクは使えなくなります。新しい URL へは移りません。" } }
       }
     },
+    "Expanded" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "開いています" } }
+      }
+    },
     "Expires" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "期限" } }
@@ -2175,6 +2215,11 @@
     "HTML file" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "HTML ファイル" } }
+      }
+    },
+    "Ignore" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "無視する" } }
       }
     },
     "Image" : {
@@ -3115,6 +3160,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "何も聞き取れませんでした" } }
       }
     },
+    "Off" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "オフ" } }
+      }
+    },
     "On" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "オン" } }
@@ -3803,6 +3853,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Webhook を更新中" } }
       }
     },
+    "Release to cancel" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "指を離すと取り消します" } }
+      }
+    },
+    "Release to send" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "指を離すと送ります" } }
+      }
+    },
     "Reload" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み込み直す" } }
@@ -4486,6 +4546,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "表示を減らす" } }
       }
     },
+    "Show less in %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ の表示を減らす" } }
+      }
+    },
     "Show Markdown source" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Markdown の元の文を表示" } }
@@ -4494,6 +4559,11 @@
     "Show more" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "もっと見る" } }
+      }
+    },
+    "Show more in %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ をもっと見る" } }
       }
     },
     "Show or hide conversations in this section" : {
@@ -5890,6 +5960,11 @@
     "Your Workspace" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペース" } }
+      }
+    },
+    "Your workspace" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分のワークスペース" } }
       }
     },
     "Yours" : {
