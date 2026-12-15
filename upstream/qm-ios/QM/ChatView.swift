@@ -21,6 +21,8 @@ struct ChatView: View {
   @State private var openedConversation: Conversation?
   @State private var startingSideChat = false
   @State private var followsLatest = true
+  @State private var transcriptLaidOut = false
+  @State private var readerScrolling = false
   // The bottom bar's height with the dictation panel closed, and how far the open panel
   // rises above it. While dictating, the transcript's inset stays at the closed height and
   // the transcript is lifted instead, so it moves on the panel's own spring.
@@ -38,6 +40,7 @@ struct ChatView: View {
   @State private var showingWorkers = false
   @State private var swarm: SwarmModel?
   @State private var composerFocused = false
+  @State private var micPressed = false
   @Environment(\.shellNavRoom) private var navRoom
 
   init(
@@ -77,11 +80,18 @@ struct ChatView: View {
         nearLatest: geometry.contentSize.height + geometry.contentInsets.bottom
           - geometry.visibleRect.maxY <= 44)
     } action: { previous, current in
-      if followsLatest, !current.nearLatest, current.sizeChanged(since: previous) {
+      transcriptLaidOut = current.viewportHeight > 0
+      guard transcriptLaidOut else { return }
+      if followsLatest, !readerScrolling, !current.nearLatest,
+        current.sizeChanged(since: previous)
+      {
         proxy.scrollTo("transcript", anchor: .bottom)
       } else {
         followsLatest = current.nearLatest
       }
+    }
+    .onScrollPhaseChange { _, phase in
+      readerScrolling = [.tracking, .interacting, .decelerating].contains(phase)
     }
     .defaultScrollAnchor(initialSequence == nil ? .bottom : .top, for: .initialOffset)
     .defaultScrollAnchor(followsLatest ? .bottom : nil, for: .sizeChanges)
@@ -96,6 +106,9 @@ struct ChatView: View {
       }
     }
     .task(id: model.transcriptEntries.count) { await position(proxy) }
+    .onChange(of: transcriptLaidOut) { _, laidOut in
+      if laidOut { Task { await position(proxy) } }
+    }
     .onChange(of: targetSequence) { _, target in
       if target != nil { Task { await position(proxy) } }
     }
@@ -107,7 +120,7 @@ struct ChatView: View {
   }
 
   private func position(_ proxy: ScrollViewProxy) async {
-    guard let targetSequence, !model.transcriptEntries.isEmpty else { return }
+    guard transcriptLaidOut, let targetSequence, !model.transcriptEntries.isEmpty else { return }
     if model.needsEarlierHistory(for: targetSequence) {
       await model.loadEarlier()
       return
@@ -219,10 +232,14 @@ struct ChatView: View {
       }
     }
     .onChange(of: phase) { _, phase in
-      if phase == .background {
-        showingAgents = false
-        dictation.cancel()
+      if phase != .active {
+        micPressed = false
+        dictation.hold = nil
       }
+      if phase == .background { showingAgents = false }
+    }
+    .task(id: phase == .active) {
+      if phase == .active, model.conversation.canReply { dictation.prepare() }
     }
     .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) {
       notification in
@@ -527,7 +544,7 @@ struct ChatView: View {
     let showSpeakers =
       model.conversation.isShared
       || Set(messages.filter { $0.role == "user" }.compactMap(\.speaker)).count > 1
-    return VStack(alignment: .leading, spacing: 16) {
+    return LazyVStack(alignment: .leading, spacing: 16) {
       Group {
         pinsSection
         forkOrigin
@@ -712,7 +729,10 @@ struct ChatView: View {
         NativeSkillSuggestions(client: model.client, draft: $model.draft).disabled(model.sending)
       }
       if model.conversation.canReply, !composerFocused, !dictation.busy {
-        QueuedRunsView(model: model.queue)
+        QueuedRunsView(
+          model: model.queue,
+          allowsSteering: !model.conversation.isLinkedRootConversation
+        )
       }
       if let error = model.error {
         HStack {
@@ -863,34 +883,31 @@ struct ChatView: View {
           NativeDictationDiscardButton(model: dictation)
             .transition(.opacity)
         } else {
-          AttachmentPicker(
-            uploading: model.uploading, error: $model.error, onSelect: model.addAttachments
-          )
-          .disabled(model.sending)
-          .transition(.opacity)
+          if model.conversation.canAttachFiles {
+            AttachmentPicker(
+              uploading: model.uploading, error: $model.error, onSelect: model.addAttachments
+            )
+            .disabled(model.sending)
+            .transition(.opacity)
+          }
           if !dynamicTypeSize.isAccessibilitySize || verticalSizeClass == .compact {
             modelSelector.transition(.opacity)
           }
         }
         Spacer(minLength: 0)
-        if dictation.busy {
+        if dictation.busy, !micPressed {
           NativeDictationSendButton(model: dictation)
             .transition(.opacity)
         } else {
-          Button {
+          NativeDictationMicButton(model: dictation, pressed: $micPressed) {
             composerFocused = false
             liftsTranscript = followsLatest
             dictationLift = expectedDictationLift
             dictation.start()
-          } label: {
-            Image(systemName: "mic")
-              .font(.system(size: 18)).frame(width: 44, height: 44)
-              .foregroundStyle(QMTheme.ink)
           }
-          .accessibilityLabel("Dictate message")
           .disabled(model.sending)
           .transition(.opacity)
-          if model.activeRunID != nil,
+          if !dictation.busy, model.activeRunID != nil,
             model.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             model.attachments.isEmpty
           {
@@ -906,7 +923,7 @@ struct ChatView: View {
             .accessibilityLabel(stopping ? "Stopping response" : "Stop response")
             .disabled(stopping)
             .transition(.opacity)
-          } else if hasDraft || model.sending {
+          } else if !dictation.busy, hasDraft || model.sending {
             // Hidden until there is something to send, so an empty composer shows no dead button.
             Button {
               send(proxy)
@@ -951,7 +968,7 @@ struct ChatView: View {
     return ComposerField(
       text: $model.draft, focused: $composerFocused, placeholder: placeholder,
       maxLines: verticalSizeClass == .compact ? 1 : dynamicTypeSize.isAccessibilitySize ? 3 : 8,
-      onPasteImages: model.addAttachments
+      acceptsImagePaste: model.conversation.canAttachFiles, onPasteImages: model.addAttachments
     )
     .overlay(alignment: .topLeading) {
       if model.draft.isEmpty {
