@@ -31,4 +31,13 @@ final class QuietToolTests: XCTestCase {
     XCTAssertEqual(rows.map { $0.entry.tool }, ["bash"])
     XCTAssertEqual(rows.first?.result?.tool, "bash")
   }
+
+  /// Only the calls and their results are left out, as on the web: other kinds of entry that happen
+  /// to carry one of these names stay.
+  func testOnlyCallsAndResultsAreLeftOut() throws {
+    let json =
+      #"{"kind":"Reasoning","createdAt":1,"seq":1,"tool":"stay_silent","text":"Nothing to add."}"#
+    let thinking = try JSONDecoder().decode(Item.self, from: Data(json.utf8))
+    XCTAssertTrue(NativeWorkItem.supports(thinking))
+  }
 }

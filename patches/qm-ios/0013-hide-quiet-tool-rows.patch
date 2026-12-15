@@ -1,6 +1,6 @@
 --- a/QM/NativeActivity.swift
 +++ b/QM/NativeActivity.swift
-@@ -342,8 +342,13 @@
+@@ -342,8 +342,15 @@
        .filter { !$0.isEmpty }.joined(separator: " · ")
    }
  
@@ -10,7 +10,9 @@
 +
    static func supports(_ entry: Item) -> Bool {
      if entry.isHidden == true || entry.body?.redacted == true { return false }
-+    if let tool = entry.tool, quietTools.contains(tool) { return false }
++    if ["tool_call", "tool_result"].contains(entry.presentationRole), let tool = entry.tool,
++      quietTools.contains(tool)
++    { return false }
      if entry.presentationRole == "thinking" {
        return entry.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
          == false

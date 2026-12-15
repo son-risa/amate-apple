@@ -84,5 +84,6 @@
   "TST-141": { "name": "AmateMacTests/QuickAttachTests/testAnImageOverTheLimitInPixelsIsRefusedBeforeItIsDecoded", "runner": "xctest-mac", "promises": ["PRM-91"] },
   "TST-142": { "name": "AmateMacTests/QuickAttachTests/testTheScreenPickerOffersOneWindowOrOneDisplayButNotAMATE", "runner": "xctest-mac", "promises": ["PRM-92"] },
   "TST-143": { "name": "AmateTests/QuietToolTests/testQuietToolsAreNotWorkRows", "runner": "xctest", "promises": ["PRM-93"] },
-  "TST-144": { "name": "AmateTests/QuietToolTests/testOtherToolsStayAndOnlyTheyAreListed", "runner": "xctest", "promises": ["PRM-93"] }
+  "TST-144": { "name": "AmateTests/QuietToolTests/testOtherToolsStayAndOnlyTheyAreListed", "runner": "xctest", "promises": ["PRM-93"] },
+  "TST-145": { "name": "AmateTests/QuietToolTests/testOnlyCallsAndResultsAreLeftOut", "runner": "xctest", "promises": ["PRM-93"] }
 }
