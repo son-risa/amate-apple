@@ -27,3 +27,21 @@ jobs:
         run: node site/requirements/places.ts --check
       - name: Check the seven lists
         run: node site/requirements/check.ts
+      # QA の資料（requirements/qa/）は、7 覧と台帳から req-tools の qa/generate.ts で作る。req-tools の版は固定する
+      # （道具を直すと、出力が同じでも源.json の道具の hash が変わり赤になるため。版を上げる PR で作り直す）。
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: son-risa/req-tools
+          ref: 57f252d990c9299eff65c9dd0895dd69f5496063
+          path: .req-tools
+          persist-credentials: false
+      - name: QA files match the seven lists and the ledger
+        if: ${{ !cancelled() }}
+        run: |
+          node site/requirements/lists.ts "$RUNNER_TEMP/lists.json"
+          node .req-tools/qa/generate.ts --data site/requirements/data --ledger .vicara/ledger \
+            --lists "$RUNNER_TEMP/lists.json" --out requirements/qa --repo son-risa/amate-apple --check || {
+            echo "::error::requirements/qa/ が 7 覧・台帳と合わない。req-tools を $(git -C .req-tools rev-parse --short HEAD) で取り出し、repo の根で node site/requirements/lists.ts <一時の file> を流してから node <req-tools>/qa/generate.ts --data site/requirements/data --ledger .vicara/ledger --lists <一時の file> --out requirements/qa --repo son-risa/amate-apple を流して commit する（一時の file は木の外に置く）"
+            exit 1
+          }
