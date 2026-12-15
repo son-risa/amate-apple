@@ -391,7 +391,9 @@ final class QuickAskTests: XCTestCase {
       panel.layoutIfNeeded()
       await Task.yield()
     }
-    try await waitUntil { abs(contentHeight(panel) - wanted) < 1 }
+    // Within a point: on a Retina screen SwiftUI measures the content in the panel at a half point
+    // (57.5 where the view alone measures 57.0), and the panel rounds it to a whole point (58).
+    try await waitUntil { abs(contentHeight(panel) - wanted) <= 1 }
     let settled = panel.frame
     for _ in 0..<20 {
       panel.contentView?.needsLayout = true
