@@ -3,7 +3,8 @@
 @@ -35,11 +35,16 @@
        var request = query
        request[kSecValueData as String] = data
-       request[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+-      request[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
++      request[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
 -      guard SecItemAdd(request as CFDictionary, nil) == errSecSuccess else {
 -        throw QMError.message("Could not securely save your session.")
 +      let added = SecItemAdd(request as CFDictionary, nil)
