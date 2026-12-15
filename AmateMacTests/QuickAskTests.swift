@@ -394,6 +394,12 @@ final class QuickAskTests: XCTestCase {
     // Within a point: on a Retina screen SwiftUI measures the content in the panel at a half point
     // (57.5 where the view alone measures 57.0), and the panel rounds it to a whole point (58).
     try await waitUntil { abs(contentHeight(panel) - wanted) <= 1 }
+    // The title bar's band would push the field down by its safe area while the height stays the
+    // same: the field sits with as much room above it as below it (18 and 20 points on a Retina
+    // screen); with the band it was 34.5 above and 3.5 below.
+    let field = try XCTUnwrap(textFields(in: try XCTUnwrap(panel.contentView)).first)
+    let inWindow = field.convert(field.bounds, to: nil)
+    XCTAssertLessThanOrEqual(contentHeight(panel) - inWindow.maxY, inWindow.minY + 4)
     let settled = panel.frame
     for _ in 0..<20 {
       panel.contentView?.needsLayout = true
@@ -402,6 +408,10 @@ final class QuickAskTests: XCTestCase {
     }
     XCTAssertEqual(panel.frame, settled)
     XCTAssertEqual(panel.frame.width, QuickAskPanel.width)
+  }
+
+  private func textFields(in view: NSView) -> [NSTextField] {
+    (view as? NSTextField).map { [$0] } ?? view.subviews.flatMap { textFields(in: $0) }
   }
 
   /// A panel with the quick request panel's style and no content of its own to measure.
