@@ -51,7 +51,10 @@ node site/requirements/routes.ts
 node site/requirements/check.ts
 node site/requirements/lists.ts /tmp/lists.json
 node <kit>/build.ts --config site/requirements/data/config.json --lists /tmp/lists.json --steps site/requirements/data/steps.json --out site/requirements
+node <req-tools>/qa/generate.ts --data site/requirements/data --ledger .vicara/ledger --lists /tmp/lists.json --out requirements/qa --repo son-risa/amate-apple
 ```
+
+最後の行は、問いに答えるスキル（QA の資料）を repo の根の `requirements/qa/` に作り直します。台本は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。版は CI（`.github/workflows/requirements.yml`）が固定している commit に合わせます。`--lists` の file は木の外に置きます（`源.json` は木の外の file を「--lists の何番目か」で書くので、手元と CI で同じになる）。7 覧と台帳（`.vicara/ledger/`）を変えた PR で流し、CI が `--check` で照らします。`requirements/qa/手書き/` は人が書く場所で、台本は触りません。
 
 頁の台本 `build.ts` は非公開の repo に在り、ここには置いていません。`<kit>` はその置き場です。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
 
