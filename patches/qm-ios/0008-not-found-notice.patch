@@ -1,5 +1,5 @@
---- a/QM/APIClient.swift	2026-12-04 10:16:16
-+++ b/QM/APIClient.swift	2026-12-04 10:17:12
+--- a/QM/APIClient.swift
++++ b/QM/APIClient.swift
 @@ -251,21 +251,28 @@
    }
  
@@ -43,8 +43,8 @@
        }
        throw QMError.message(detail)
      }
---- a/QM/ChatModel.swift	2026-12-04 10:16:16
-+++ b/QM/ChatModel.swift	2026-12-04 10:17:12
+--- a/QM/ChatModel.swift
++++ b/QM/ChatModel.swift
 @@ -184,6 +184,8 @@
    var approvals: [Approval] = []
    private var actionError: String?
@@ -70,11 +70,11 @@
      case is DecodingError:
        syncError = "QM returned a response this app couldn’t read. Retry or update the app."
      case is CancellationError:
---- a/QM/ChatView.swift	2026-12-04 10:16:16
-+++ b/QM/ChatView.swift	2026-12-04 10:17:12
-@@ -39,6 +39,9 @@
-   @State private var swarm: SwarmModel?
+--- a/QM/ChatView.swift
++++ b/QM/ChatView.swift
+@@ -42,6 +42,9 @@
    @State private var composerFocused = false
+   @State private var micPressed = false
    @Environment(\.shellNavRoom) private var navRoom
 +  @Environment(\.isPresented) private var isPresented
 +  @Environment(\.dismiss) private var dismiss
@@ -82,7 +82,7 @@
  
    init(
      model: ChatModel, initialSequence: Int? = nil
-@@ -719,6 +722,10 @@
+@@ -739,6 +742,10 @@
            Text(error).font(.footnote).foregroundStyle(.red)
            if model.hasActionError {
              Button("Dismiss") { model.error = nil }
@@ -93,9 +93,9 @@
            } else {
              Button {
                Task { await retryHistory() }
---- a/QM/Models.swift	2026-12-04 10:16:16
-+++ b/QM/Models.swift	2026-12-04 10:17:12
-@@ -859,12 +859,18 @@
+--- a/QM/Models.swift
++++ b/QM/Models.swift
+@@ -870,12 +870,18 @@
  
  enum QMError: LocalizedError {
    case message(String)
@@ -116,8 +116,8 @@
        Bundle.main.localizedString(forKey: message, value: nil, table: nil)
      case .signedOut: String(localized: "Your session expired. Sign in again to continue.")
      }
---- a/QM/NativeConversationDrawer.swift	2026-12-04 10:16:16
-+++ b/QM/NativeConversationDrawer.swift	2026-12-04 10:17:12
+--- a/QM/NativeConversationDrawer.swift
++++ b/QM/NativeConversationDrawer.swift
 @@ -3,6 +3,8 @@
  
  extension EnvironmentValues {
@@ -127,8 +127,8 @@
  }
  
  struct NativeConversationDrawer<Sidebar: View, Detail: View>: View {
---- a/QM/QMApp.swift	2026-12-04 10:16:16
-+++ b/QM/QMApp.swift	2026-12-04 10:17:12
+--- a/QM/QMApp.swift
++++ b/QM/QMApp.swift
 @@ -287,6 +287,7 @@
                knownSession: conversation.localOnly != true))
          }

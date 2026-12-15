@@ -16,7 +16,7 @@ final class AmateScreensUITests: XCTestCase {
   private let tiles: [(name: String, labels: [String])] = [
     ("inbox", ["Inbox", "受信箱"]),
     ("calendar", ["Calendar", "カレンダー"]),
-    ("projects", ["Projects", "プロジェクト"]),
+    ("contexts", ["Contexts", "コンテキスト"]),
     ("files", ["Files", "ファイル"]),
     ("crons", ["Crons", "定期実行"]),
     ("webhooks", ["Webhooks", "Webhook"]),

@@ -38,7 +38,7 @@
     },
     "A place for conversations and shared context." : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話と、共有する文脈を置く場所です。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話と、共有するコンテキストを置く場所です。" } }
       }
     },
     "A place for shared work" : {
@@ -879,6 +879,17 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "チャンネル" } }
       }
     },
+    "Channels and group chats you share with QM appear here." : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Channels and group chats you share with AMATE appear here." } },
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE と共有するチャンネルとグループチャットがここに出ます。" } }
+      }
+    },
+    "Channels, group chats, and workspace settings." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "チャンネル、グループチャット、ワークスペースの設定です。" } }
+      }
+    },
     "Chart" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "グラフ" } }
@@ -1104,7 +1115,7 @@
     "Connect the tools you work with, choose your AI account, and give QM the context it needs." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Connect the tools you work with, choose your AI account, and give AMATE the context it needs." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕事で使う道具をつなぎ、AI のアカウントを選び、AMATE に必要な文脈を渡します。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "仕事で使う道具をつなぎ、AI のアカウントを選び、AMATE に必要なコンテキストを渡します。" } }
       }
     },
     "Connect your Slack account" : {
@@ -1155,7 +1166,12 @@
     },
     "Context" : {
       "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "文脈" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コンテキスト" } }
+      }
+    },
+    "Contexts" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コンテキスト" } }
       }
     },
     "Continue this conversation in Slack." : {
@@ -2307,7 +2323,7 @@
     "Let QM work with your Slack context." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Let AMATE work with your Slack context." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が Slack の文脈を使えるようにします。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が Slack のコンテキストを使えるようにします。" } }
       }
     },
     "Let’s talk" : {
@@ -2433,6 +2449,11 @@
     "Loading background work…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "裏の作業を読み込み中…" } }
+      }
+    },
+    "Loading contexts" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コンテキストを読み込み中" } }
       }
     },
     "Loading conversation history" : {
@@ -2869,6 +2890,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "アーカイブした定期実行はありません" } }
       }
     },
+    "No contexts yet" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "まだコンテキストはありません" } }
+      }
+    },
     "No details." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "詳細はありません。" } }
@@ -2902,6 +2928,11 @@
     "No loops yet" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ループはまだありません" } }
+      }
+    },
+    "No matching contexts" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "当てはまるコンテキストはありません" } }
       }
     },
     "No matching files" : {
@@ -3677,6 +3708,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "実行の記録を更新" } }
       }
     },
+    "Refreshing context" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コンテキストを更新中" } }
+      }
+    },
+    "Refreshing contexts" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "コンテキストを更新中" } }
+      }
+    },
     "Refreshing email" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メールを更新中" } }
@@ -4033,7 +4074,7 @@
     "Review what QM remembers and add useful context." : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Review what AMATE remembers and add useful context." } },
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が覚えていることを確かめ、役に立つ文脈を足します。" } }
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE が覚えていることを確かめ、役に立つコンテキストを足します。" } }
       }
     },
     "Revision" : {
@@ -4164,6 +4205,11 @@
     "Search" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "検索" } }
+      }
+    },
+    "Search conversations, skills, crons, apps, webhooks and contexts." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "会話・スキル・定期実行・アプリ・Webhook・コンテキストを検索します。" } }
       }
     },
     "Search conversations, skills, crons, apps, webhooks and projects." : {
@@ -4894,6 +4940,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "メッセージごとに、考える長さをモデルが決めます。" } }
       }
     },
+    "The pasted image could not be read. Copy it again." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "貼り付けた画像を読めませんでした。もう一度コピーしてください。" } }
+      }
+    },
     "The photo could not be read. Take it again." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "写真を読めませんでした。もう一度撮ってください。" } }
@@ -5200,6 +5251,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "道具と設定" } }
       }
     },
+    "Touch and hold to dictate, then release to send" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "長押しして話し、指を離すと送ります" } }
+      }
+    },
     "Transcribing…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "文字起こし中…" } }
@@ -5223,6 +5279,11 @@
     "Try again" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "もう一度試す" } }
+      }
+    },
+    "Try another channel or group name." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "別のチャンネル名かグループ名で試してください。" } }
       }
     },
     "Try another name or description." : {

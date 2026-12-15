@@ -8,7 +8,7 @@
 07-more	0	0
 08-more-inbox	0	0
 09-more-calendar	0	0
-10-more-projects	0	0
+10-more-contexts	0	0
 11-more-files	0	0
 12-more-crons	0	0
 13-more-webhooks	0	0

@@ -207,7 +207,7 @@ MEMBERS = [
     {"principalId": "sam.patel", "displayName": "Sam Patel", "viaChannel": True},
 ]
 
-PROJECT = {  # NativeProjects.swift:WorkspaceProject
+PROJECT = {  # the app no longer reads projects (qm cca4ad07e)
     "id": "launch-plan",
     "name": "Launch plan",
     "ownerId": USER,
@@ -217,7 +217,7 @@ PROJECT = {  # NativeProjects.swift:WorkspaceProject
     "slackChannel": {"channelId": "C01EXAMPLE", "channelName": "product-launch"},
 }
 
-CONTEXTS = [  # NativeProjects.swift:WorkspaceContext
+CONTEXTS = [  # NativeContexts.swift:WorkspaceContext
     {"scopeId": PERSONAL, "kind": "personal", "name": None, "isPrivate": True,
      "sessionCount": 2, "project": None},
     {"scopeId": PROJECT_SCOPE, "kind": "project", "name": "Launch plan", "isPrivate": False,
@@ -558,7 +558,7 @@ FILES_SHARED = [
      "createdInScope": PROJECT_SCOPE, "ownerScopeId": PROJECT_SCOPE, "openable": True},
 ]
 
-AMBIENT_POLICY = {  # NativeProjects.swift:AmbientPolicy
+AMBIENT_POLICY = {  # NativeContexts.swift:AmbientPolicy
     "orders": "Answer questions about the launch timeline. Stay quiet otherwise.",
     "bots": {"deploy-bot": {"mode": "rollup", "rollupHours": 24},
              "calendar-bot": {"mode": "ignore", "rollupHours": None}},
@@ -566,7 +566,7 @@ AMBIENT_POLICY = {  # NativeProjects.swift:AmbientPolicy
     "updatedAt": ago(DAY),
 }
 
-PEOPLE = [  # NativeProjects.swift:DirectoryPerson
+PEOPLE = [  # NativeContexts.swift:DirectoryPerson
     {"principalId": "jordan.lee", "displayName": "Jordan Lee", "type": "user",
      "avatarUrl": None},
     {"principalId": "sam.patel", "displayName": "Sam Patel", "type": "user", "avatarUrl": None},
@@ -756,7 +756,7 @@ def get_resource_search(query, _m):  # SearchView.swift:ResourceSearchResults
     return 200, {"hits": (hits or pool)[:5], "failed": [], "limited": []}
 
 
-def get_directory(query, _m):  # NativeProjects.swift:DirectoryMatches
+def get_directory(query, _m):  # NativeContexts.swift:DirectoryMatches
     term = (q1(query, "q") or "").lower()
     matches = [p for p in PEOPLE
                if not term or term in p["displayName"].lower() or term == p["principalId"]]
@@ -795,10 +795,10 @@ GET_ROUTES = [
     (r"/api/contexts", lambda q, m: (200, {"contexts": CONTEXTS})),
     (r"/api/contexts/([^/]+)/ambient-policy",
      lambda q, m: (200, {"policy": AMBIENT_POLICY})),  # AmbientPolicyResponse
-    (r"/api/channel-header-pin",  # NativeProjects.swift:ChannelHeaderPin
+    (r"/api/channel-header-pin",  # NativeContexts.swift:ChannelHeaderPin
      lambda q, m: (200, {"configured": None, "default": True})),
     (r"/api/projects", lambda q, m: (200, {"projects": [PROJECT]})),  # not read by the app
-    (r"/api/projects/([^/]+)", lambda q, m: (200, {"project": PROJECT})),  # ProjectResult
+    (r"/api/projects/([^/]+)", lambda q, m: (200, {"project": PROJECT})),  # not read by the app
     (r"/api/runtime-config",
      lambda q, m: (200, runtime_config(q1(q, "scopeId", PERSONAL)))),
     (r"/api/user-model-auth/status", lambda q, m: (200, MODEL_STATUS)),
