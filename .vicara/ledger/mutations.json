@@ -460,5 +460,39 @@
   "why": "一覧に戻る button を押しても、何もしない（一覧が開かない）",
   "by": "ledger-2026-12-09",
   "promise": "PRM-83"
+ },
+ {
+  "file": "patches/qm-ios/0013-hide-quiet-tool-rows.patch",
+  "find": "+    { return false }",
+  "replace": "+    { _ = tool }",
+  "expect_red": [
+   "TST-143",
+   "TST-144"
+  ],
+  "why": "黙って終えた道具の行を会話に出す（道具の数にも入る）",
+  "by": "ledger-2026-12-15",
+  "promise": "PRM-93"
+ },
+ {
+  "file": "patches/qm-ios/0013-hide-quiet-tool-rows.patch",
+  "find": "+  static let quietTools: Set<String> = [\"finish_silently\", \"stay_silent\"]",
+  "replace": "+  static let quietTools: Set<String> = [\"finish_silently\", \"stay_silent\", \"bash\"]",
+  "expect_red": [
+   "TST-144"
+  ],
+  "why": "ほかの道具（bash）の行まで消す",
+  "by": "ledger-2026-12-15",
+  "promise": "PRM-93"
+ },
+ {
+  "file": "patches/qm-ios/0013-hide-quiet-tool-rows.patch",
+  "find": "+    if [\"tool_call\", \"tool_result\"].contains(entry.presentationRole), let tool = entry.tool,",
+  "replace": "+    if !entry.kind.isEmpty, let tool = entry.tool,",
+  "expect_red": [
+   "TST-145"
+  ],
+  "why": "呼び出しと結果のほか（思考など）でも、その名の付いた行を消す",
+  "by": "ledger-2026-12-15",
+  "promise": "PRM-93"
  }
 ]
