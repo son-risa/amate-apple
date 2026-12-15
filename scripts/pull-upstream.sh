@@ -5,13 +5,14 @@
 # With a commit id, take that commit instead of main, e.g. the one the server was last merged with.
 set -euo pipefail
 
-ref=main
+ref=refs/heads/main
 if [ $# -gt 1 ]; then
   echo "Usage: $0 [full commit id]" >&2
   exit 2
 fi
 if [ $# -eq 1 ]; then
-  if ! printf '%s' "$1" | grep -Eqx '[0-9a-f]{40}'; then
+  # [[ =~ ]] matches the whole string, so an id followed by a newline is refused too.
+  if ! [[ $1 =~ ^[0-9a-f]{40}$ ]]; then
     echo "Give the full 40-character commit id." >&2
     exit 2
   fi
@@ -30,7 +31,8 @@ trap 'rm -rf "$work"' EXIT
 git init -q "$work/qm"
 git -C "$work/qm" fetch -q --depth 1 --no-tags https://github.com/yc-software/qm "$ref"
 upstream=$(git -C "$work/qm" rev-parse FETCH_HEAD)
-if [ "$ref" != main ]; then test "$upstream" = "$ref"; fi
+test "$(git -C "$work/qm" cat-file -t FETCH_HEAD)" = commit
+if [ $# -eq 1 ]; then test "$upstream" = "$ref"; fi
 want=$(git -C "$work/qm" rev-parse 'FETCH_HEAD:ios')
 git -C "$work/qm" rev-list --objects "$want" | git -C "$work/qm" pack-objects -q --stdout | git unpack-objects -q
 
