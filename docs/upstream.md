@@ -29,6 +29,8 @@ A patch that no longer applies stops the build.
 
 `scripts/pull-upstream.sh` replaces `upstream/qm-ios/` with the `ios/` tree of the latest upstream `main` and commits it. Only file contents are copied; upstream commit messages are not read.
 
+To take a given upstream commit instead of `main`, pass its full 40-character id: `scripts/pull-upstream.sh <commit id>`. Use this to keep the app at the same upstream commit as the server it talks to.
+
 The upstream copy is shipped code: it runs as the app itself and reads its keychain. Update it on a branch and review the diff before merging, as for any other change.
 
 After committing, `scripts/pull-upstream.sh` applies the patches and runs the string check. When a patch no longer applies, edit the upstream file in a scratch copy and write the patch again with `diff -u a/QM/<file> b/QM/<file>`.
