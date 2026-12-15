@@ -1,6 +1,6 @@
 --- a/QM/ChatView.swift
 +++ b/QM/ChatView.swift
-@@ -947,7 +947,7 @@
+@@ -964,7 +964,7 @@
    }
  
    private var composerTextField: some View {
@@ -22,7 +22,7 @@
          Text(error).foregroundStyle(.red)
 --- a/QM/NativeConnectedApps.swift
 +++ b/QM/NativeConnectedApps.swift
-@@ -259,7 +259,7 @@
+@@ -260,7 +260,7 @@
          ).font(.caption)
        }
        if !model.accounts.isEmpty {
@@ -51,6 +51,41 @@
            .foregroundStyle(
              needsAttention ? AnyShapeStyle(QMTheme.warning) : AnyShapeStyle(.secondary)
            )
+--- a/QM/NativeContexts.swift
++++ b/QM/NativeContexts.swift
+@@ -27,7 +27,11 @@
+     if scopeKind == .channel { return "Channels" }
+     return "Shared spaces"
+   }
+-  var title: String { name ?? (isPersonal ? "Personal" : "Shared workspace") }
++  var title: String {
++    let title = name ?? (isPersonal ? "Personal" : "Shared workspace")
++    // The personal scope's name comes from the server in English.
++    return title == "Personal" ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : title
++  }
+ }
+ 
+ struct WorkspaceContexts: Decodable { let contexts: [WorkspaceContext] }
+@@ -121,7 +125,7 @@
+       ForEach(["Personal", "Channels", "Shared spaces"], id: \.self) { section in
+         let contexts = visibleContexts.filter { $0.section == section }
+         if !contexts.isEmpty {
+-          Section(section) {
++          Section(Bundle.main.localizedString(forKey: section, value: nil, table: nil)) {
+             ForEach(contexts) { context in
+               NavigationLink {
+                 ContextDetailView(model: model, original: context, identity: identity)
+@@ -132,7 +136,9 @@
+                   VStack(alignment: .leading, spacing: 6) {
+                     Text(context.title).font(.headline)
+                     Text(
+-                      "\(context.sessionCount) \(context.sessionCount == 1 ? "conversation" : "conversations")"
++                      context.sessionCount == 1
++                        ? String(localized: "\(context.sessionCount) conversation")
++                        : String(localized: "\(context.sessionCount) conversations")
+                     ).font(.caption).foregroundStyle(
+                       .secondary)
+                   }
 --- a/QM/NativeConversationSidebar.swift
 +++ b/QM/NativeConversationSidebar.swift
 @@ -28,14 +28,14 @@
@@ -81,15 +116,15 @@
          let icon =
            context?.icon
            ?? (kind == .channel
-@@ -122,10 +124,10 @@
-     .accessibilityLabel(
-       [
+@@ -131,10 +133,10 @@
          conversation.label, conversation.surface == "slack" ? "Slack" : nil, context,
--        showsUnread ? "Unread" : nil,
+         unreadMentions > 0
+           ? "\(unreadMentions) unread \(unreadMentions == 1 ? "mention" : "mentions")"
+-          : showsUnread ? "Unread" : nil,
 -        conversation.awaitingInput == true ? "Needs attention" : nil,
 -        conversation.working == true ? "Working" : nil,
 -        conversation.status?.text, updating ? "Updating" : nil,
-+        showsUnread ? String(localized: "Unread") : nil,
++          : showsUnread ? String(localized: "Unread") : nil,
 +        conversation.awaitingInput == true ? String(localized: "Needs attention") : nil,
 +        conversation.working == true ? String(localized: "Working") : nil,
 +        conversation.status?.text, updating ? String(localized: "Updating") : nil,
@@ -151,39 +186,6 @@
          }
        }
        if let notice = model.notice { Text(notice).foregroundStyle(QMTheme.warning) }
---- a/QM/NativeProjects.swift
-+++ b/QM/NativeProjects.swift
-@@ -51,7 +51,9 @@
-     return "Shared spaces"
-   }
-   var title: String {
--    project?.name ?? name ?? (isPersonal ? "Personal" : "Shared workspace")
-+    let title = project?.name ?? name ?? (isPersonal ? "Personal" : "Shared workspace")
-+    // The personal scope's name comes from the server in English.
-+    return title == "Personal" ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : title
-   }
- }
- 
-@@ -179,7 +181,7 @@
-       ForEach(["Personal", "Projects", "Channels", "Shared spaces"], id: \.self) { section in
-         let contexts = visibleContexts.filter { $0.section == section }
-         if !contexts.isEmpty {
--          Section(section) {
-+          Section(Bundle.main.localizedString(forKey: section, value: nil, table: nil)) {
-             ForEach(contexts) { context in
-               NavigationLink {
-                 ProjectDetailView(model: model, original: context, identity: identity)
-@@ -190,7 +192,9 @@
-                   VStack(alignment: .leading, spacing: 6) {
-                     Text(context.title).font(.headline)
-                     Text(
--                      "\(context.sessionCount) \(context.sessionCount == 1 ? "conversation" : "conversations")"
-+                      context.sessionCount == 1
-+                        ? String(localized: "\(context.sessionCount) conversation")
-+                        : String(localized: "\(context.sessionCount) conversations")
-                     ).font(.caption).foregroundStyle(
-                       .secondary)
-                   }
 --- a/QM/NativeSkills.swift
 +++ b/QM/NativeSkills.swift
 @@ -119,7 +119,7 @@
@@ -206,7 +208,7 @@
        if let error = model.error {
 --- a/QM/NativeVoice.swift
 +++ b/QM/NativeVoice.swift
-@@ -808,7 +808,7 @@
+@@ -844,7 +844,7 @@
        if model.transcript.items.isEmpty {
          VStack(spacing: 18) {
            NativeVoiceMark(active: model.connected && !model.muted, connecting: model.connecting)
@@ -215,7 +217,7 @@
              .font(.custom("IowanOldStyle-Roman", size: 28, relativeTo: .title))
              .foregroundStyle(QMTheme.ink)
              .multilineTextAlignment(.center)
-@@ -817,7 +817,7 @@
+@@ -853,7 +853,7 @@
              NativeAudioPermissionNotice(message: model.status, permission: permission)
                .padding(.horizontal, 24)
            } else if !model.status.isEmpty {
@@ -224,7 +226,7 @@
                .multilineTextAlignment(.center).padding(.horizontal, 40)
                .accessibilityAddTraits(.updatesFrequently)
                .contentTransition(.opacity)
-@@ -875,7 +875,7 @@
+@@ -902,7 +902,7 @@
              ],
              startPoint: .top, endPoint: .bottom))
          if !model.status.isEmpty {
@@ -233,7 +235,7 @@
              .padding(.top, 4).contentTransition(.opacity)
              .animation(.smooth, value: model.status)
          }
-@@ -1025,7 +1025,7 @@
+@@ -1052,7 +1052,7 @@
        .opacity(enabled ? 1 : 0.45)
      }
      .buttonStyle(NavPressStyle())

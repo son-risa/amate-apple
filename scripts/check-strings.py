@@ -24,8 +24,9 @@ UPSTREAM = ROOT / "Generated/qm/QM"
 
 # Instructions to the voice model, not copy shown to people.
 NOT_COPY = {"NativeVoiceProtocol.swift"}
-# Keys amate's own code shares with upstream on purpose (none since the Approvals tab went).
-SHARED: set[str] = set()
+# Keys amate's own code shares with upstream on purpose. A key that is only an interpolation, such as
+# Text("\(count)"), has no words to translate. ("⟨⟩" is HOLE, defined below.)
+SHARED: set[str] = {"⟨⟩"}
 
 CALLS = (
     "Text|Button|Label|Toggle|Section|TextField|SecureField|Picker|Menu|ContentUnavailableView|"
