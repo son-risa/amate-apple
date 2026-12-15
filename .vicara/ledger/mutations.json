@@ -99,9 +99,9 @@
   "promise": "PRM-62"
  },
  {
-  "file": "upstream/qm-ios/QM/SessionVault.swift",
-  "find": "kSecAttrAccessibleWhenUnlockedThisDeviceOnly",
-  "replace": "kSecAttrAccessibleAfterFirstUnlock",
+  "file": "patches/qm-ios/0012-session-vault-status.patch",
+  "find": "+      request[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly",
+  "replace": "+      request[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlock",
   "expect_red": [
    "TST-76"
   ],
