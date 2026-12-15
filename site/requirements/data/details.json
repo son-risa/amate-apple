@@ -272,6 +272,15 @@
    ],
    "en": "A screen picture is taken only of the window or display the person chooses in the system's picker. The app does not list or read other windows itself.",
    "ja": "画面の写しは、OS の窓で本人が選んだ窓か画面だけを撮る。アプリが自分でほかの窓を並べたり読んだりはしない"
+  },
+  {
+   "id": "RD-93",
+   "from": [
+    "A-010",
+    "SC-011"
+   ],
+   "en": "When the agent ends its turn without a reply (finish_silently or stay_silent), the conversation shows neither the call nor its result, and the call is not counted with the tools it used. The other tools' rows stay as they are.",
+   "ja": "AI が返事をせずに番を終えたとき（finish_silently・stay_silent）、会話にはその呼び出しも結果も出さず、使った道具の数にも入れない。ほかの道具の行はそのまま出す"
   }
  ]
 }

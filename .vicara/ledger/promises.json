@@ -348,5 +348,16 @@
     "break": "SCShareableContent や CGWindowList で窓を並べて読む",
     "hole": "2026-12-10: 「アプリが自分で窓を並べたり読んだりしない」の節は試験が無い（作りで守る。AmateMac に SCShareableContent・CGWindowList の呼び出しは無い。amate-apple #59 の時点で grep）",
     "origin": { "repo": "son-risa/amate-apple", "commit": "eebdd11", "date": "2026-12-10", "subject": "#58 の merge（AMATE Desk の骨組み）。RD-86〜92 は #58 までに要件詳細に入った。約束が入った commit ではない" }
+  },
+  "PRM-93": {
+    "detail": "RD-93",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["A-010", "SC-011"],
+    "check": "AmateTests/QuietToolTests/testOtherToolsStayAndOnlyTheyAreListed",
+    "break": "finish_silently・stay_silent の呼び出しか結果を会話の行に出す、または bash などほかの道具の行まで消す",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "ae03e03", "date": "2026-12-15", "subject": "#79 の merge。REQ-189（AMATE の Web の patch 0331 に合わせる）はこの上の枝 quiet-tool-rows で足した。約束が入った commit ではない" }
   }
 }

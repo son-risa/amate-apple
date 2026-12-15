@@ -1,0 +1,16 @@
+--- a/QM/NativeActivity.swift
++++ b/QM/NativeActivity.swift
+@@ -342,8 +342,13 @@
+       .filter { !$0.isEmpty }.joined(separator: " · ")
+   }
+ 
++  /// AMATE: the tools the agent calls to end its turn without a reply. Their rows only show its own
++  /// note and a fixed result, so they are left out of the conversation and of the tool count (REQ-189).
++  static let quietTools: Set<String> = ["finish_silently", "stay_silent"]
++
+   static func supports(_ entry: Item) -> Bool {
+     if entry.isHidden == true || entry.body?.redacted == true { return false }
++    if let tool = entry.tool, quietTools.contains(tool) { return false }
+     if entry.presentationRole == "thinking" {
+       return entry.text?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+         == false
