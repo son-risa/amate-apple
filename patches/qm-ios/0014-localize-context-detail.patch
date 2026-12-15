@@ -1,0 +1,134 @@
+--- a/QM/NativeContexts.swift
++++ b/QM/NativeContexts.swift
+@@ -28,6 +28,7 @@
+     return "Shared spaces"
+   }
+   var title: String {
++    if name == nil, !isPersonal { return String(localized: "Shared workspace") }
+     let title = name ?? (isPersonal ? "Personal" : "Shared workspace")
+     // The personal scope's name comes from the server in English.
+     return title == "Personal" ? Bundle.main.localizedString(forKey: "Personal", value: nil, table: nil) : title
+@@ -210,7 +211,7 @@
+     }
+   }
+ 
+-  private func resource(_ title: String, icon: String) -> some View {
++  private func resource(_ title: LocalizedStringKey, icon: String) -> some View {
+     VStack(spacing: 9) {
+       Image(systemName: icon).font(.system(size: 18, weight: .regular))
+       Text(title).font(.caption.weight(.medium))
+@@ -225,7 +226,11 @@
+       QMPageHeading(
+         title: context.title,
+         subtitle:
+-          "\(context.sessionCount) \(context.sessionCount == 1 ? "conversation" : "conversations") · \(context.isPersonal ? "Your workspace" : "Shared workspace")"
++          (context.sessionCount == 1
++            ? String(localized: "\(context.sessionCount) conversation")
++            : String(localized: "\(context.sessionCount) conversations")) + " · "
++          + (context.isPersonal
++            ? String(localized: "Your workspace") : String(localized: "Shared workspace"))
+       )
+       resourceGrid
+       if let error = model.error { Text(error).foregroundStyle(.red) }
+@@ -359,7 +364,13 @@
+     }
+   }
+ 
+-  var label: String { rawValue.capitalized }
++  var label: String {
++    switch self {
++    case .default: String(localized: "Default")
++    case .on: String(localized: "On")
++    case .off: String(localized: "Off")
++    }
++  }
+ }
+ 
+ struct AmbientBotPolicy: Decodable, Hashable {
+@@ -368,10 +379,10 @@
+ 
+   var label: String {
+     switch mode {
+-    case "ignore": "Ignore"
+-    case "rollup": "Batch every \((rollupHours ?? 24).formatted())h"
+-    case "action": "Act immediately"
+-    case "user": "Treat like a person"
++    case "ignore": String(localized: "Ignore")
++    case "rollup": String(localized: "Batch every \((rollupHours ?? 24).formatted())h")
++    case "action": String(localized: "Act immediately")
++    case "user": String(localized: "Treat like a person")
+     default: mode
+     }
+   }
+@@ -444,7 +455,9 @@
+   }
+ 
+   var headerPinState: NativeTriState { NativeTriState(headerPin?.configured) }
+-  var headerPinDefaultLabel: String { "Default (\(headerPin?.default == true ? "on" : "off"))" }
++  var headerPinDefaultLabel: String {
++    headerPin?.default == true ? String(localized: "Default (on)") : String(localized: "Default (off)")
++  }
+ 
+   private var policyPath: String { "api/contexts/\(scopeId.apiComponent)/ambient-policy" }
+ 
+--- a/QM/NativeDictationComposer.swift
++++ b/QM/NativeDictationComposer.swift
+@@ -72,8 +72,8 @@
+ 
+   private var status: String {
+     switch model.hold {
+-    case .send: return "Release to send"
+-    case .cancel: return "Release to cancel"
++    case .send: return String(localized: "Release to send")
++    case .cancel: return String(localized: "Release to cancel")
+     case nil: break
+     }
+     switch model.state {
+--- a/QM/NativeConversationSidebar.swift
++++ b/QM/NativeConversationSidebar.swift
+@@ -132,7 +132,9 @@
+       [
+         conversation.label, conversation.surface == "slack" ? "Slack" : nil, context,
+         unreadMentions > 0
+-          ? "\(unreadMentions) unread \(unreadMentions == 1 ? "mention" : "mentions")"
++          ? (unreadMentions == 1
++            ? String(localized: "\(unreadMentions) unread mention")
++            : String(localized: "\(unreadMentions) unread mentions"))
+           : showsUnread ? String(localized: "Unread") : nil,
+         conversation.awaitingInput == true ? String(localized: "Needs attention") : nil,
+         conversation.working == true ? String(localized: "Working") : nil,
+@@ -224,11 +226,13 @@
+     }
+     .buttonStyle(.plain)
+     .accessibilityLabel(
+-      section.title
+-        + (section.members.isEmpty
+-          ? "" : ", with " + section.members.map(\.displayName).joined(separator: ", "))
++      section.members.isEmpty
++        ? section.title
++        : String(
++          localized:
++            "\(section.title), with \(section.members.map(\.displayName).joined(separator: ", "))")
+     )
+-    .accessibilityValue(expanded ? "Expanded" : "Collapsed")
++    .accessibilityValue(expanded ? String(localized: "Expanded") : String(localized: "Collapsed"))
+     .accessibilityHint("Show or hide conversations in this section")
+     .listRowInsets(EdgeInsets(top: 8, leading: 20, bottom: 0, trailing: 20))
+     .listRowSeparator(.hidden)
+@@ -267,11 +271,13 @@
+       .font(.subheadline).foregroundStyle(.secondary)
+       .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+       .accessibilityLabel(
+-        (expandedFolderScopes.contains(section.id) ? "Show less in " : "Show more in ")
+-          + section.title
++        expandedFolderScopes.contains(section.id)
++          ? String(localized: "Show less in \(section.title)")
++          : String(localized: "Show more in \(section.title)")
+       )
+       .accessibilityValue(
+-        expandedFolderScopes.contains(section.id) ? "Expanded" : "Collapsed"
++        expandedFolderScopes.contains(section.id)
++          ? String(localized: "Expanded") : String(localized: "Collapsed")
+       )
+       .listRowInsets(EdgeInsets(top: 0, leading: 40, bottom: 0, trailing: 16))
+       .listRowSeparator(.hidden)
