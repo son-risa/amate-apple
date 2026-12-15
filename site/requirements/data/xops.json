@@ -181,7 +181,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/channel-header-pin`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:673, upstream/qm-ios/QM/NativeProjects.swift:724",
+   "tool": "upstream/qm-ios/QM/NativeContexts.swift:465, upstream/qm-ios/QM/NativeContexts.swift:516",
    "routes": [
     {
      "path": "/api/channel-header-pin"
@@ -196,7 +196,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/composio/authorize`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeConnectedApps.swift:204",
+   "tool": "upstream/qm-ios/QM/NativeConnectedApps.swift:208",
    "routes": [
     {
      "path": "/api/composio/authorize"
@@ -376,7 +376,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/contexts`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:182, upstream/qm-ios/QM/NativeFiles.swift:306, upstream/qm-ios/QM/NativeProjects.swift:89, upstream/qm-ios/QM/NativeSkills.swift:68",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:182, upstream/qm-ios/QM/NativeContexts.swift:61, upstream/qm-ios/QM/NativeFiles.swift:306, upstream/qm-ios/QM/NativeSkills.swift:68",
    "routes": [
     {
      "path": "/api/contexts"
@@ -391,7 +391,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/contexts/:id/ambient-policy`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:651",
+   "tool": "upstream/qm-ios/QM/NativeContexts.swift:443",
    "routes": [
     {
      "path": "/api/contexts/:id/ambient-policy"
@@ -466,7 +466,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/dictation`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:127, upstream/qm-ios/QM/NativeDictation.swift:16",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:127, upstream/qm-ios/QM/NativeDictation.swift:17",
    "routes": [
     {
      "path": "/api/dictation"
@@ -484,7 +484,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/directory/resolve`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:845, upstream/qm-ios/QM/NativeSearchLoading.swift:39, upstream/qm-ios/QM/NativeSlackThread.swift:129",
+   "tool": "upstream/qm-ios/QM/NativeSearchLoading.swift:39, upstream/qm-ios/QM/NativeSlackThread.swift:129",
    "routes": [
     {
      "path": "/api/directory/resolve"
@@ -920,84 +920,9 @@
    "id": "XO-061",
    "system": "X-01",
    "system_name": "AMATE portal",
-   "object": "`/api/projects`",
-   "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:252",
-   "routes": [
-    {
-     "path": "/api/projects"
-    }
-   ],
-   "a_ops": [],
-   "certainty": "確か"
-  },
-  {
-   "id": "XO-062",
-   "system": "X-01",
-   "system_name": "AMATE portal",
-   "object": "`/api/projects/:id`",
-   "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:521",
-   "routes": [
-    {
-     "path": "/api/projects/:id"
-    }
-   ],
-   "a_ops": [],
-   "certainty": "確か"
-  },
-  {
-   "id": "XO-063",
-   "system": "X-01",
-   "system_name": "AMATE portal",
-   "object": "`/api/projects/:id/members`",
-   "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:863",
-   "routes": [
-    {
-     "path": "/api/projects/:id/members"
-    }
-   ],
-   "a_ops": [],
-   "certainty": "確か"
-  },
-  {
-   "id": "XO-064",
-   "system": "X-01",
-   "system_name": "AMATE portal",
-   "object": "`/api/projects/:id/members/:id`",
-   "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:533",
-   "routes": [
-    {
-     "path": "/api/projects/:id/members/:id"
-    }
-   ],
-   "a_ops": [],
-   "certainty": "確か"
-  },
-  {
-   "id": "XO-065",
-   "system": "X-01",
-   "system_name": "AMATE portal",
-   "object": "`/api/projects/:id/slack-channel`",
-   "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeProjects.swift:527, upstream/qm-ios/QM/NativeProjects.swift:540",
-   "routes": [
-    {
-     "path": "/api/projects/:id/slack-channel"
-    }
-   ],
-   "a_ops": [],
-   "certainty": "確か"
-  },
-  {
-   "id": "XO-066",
-   "system": "X-01",
-   "system_name": "AMATE portal",
    "object": "`/api/push/device`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:407, upstream/qm-ios/QM/PushNotifications.swift:67",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:409, upstream/qm-ios/QM/PushNotifications.swift:67",
    "routes": [
     {
      "path": "/api/push/device"
@@ -1011,7 +936,7 @@
    "note": "登録は permissions に push があり、通知の許可（A-016）が下りたとき。サインアウトのとき登録を外す（A-002）"
   },
   {
-   "id": "XO-067",
+   "id": "XO-062",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/resources/search`",
@@ -1026,12 +951,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-068",
+   "id": "XO-063",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:669, upstream/qm-ios/QM/ChatModel.swift:979, upstream/qm-ios/QM/NativeVoice.swift:698",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:669, upstream/qm-ios/QM/ChatModel.swift:979, upstream/qm-ios/QM/NativeVoice.swift:734",
    "routes": [
     {
      "path": "/api/runs/:id"
@@ -1041,7 +966,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-069",
+   "id": "XO-064",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/events`",
@@ -1056,7 +981,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-070",
+   "id": "XO-065",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/input`",
@@ -1071,12 +996,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-071",
+   "id": "XO-066",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/signal`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:690, upstream/qm-ios/QM/NativeVoice.swift:638, upstream/qm-ios/QM/QueuedRuns.swift:191",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:690, upstream/qm-ios/QM/NativeVoice.swift:673, upstream/qm-ios/QM/QueuedRuns.swift:191",
    "routes": [
     {
      "path": "/api/runs/:id/signal"
@@ -1086,7 +1011,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-072",
+   "id": "XO-067",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/withdraw`",
@@ -1101,12 +1026,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-073",
+   "id": "XO-068",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runs/active`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:470, upstream/qm-ios/QM/ChatModel.swift:634, upstream/qm-ios/QM/NativeVoice.swift:540, upstream/qm-ios/QM/NativeVoice.swift:585, upstream/qm-ios/QM/QueuedRuns.swift:95",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:470, upstream/qm-ios/QM/ChatModel.swift:634, upstream/qm-ios/QM/NativeVoice.swift:577, upstream/qm-ios/QM/NativeVoice.swift:622, upstream/qm-ios/QM/QueuedRuns.swift:95",
    "routes": [
     {
      "path": "/api/runs/active"
@@ -1116,7 +1041,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-074",
+   "id": "XO-069",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/runtime-config`",
@@ -1131,7 +1056,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-075",
+   "id": "XO-070",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/search`",
@@ -1146,12 +1071,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-076",
+   "id": "XO-071",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:178, upstream/qm-ios/QM/AppModel.swift:300, upstream/qm-ios/QM/ChatModel.swift:314, upstream/qm-ios/QM/NativeProjects.swift:106",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:178, upstream/qm-ios/QM/AppModel.swift:300, upstream/qm-ios/QM/ChatModel.swift:314, upstream/qm-ios/QM/NativeContexts.swift:78",
    "routes": [
     {
      "path": "/api/sessions"
@@ -1161,12 +1086,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-077",
+   "id": "XO-072",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:352, upstream/qm-ios/QM/AppModel.swift:395, upstream/qm-ios/QM/ChatModel.swift:323, upstream/qm-ios/QM/ChatModel.swift:782, upstream/qm-ios/QM/ChatModel.swift:809, upstream/qm-ios/QM/NativeVoice.swift:545, upstream/qm-ios/QM/SearchView.swift:421",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:352, upstream/qm-ios/QM/AppModel.swift:397, upstream/qm-ios/QM/ChatModel.swift:323, upstream/qm-ios/QM/ChatModel.swift:782, upstream/qm-ios/QM/ChatModel.swift:809, upstream/qm-ios/QM/NativeVoice.swift:582, upstream/qm-ios/QM/SearchView.swift:421",
    "routes": [
     {
      "path": "/api/sessions/:id"
@@ -1176,7 +1101,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-078",
+   "id": "XO-073",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/approvals`",
@@ -1191,7 +1116,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-079",
+   "id": "XO-074",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/background`",
@@ -1206,7 +1131,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-080",
+   "id": "XO-075",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/background/:id/output`",
@@ -1221,7 +1146,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-081",
+   "id": "XO-076",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/children`",
@@ -1236,7 +1161,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-082",
+   "id": "XO-077",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/detach`",
@@ -1251,7 +1176,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-083",
+   "id": "XO-078",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/expand`",
@@ -1266,7 +1191,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-084",
+   "id": "XO-079",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/fork`",
@@ -1281,7 +1206,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-085",
+   "id": "XO-080",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/goal/cancel`",
@@ -1296,7 +1221,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-086",
+   "id": "XO-081",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/items/:id`",
@@ -1311,7 +1236,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-087",
+   "id": "XO-082",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/share`",
@@ -1326,7 +1251,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-088",
+   "id": "XO-083",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/side-chats`",
@@ -1341,7 +1266,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-089",
+   "id": "XO-084",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/swarm`",
@@ -1356,7 +1281,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-090",
+   "id": "XO-085",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/sessions/row`",
@@ -1371,7 +1296,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-091",
+   "id": "XO-086",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/skills`",
@@ -1386,7 +1311,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-092",
+   "id": "XO-087",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/skills/:id`",
@@ -1401,7 +1326,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-093",
+   "id": "XO-088",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/skills/:id/restore`",
@@ -1416,7 +1341,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-094",
+   "id": "XO-089",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/suggested-activities`",
@@ -1431,7 +1356,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-095",
+   "id": "XO-090",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/suggested-activities/dismiss`",
@@ -1446,12 +1371,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-096",
+   "id": "XO-091",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/turn`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:551, upstream/qm-ios/QM/NativeVoice.swift:603",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:551, upstream/qm-ios/QM/NativeVoice.swift:639",
    "routes": [
     {
      "path": "/api/turn"
@@ -1461,7 +1386,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-097",
+   "id": "XO-092",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/ui-state`",
@@ -1476,7 +1401,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-098",
+   "id": "XO-093",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/account`",
@@ -1491,7 +1416,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-099",
+   "id": "XO-094",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/api-key`",
@@ -1506,7 +1431,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-100",
+   "id": "XO-095",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/chatgpt/poll`",
@@ -1521,7 +1446,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-101",
+   "id": "XO-096",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/chatgpt/start`",
@@ -1536,7 +1461,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-102",
+   "id": "XO-097",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/claude/complete`",
@@ -1551,7 +1476,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-103",
+   "id": "XO-098",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/claude/start`",
@@ -1566,7 +1491,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-104",
+   "id": "XO-099",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/disconnect`",
@@ -1581,7 +1506,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-105",
+   "id": "XO-100",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/user-model-auth/status`",
@@ -1596,12 +1521,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-106",
+   "id": "XO-101",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/voice`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeVoice.swift:158, upstream/qm-ios/QM/NativeVoice.swift:198",
+   "tool": "upstream/qm-ios/QM/NativeVoice.swift:195, upstream/qm-ios/QM/NativeVoice.swift:235",
    "routes": [
     {
      "path": "/api/voice"
@@ -1611,12 +1536,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-107",
+   "id": "XO-102",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/voice/sessions`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeVoice.swift:313",
+   "tool": "upstream/qm-ios/QM/NativeVoice.swift:350",
    "routes": [
     {
      "path": "/api/voice/sessions"
@@ -1629,7 +1554,7 @@
    "note": "SDP を渡す。声そのものは OpenAI（X-04）へ直接つなぐ"
   },
   {
-   "id": "XO-108",
+   "id": "XO-103",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/webhooks`",
@@ -1644,7 +1569,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-109",
+   "id": "XO-104",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/webhooks/:id/disable`",
@@ -1659,7 +1584,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-110",
+   "id": "XO-105",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/webhooks/:id/enable`",
@@ -1674,7 +1599,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-111",
+   "id": "XO-106",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/api/webhooks/:id/events`",
@@ -1689,7 +1614,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-112",
+   "id": "XO-107",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "サインインの入口（ブラウザで開く）",
@@ -1709,7 +1634,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-113",
+   "id": "XO-108",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "サインインの code",
@@ -1729,7 +1654,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-114",
+   "id": "XO-109",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/drop/:id`",
@@ -1746,12 +1671,12 @@
    "note": "道はサーバが返す（目録には呼ぶ所を目印で書いた）"
   },
   {
-   "id": "XO-115",
+   "id": "XO-110",
    "system": "X-01",
    "system_name": "AMATE portal",
    "object": "`/me`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:187, upstream/qm-ios/QM/NativeVoice.swift:157",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:187, upstream/qm-ios/QM/NativeVoice.swift:194",
    "routes": [
     {
      "path": "/me"
@@ -1761,12 +1686,12 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-116",
+   "id": "XO-111",
    "system": "X-04",
    "system_name": "OpenAI（声の通話）",
    "object": "声の通話（WebRTC）",
    "verb": "つなぐ",
-   "tool": "upstream/qm-ios/QM/NativeVoice.swift:250",
+   "tool": "upstream/qm-ios/QM/NativeVoice.swift:287",
    "gate": "Talk to QM を押し、マイクの許可があるとき",
    "external_gate": "portal が返す SDP の答えで決まる（見込み）",
    "destination": "入らない",
@@ -1776,7 +1701,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-117",
+   "id": "XO-112",
    "system": "X-05",
    "system_name": "composio（接続アプリと Slack の認可）",
    "object": "接続アプリの認可の頁",
@@ -1789,7 +1714,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-118",
+   "id": "XO-113",
    "system": "X-06",
    "system_name": "接続アプリの logo の配信元",
    "object": "接続アプリの logo",
@@ -1802,7 +1727,7 @@
    "certainty": "確か"
   },
   {
-   "id": "XO-119",
+   "id": "XO-114",
    "system": "X-03",
    "system_name": "APNs",
    "object": "届いた通知",

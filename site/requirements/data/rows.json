@@ -43,7 +43,7 @@
      "doubt": "",
      "cond": "workspace の origin が決まっているとき",
      "at": [
-      "upstream/qm-ios/QM/Theme.swift:181"
+      "upstream/qm-ios/QM/Theme.swift:200"
      ]
     }
    ],
@@ -122,7 +122,7 @@
    ],
    "note": "push の端末の登録を外し（/api/push/device）、その account の下書きを消し、Keychain の項目を消して状態を戻す",
    "at": [
-    "upstream/qm-ios/QM/AppModel.swift:403"
+    "upstream/qm-ios/QM/AppModel.swift:405"
    ]
   },
   {
@@ -507,7 +507,7 @@
      "doubt": "",
      "cond": "入力欄の文・添付・Model and effort の選びが変わるたび",
      "at": [
-      "upstream/qm-ios/QM/ChatView.swift:244"
+      "upstream/qm-ios/QM/ChatView.swift:261"
      ]
     }
    ],
@@ -713,7 +713,7 @@
      "at_mark": [
       {
        "file": "upstream/qm-ios/QM/ComposerField.swift",
-       "find": "let pasteboard = UIPasteboard.general"
+       "find": "let images = AttachmentSource.pastedImages(UIPasteboard.general)"
       }
      ],
      "cells": [
@@ -727,7 +727,7 @@
      "doubt": "",
      "cond": "端末の clipboard に画像があるとき",
      "at": [
-      "upstream/qm-ios/QM/ComposerField.swift:69"
+      "upstream/qm-ios/QM/ComposerField.swift:71"
      ]
     }
    ],
@@ -929,7 +929,7 @@
      "doubt": "",
      "cond": "AMATE の runtime の設定にモデルがあるとき",
      "at": [
-      "upstream/qm-ios/QM/ChatView.swift:980"
+      "upstream/qm-ios/QM/ChatView.swift:997"
      ]
     }
    ],
@@ -1031,13 +1031,13 @@
      "doubt": "",
      "cond": "マイクの許可（ST-012）があるとき",
      "at": [
-      "upstream/qm-ios/QM/ChatView.swift:884"
+      "upstream/qm-ios/QM/ChatView.swift:906"
      ]
     }
    ],
    "note": "録った音を AMATE に送り（/api/dictation）、返った文を入力欄に入れる。終わったら一時 file を消す",
    "at": [
-    "upstream/qm-ios/QM/NativeDictation.swift:226"
+    "upstream/qm-ios/QM/NativeDictation.swift:241"
    ]
   },
   {
@@ -1081,7 +1081,7 @@
      "showDeny": false,
      "doubt": "",
      "at": [
-      "upstream/qm-ios/QM/ChatView.swift:762"
+      "upstream/qm-ios/QM/ChatView.swift:782"
      ]
     },
     {
@@ -1154,13 +1154,13 @@
      "doubt": "",
      "cond": "マイクの許可（ST-012）があり、AMATE の声の設定が使えるとき",
      "at": [
-      "upstream/qm-ios/QM/NativeVoice.swift:1004"
+      "upstream/qm-ios/QM/NativeVoice.swift:1031"
      ]
     }
    ],
    "note": "通話は OS の通話（CallKit）として出す。通話の名は patches/qm-ios/0006-call-handle.patch で AMATE にする。声は OpenAI（X-04）へ直接つなぎ、その答えの SDP は AMATE が渡す（/api/voice/sessions）",
    "at": [
-    "upstream/qm-ios/QM/NativeVoice.swift:243"
+    "upstream/qm-ios/QM/NativeVoice.swift:280"
    ]
   },
   {

@@ -204,7 +204,7 @@
     "find": "await AVAudioApplication.requestRecordPermission()"
    },
    "parent": null,
-   "reader": "upstream/qm-ios/QM/NativeDictation.swift:194"
+   "reader": "upstream/qm-ios/QM/NativeDictation.swift:199"
   },
   {
    "id": "ST-013",
@@ -320,7 +320,7 @@
     "file": "upstream/qm-ios/QM/NativeDictation.swift",
     "find": "guard await microphonePermission() else {"
    },
-   "e": "upstream/qm-ios/QM/NativeDictation.swift:222"
+   "e": "upstream/qm-ios/QM/NativeDictation.swift:237"
   },
   "ST-013": {
    "n": "OS の許可:カメラ",
