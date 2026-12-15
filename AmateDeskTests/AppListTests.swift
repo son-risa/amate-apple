@@ -14,6 +14,7 @@ final class AppListTests: XCTestCase {
       "com.apple.finder", "COM.APPLE.FINDER", "com.apple.Terminal", "com.apple.systempreferences",
       "com.apple.keychainaccess", "com.apple.shortcuts", "com.apple.ScriptEditor2", "com.apple.Automator",
       DeskLink.amateBundleIdentifier, DeskLink.deskBundleIdentifier,
+      "org.keepassxc.KeePassXC", "me.proton.pass.electron", "net.kovidgoyal.kitty", "com.apple.ActivityMonitor",
     ] {
       var list = AppList()
       XCTAssertThrowsError(try list.add(.init(name: "x", bundleID: bundleID, path: "/Applications/x.app")), bundleID)
