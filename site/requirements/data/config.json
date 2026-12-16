@@ -85,7 +85,7 @@
  "text": {
   "prm_source": "",
   "obj_legend": "<p>日本語の名（括弧の中の名）。括弧の中は、その物が端末のどこに在るか（Keychain・UserDefaults の鍵・file・OS の許可）です。</p>",
-  "table_note": "出所: amate-apple のコード（上流の写し upstream/qm-ios/QM に patches/qm-ios のパッチを当てた木と、Amate/）を読んで書いた。表の行は端末の中の物を読む・変える操作だけで、AMATE の portal に出す要求は外部の物×処理の行にした。範囲は site/requirements/README.md のとおり。",
+  "table_note": "出所: amate-apple のコード（上流の写し upstream/qm-ios/QM に patches/qm-ios のパッチを当てた木と、Amate/）を読んで書いた。表の行は端末の中の物を読む・変える操作だけで、AMATE の portal に出す要求は外部の物×処理の行にした。範囲は site/requirements/README_ja.md のとおり。",
   "st_name": "<p>名の頭は、設定がどこに在るかを表します。</p><ul><li><b>xcconfig:</b>・<b>project.yml:</b>: build の設定 file</li><li><b>UserDefaults:</b>: 端末の UserDefaults の鍵</li><li><b>OS の許可:</b>: 端末の OS の設定にある許可</li></ul>",
   "st_kind": "<p>設定が何に効くかで分けています。</p><ul><li><b>infra</b>: build して配る人が決める土台（宛先・通知の環境・build の構成）</li><li><b>user</b>: 端末の利用者が変える設定と許可</li><li><b>test</b>: UI 試験のときだけ使う起動の引数</li></ul>",
   "st_scope": "<p>括弧の外は設定が効く広さ、括弧の中は変えられる人です。build の設定は配る版のすべての端末に効き、端末の設定はその端末だけに効きます。</p>",
