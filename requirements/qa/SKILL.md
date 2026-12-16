@@ -1,22 +1,22 @@
 ---
 name: spec-qa-amate-apple
-description: amate（repo son-risa/amate-apple）の機能・権限・画面・設定・外部システム・データ・手順・要件の仕様を聞かれたときに使う。「この立場の人はこの操作ができるか」「どの画面にあるか」「どの設定が効くか」「どの外部システムとつながるか」「どこに記録されるか」「この振る舞いは保証されているか」に、amate の要件 7 覧と要件詳細と約束の台帳から答える。
+description: Use when asked about the functions, permissions, screens, settings, external systems, data, steps or requirements of amate (repo son-risa/amate-apple). Answers "can someone in this role do this operation?", "which screen is it on?", "which setting applies?", "which outside systems does it connect to?", "where is it recorded?" and "is this behavior guaranteed?" from the amate seven lists, requirement details and promise ledger.
 ---
 
-# amate の仕様に答える
+# Answering questions about amate
 
-この folder は、son-risa/amate-apple の要件 7 覧・要件詳細・約束の台帳から req-tools の台本（qa/generate.ts）が作った。手で直さない（直すと CI が赤になる）。人が書く文は `手書き/` に置く。
+The req-tools script (qa/generate.ts) built this folder from the seven lists, requirement details and promise ledger of son-risa/amate-apple. Do not edit it by hand (CI turns red). Text written by people goes in `manual/`.
 
-## 読む順
+## Reading order
 
-1. `答え方.md` を読む。答え方の決めは、どのシステムでも同じ。
-2. `索引.md` を読み、問いに合う file をたどる。
-3. 下の「amate だけの決め」に従う。
+1. Read `answering.md`. The answering rules are the same for every system.
+2. Read `index.md` and follow it to the files that fit the question.
+3. Follow "Rules for amate alone" below.
 
-## amate だけの決め
+## Rules for amate alone
 
-（このシステムだけの決めは無い）
+(no rules for this system alone)
 
-## 人が書いた文
+## Written by people
 
-（無い）
+(none)
