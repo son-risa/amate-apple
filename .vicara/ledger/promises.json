@@ -9,6 +9,7 @@
   ],
   "PRM-62": {
     "detail": "RD-62",
+    "text_sha256": "636eb8eb2edc901eec21d3db9bd241276a67656ea8b723247a2965b911f8ecd4",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -20,6 +21,7 @@
   },
   "PRM-63": {
     "detail": "RD-63",
+    "text_sha256": "d280a85a5ffd54b1e859df4ccff728c138b004b6db84313572c82e127f64b102",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -31,6 +33,7 @@
   },
   "PRM-64": {
     "detail": "RD-64",
+    "text_sha256": "9991fb05db32875a1672818505ada144355ee6f1ef012af4b4ffaf8ff7d99c18",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -42,6 +45,7 @@
   },
   "PRM-65": {
     "detail": "RD-65",
+    "text_sha256": "add42315e0f618b9c85523f563cc2358593db11abbd960a89bdf8b47777a3996",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -53,6 +57,7 @@
   },
   "PRM-66": {
     "detail": "RD-66",
+    "text_sha256": "6dc78d1001ad48e1c25d3bc76a6941ae89760c537a738ff5452dd96cab7c31b2",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -64,6 +69,7 @@
   },
   "PRM-67": {
     "detail": "RD-67",
+    "text_sha256": "2b3f1f453bc4b77c22c483f28ebaa30773df052bba1e782ba682d8f8f62266f2",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -75,6 +81,7 @@
   },
   "PRM-68": {
     "detail": "RD-68",
+    "text_sha256": "c10778cfb2c809d0262672271b6d1ab0e15d251658f12f8d421e43aaed81512d",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -86,6 +93,7 @@
   },
   "PRM-69": {
     "detail": "RD-69",
+    "text_sha256": "e8eb667d7116d3d5353b432a3c7562df70a866a347487ff6168f8415f47023d3",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -97,6 +105,7 @@
   },
   "PRM-70": {
     "detail": "RD-70",
+    "text_sha256": "5fca19ceb431025cd01b6489aa59c17a521b03d2714b77846137299b36a6c6b2",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -108,6 +117,7 @@
   },
   "PRM-71": {
     "detail": "RD-71",
+    "text_sha256": "6ad3896d7ae7d4661a4ccb61d7976aba7041bea6cf3630010218ec50d2a76625",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -119,6 +129,7 @@
   },
   "PRM-72": {
     "detail": "RD-72",
+    "text_sha256": "d731da2ba599591ca4068534102bcc0e9663d5992a189f7f11164c85a70fc453",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -130,6 +141,7 @@
   },
   "PRM-73": {
     "detail": "RD-73",
+    "text_sha256": "f66d46c401cf3ea6115b7b4f2303027d513cb29d665e886d598f481a4a43cd06",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -141,6 +153,7 @@
   },
   "PRM-74": {
     "detail": "RD-74",
+    "text_sha256": "c012c7b9983f54079cf8b7638dfc55201679c203d8a3d40c381d24574cad4fa6",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -152,6 +165,7 @@
   },
   "PRM-75": {
     "detail": "RD-75",
+    "text_sha256": "1e53378b54073f5fdac4df2c8376a3d4255ec185e9b3694f529ef8f035e6d703",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -163,6 +177,7 @@
   },
   "PRM-76": {
     "detail": "RD-76",
+    "text_sha256": "9e9a93f219b99b77ab70ff6a0675bb507e1186cf2c83ba8a31338b3c6af29683",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -174,6 +189,7 @@
   },
   "PRM-77": {
     "detail": "RD-77",
+    "text_sha256": "15ffde6ce2da0eb7b83d7a57eeb37f33d02a2c6304fa7e1853b0f531bb7aceb9",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -185,6 +201,7 @@
   },
   "PRM-78": {
     "detail": "RD-78",
+    "text_sha256": "8baa7dd08a983529a27bcb2d70c68cbc763b1af1fe7db22ffb2319db86223a9a",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -196,6 +213,7 @@
   },
   "PRM-79": {
     "detail": "RD-79",
+    "text_sha256": "8392a7bf017250216e2edb22f54c5d64a6d93c014ddd0350a01ea56496d6a905",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -207,6 +225,7 @@
   },
   "PRM-80": {
     "detail": "RD-80",
+    "text_sha256": "da3bbc78c0bedc2923c4c990d555c1b947eaeece80f7d69219aaa2b5395a0630",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -218,6 +237,7 @@
   },
   "PRM-81": {
     "detail": "RD-81",
+    "text_sha256": "29defb4bd518a2c66bd4fd410d81e278fb32c32c9c4c823f84b6198364883efa",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -229,6 +249,7 @@
   },
   "PRM-82": {
     "detail": "RD-82",
+    "text_sha256": "39fe8de75d0241c1590a74ec6e5bac12ed6182742e04f0680b5829d5419a2dc8",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -240,6 +261,7 @@
   },
   "PRM-83": {
     "detail": "RD-83",
+    "text_sha256": "cdd3aa52e1fb3f965ae291ee02dd5e430868623473200ac0dcc830a88a6e1fc7",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -251,6 +273,7 @@
   },
   "PRM-84": {
     "detail": "RD-84",
+    "text_sha256": "52739c6540537e2a1e87fde0e2202541fbc67b8e29863579fc858c1d3ed8879a",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -262,6 +285,7 @@
   },
   "PRM-85": {
     "detail": "RD-85",
+    "text_sha256": "2a857316a96e71aa49231e4d3335538cde24aa8b9eb752b5f7d450c28faec4ee",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -273,6 +297,7 @@
   },
   "PRM-86": {
     "detail": "RD-86",
+    "text_sha256": "fe75f5a3661dff8ee5a538454936f4703bdf49a8b5d0a35bd8538396717431a3",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -284,6 +309,7 @@
   },
   "PRM-87": {
     "detail": "RD-87",
+    "text_sha256": "5b2ce809639c440770067296270c2fdb69f18f1452c44f8a634af24dca98eabb",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -295,6 +321,7 @@
   },
   "PRM-88": {
     "detail": "RD-88",
+    "text_sha256": "65ca64b3ea87aea347f1ab4e616a834617b4d2ae05fec0306668ccec6a9a8f38",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -306,6 +333,7 @@
   },
   "PRM-89": {
     "detail": "RD-89",
+    "text_sha256": "9fef769e864d919edad8f3d2bd12ff9c914afd2aa714986879479be103de52b5",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -317,6 +345,7 @@
   },
   "PRM-90": {
     "detail": "RD-90",
+    "text_sha256": "1acb1482c6580b45b5a6784461b2aa780bbf76c45fc2ed06f09ce91efd842028",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -328,6 +357,7 @@
   },
   "PRM-91": {
     "detail": "RD-91",
+    "text_sha256": "4cf731e1bc4139928409a3d0c07b92e259d001f2584a1090676ac3a570257e6f",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -339,6 +369,7 @@
   },
   "PRM-92": {
     "detail": "RD-92",
+    "text_sha256": "1c6e0a7d20e675224f5de1f6ce672c23fd45b9fa51afee68bc84fb1045e6a703",
     "state": "active",
     "kind": "expert",
     "source": "expert",
@@ -351,6 +382,7 @@
   },
   "PRM-93": {
     "detail": "RD-93",
+    "text_sha256": "743ab25064ccb887e51e2ba7d0bbe5e85c3e8cee6935484dd0a4ecb412d90e84",
     "state": "active",
     "kind": "expert",
     "source": "expert",
