@@ -41,7 +41,7 @@
 
 ## table_note
 
-出所: amate-apple のコード（上流の写し upstream/qm-ios/QM に patches/qm-ios のパッチを当てた木と、Amate/）を読んで書いた。表の行は端末の中の物を読む・変える操作だけで、AMATE の portal に出す要求は外部の物×処理の行にした。範囲は site/requirements/README.md のとおり。
+出所: amate-apple のコード（上流の写し upstream/qm-ios/QM に patches/qm-ios のパッチを当てた木と、Amate/）を読んで書いた。表の行は端末の中の物を読む・変える操作だけで、AMATE の portal に出す要求は外部の物×処理の行にした。範囲は site/requirements/README_ja.md のとおり。
 
 ## st_name
 

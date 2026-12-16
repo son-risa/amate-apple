@@ -4,7 +4,7 @@
  "data": "site/requirements/data",
  "ledger": ".vicara/ledger",
  "inputs": {
-  "site/requirements/data/config.json": "9bc1aa93acf77a7caa7ba51fba48bc3103bd4262031a9c07e25277b84e023636",
+  "site/requirements/data/config.json": "ca47eeb15c8dfeb6d6f681b37663e748b96b056d0d4171dd66e5e9d06884b9c2",
   "site/requirements/data/details.json": "cce6a315319e433ec7bb8d9c9b05a3dda1e6bd3b082824b66457eb826c212f45",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
@@ -35,7 +35,7 @@
   "external/X-05.md": "385cbdcc63d4b64fad698ce8d4f2517238911216786604500e25b1cc473df0b5",
   "external/X-06.md": "bfb87e02dd6ea3619ca3cbb03398f4a4a873d620b00a75ef4f64259f50564d0b",
   "index.md": "f99e052144b7502b66101be93b7d7002975c92d31b49017ce08fb3744cc7b4f9",
-  "legend.md": "bf38edf353e4ac307067a50c83059ca89e30e318508b3fe1b608da22d3f84263",
+  "legend.md": "9b65795454f68a189a7715fef9a3b806baa5e13ef8593066ab655f61bce03d52",
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
   "permissions/Mac_の_portal_の_session（端末の_Keychain_の項目）.md": "615bd05ba20edaed28b0922576afbdfb406a0a61dd5c636cb88dd0b904c134c8",
   "permissions/Web_の会話だけの印（端末の_UserDefaults_の_webOnly）.md": "e508e46e9ec0e20f3633a64d4bc6cdf95e3bfae9ed40501b263de631b8125b05",
