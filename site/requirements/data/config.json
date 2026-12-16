@@ -99,5 +99,29 @@
   "dm_table": "<p>端末の持ち物の名です。</p>",
   "dm_kind": "<ul><li><b>端末の持ち物（Keychain）</b>: Keychain の項目</li><li><b>端末の持ち物（file）</b>: アプリの領域の file と一時 file</li></ul>",
   "dm_use": "<p>この持ち物を読む・書く、物×処理×権限の表の操作の id です。押すとその行へ移ります。</p>"
+ },
+ "fileNames": {
+  "Mac の portal の session（端末の Keychain の項目）": "mac-portal-session",
+  "Web の会話だけの印（端末の UserDefaults の webOnly）": "web-only-flag",
+  "file の写し（端末の一時 file・D-004）": "file-copies",
+  "portal の session（端末の Keychain の項目）": "portal-session",
+  "workspace の origin（端末の UserDefaults の workspaceOrigin）": "workspace-origin",
+  "ほかの app で選んだ文字（サービスの Ask AMATE）": "text-selected-in-other-apps",
+  "クリップボードの文字（答え・答えの表）": "clipboard-text",
+  "クリップボードの画像・引き込んだ画像（添付）": "clipboard-and-dropped-images",
+  "モデルの選び（端末の UserDefaults の model-picks:<origin>）": "model-picks",
+  "下書き（端末の file・D-002）": "drafts",
+  "入力欄を開くキー（端末の UserDefaults の quickAskShortcut）": "quick-ask-shortcut",
+  "取り込んだ配色（端末の UserDefaults の importedTheme）": "imported-theme",
+  "声の通話（端末の OS の通話）": "voice-calls",
+  "届いた通知（押して会話を開く）": "notifications-tap-to-open",
+  "届いた通知（端末に出すか）": "notifications-presentation",
+  "添付（端末の file・D-003）": "attachments",
+  "画面の写し（本人が選んだ窓か画面）": "screen-captures",
+  "見た目の選び（端末の UserDefaults の appearance）": "appearance",
+  "通知の許可（端末の OS の許可）": "notification-permission",
+  "録音（端末の一時 file・D-004）": "recordings",
+  "Mac のアプリ": "mac-app",
+  "iPhone のアプリ": "iphone-app"
  }
 }

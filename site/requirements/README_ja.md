@@ -1,4 +1,4 @@
-<!-- source: README.md@3dea87d4b308 -->
+<!-- source: README.md@1661a05ee75f -->
 # amate（iPhone・Mac）の要件 7 覧
 
 amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main のコードを読んで書きました（初めは 9e44e08、広げたのは 6081ee0）。いまは次の範囲だけを行にしています。
@@ -57,7 +57,7 @@ node <req-tools>/qa/generate.ts --data site/requirements/data --ledger .vicara/l
 
 最後の行は、問いに答えるスキル（QA の資料）を repo の根の `requirements/qa/` に作り直します。台本は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。版は CI（`.github/workflows/requirements.yml`）が固定している commit に合わせます。`--lists` の file は木の外に置きます（`source.json` は木の外の file を「--lists の何番目か」で書くので、手元と CI で同じになる）。7 覧と台帳（`.vicara/ledger/`）を変えた PR で流し、CI が `--check` で照らします。`requirements/qa/manual/` は人が書く場所で、台本は触りません（いまは置いていません。置くなら `manual/rules.md` に英語で書くと、amate-apple だけの答え方の決めとして SKILL.md に入ります）。`data/config.json` の `page` は公開の頁の URL で、資料の各 ID に頁の行へのリンクが付きます。
 
-頁の台本 `build.ts`（雛形は `page.html`）は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。頁も QA の資料も、CI が固定している req-tools の commit（いまは c7fbf38）1 つで作ります。版を分けると、QA の資料の `source.json` に書く道具の hash が CI と違い、CI が赤になります。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
+頁の台本 `build.ts`（雛形は `page.html`）は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。頁も QA の資料も、CI が固定している req-tools の commit（いまは 985e1be）1 つで作ります。版を分けると、QA の資料の `source.json` に書く道具の hash が CI と違い、CI が赤になります。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
 
 CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts --check`・`check.ts` を流し、どれかが 1 で終わったら赤にします。`--check` は書き出さずに、今の file と作り直した結果が同じかだけを見ます。
 
