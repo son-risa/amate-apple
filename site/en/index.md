@@ -226,7 +226,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
       <h3>The AMATE app (in development testing)</h3>
-      <p>The AMATE app for iPhone and for Mac is in development testing. It is not on the App Store yet. You need an AMATE account and a passkey for it.</p>
+      <p>The AMATE app for iPhone and for Mac is in development testing and coming soon to the App Store. You need an AMATE account and a passkey for it.</p>
       <p class="rh-scope">iPhone: iOS 18.0 or later. Mac: macOS 15.0 or later. AMATE Desk is given out on GitHub Releases: unzip it and move it to the Applications folder.</p>
     </article>
     <article class="rh-card">
@@ -259,7 +259,7 @@ open Amate.xcodeproj</code></pre>
     <li>Version 0.1.0. The AMATE app for iPhone and for Mac is in development testing.</li>
     <li>AMATE Desk 0.1.3 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
     <li>Next: send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
-    <li>The App Store comes after the AMATE app's design is settled. We do not announce dates.</li>
+    <li>Coming soon to the App Store, once the AMATE app's design is settled.</li>
   </ul>
   <p class="rh-src"><a href="in-development/">In development</a> <a href="ja/plan/">Plans (Japanese)</a></p>
 </section>
