@@ -226,7 +226,7 @@ description: AMATE の AI は、メールや書類、表、社内のデータを
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
       <h3>AMATE のアプリ（開発試験中）</h3>
-      <p>iPhone と Mac の AMATE のアプリは、開発試験中です。App Store にはまだ出していません。AMATE のアカウントと、そのパスキーが要ります。</p>
+      <p>iPhone と Mac の AMATE のアプリは、開発試験中で、App Store で近日公開予定です。AMATE のアカウントと、そのパスキーが要ります。</p>
       <p class="rh-scope">iPhone は iOS 18.0 以降、Mac は macOS 15.0 以降。AMATE Desk は GitHub Releases で配っています。zip を開き、アプリケーションのフォルダへ移します。</p>
     </article>
     <article class="rh-card">
@@ -259,7 +259,7 @@ open Amate.xcodeproj</code></pre>
     <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、開発試験中です。</li>
     <li>AMATE Desk 0.1.3 を GitHub Releases で配っています。Developer ID で署名し、Apple の公証を通しています。選んだアプリを読むだけです。</li>
     <li>次は、Mac の操作の記録を AMATE のサーバへ送ること、その後に書き込む操作です。書き込む操作は、そのたびに本人の iPhone でパスキーを使って先に承認します。</li>
-    <li>App Store へは、AMATE のアプリのデザインが決まってから出します。時期は知らせていません。</li>
+    <li>App Store で近日公開予定です。AMATE のアプリのデザインが決まってから出します。</li>
   </ul>
   <p class="rh-src"><a href="in-development/">開発中のもの</a> <a href="plan/">これからの計画</a></p>
 </section>
