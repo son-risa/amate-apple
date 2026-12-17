@@ -225,7 +225,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <h2 id="start">Get started</h2>
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
-      <h3>Try the AMATE app</h3>
+      <h3>The AMATE app (in development testing)</h3>
       <p>The AMATE app for iPhone and for Mac is in development testing. It is not on the App Store yet. You need an AMATE account and a passkey for it.</p>
       <p class="rh-scope">iPhone: iOS 18.0 or later. Mac: macOS 15.0 or later. AMATE Desk is given out on GitHub Releases: unzip it and move it to the Applications folder.</p>
     </article>
