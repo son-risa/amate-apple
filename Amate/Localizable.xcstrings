@@ -5835,14 +5835,14 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見られる人" } }
       }
     },
-    "With " : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "参加者: " } }
-      }
-    },
     "With %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ と" } }
+      }
+    },
+    "with %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "参加者 %@" } }
       }
     },
     "Work items" : {
