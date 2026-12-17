@@ -102,7 +102,7 @@
      .fixedSize()
      .accessibilityElement(children: .ignore)
 -    .accessibilityLabel("With " + members.map(\.displayName).joined(separator: ", "))
-+    .accessibilityLabel(String(localized: "With \(members.map(\.displayName).joined(separator: ", "))"))
++    .accessibilityLabel(String(localized: "with \(members.map(\.displayName).joined(separator: ", "))"))
    }
  
    private func photoURL(_ value: String?) -> URL? {

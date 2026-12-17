@@ -5835,14 +5835,15 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "見られる人" } }
       }
     },
-    "With " : {
-      "localizations" : {
-        "ja" : { "stringUnit" : { "state" : "translated", "value" : "参加者: " } }
-      }
-    },
     "With %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ と" } }
+      }
+    },
+    "with %@" : {
+      "comment" : "VoiceOver label of the avatar stack in the conversation list: the members of a conversation. Kept apart from \"With %@\", which is a loop item grouped with another.",
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "参加者 %@" } }
       }
     },
     "Work items" : {
