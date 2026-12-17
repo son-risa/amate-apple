@@ -7,7 +7,7 @@ description: amate の Mac 版は、どのアプリからでも AMATE に頼め�
 
 Mac には 2 つのアプリがあります。
 
-- **Mac 版**（AMATE）は、メニューバーに住み、どのアプリからでも頼みを受けます。TestFlight で試す人に配っています。
+- **Mac 版**（AMATE）は、メニューバーに住み、どのアプリからでも頼みを受けます。開発試験中です。
 - **AMATE Desk** は、Mac のほかのアプリを AMATE に読ませます。[GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest)で配っています。
 
 アプリが 2 つなのは、ほかのアプリを読むにはアクセシビリティと画面収録の許可が要り、App Store や TestFlight のアプリは sandbox の中で動くので、この許可を持てないからです。

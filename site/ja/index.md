@@ -17,7 +17,7 @@ description: AMATE の AI は、メールや書類、表、社内のデータを
   </p>
   <ul class="rh-status" aria-label="いまの状態">
     <li><code>v0.1.0</code></li>
-    <li>iPhone・Mac は TestFlight だけ</li>
+    <li>iPhone・Mac は開発試験中</li>
     <li>AMATE Desk 0.1.3 は GitHub Releases</li>
     <li>MIT License</li>
   </ul>
@@ -29,17 +29,17 @@ description: AMATE の AI は、メールや書類、表、社内のデータを
     <article class="rh-card">
       <h3>外出先から頼み、終わったら知らせを受ける</h3>
       <p>iPhone で「先月の請求のメールを集めて一覧にして」と頼みます。AI が調べてまとめ、返事をすると通知が来ます。結果は会話で確かめ、続けて頼めます。</p>
-      <p class="rh-scope">いま。TestFlight で配っています。</p>
+      <p class="rh-scope">いま。開発試験中です。</p>
     </article>
     <article class="rh-card">
       <h3>作業中の画面から離れずに頼む</h3>
       <p>Mac でメールを開いたまま、キーで入力欄を出します。選んだ文や画面の写しを添えて、返信の下書きや表の直しを頼みます。</p>
-      <p class="rh-scope">いま。TestFlight で配っています。</p>
+      <p class="rh-scope">いま。開発試験中です。</p>
     </article>
     <article class="rh-card">
       <h3>いない間も AI が仕事を続ける</h3>
       <p>毎朝の受信箱の仕分けと返信の下書き、朝のまとめなど、決めた時刻の仕事を AI が続けます。何が動いているかは AMATE のアプリで見られます。</p>
-      <p class="rh-scope">いま。TestFlight で配っています。</p>
+      <p class="rh-scope">いま。開発試験中です。</p>
     </article>
     <article class="rh-card">
       <h3>業務の画面を AI に読ませる</h3>
@@ -226,7 +226,7 @@ description: AMATE の AI は、メールや書類、表、社内のデータを
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
       <h3>AMATE のアプリを試す</h3>
-      <p>iPhone と Mac の AMATE のアプリは、TestFlight で試す人に配っています。App Store には出していません。AMATE のアカウントと、そのパスキーが要ります。</p>
+      <p>iPhone と Mac の AMATE のアプリは、開発試験中です。App Store にはまだ出していません。AMATE のアカウントと、そのパスキーが要ります。</p>
       <p class="rh-scope">iPhone は iOS 18.0 以降、Mac は macOS 15.0 以降。AMATE Desk は GitHub Releases で配っています。zip を開き、アプリケーションのフォルダへ移します。</p>
     </article>
     <article class="rh-card">
@@ -243,7 +243,7 @@ open Amate.xcodeproj</code></pre>
 <section class="rh-section" aria-labelledby="nongoals">
   <h2 id="nongoals">やらないこと</h2>
   <ul class="rh-list">
-    <li>App Store では配っていません。TestFlight で試す人に配っています。</li>
+    <li>App Store にはまだ出していません。開発試験中です。</li>
     <li>ほかのサービスからのサインインの承認（CIBA）はしません。AMATE のアプリから外しました。rust-idp 自身の Web の頁では、いまも承認できます。</li>
     <li>会話の中の AMATE の返事のほかは、通知を出しません。</li>
     <li>会話の履歴を端末に持ちません。発行元へは何も送りません。分析・広告・追跡はありません。</li>
@@ -256,7 +256,7 @@ open Amate.xcodeproj</code></pre>
 <section class="rh-section" aria-labelledby="status">
   <h2 id="status">状態と今後</h2>
   <ul class="rh-list">
-    <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、TestFlight で試す人に配っています。</li>
+    <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、開発試験中です。</li>
     <li>AMATE Desk 0.1.3 を GitHub Releases で配っています。Developer ID で署名し、Apple の公証を通しています。選んだアプリを読むだけです。</li>
     <li>次は、Mac の操作の記録を AMATE のサーバへ送ること、その後に書き込む操作です。書き込む操作は、そのたびに本人の iPhone でパスキーを使って先に承認します。</li>
     <li>App Store へは、AMATE のアプリのデザインが決まってから出します。時期は知らせていません。</li>
