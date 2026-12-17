@@ -17,7 +17,7 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   </p>
   <ul class="rh-status" aria-label="Project status">
     <li><code>v0.1.0</code></li>
-    <li>iPhone and Mac: TestFlight only</li>
+    <li>iPhone and Mac: in development testing</li>
     <li>AMATE Desk 0.1.3: GitHub Releases</li>
     <li>MIT License</li>
   </ul>
@@ -29,17 +29,17 @@ description: AMATE's AI looks through your mail, documents, tables and company d
     <article class="rh-card">
       <h3>Ask while you are out, and hear back when it is done</h3>
       <p>On your iPhone, ask "collect last month's invoice emails into a list". The AI looks them up and puts the list together, and you get a notice when it replies. Check the result in the conversation and ask for more.</p>
-      <p class="rh-scope">Today. Through TestFlight.</p>
+      <p class="rh-scope">Today. In development testing.</p>
     </article>
     <article class="rh-card">
       <h3>Ask without leaving the screen you are working on</h3>
       <p>With an email open on the Mac, press a key to bring up the request field. Add the text you selected or a picture of the window, and ask for a draft reply or a fix to a table.</p>
-      <p class="rh-scope">Today. Through TestFlight.</p>
+      <p class="rh-scope">Today. In development testing.</p>
     </article>
     <article class="rh-card">
       <h3>The AI keeps working while you are away</h3>
       <p>Sorting the inbox and drafting replies every morning, a morning summary: the AI keeps doing the work you scheduled. The AMATE app shows what is running.</p>
-      <p class="rh-scope">Today. Through TestFlight.</p>
+      <p class="rh-scope">Today. In development testing.</p>
     </article>
     <article class="rh-card">
       <h3>Let the AI read your business screens</h3>
@@ -225,8 +225,8 @@ description: AMATE's AI looks through your mail, documents, tables and company d
   <h2 id="start">Get started</h2>
   <div class="rh-grid rh-grid--2">
     <article class="rh-card">
-      <h3>Try the AMATE app</h3>
-      <p>The AMATE app for iPhone and for Mac is shared with testers through TestFlight. It is not on the App Store. You need an AMATE account and a passkey for it.</p>
+      <h3>The AMATE app (in development testing)</h3>
+      <p>The AMATE app for iPhone and for Mac is in development testing. It is not on the App Store yet. You need an AMATE account and a passkey for it.</p>
       <p class="rh-scope">iPhone: iOS 18.0 or later. Mac: macOS 15.0 or later. AMATE Desk is given out on GitHub Releases: unzip it and move it to the Applications folder.</p>
     </article>
     <article class="rh-card">
@@ -243,7 +243,7 @@ open Amate.xcodeproj</code></pre>
 <section class="rh-section" aria-labelledby="nongoals">
   <h2 id="nongoals">What it does not do</h2>
   <ul class="rh-list">
-    <li>It is not on the App Store. Builds go to testers through TestFlight.</li>
+    <li>It is not on the App Store yet. It is in development testing.</li>
     <li>It does not approve sign-in requests from other services (CIBA). That was taken out of the AMATE app; rust-idp's own web page still approves them.</li>
     <li>It shows no notices other than AMATE's replies in a conversation.</li>
     <li>It keeps no conversation history on the device, and sends nothing to its publisher: no analytics, advertising or tracking.</li>
@@ -256,7 +256,7 @@ open Amate.xcodeproj</code></pre>
 <section class="rh-section" aria-labelledby="status">
   <h2 id="status">Status and next steps</h2>
   <ul class="rh-list">
-    <li>Version 0.1.0. The AMATE app for iPhone and for Mac goes to testers through TestFlight.</li>
+    <li>Version 0.1.0. The AMATE app for iPhone and for Mac is in development testing.</li>
     <li>AMATE Desk 0.1.3 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
     <li>Next: send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
     <li>The App Store comes after the AMATE app's design is settled. We do not announce dates.</li>

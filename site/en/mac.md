@@ -7,7 +7,7 @@ description: The Mac app of amate takes a quick request from any app. AMATE Desk
 
 On a Mac there are two apps.
 
-- **The Mac app** (AMATE) lives in the menu bar and takes a quick request from any app. It goes to testers through TestFlight.
+- **The Mac app** (AMATE) lives in the menu bar and takes a quick request from any app. It is in development testing.
 - **AMATE Desk** lets AMATE read other apps on the Mac. It is given out on [GitHub Releases](https://github.com/son-risa/amate-apple/releases/latest).
 
 They are two apps because reading other apps needs the Accessibility and Screen Recording permissions, and an app from the App Store or TestFlight runs in a sandbox, which cannot have them.
