@@ -259,7 +259,7 @@ open Amate.xcodeproj</code></pre>
     <li>Version 0.1.0. The AMATE app for iPhone and for Mac is in development testing.</li>
     <li>AMATE Desk 0.1.3 is given out on GitHub Releases, signed with Developer ID and notarized by Apple. It only reads the apps you choose.</li>
     <li>Next: send the Mac's record of steps to AMATE's server, and then steps that write, each approved on the person's iPhone with a passkey first.</li>
-    <li>Coming soon to the App Store, once the AMATE app's design is settled.</li>
+    <li>Coming soon to the App Store.</li>
   </ul>
   <p class="rh-src"><a href="in-development/">In development</a> <a href="ja/plan/">Plans (Japanese)</a></p>
 </section>

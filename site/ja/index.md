@@ -259,7 +259,7 @@ open Amate.xcodeproj</code></pre>
     <li>版は 0.1.0 です。iPhone と Mac の AMATE のアプリは、開発試験中です。</li>
     <li>AMATE Desk 0.1.3 を GitHub Releases で配っています。Developer ID で署名し、Apple の公証を通しています。選んだアプリを読むだけです。</li>
     <li>次は、Mac の操作の記録を AMATE のサーバへ送ること、その後に書き込む操作です。書き込む操作は、そのたびに本人の iPhone でパスキーを使って先に承認します。</li>
-    <li>App Store で近日公開予定です。AMATE のアプリのデザインが決まってから出します。</li>
+    <li>App Store で近日公開予定です。</li>
   </ul>
   <p class="rh-src"><a href="in-development/">開発中のもの</a> <a href="plan/">これからの計画</a></p>
 </section>
