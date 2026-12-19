@@ -18,11 +18,11 @@
       "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "sign-in-and-data": {
-      "sources": ["AmateMac/MacAccount.swift", "patches/qm-ios", "upstream/qm-ios/QM"],
+      "sources": ["Amate/AppDelegate.swift", "AmateMac/MacAccount.swift", "patches/qm-ios", "upstream/qm-ios/QM"],
       "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "privacy": {
-      "sources": ["Amate/InfoPlist.xcstrings", "project.yml", "patches/qm-ios", "upstream/qm-ios/PRIVACY.md", "upstream/qm-ios/QM"],
+      "sources": ["Amate/AppDelegate.swift", "Amate/InfoPlist.xcstrings", "project.yml", "patches/qm-ios", "upstream/qm-ios/PRIVACY.md", "upstream/qm-ios/QM"],
       "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "credits": {
