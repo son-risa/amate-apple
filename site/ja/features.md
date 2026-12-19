@@ -31,7 +31,7 @@ Mac 版は[Mac 版と AMATE Desk](mac.md)に、開発中の機能は[開発中�
 
 More の画面から、workspace のほかの部分を開けます。
 
-- プロジェクト
+- コンテキスト（チャンネル、グループチャット、ワークスペースの設定）
 - file
 - 定期の仕事
 - Webhook
@@ -41,7 +41,7 @@ More の画面から、workspace のほかの部分を開けます。
 - スキル
 - 設定
 
-Inbox と Loops は、workspace が許すときだけ出ます。
+Inbox・Calendar・Loops は、workspace が許すときだけ出ます。
 
 ## 設定
 

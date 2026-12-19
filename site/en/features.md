@@ -31,7 +31,7 @@ The Mac app is on [Mac app and AMATE Desk](mac.md), and features in development 
 
 The More screen opens the other parts of your workspace.
 
-- Projects
+- Contexts: channels, group chats and workspace settings
 - Files
 - Scheduled tasks
 - Webhooks
@@ -41,7 +41,7 @@ The More screen opens the other parts of your workspace.
 - Skills
 - Settings
 
-Inbox and Loops appear only when your workspace allows them.
+Inbox, Calendar and Loops appear only when your workspace allows them.
 
 ## Settings
 

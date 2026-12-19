@@ -39,9 +39,9 @@ After committing, `scripts/pull-upstream.sh` applies the patches and runs the st
 
 ## desk
 
-`upstream/qm-desk/` is an unmodified copy of the `desktop/desk` directory of the same repository: a small Rust program that reads a Mac app's accessibility tree and takes pictures of its windows, speaking JSON lines on stdio (see its `README.md` and `PROTOCOL.md`). A separate Mac app, AMATE Desk, will ship it and start it; that app is not in the repository yet. Nothing in it is patched.
+`upstream/qm-desk/` is an unmodified copy of the `desktop/desk` directory of the same repository: a small Rust program that reads a Mac app's accessibility tree and takes pictures of its windows, speaking JSON lines on stdio (see its `README.md` and `PROTOCOL.md`). A separate Mac app, AMATE Desk (`AmateDesk/`), ships it and starts it. Nothing in it is patched.
 
 - `scripts/pull-upstream-desk.sh` replaces the copy with the `desktop/desk` tree of the latest upstream `main` and commits it, the same way as `scripts/pull-upstream.sh` does for `upstream/qm-ios/`. The two copies may come from different upstream commits.
 - `scripts/build-desk.sh` builds it for Apple silicon with `cargo build --release --locked` and puts the binary at `Generated/desk/desk`. Cargo writes to `Generated/desk/target`, so the copy itself is never changed. Building it needs CMake, for the whisper.cpp library one of its crates builds.
 - Its license is MIT, the same as `upstream/LICENSE-qm`.
-- Review an update's diff as for the iOS copy: AMATE Desk will run it with the Accessibility and Screen Recording permissions.
+- Review an update's diff as for the iOS copy: AMATE Desk runs it with the Accessibility and Screen Recording permissions.
