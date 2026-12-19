@@ -31,7 +31,7 @@ The Mac app is on [Mac app and AMATE Desk](mac.md), and features in development 
 
 The More screen opens the other parts of your workspace.
 
-- Projects
+- Contexts: channels, group chats and workspace settings
 - Files
 - Scheduled tasks
 - Webhooks

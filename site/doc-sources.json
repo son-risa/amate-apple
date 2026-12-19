@@ -3,7 +3,7 @@
   "pages": {
     "index": {
       "sources": ["README.md", "Amate", "AmateMac", "AmateDesk", "Shared", "project.yml", "upstream/qm-ios", "upstream/qm-desk", "scripts/build-desk.sh"],
-      "reviewed": null
+      "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "features": {
       "sources": ["Amate", "patches/qm-ios", "upstream/qm-ios"],
@@ -15,15 +15,15 @@
     },
     "in-development": {
       "sources": ["AmateMac", "AmateDesk"],
-      "reviewed": null
+      "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "sign-in-and-data": {
       "sources": ["AmateMac/MacAccount.swift", "patches/qm-ios", "upstream/qm-ios/QM"],
-      "reviewed": null
+      "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "privacy": {
       "sources": ["Amate/InfoPlist.xcstrings", "project.yml", "patches/qm-ios", "upstream/qm-ios/PRIVACY.md", "upstream/qm-ios/QM"],
-      "reviewed": null
+      "reviewed": "e532a272d8d2f24a1c0c73c296c55da6c6d9398c"
     },
     "credits": {
       "sources": ["LICENSE", "Package.resolved", "upstream/LICENSE-qm"],
