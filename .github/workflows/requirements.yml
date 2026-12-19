@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 0 # the page map check below counts commits, and refuses a shallow clone
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -33,7 +35,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           repository: son-risa/req-tools
-          ref: a57ed4cda271ce788fd3693814f24f1ea5e5a42a
+          ref: 6d5dafd2411f77a29cf47de793ab1df53193125a
           path: .req-tools
           persist-credentials: false
       - name: QA files match the seven lists and the ledger
@@ -55,3 +57,10 @@ jobs:
             echo "::error::requirements/facts.json が 7 覧・台帳と合わない。req-tools を $(git -C .req-tools rev-parse --short HEAD) で取り出し、repo の根で node <req-tools>/facts.ts --config <req-tools>/systems/amate-apple/links.json --root . --ledger .vicara/ledger --repo son-risa/amate-apple --out requirements/facts.json を流して commit する"
             exit 1
           }
+      # 頁の対応表（site/doc-sources.json）は、頁ごとにその頁が説明するコードの道を書く。req-tools の毎日の仕事が pages.ts で
+      # 見直しの要る頁を issue に出す。ここでは対応表が正しいかだけを見る（見直しの要る頁があっても赤にしない。1 は対応表の誤り）。
+      - name: Page map names every page and only paths that exist
+        if: ${{ !cancelled() }}
+        run: |
+          node .req-tools/pages.ts --root . --label amate-apple --out "$RUNNER_TEMP/pages.md"
+          head -1 "$RUNNER_TEMP/pages.md"

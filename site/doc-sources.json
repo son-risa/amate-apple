@@ -1,0 +1,42 @@
+{
+  "about": "Pages of site/en and site/ja (one entry per page pair) and the code paths each page describes. req-tools' pages.ts lists the commits to these paths made after the page was last changed or last reviewed; a daily job in son-risa/req-tools keeps one issue open while any page needs a look. 'reviewed' is the commit (its hexadecimal sha) up to which someone checked the page against the code and found nothing to fix (null when never). See site/requirements/README.md.",
+  "pages": {
+    "index": {
+      "sources": ["README.md", "Amate", "AmateMac", "AmateDesk", "Shared", "project.yml", "upstream/qm-ios", "upstream/qm-desk", "scripts/build-desk.sh"],
+      "reviewed": null
+    },
+    "features": {
+      "sources": ["Amate", "patches/qm-ios", "upstream/qm-ios"],
+      "reviewed": null
+    },
+    "mac": {
+      "sources": ["AmateMac", "AmateDesk", "Shared", "project.yml", "upstream/qm-desk"],
+      "reviewed": null
+    },
+    "in-development": {
+      "sources": ["AmateMac", "AmateDesk"],
+      "reviewed": null
+    },
+    "sign-in-and-data": {
+      "sources": ["AmateMac/MacAccount.swift", "patches/qm-ios", "upstream/qm-ios/QM"],
+      "reviewed": null
+    },
+    "privacy": {
+      "sources": ["Amate/InfoPlist.xcstrings", "project.yml", "patches/qm-ios", "upstream/qm-ios/PRIVACY.md", "upstream/qm-ios/QM"],
+      "reviewed": null
+    },
+    "credits": {
+      "sources": ["LICENSE", "Package.resolved", "upstream/LICENSE-qm"],
+      "reviewed": null
+    },
+    "developers": {
+      "sources": ["docs/development.md", "docs/upstream.md", "docs/release.md", "docs/routes.md"],
+      "reviewed": null
+    },
+    "plan": {
+      "sources": [],
+      "reason": "The plan (Japanese only) says what is to be built next, not how the code works now, so commits to the code do not count against it. Its marks of what is done (済み) are set in the PR that builds the feature.",
+      "reviewed": null
+    }
+  }
+}
