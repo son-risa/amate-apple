@@ -1,0 +1,277 @@
+{
+ "format": 1,
+ "repo": "son-risa/amate-apple",
+ "counts": {
+  "promises": {
+   "active": 32
+  },
+  "tests": 81,
+  "mutations": 45,
+  "requirementDetails": 32,
+  "nonfunctional": 8,
+  "routes": 110,
+  "lists": [
+   {
+    "key": "ROWS[]",
+    "name": "物×処理×権限",
+    "rows": 26
+   },
+   {
+    "key": "SCREENS[]",
+    "name": "画面",
+    "rows": 51
+   },
+   {
+    "key": "ST[]",
+    "name": "設定項目",
+    "rows": 14
+   },
+   {
+    "key": "XS[]",
+    "name": "外部システム",
+    "rows": 6
+   },
+   {
+    "key": "XOR[]",
+    "name": "外部の物×処理",
+    "rows": 114
+   },
+   {
+    "key": "DMR[]",
+    "name": "データモデル",
+    "rows": 4
+   },
+   {
+    "key": "TJ[].steps[]",
+    "name": "手順",
+    "rows": 7
+   }
+  ]
+ },
+ "promises": [
+  {
+   "id": "PRM-62",
+   "state": "active",
+   "detail": "RD-62",
+   "en": "When AMATE answers with an error code instead of a sentence, the app does not show the bare code. A 404 not_found says the item is no longer available, and any other code falls back to the sentence for the status.",
+   "ja": "AMATE が文ではなく誤りの code（not_found など）を返したとき、アプリは code をそのまま出さない。404 の not_found は「もう無い」の文にし、ほかの code は status の文に戻す"
+  },
+  {
+   "id": "PRM-63",
+   "state": "active",
+   "detail": "RD-63",
+   "en": "A sentence AMATE sends in an error answer, in English or Japanese, is shown as it is. For a status the app does not know, the message carries the status number and names AMATE, not QM.",
+   "ja": "AMATE が誤りの答えに載せた文は、英語でも日本語でもそのまま出す。アプリの知らない status では、文に status の数を入れ、QM ではなく AMATE と名乗る"
+  },
+  {
+   "id": "PRM-64",
+   "state": "active",
+   "detail": "RD-64",
+   "en": "Every request to AMATE carries Accept-Language in the language the app itself runs in, chosen from the app's languages (English and Japanese) in the order of the person's preferences.",
+   "ja": "AMATE へのすべての要求に、アプリが動いている言語の Accept-Language を付ける。言語は、本人の言語の順で、アプリの持つ言語（英語・日本語）から選ぶ"
+  },
+  {
+   "id": "PRM-65",
+   "state": "active",
+   "detail": "RD-65",
+   "en": "The app shows only the notices that carry a conversation (a sessionId or threadRef string). Any other notice, such as an old sign-in approval request, is not shown.",
+   "ja": "アプリは、会話を持つ通知（sessionId か threadRef の文字列）だけを出す。ほかの通知（前のサインインの承認の求めなど）は出さない"
+  },
+  {
+   "id": "PRM-66",
+   "state": "active",
+   "detail": "RD-66",
+   "en": "The portal session is kept only in the Keychain, as one item per workspace address, readable only while the device is unlocked and never carried to another device (WhenUnlockedThisDeviceOnly). It is not written to UserDefaults or to files.",
+   "ja": "portal の session は Keychain にだけ置く。workspace の address ごとに 1 つの項目にし、端末の鍵が開いている間だけ読め、ほかの端末へは移らない（WhenUnlockedThisDeviceOnly）。UserDefaults や file には書かない"
+  },
+  {
+   "id": "PRM-67",
+   "state": "active",
+   "detail": "RD-67",
+   "en": "When AMATE answers any request with 401, the app signs out at once: it drops the session, deletes it from the Keychain and goes back to the signed-out start. The only exception is the request that turns a sign-in code into a session.",
+   "ja": "AMATE がどの要求に 401 を返しても、アプリはすぐサインアウトする。session を捨てて Keychain から消し、サインインしていない初めの状態に戻る。例外は、サインインの code を session に換える要求だけ"
+  },
+  {
+   "id": "PRM-68",
+   "state": "active",
+   "detail": "RD-68",
+   "en": "Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace signs out in the same way.",
+   "ja": "サインアウトでは、この端末の通知の token を忘れるよう AMATE に頼み、端末にある その account の下書きと保存した添付を消し、Keychain から session を消す。workspace を変えるときも同じようにサインアウトする"
+  },
+  {
+   "id": "PRM-69",
+   "state": "active",
+   "detail": "RD-69",
+   "en": "Sign-in opens the workspace's sign-in page in a private browser session, so after signing out a passkey is asked for again instead of the browser's earlier sign-in being reused. The app takes the answer only from qm-desktop://auth/callback with exactly one state equal to the one it sent and exactly one non-empty code, and turns the code into a session with its own PKCE verifier (S256).",
+   "ja": "サインインは、workspace のサインインの頁を private のブラウザの session で開く。サインアウトの後は、ブラウザの前のサインインを使い回さず、passkey をもう一度求める。答えは qm-desktop://auth/callback からだけ受け、state が送ったものと等しくちょうど 1 つ、code が空でなくちょうど 1 つのときだけ、自分の PKCE の verifier（S256）で code を session に換える"
+  },
+  {
+   "id": "PRM-70",
+   "state": "active",
+   "detail": "RD-70",
+   "en": "The app sends the session only as the portal_session cookie, and only to the workspace address it signed in to. It keeps no cookie store and no response cache, and takes a new session only from a portal_session cookie in AMATE's answer.",
+   "ja": "アプリは session を portal_session の cookie としてだけ、サインインした workspace の address にだけ送る。cookie の入れ物と応答の cache を持たず、新しい session は AMATE の答えの portal_session の cookie からだけ受け取る"
+  },
+  {
+   "id": "PRM-71",
+   "state": "active",
+   "detail": "RD-71",
+   "en": "The app does not follow a redirect in an answer from AMATE. A redirect is treated as a failed request.",
+   "ja": "アプリは、AMATE の答えの redirect をたどらない。redirect は失敗した要求として扱う"
+  },
+  {
+   "id": "PRM-72",
+   "state": "active",
+   "detail": "RD-72",
+   "en": "Drafts are saved per account with complete file protection, so they cannot be read while the device is locked, and their folder is left out of device backups. A draft that cannot be read is set aside, not overwritten.",
+   "ja": "下書きは account ごとに、完全な file の保護（端末の鍵が閉まっている間は読めない）を付けて保存し、その folder を端末の backup から外す。読めない下書きは脇へ移し、上書きしない"
+  },
+  {
+   "id": "PRM-73",
+   "state": "active",
+   "detail": "RD-73",
+   "en": "Attachments waiting to be sent are saved per account with complete file protection and left out of device backups. When the signed-in account changes, saved attachments that no draft refers to are deleted.",
+   "ja": "送る前の添付は account ごとに、完全な file の保護を付けて保存し、端末の backup から外す。サインインしている account が変わったら、どの下書きも指していない添付を消す"
+  },
+  {
+   "id": "PRM-74",
+   "state": "active",
+   "detail": "RD-74",
+   "en": "Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.",
+   "ja": "音声入力の録音と、preview で開いた file の写しは、完全な file の保護を付けた一時 file にする。録音は文字にし終えたか取り消したときに、preview の写しは preview を閉じたときに消す"
+  },
+  {
+   "id": "PRM-75",
+   "state": "active",
+   "detail": "RD-75",
+   "en": "The app registers the qm and qm-desktop URL schemes only to receive the answer of a sign-in or a connection it started itself in the browser sheet. A link with these schemes opened from elsewhere is not acted on, and the app declares no universal links.",
+   "ja": "アプリが qm と qm-desktop の URL scheme を持つのは、自分がブラウザの sheet で始めたサインインと接続の答えを受けるためだけ。ほかから開かれたこれらの scheme の link では何もしない。universal link は持たない"
+  },
+  {
+   "id": "PRM-76",
+   "state": "active",
+   "detail": "RD-76",
+   "en": "To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).",
+   "ja": "アプリや Slack をつなぐとき、アプリが開くのは connect.composio.dev か app.composio.dev の HTTPS の認可の頁だけ。答えは qm://connection/callback から、送った state のものだけを受け、戻る先は workspace の自分の頁（/・/settings・/keychain・会話）だけ"
+  },
+  {
+   "id": "PRM-77",
+   "state": "active",
+   "detail": "RD-77",
+   "en": "Tapping an AMATE notice opens the conversation it names. A notice about the conversation already open on the screen is not shown as a banner.",
+   "ja": "AMATE の通知を押すと、通知が名指す会話を開く。画面で開いている会話の通知は、banner に出さない"
+  },
+  {
+   "id": "PRM-78",
+   "state": "active",
+   "detail": "RD-78",
+   "en": "The logos of apps that can be connected are fetched straight from the device, only from https://logos.composio.dev/api/<name> and without the portal session. Any other logo address is not fetched.",
+   "ja": "つなげるアプリの logo は端末から直接取りに行く。取るのは https://logos.composio.dev/api/<名> からだけで、portal の session は付けない。ほかの address の logo は取らない"
+  },
+  {
+   "id": "PRM-79",
+   "state": "active",
+   "detail": "RD-79",
+   "en": "A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).",
+   "ja": "声の通話では、マイクの音を端末から WebRTC で直接 OpenAI へ送る。アプリは OpenAI の鍵を持たず、つなぐための申し出と答えは AMATE が受け渡す（/api/voice/sessions）"
+  },
+  {
+   "id": "PRM-80",
+   "state": "active",
+   "detail": "RD-80",
+   "en": "The app asks for permission to show notifications, and registers with APNs, only when AMATE reports that the person may receive notices (the push permission). The device's notification token is sent only to AMATE.",
+   "ja": "アプリが通知の許可を求めて APNs に登録するのは、AMATE がその人に通知を送れる（push の権限がある）と返したときだけ。端末の通知の token は AMATE にだけ送る"
+  },
+  {
+   "id": "PRM-81",
+   "state": "active",
+   "detail": "RD-81",
+   "en": "A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.",
+   "ja": "workspace の address は、道・user 名・password・query・fragment の無い HTTPS の origin でなければならない。HTTP は開発用の build でだけ、手元と私設の network の host に限って受ける"
+  },
+  {
+   "id": "PRM-82",
+   "state": "active",
+   "detail": "RD-82",
+   "en": "The app adds no exception to the operating system's App Transport Security, so the system's HTTPS rules apply to every request the app makes through it.",
+   "ja": "アプリは OS の App Transport Security に例外を足さない。OS を通して出す要求には、すべて OS の HTTPS の決まりが効く"
+  },
+  {
+   "id": "PRM-83",
+   "state": "active",
+   "detail": "RD-83",
+   "en": "Opening a conversation AMATE no longer has (404 not_found) shows a notice in the person's language that it is no longer available, without AMATE's bare code and without a retry button, and a button takes the person back to the conversation list.",
+   "ja": "AMATE にもう無い会話（404 not_found）を開くと、もう見られないことを本人の言語の案内で示す。AMATE の素の code もやり直しの button も出さず、button で会話の一覧に戻れる"
+  },
+  {
+   "id": "PRM-84",
+   "state": "active",
+   "detail": "RD-84",
+   "en": "The app asks for the microphone and the camera with a sentence in English and Japanese saying what it uses them for. The microphone sentence says that dictation recordings go to the workspace and are turned into text by OpenAI, and that live voice audio is sent while connected.",
+   "ja": "アプリは、マイクとカメラを何に使うかの文を英語と日本語で示して許可を求める。マイクの文は、音声入力の録音が workspace へ送られて OpenAI が文字にすること、声の通話の間は声が送られることを言う"
+  },
+  {
+   "id": "PRM-85",
+   "state": "active",
+   "detail": "RD-85",
+   "en": "The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.",
+   "ja": "アプリが申告する background の動きは audio と voip だけ。声の通話を、アプリが裏にある間も CallKit の通話として続けるのに要る"
+  },
+  {
+   "id": "PRM-86",
+   "state": "active",
+   "detail": "RD-86",
+   "en": "On Mac, the app lives in the menu bar and has no Dock icon. Its menu shows the signed-in name and lets the person open the request panel, sign out and quit.",
+   "ja": "Mac では、アプリはメニューバーに常駐し、Dock には出ない。メニューには、サインインしている人の名と、入力欄を開く・サインアウト・終了を出す"
+  },
+  {
+   "id": "PRM-87",
+   "state": "active",
+   "detail": "RD-87",
+   "en": "When the app is opened again while it runs, or starts without a saved session, it shows a small window, because the menu bar icon can be out of sight.",
+   "ja": "動いているアプリを開き直したとき、または保存した session なしで起動したときは、小さな窓を出す。メニューバーの印が見えないことがあるため"
+  },
+  {
+   "id": "PRM-88",
+   "state": "active",
+   "detail": "RD-88",
+   "en": "While the person is signed in, a shortcut, Option-Command-A unless the person picks another, opens the request panel in front of any app. Signed out, it shows the small window of RD-87 instead. The shortcut needs no Accessibility or Input Monitoring permission.",
+   "ja": "サインインしている間は、決めたキー（選ばなければ ⌥⌘A）で、どの app の前にも入力欄を出す。サインインしていないときは、入力欄の代わりに RD-87 の小さな窓を出す。このキーは、アクセシビリティと入力監視の許可を要しない"
+  },
+  {
+   "id": "PRM-89",
+   "state": "active",
+   "detail": "RD-89",
+   "en": "Each time the panel opens it starts a new conversation; what is typed while it stays open continues that conversation.",
+   "ja": "入力欄を開くたびに新しい会話を始める。開いている間に打った文は、その会話の続きになる"
+  },
+  {
+   "id": "PRM-90",
+   "state": "active",
+   "detail": "RD-90",
+   "en": "Services > Ask AMATE hands text selected in another app to the panel as reference material, not as the request itself, up to 20,000 UTF-16 units.",
+   "ja": "サービスの Ask AMATE は、ほかの app で選んだ文字を、頼みそのものではなく参考の資料として入力欄に渡す。20,000（UTF-16 の単位）まで"
+  },
+  {
+   "id": "PRM-91",
+   "state": "active",
+   "detail": "RD-91",
+   "en": "Pasted or dropped images become JPEGs of at most 5,000,000 bytes with the longest side at most 2,000 pixels. Files over 50,000,000 bytes or images over 100,000,000 pixels are refused before they are decoded. One request takes at most 10 files.",
+   "ja": "貼った・引き込んだ画像は、5,000,000 バイト以下、長い辺 2,000 画素以下の JPEG にする。50,000,000 バイトを超える file と、100,000,000 画素を超える画像は、読み解く前に断る。1 回の頼みに添えられるのは 10 個まで"
+  },
+  {
+   "id": "PRM-92",
+   "state": "active",
+   "detail": "RD-92",
+   "en": "A screen picture is taken only of the window or display the person chooses in the system's picker. The app does not list or read other windows itself.",
+   "ja": "画面の写しは、OS の窓で本人が選んだ窓か画面だけを撮る。アプリが自分でほかの窓を並べたり読んだりはしない"
+  },
+  {
+   "id": "PRM-93",
+   "state": "active",
+   "detail": "RD-93",
+   "en": "When the agent ends its turn without a reply (finish_silently or stay_silent), the conversation shows neither the call nor its result, and the call is not counted with the tools it used. The other tools' rows stay as they are.",
+   "ja": "AI が返事をせずに番を終えたとき（finish_silently・stay_silent）、会話にはその呼び出しも結果も出さず、使った道具の数にも入れない。ほかの道具の行はそのまま出す"
+  }
+ ]
+}
