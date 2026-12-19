@@ -41,7 +41,7 @@ More の画面から、workspace のほかの部分を開けます。
 - スキル
 - 設定
 
-Inbox と Loops は、workspace が許すときだけ出ます。
+Inbox・Calendar・Loops は、workspace が許すときだけ出ます。
 
 ## 設定
 

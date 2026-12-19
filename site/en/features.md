@@ -41,7 +41,7 @@ The More screen opens the other parts of your workspace.
 - Skills
 - Settings
 
-Inbox and Loops appear only when your workspace allows them.
+Inbox, Calendar and Loops appear only when your workspace allows them.
 
 ## Settings
 

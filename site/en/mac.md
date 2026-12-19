@@ -32,6 +32,7 @@ AMATE Desk is a second menu bar app. Version 0.1.3 is given out on GitHub Releas
 
 When AMATE Desk is ready and has apps on its list, the Mac app offers AMATE one tool that reads those apps. AMATE can:
 
+- **list** the apps on the list that are running now;
 - **look** at the front window of a listed app: its elements as a tree, and a picture when asked for;
 - **scroll** a list, table or other area;
 - **choose** a row, cell, tab or disclosure triangle.
