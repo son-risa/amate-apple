@@ -33,7 +33,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           repository: son-risa/req-tools
-          ref: 985e1be4762651c1b71a9e96754cf9f894ad2b09
+          ref: a57ed4cda271ce788fd3693814f24f1ea5e5a42a
           path: .req-tools
           persist-credentials: false
       - name: QA files match the seven lists and the ledger
@@ -43,5 +43,15 @@ jobs:
           node .req-tools/qa/generate.ts --data site/requirements/data --ledger .vicara/ledger \
             --lists "$RUNNER_TEMP/lists.json" --out requirements/qa --repo son-risa/amate-apple --check || {
             echo "::error::requirements/qa/ が 7 覧・台帳と合わない。req-tools を $(git -C .req-tools rev-parse --short HEAD) で取り出し、repo の根で node site/requirements/lists.ts <一時の file> を流してから node <req-tools>/qa/generate.ts --data site/requirements/data --ledger .vicara/ledger --lists <一時の file> --out requirements/qa --repo son-risa/amate-apple を流して commit する（一時の file は木の外に置く）"
+            exit 1
+          }
+      # 事実の file（requirements/facts.json）は、ホーム（docs.amate.ai）が約束の数と文を読むためのもの。7 覧・要件詳細・台帳から
+      # req-tools の facts.ts で作る。commit も日付も入れないので、7 覧や台帳を変える PR で作り直せば合う。
+      - name: Facts file matches the seven lists and the ledger
+        if: ${{ !cancelled() }}
+        run: |
+          node .req-tools/facts.ts --config .req-tools/systems/amate-apple/links.json --root . --ledger .vicara/ledger \
+            --repo son-risa/amate-apple --out requirements/facts.json --check || {
+            echo "::error::requirements/facts.json が 7 覧・台帳と合わない。req-tools を $(git -C .req-tools rev-parse --short HEAD) で取り出し、repo の根で node <req-tools>/facts.ts --config <req-tools>/systems/amate-apple/links.json --root . --ledger .vicara/ledger --repo son-risa/amate-apple --out requirements/facts.json を流して commit する"
             exit 1
           }
