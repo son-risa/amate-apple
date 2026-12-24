@@ -64,11 +64,10 @@ jobs:
         run: |
           node .req-tools/pages.ts --root . --label amate-apple --out "$RUNNER_TEMP/pages.md"
           head -1 "$RUNNER_TEMP/pages.md"
-      # コードを変えた PR が、的で結んだ約束も変えたかを並べる（設定は .vicara/follow.json）。いまは並べるだけで、赤にしない。
+      # コードを変えた PR が、的で結んだ約束も変えたかを見る（設定は .vicara/follow.json）。変えていなければ赤にする。
       # 動きが変わらない直しは、commit 文に `No-Change: <file の道>: <10 字以上の理由>` と書くと外れる。
-      - name: Promises that did not change with the code (listed only)
+      - name: Promises that did not change with the code
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}
-        continue-on-error: true
         run: |
           set -o pipefail
           node .req-tools/drift.ts --pr "origin/${GITHUB_BASE_REF}" --root . | tee -a "$GITHUB_STEP_SUMMARY"

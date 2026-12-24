@@ -1,5 +1,5 @@
 {
- "mode": "list",
+ "mode": "fail",
  "units": [
   {
    "code": "^(?:(?:Amate|AmateMac|AmateDesk|patches|upstream/qm-ios/QM)/|project\\.yml$)",

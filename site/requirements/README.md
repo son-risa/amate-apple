@@ -63,7 +63,7 @@ The page script `build.ts` (its template is `page.html`) is in the public son-ri
 
 CI (`.github/workflows/requirements.yml`) runs `routes.ts --check`, `places.ts --check` and `check.ts`, then, with the pinned req-tools, `qa/generate.ts --check`, `facts.ts --check` and `pages.ts`, and turns red if any of them exits with 1. `pages.ts` reads `site/doc-sources.json`, the map from each page of `site/en` and `site/ja` to the code paths it describes; CI only checks that the map names every page and only paths that exist, and a daily job in son-risa/req-tools keeps an issue open while any page has commits to its paths after it was last changed or reviewed. After checking a page against the code, set its `reviewed` to that commit's sha. `--check` writes nothing and only checks whether the current files are the same as the rebuilt result.
 
-On a pull request, CI also runs `drift.ts --pr` of req-tools with the settings in `.vicara/follow.json`. It lists the code files whose promises (tied to them by the mutation targets) did not change in the same PR. For now it only lists them and never turns red. If the behaviour stays the same, say so in a commit message: `No-Change: <file path>: <reason, 10 characters or more>`.
+On a pull request, CI also runs `drift.ts --pr` of req-tools with the settings in `.vicara/follow.json`. It lists the code files whose promises (tied to them by the mutation targets) did not change in the same PR. If there are any, the check turns red. If the behaviour stays the same, say so in a commit message: `No-Change: <file path>: <reason, 10 characters or more>`.
 
 `check.ts` checks the following.
 
