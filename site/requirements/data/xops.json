@@ -12,7 +12,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/approvals/:id`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:612",
+   "tool": "upstream/qm-ios/QM/RunActions.swift:20",
    "routes": [
     {
      "path": "/api/approvals/:id"
@@ -163,7 +163,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/blobs`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:176",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:180",
    "routes": [
     {
      "path": "/api/blobs"
@@ -376,7 +376,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/contexts`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:182, upstream/qm-ios/QM/NativeContexts.swift:61, upstream/qm-ios/QM/NativeFiles.swift:306, upstream/qm-ios/QM/NativeSkills.swift:68",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:243, upstream/qm-ios/QM/NativeContexts.swift:61, upstream/qm-ios/QM/NativeFiles.swift:306, upstream/qm-ios/QM/NativeSkills.swift:68",
    "routes": [
     {
      "path": "/api/contexts"
@@ -466,7 +466,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/dictation`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:127, upstream/qm-ios/QM/NativeDictation.swift:17",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:131, upstream/qm-ios/QM/NativeDictation.swift:17",
    "routes": [
     {
      "path": "/api/dictation"
@@ -532,7 +532,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/files/upload`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:165",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:169",
    "routes": [
     {
      "path": "/api/files/upload"
@@ -922,7 +922,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/push/device`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:409, upstream/qm-ios/QM/PushNotifications.swift:67",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:470, upstream/qm-ios/QM/PushNotifications.swift:67",
    "routes": [
     {
      "path": "/api/push/device"
@@ -956,7 +956,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:669, upstream/qm-ios/QM/ChatModel.swift:979, upstream/qm-ios/QM/NativeVoice.swift:734",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:735, upstream/qm-ios/QM/ChatModel.swift:1039, upstream/qm-ios/QM/NativeVoice.swift:726",
    "routes": [
     {
      "path": "/api/runs/:id"
@@ -971,7 +971,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/events`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:229",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:233",
    "routes": [
     {
      "path": "/api/runs/:id/events"
@@ -1001,7 +1001,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/runs/:id/signal`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:690, upstream/qm-ios/QM/NativeVoice.swift:673, upstream/qm-ios/QM/QueuedRuns.swift:191",
+   "tool": "upstream/qm-ios/QM/NativeVoice.swift:673, upstream/qm-ios/QM/QueuedRuns.swift:191, upstream/qm-ios/QM/RunActions.swift:30",
    "routes": [
     {
      "path": "/api/runs/:id/signal"
@@ -1031,7 +1031,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/runs/active`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:470, upstream/qm-ios/QM/ChatModel.swift:634, upstream/qm-ios/QM/NativeVoice.swift:577, upstream/qm-ios/QM/NativeVoice.swift:622, upstream/qm-ios/QM/QueuedRuns.swift:95",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:471, upstream/qm-ios/QM/ChatModel.swift:698, upstream/qm-ios/QM/NativeAgentTrailModel.swift:202, upstream/qm-ios/QM/NativeVoice.swift:577, upstream/qm-ios/QM/NativeVoice.swift:622, upstream/qm-ios/QM/QueuedRuns.swift:95",
    "routes": [
     {
      "path": "/api/runs/active"
@@ -1046,7 +1046,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/runtime-config`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:282, upstream/qm-ios/QM/RuntimeControls.swift:200, upstream/qm-ios/QM/RuntimeControls.swift:222",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:286, upstream/qm-ios/QM/RuntimeControls.swift:200, upstream/qm-ios/QM/RuntimeControls.swift:222",
    "routes": [
     {
      "path": "/api/runtime-config"
@@ -1076,7 +1076,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:178, upstream/qm-ios/QM/AppModel.swift:300, upstream/qm-ios/QM/ChatModel.swift:314, upstream/qm-ios/QM/NativeContexts.swift:78",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:239, upstream/qm-ios/QM/AppModel.swift:362, upstream/qm-ios/QM/ChatModel.swift:318, upstream/qm-ios/QM/NativeContexts.swift:78",
    "routes": [
     {
      "path": "/api/sessions"
@@ -1091,7 +1091,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:352, upstream/qm-ios/QM/AppModel.swift:397, upstream/qm-ios/QM/ChatModel.swift:323, upstream/qm-ios/QM/ChatModel.swift:782, upstream/qm-ios/QM/ChatModel.swift:809, upstream/qm-ios/QM/NativeVoice.swift:582, upstream/qm-ios/QM/SearchView.swift:421",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:414, upstream/qm-ios/QM/AppModel.swift:459, upstream/qm-ios/QM/ChatModel.swift:327, upstream/qm-ios/QM/ChatModel.swift:842, upstream/qm-ios/QM/ChatModel.swift:869, upstream/qm-ios/QM/NativeVoice.swift:582, upstream/qm-ios/QM/SearchView.swift:421",
    "routes": [
     {
      "path": "/api/sessions/:id"
@@ -1106,7 +1106,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/approvals`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:377, upstream/qm-ios/QM/ChatModel.swift:406",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:485",
    "routes": [
     {
      "path": "/api/sessions/:id/approvals"
@@ -1151,7 +1151,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/children`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeAgentTrailModel.swift:120",
+   "tool": "upstream/qm-ios/QM/NativeAgentTrailModel.swift:177",
    "routes": [
     {
      "path": "/api/sessions/:id/children"
@@ -1166,7 +1166,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/detach`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:726",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:786",
    "routes": [
     {
      "path": "/api/sessions/:id/detach"
@@ -1196,7 +1196,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/fork`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:751, upstream/qm-ios/QM/NativeConversationTools.swift:557",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:811, upstream/qm-ios/QM/NativeConversationTools.swift:557",
    "routes": [
     {
      "path": "/api/sessions/:id/fork"
@@ -1211,7 +1211,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/:id/goal/cancel`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:710",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:770",
    "routes": [
     {
      "path": "/api/sessions/:id/goal/cancel"
@@ -1286,7 +1286,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/sessions/row`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:328, upstream/qm-ios/QM/ChatModel.swift:731, upstream/qm-ios/QM/PushNotifications.swift:84",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:332, upstream/qm-ios/QM/ChatModel.swift:791, upstream/qm-ios/QM/PushNotifications.swift:84",
    "routes": [
     {
      "path": "/api/sessions/row"
@@ -1301,7 +1301,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/skills`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/NativeSkills.swift:67, upstream/qm-ios/QM/NativeSkills.swift:378, upstream/qm-ios/QM/NativeSkills.swift:455, upstream/qm-ios/QM/NativeSkills.swift:558",
+   "tool": "upstream/qm-ios/QM/NativeSkills.swift:67, upstream/qm-ios/QM/NativeSkills.swift:378, upstream/qm-ios/QM/NativeSkills.swift:455, upstream/qm-ios/QM/NativeSkills.swift:557",
    "routes": [
     {
      "path": "/api/skills"
@@ -1376,7 +1376,7 @@
    "system_name": "AMATE portal",
    "object": "`/api/turn`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/ChatModel.swift:551, upstream/qm-ios/QM/NativeVoice.swift:639",
+   "tool": "upstream/qm-ios/QM/ChatModel.swift:575, upstream/qm-ios/QM/NativeVoice.swift:639",
    "routes": [
     {
      "path": "/api/turn"
@@ -1639,7 +1639,7 @@
    "system_name": "AMATE portal",
    "object": "サインインの code",
    "verb": "session に換える",
-   "tool": "upstream/qm-ios/QM/APIClient.swift:139",
+   "tool": "upstream/qm-ios/QM/APIClient.swift:143",
    "routes": [
     {
      "path": "/auth/desktop/redeem"
@@ -1676,7 +1676,7 @@
    "system_name": "AMATE portal",
    "object": "`/me`",
    "verb": "要求を出す（method は目録で決めていない）",
-   "tool": "upstream/qm-ios/QM/AppModel.swift:187, upstream/qm-ios/QM/NativeVoice.swift:194",
+   "tool": "upstream/qm-ios/QM/AppModel.swift:248, upstream/qm-ios/QM/NativeVoice.swift:194",
    "routes": [
     {
      "path": "/me"

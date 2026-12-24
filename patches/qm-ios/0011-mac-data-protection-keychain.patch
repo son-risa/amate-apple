@@ -1,13 +1,13 @@
 --- a/QM/SessionVault.swift
 +++ b/QM/SessionVault.swift
-@@ -5,11 +5,15 @@
-   let account: String
+@@ -6,20 +6,28 @@
+   private static let service = "org.qm.portal-session"
  
    private var query: [String: Any] {
 -    [
 +    var query: [String: Any] = [
        kSecClass as String: kSecClassGenericPassword,
-       kSecAttrService as String: "org.qm.portal-session",
+       kSecAttrService as String: Self.service,
        kSecAttrAccount as String: account,
      ]
 +    #if os(macOS) && !AMATE_FILE_KEYCHAIN
@@ -16,4 +16,18 @@
 +    return query
    }
  
-   func read() -> String? {
+   static func accounts() -> [String] {
+-    let request: [String: Any] = [
++    var request: [String: Any] = [
+       kSecClass as String: kSecClassGenericPassword,
+       kSecAttrService as String: service,
+       kSecReturnAttributes as String: true,
+       kSecMatchLimit as String: kSecMatchLimitAll,
+     ]
++    // AMATE: list from the same keychain the items are saved in.
++    #if os(macOS) && !AMATE_FILE_KEYCHAIN
++    request[kSecUseDataProtectionKeychain as String] = true
++    #endif
+     var result: CFTypeRef?
+     let status = SecItemCopyMatching(request as CFDictionary, &result)
+     guard status == errSecSuccess, let items = result as? [[String: Any]] else {

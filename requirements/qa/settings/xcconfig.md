@@ -6,5 +6,5 @@
 - Default: https://app.amate.ai
 - Effect: 端末に workspace の origin が無いときに、アプリが AMATE の portal として呼ぶ origin。Info.plist の QMBaseURL に入る
 - Applies to: ③つなぎ先 (確か)
-- Read at: `upstream/qm-ios/QM/AppModel.swift:53`
+- Read at: `upstream/qm-ios/QM/AppModel.swift:56`
 - Promises: none

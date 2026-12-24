@@ -152,6 +152,24 @@ struct RootView: View {
     )
     .onChange(of: appearance) { NativeThemeStore.shared.enabled = appearance == "custom" }
     .sheet(isPresented: $choosingWorkspace) { WorkspacePicker(model: model) }
+    .onOpenURL { model.openWorkspaceLink($0) }
+    .alert(
+      "Switch to \(model.linkedWorkspace?.host() ?? "this workspace")?",
+      isPresented: Binding(
+        get: { model.linkedWorkspace != nil }, set: { if !$0 { model.linkedWorkspace = nil } })
+    ) {
+      Button("Cancel", role: .cancel) { model.linkedWorkspace = nil }
+      Button("Switch") {
+        choosingWorkspace = false
+        guard model.confirmLinkedWorkspace() else { return }
+        Task { await model.signInOrRestore() }
+      }
+    } message: {
+      Text(
+        model.identity == nil
+          ? "QM will sign in to this workspace."
+          : "You stay signed in here and can switch back from Change workspace.")
+    }
     .confirmationDialog(
       "Sign out of QM?", isPresented: $confirmingSignOut, titleVisibility: .visible
     ) {

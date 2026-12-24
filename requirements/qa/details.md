@@ -38,7 +38,7 @@
 
 ## RD-68
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-68
-- Text: Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace signs out in the same way.
+- Text: Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace keeps the earlier workspace's sign-in and drafts on the device and only asks that workspace to forget this device's notification token. The earlier workspace is signed out in the same way as above from the list of signed-in workspaces.
 - From rows: A-002, D-002, D-003
 - Promises: PRM-68
 

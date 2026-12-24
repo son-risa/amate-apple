@@ -5,8 +5,8 @@
   "promises": {
    "active": 32
   },
-  "tests": 81,
-  "mutations": 45,
+  "tests": 82,
+  "mutations": 46,
   "requirementDetails": 32,
   "nonfunctional": 8,
   "routes": 110,
@@ -95,8 +95,8 @@
    "id": "PRM-68",
    "state": "active",
    "detail": "RD-68",
-   "en": "Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace signs out in the same way.",
-   "ja": "サインアウトでは、この端末の通知の token を忘れるよう AMATE に頼み、端末にある その account の下書きと保存した添付を消し、Keychain から session を消す。workspace を変えるときも同じようにサインアウトする"
+   "en": "Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace keeps the earlier workspace's sign-in and drafts on the device and only asks that workspace to forget this device's notification token. The earlier workspace is signed out in the same way as above from the list of signed-in workspaces.",
+   "ja": "サインアウトでは、この端末の通知の token を忘れるよう AMATE に頼み、端末にある その account の下書きと保存した添付を消し、Keychain から session を消す。workspace を変えるときは、前の workspace のサインインと下書きを端末に残し、その workspace に通知の token を忘れるよう頼むだけにする。前の workspace からは、サインインした workspace の一覧から上と同じようにサインアウトする"
   },
   {
    "id": "PRM-69",

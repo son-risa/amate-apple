@@ -12,5 +12,5 @@
 - Requirement detail RD-85: The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.
 - Entry 1: 部品の画面 `Talk to QM の画面（SC-047）`
   - 条件: マイクの許可（ST-012）があり、AMATE の声の設定が使えるとき
-  - 根拠: `upstream/qm-ios/QM/NativeVoice.swift:1031`
+  - 根拠: `upstream/qm-ios/QM/NativeVoice.swift:1023`
   - Settings that apply: ST-012 (OS の許可:マイク)

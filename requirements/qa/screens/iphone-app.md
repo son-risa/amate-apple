@@ -25,25 +25,25 @@
 ## SC-004 アカウントのメニュー: workspace を変える
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-004
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:264)
+- Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:282)
 - Promises: none
 
 ## SC-005 アカウントのメニュー: サインアウト
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-005
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 操作 A-002 (upstream/qm-ios/QM/QMApp.swift:273)
+- Destination: 操作 A-002 (upstream/qm-ios/QM/QMApp.swift:291)
 - Promises: none
 
 ## SC-006 アカウントのメニュー: 見た目
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-006
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 操作 A-004 (upstream/qm-ios/QM/QMApp.swift:265)
+- Destination: 操作 A-004 (upstream/qm-ios/QM/QMApp.swift:283)
 - Promises: none
 
 ## SC-007 アカウントのメニュー: Web の会話だけ
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-007
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 操作 A-005 (upstream/qm-ios/QM/QMApp.swift:263)
+- Destination: 操作 A-005 (upstream/qm-ios/QM/QMApp.swift:281)
 - Promises: none
 
 ## SC-008 workspace を変える画面
@@ -57,13 +57,13 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-009
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Shown when: portal の session があるのに身元が取れない
-- Source: `upstream/qm-ios/QM/QMApp.swift:206`
+- Source: `upstream/qm-ios/QM/QMApp.swift:224`
 - Promises: none
 
 ## SC-010 接続できない表示: workspace を変える
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-010
 - Kind: メニュー. Parent: SC-009 (workspace に接続できない表示)
-- Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:215)
+- Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:233)
 - Promises: none
 
 ## SC-011 会話（新しい会話も同じ画面）
@@ -121,19 +121,19 @@
 ## SC-019 会話一覧の札: 検索
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-019
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 移る SC-018 (upstream/qm-ios/QM/QMApp.swift:323)
+- Destination: 移る SC-018 (upstream/qm-ios/QM/QMApp.swift:341)
 - Promises: none
 
 ## SC-020 アカウントのメニュー: アーカイブした会話
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-020
 - Kind: メニュー. Parent: SC-003 (会話一覧)
-- Destination: 移る SC-021 (upstream/qm-ios/QM/QMApp.swift:262)
+- Destination: 移る SC-021 (upstream/qm-ios/QM/QMApp.swift:280)
 - Promises: none
 
 ## SC-021 アーカイブした会話
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-021
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
-- Source: `upstream/qm-ios/QM/QMApp.swift:355`
+- Source: `upstream/qm-ios/QM/QMApp.swift:373`
 - Promises: none
 
 ## SC-022 More のタイル: 受信箱
@@ -295,5 +295,5 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-047
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Operations: A-019 (声の通話（端末の OS の通話） / 話す)
-- Source: `upstream/qm-ios/QM/NativeVoice.swift:829`
+- Source: `upstream/qm-ios/QM/NativeVoice.swift:821`
 - Promises: none

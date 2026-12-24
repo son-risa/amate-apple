@@ -16,7 +16,7 @@
     "find": "forInfoDictionaryKey: \"QMBaseURL\""
    },
    "parent": null,
-   "reader": "upstream/qm-ios/QM/AppModel.swift:53"
+   "reader": "upstream/qm-ios/QM/AppModel.swift:56"
   },
   {
    "id": "ST-002",
@@ -51,7 +51,7 @@
     "pick": 2
    },
    "parent": null,
-   "reader": "upstream/qm-ios/QM/AppModel.swift:94"
+   "reader": "upstream/qm-ios/QM/AppModel.swift:126"
   },
   {
    "id": "ST-004",
@@ -68,7 +68,7 @@
     "find": "defaults.string(forKey: \"workspaceOrigin\")"
    },
    "parent": null,
-   "reader": "upstream/qm-ios/QM/AppModel.swift:52"
+   "reader": "upstream/qm-ios/QM/AppModel.swift:55"
   },
   {
    "id": "ST-005",
@@ -309,7 +309,7 @@
     "file": "upstream/qm-ios/QM/AppModel.swift",
     "find": "  static func allowedURL(_ url: URL) -> Bool {"
    },
-   "e": "upstream/qm-ios/QM/AppModel.swift:88"
+   "e": "upstream/qm-ios/QM/AppModel.swift:120"
   },
   "ST-012": {
    "n": "OS の許可:マイク",

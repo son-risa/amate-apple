@@ -23,7 +23,7 @@
   "TST-80": { "name": "AmateTests/UnauthorizedTests/testUnauthorizedAnswerReturnsTheModelToSignedOut", "runner": "xctest", "promises": ["PRM-67"] },
   "TST-81": { "name": "AmateTests/UnauthorizedTests/testFailedCodeRedemptionKeepsTheCurrentSession", "runner": "xctest", "promises": ["PRM-67"] },
   "TST-82": { "name": "AmateTests/SignOutTests/testSignOutForgetsTheDeviceAndRemovesWhatTheAccountLeftOnIt", "runner": "xctest", "promises": ["PRM-68"] },
-  "TST-83": { "name": "AmateTests/SignOutTests/testChangingWorkspaceSignsOutOfTheOldOne", "runner": "xctest", "promises": ["PRM-68"] },
+  "TST-83": { "name": "AmateTests/SignOutTests/testChangingWorkspaceKeepsTheOldSignInButForgetsTheDevice", "runner": "xctest", "promises": ["PRM-68"] },
   "TST-84": { "name": "AmateTests/SignInTests/testSignInUsesAPrivateBrowserSession", "runner": "xctest", "promises": ["PRM-69"] },
   "TST-85": { "name": "AmateTests/SignInTests/testMatchingStateAndCodeAreRedeemedWithTheVerifier", "runner": "xctest", "promises": ["PRM-69"] },
   "TST-86": { "name": "AmateTests/SignInTests/testOtherCallbacksCannotCreateASession", "runner": "xctest", "promises": ["PRM-69"] },
@@ -85,5 +85,6 @@
   "TST-142": { "name": "AmateMacTests/QuickAttachTests/testTheScreenPickerOffersOneWindowOrOneDisplayButNotAMATE", "runner": "xctest-mac", "promises": ["PRM-92"] },
   "TST-143": { "name": "AmateTests/QuietToolTests/testQuietToolsAreNotWorkRows", "runner": "xctest", "promises": ["PRM-93"] },
   "TST-144": { "name": "AmateTests/QuietToolTests/testOtherToolsStayAndOnlyTheyAreListed", "runner": "xctest", "promises": ["PRM-93"] },
-  "TST-145": { "name": "AmateTests/QuietToolTests/testOnlyCallsAndResultsAreLeftOut", "runner": "xctest", "promises": ["PRM-93"] }
+  "TST-145": { "name": "AmateTests/QuietToolTests/testOnlyCallsAndResultsAreLeftOut", "runner": "xctest", "promises": ["PRM-93"] },
+  "TST-146": { "name": "AmateTests/SignOutTests/testSigningOutOfAnEarlierWorkspaceFromTheListRemovesWhatItLeft", "runner": "xctest", "promises": ["PRM-68"] }
 }

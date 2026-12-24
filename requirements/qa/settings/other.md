@@ -6,8 +6,8 @@
 - Default: TestFlight は Release
 - Effect: Debug の build だけが、workspace に http の localhost と私設の address を受ける。Release は https だけ
 - Applies to: ①入口 (確か)
-- Effect on entries: workspace の origin を受けるとき. Before -> after: Release: https だけ → Debug: http の localhost・私設の address も受ける. Source: `upstream/qm-ios/QM/AppModel.swift:88`
-- Read at: `upstream/qm-ios/QM/AppModel.swift:94`
+- Effect on entries: workspace の origin を受けるとき. Before -> after: Release: https だけ → Debug: http の localhost・私設の address も受ける. Source: `upstream/qm-ios/QM/AppModel.swift:120`
+- Read at: `upstream/qm-ios/QM/AppModel.swift:126`
 - Promises: none
 
 ## ST-007 アプリの言語

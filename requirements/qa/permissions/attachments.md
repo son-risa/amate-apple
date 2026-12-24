@@ -30,4 +30,4 @@
 - Requirement detail RD-73: Attachments waiting to be sent are saved per account with complete file protection and left out of device backups. When the signed-in account changes, saved attachments that no draft refers to are deleted.
 - Entry 1: 内部のきっかけ `身元が取れ、前と違う account になったとき`
   - 条件: どの下書きからも指されない添付の写しだけを消す
-  - 根拠: `upstream/qm-ios/QM/AppModel.swift:194`
+  - 根拠: `upstream/qm-ios/QM/AppModel.swift:255`

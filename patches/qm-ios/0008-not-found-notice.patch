@@ -73,8 +73,8 @@
 --- a/QM/ChatView.swift
 +++ b/QM/ChatView.swift
 @@ -42,6 +42,9 @@
-   @State private var composerFocused = false
-   @State private var micPressed = false
+   @State private var widenedApproval = "once"
+   @State private var approvalReceipt: NativeApprovalReceipt?
    @Environment(\.shellNavRoom) private var navRoom
 +  @Environment(\.isPresented) private var isPresented
 +  @Environment(\.dismiss) private var dismiss
@@ -82,7 +82,7 @@
  
    init(
      model: ChatModel, initialSequence: Int? = nil
-@@ -739,6 +742,10 @@
+@@ -686,6 +689,10 @@
            Text(error).font(.footnote).foregroundStyle(.red)
            if model.hasActionError {
              Button("Dismiss") { model.error = nil }

@@ -62,4 +62,4 @@ Inbox・Calendar・Loops は、workspace が許すときだけ出ます。
 
 - アプリは `https://app.amate.ai` の AMATE の portal にサインインします。
 - アカウントのメニューから、別の workspace の住所に切り替えられます。住所は https に限ります。
-- workspace を切り替えると、先にサインアウトします。
+- workspace を切り替えても、前の workspace のサインインは残ります。この端末への前の workspace の通知だけを止めます。前の workspace から抜けるときは、サインイン済みの一覧からサインアウトします。

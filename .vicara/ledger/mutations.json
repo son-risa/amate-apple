@@ -494,5 +494,16 @@
   "why": "呼び出しと結果のほか（思考など）でも、その名の付いた行を消す",
   "by": "ledger-2026-12-15",
   "promise": "PRM-93"
+ },
+ {
+  "file": "upstream/qm-ios/QM/AppModel.swift",
+  "find": "DraftStore.removeAccount(workspace.absoluteString + user)",
+  "replace": "_ = user",
+  "expect_red": [
+   "TST-146"
+  ],
+  "why": "一覧から前の workspace を抜けても、その account の下書きと保存した添付を消さない",
+  "by": "ledger-2026-12-24",
+  "promise": "PRM-68"
  }
 ]
