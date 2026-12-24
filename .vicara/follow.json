@@ -2,7 +2,7 @@
  "mode": "list",
  "units": [
   {
-   "code": "^(?:Amate|patches|upstream/qm-ios/QM)/",
+   "code": "^(?:(?:Amate|AmateMac|AmateDesk|patches|upstream/qm-ios/QM)/|project\\.yml$)",
    "name": "$0",
    "needs": {
     "promise": {
