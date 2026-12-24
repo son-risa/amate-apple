@@ -193,13 +193,7 @@ struct WelcomeView: View {
             }
             if model.client != nil {
               Button {
-                Task {
-                  if model.client?.hasSession == true {
-                    await model.restore()
-                  } else {
-                    await model.authenticate()
-                  }
-                }
+                Task { await model.signInOrRestore() }
               } label: {
                 HStack(spacing: 14) {
                   Image(systemName: "person.crop.circle")
@@ -232,15 +226,11 @@ struct WelcomeView: View {
                   Text(model.client == nil ? "Choose workspace" : "Change workspace")
                     .font(.headline)
                   if let url = model.client?.baseURL {
-                    Text(
-                      url.host().map { host in
-                        url.port.map { "\(host):\($0)" } ?? host
-                      } ?? url.absoluteString
-                    )
-                    .font(.footnote)
-                    .foregroundStyle(QMTheme.navy.opacity(0.7))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
+                    Text(AppModel.workspaceLabel(url))
+                      .font(.footnote)
+                      .foregroundStyle(QMTheme.navy.opacity(0.7))
+                      .lineLimit(1)
+                      .truncationMode(.middle)
                   }
                 }
                 Spacer(minLength: 8)
@@ -327,5 +317,11 @@ struct NativeWave: View {
     .frame(maxWidth: 25, maxHeight: 16)
     .clipped()
     .accessibilityLabel("Working")
+  }
+}
+
+struct NativeWorkingMark: View {
+  var body: some View {
+    NativeWave().frame(width: 19, height: 12).foregroundStyle(.blue).accessibilityHidden(true)
   }
 }
