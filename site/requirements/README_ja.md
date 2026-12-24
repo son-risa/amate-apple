@@ -1,4 +1,4 @@
-<!-- source: README.md@433daedf24e9 -->
+<!-- source: README.md@fe6ff656859e -->
 # amate（iPhone・Mac）の要件 7 覧
 
 amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main のコードを読んで書きました（初めは 9e44e08、広げたのは 6081ee0）。いまは次の範囲だけを行にしています。
@@ -60,9 +60,11 @@ node <req-tools>/facts.ts --config <req-tools>/systems/amate-apple/links.json --
 
 facts の行は `requirements/facts.json` を作り直します。約束・試験・変異の的・覧ごとの行の数と、約束ごとの文です。ホーム（docs.amate.ai）は 7 覧の代わりにこの file を読みます。commit も日付も入れないので、変わるのは 7 覧・要件詳細・非機能要件リスト・台帳を変えたときだけです。QA の資料と同じ PR で流し、CI が `--check` で照らします。
 
-頁の台本 `build.ts`（雛形は `page.html`）は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。頁も QA の資料も、CI が固定している req-tools の commit（いまは 6d5dafd）1 つで作ります。版を分けると、QA の資料の `source.json` に書く道具の hash が CI と違い、CI が赤になります。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
+頁の台本 `build.ts`（雛形は `page.html`）は公開の son-risa/req-tools に在り、`<req-tools>` はその置き場です。頁も QA の資料も、CI が固定している req-tools の commit（いまは 2c87e93）1 つで作ります。版を分けると、QA の資料の `source.json` に書く道具の hash が CI と違い、CI が赤になります。台本は頁を作る前に手順を 6 覧に照らし、段の誰が変えない設定を段が名指すと止まります（段の誰と設定の行の `who` は、権限の列の名で揃えます）。
 
 CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts --check`・`check.ts` と、固定した req-tools の `qa/generate.ts --check`・`facts.ts --check`・`pages.ts` を流し、どれかが 1 で終わったら赤にします。`pages.ts` は `site/doc-sources.json`（`site/en`・`site/ja` の頁ごとに、頁が説明するコードの道を書いた対応表）を読みます。CI は対応表がすべての頁を載せ、実在する道だけを書いているかを見るだけです。頁を最後に直した後か見直した後に、その道への commit がある頁は、son-risa/req-tools の毎日の仕事が issue に出します。頁をコードと照らして直すところが無ければ、その頁の `reviewed` をそのときの commit の sha にします。`--check` は書き出さずに、今の file と作り直した結果が同じかだけを見ます。
+
+PR では、CI が req-tools の `drift.ts --pr` も `.vicara/follow.json` の設定で流します。変えたコードのうち、変異の的で結んだ約束が同じ PR で変わっていない file を並べます。いまは並べるだけで、赤にはしません。動きが変わらない直しなら、commit 文に `No-Change: <file の道>: <10 字以上の理由>` と書きます。
 
 `check.ts` は次を確かめます。
 

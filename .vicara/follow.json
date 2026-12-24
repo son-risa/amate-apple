@@ -1,0 +1,14 @@
+{
+ "mode": "list",
+ "units": [
+  {
+   "code": "^(?:Amate|patches|upstream/qm-ios/QM)/",
+   "name": "$0",
+   "needs": {
+    "promise": {
+     "by": "targets"
+    }
+   }
+  }
+ ]
+}
