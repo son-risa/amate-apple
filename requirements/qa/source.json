@@ -5,11 +5,11 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "e22212c7ebefe60a1ce9d6ae0439c63efda1d71d4641f52bb54f6b13ddb759c0",
-  "site/requirements/data/details.json": "cce6a315319e433ec7bb8d9c9b05a3dda1e6bd3b082824b66457eb826c212f45",
+  "site/requirements/data/details.json": "5ce74006c654b82ed8219c5c12595d4a0ef45e5e52287d7017b9954c249a276c",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
-  "(outside the tree) lists[0]": "60353794d14f61e4612e45366191e4b1f70427fc293076dd279f7d652434976c",
-  ".vicara/ledger/promises.json": "3b648ab6b4e69933268e6398bf873b7a53c87175fa38afb22e89e0d8ecc432b9"
+  "(outside the tree) lists[0]": "8a5734628e5113a15ae1a334ea8f52d5cd49a0fde9384d28883c0b7b07001da1",
+  ".vicara/ledger/promises.json": "500e98edcf59d34e790028abd944a9c83960ed25a2098b748e90cfd49da26a94"
  },
  "promises": {
   "active": 32,
@@ -23,12 +23,12 @@
  "files": {
   "SKILL.md": "98d3fc325a88e3552d0378801357557935681b395c5720cfe7a168c2a9facb13",
   "answering.md": "5fba9488968beb02d62c72a7ab1a3766cb8d640cd290c37be107172be70d79f7",
-  "data/attachments.md": "aa52b951ddff119c19bae49ff085f8b9f9254a60429a5cd56b1973078a149171",
-  "data/drafts.md": "f3482cc3be3a550b7965b3f279310fd9496109f93bc3f19e561b19267859338c",
+  "data/attachments.md": "62599334fdb0f3bbc2aa4ecda36f805de697c73b20885a5835f4a9610f289ee8",
+  "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "92cd01c78b4f22e523f1086f3a1e4f4d2ff81fe941c0bceb1874df9a4dedb907",
-  "external/X-01.md": "a1706ed56f71c04e5fd858774761568c6ff6da6c03af12661550704cf54152c0",
+  "details.md": "b3f3cb67331f25ceb02c069c8ed25401beec71eae4358c93ee44a348b9cd1817",
+  "external/X-01.md": "97593aa47b571ba7c662ae843201c45b6b12b7ac6244ba2a3c80766409bdbda5",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "0a99b08b7a7ad1777ac41fce7818e8bb8e83426b590b65d62e05a6676f7b95f8",
   "external/X-04.md": "48f18869d295db380c94911749000092438e5013c783f087a776fe7a8abecdec",
@@ -49,7 +49,7 @@
   "permissions/notification-permission.md": "5311f4fe5e70bf233cf1bd4711938f7fe8f3f7884ff3ff260a184e84ae76e78d",
   "permissions/notifications-presentation.md": "f642fcc0d9cb67816ddfe5195b823328db3c6cb18492205790e3f4f49fc90618",
   "permissions/notifications-tap-to-open.md": "6692244e41a19184a1a2bf5b781a73844c45900f2fba3d65bcbcc84ef42c8fa0",
-  "permissions/portal-session.md": "f5c6ca4b34400cd9467fcbb17f847c83f689cb745523cf09203881155262f43f",
+  "permissions/portal-session.md": "0c9810d23d57bb23ac9c86cb6811fc23af49d356345defda754090476441a86f",
   "permissions/quick-ask-shortcut.md": "26287941dfd70854d2aff596267737f17e9340fe3cd781d0fcf5309440542f61",
   "permissions/recordings.md": "f4525aa93576aeaff7909a7be5fee4804a5c464d2ae50d184c08e0f007cdf55b",
   "permissions/screen-captures.md": "3b6c5b09e0ab169344d57466b4f005bf47f8e444001602375ef557337f85fb25",

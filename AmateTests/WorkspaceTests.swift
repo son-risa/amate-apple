@@ -37,7 +37,8 @@ private func waitForCall(_ server: NativeRouteProtocol.Server, _ route: String) 
 }
 
 /// Signing out asks AMATE to forget this device's notice token, removes the account's drafts and
-/// saved attachments, and removes the session; changing workspace signs out the same way (RD-68).
+/// saved attachments, and removes the session. Changing workspace keeps the earlier sign-in and only
+/// forgets the device there; the earlier workspace is signed out from the list (RD-68).
 @MainActor
 final class SignOutTests: XCTestCase {
   func testSignOutForgetsTheDeviceAndRemovesWhatTheAccountLeftOnIt() async throws {
@@ -60,7 +61,7 @@ final class SignOutTests: XCTestCase {
     XCTAssertNil(client.vault.read())
   }
 
-  func testChangingWorkspaceSignsOutOfTheOldOne() async throws {
+  func testChangingWorkspaceKeepsTheOldSignInButForgetsTheDevice() async throws {
     let server = NativeRouteProtocol.Server()
     let (model, account) = try signedInModel(server)
     let old = try XCTUnwrap(model.client)
@@ -71,10 +72,35 @@ final class SignOutTests: XCTestCase {
 
     let removal = try await waitForCall(server, "DELETE /api/push/device")
     XCTAssertEqual(removal.parameters["token"], "0a1b")
-    XCTAssertFalse(FileManager.default.fileExists(atPath: draft.file.path))
-    XCTAssertFalse(old.hasSession)
-    XCTAssertNil(old.vault.read())
+    XCTAssertTrue(FileManager.default.fileExists(atPath: draft.file.path))
+    XCTAssertEqual(old.vault.read(), "signed-in-session")
+    XCTAssertTrue(model.signedInWorkspaces().contains(old.baseURL))
     XCTAssertFalse(model.client === old)
+    old.signOut()
+  }
+
+  func testSigningOutOfAnEarlierWorkspaceFromTheListRemovesWhatItLeft() async throws {
+    let server = NativeRouteProtocol.Server()
+    let (model, account) = try signedInModel(server)
+    let old = try XCTUnwrap(model.client)
+    old.vault.setUser("alice")
+    let draft = DraftStore(account: account, thread: "web:alice:one")
+    try draft.write(.init(text: "unsent"))
+    let attachment = try savedAttachment(account)
+    try model.selectWorkspace("https://\(UUID().uuidString.lowercased()).example")
+    _ = try await waitForCall(server, "DELETE /api/push/device")
+    let removals = server.calls(to: "DELETE /api/push/device").count
+
+    model.signOut(of: old.baseURL)
+
+    for _ in 0..<500 where server.calls(to: "DELETE /api/push/device").count == removals {
+      try await Task.sleep(for: .milliseconds(10))
+    }
+    XCTAssertEqual(server.calls(to: "DELETE /api/push/device").count, removals + 1)
+    XCTAssertFalse(FileManager.default.fileExists(atPath: draft.file.path))
+    XCTAssertFalse(FileManager.default.fileExists(atPath: attachment.path))
+    XCTAssertNil(old.vault.read())
+    XCTAssertFalse(model.signedInWorkspaces().contains(old.baseURL))
   }
 }
 

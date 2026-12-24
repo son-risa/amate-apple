@@ -23,7 +23,7 @@
 - Note: push の端末の登録を外し（/api/push/device）、その account の下書きを消し、Keychain の項目を消して状態を戻す
 - Promises: PRM-67 (RD-67), PRM-68 (RD-68)
 - Requirement detail RD-67: When AMATE answers any request with 401, the app signs out at once: it drops the session, deletes it from the Keychain and goes back to the signed-out start. The only exception is the request that turns a sign-in code into a session.
-- Requirement detail RD-68: Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace signs out in the same way.
+- Requirement detail RD-68: Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace keeps the earlier workspace's sign-in and drafts on the device and only asks that workspace to forget this device's notification token. The earlier workspace is signed out in the same way as above from the list of signed-in workspaces.
 - Entry 1: 部品の画面 `アカウントのメニューの Sign out（SC-005）の確かめの dialog`
   - Permissions: サインイン前の人 該当しない / サインインした利用者 可 / 仕組み 該当しない
   - 根拠: `upstream/qm-ios/QM/QMApp.swift:162`
