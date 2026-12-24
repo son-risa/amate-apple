@@ -6,6 +6,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@（使えません）" } }
       }
     },
+    "%@ unavailable" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ は使えません" } }
+      }
+    },
     "%@, with %@" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%1$@、参加者 %2$@" } }
@@ -160,6 +165,11 @@
     "Add a model" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "モデルを足す" } }
+      }
+    },
+    "Add a workspace" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "ワークスペースを追加" } }
       }
     },
     "Add App…" : {
@@ -1452,6 +1462,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "保存した添付を開けませんでした。外してから、もう一度ファイルを添付してください。" } }
       }
     },
+    "Couldn’t stop" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止められませんでした" } }
+      }
+    },
     "Create" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "作る" } }
@@ -1541,6 +1556,16 @@
     "Decision" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "判断" } }
+      }
+    },
+    "Decline" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "断る" } }
+      }
+    },
+    "Decline all" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "すべて断る" } }
       }
     },
     "Default" : {
@@ -2212,6 +2237,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ホスト" } }
       }
     },
+    "How long this approval lasts" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "この承認の有効期間" } }
+      }
+    },
     "HTML file" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "HTML ファイル" } }
@@ -2336,6 +2366,11 @@
     "Last event" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "最後のイベント" } }
+      }
+    },
+    "last known: %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "最後に分かった状態: %@" } }
       }
     },
     "Last run" : {
@@ -2664,6 +2699,11 @@
     "Loading sources" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "ソースを読み込み中" } }
+      }
+    },
+    "Loading subagents…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントを読み込み中…" } }
       }
     },
     "Loading version history…" : {
@@ -3085,6 +3125,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "声を聞き取れませんでした。もう一度録音してください。" } }
       }
     },
+    "No subagents yet" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントはまだいません" } }
+      }
+    },
     "No subject" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "件名なし" } }
@@ -3304,6 +3349,16 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Opens AMATE's permissions in Settings" } },
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "設定で AMATE の許可を開きます" } }
+      }
+    },
+    "Options for %@" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ のオプション" } }
+      }
+    },
+    "Or say what to change" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "または、変えてほしい点を書いてください" } }
       }
     },
     "Organization default" : {
@@ -3681,6 +3736,11 @@
     "Read-only agent" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み取り専用のエージェント" } }
+      }
+    },
+    "Read-only subagent" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "読み取り専用のサブエージェント" } }
       }
     },
     "Reading file" : {
@@ -4394,6 +4454,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE に送っています…" } }
       }
     },
+    "Sending your decision…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "判断を送っています…" } }
+      }
+    },
     "Sending your request to QM…" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Sending your request to AMATE…" } },
@@ -4571,6 +4636,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "この欄の会話を表示または非表示" } }
       }
     },
+    "Show or hide the subagents" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントを表示・非表示" } }
+      }
+    },
     "Showing first results." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "最初の結果だけを表示しています。" } }
@@ -4602,6 +4672,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウト" } }
       }
     },
+    "Sign out of %@?" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ からサインアウトしますか？" } }
+      }
+    },
     "Sign Out of AMATE" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "AMATE からサインアウト" } }
@@ -4626,6 +4701,11 @@
     "Signed in as" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインイン中のアカウント" } }
+      }
+    },
+    "Signed out" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サインアウトしました" } }
       }
     },
     "Signed webhook" : {
@@ -4734,6 +4814,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "始めました" } }
       }
     },
+    "started" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "開始済み" } }
+      }
+    },
+    "starting" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "開始中" } }
+      }
+    },
     "Starting…" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "始めています…" } }
@@ -4829,6 +4919,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "応答を止めています" } }
       }
     },
+    "Stopping…" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "止めています…" } }
+      }
+    },
     "Stops recording and puts the text in the message field" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "録音を止めて、文字をメッセージ欄に入れます" } }
@@ -4849,6 +4944,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "Stripe" } }
       }
     },
+    "Subagent conversations update automatically." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントの会話は自動で更新されます。" } }
+      }
+    },
+    "Subagents" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェント" } }
+      }
+    },
     "Subject" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "件名" } }
@@ -4862,6 +4967,16 @@
     "Subscription connected" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブスクリプションでつながっています" } }
+      }
+    },
+    "Switch" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "切り替える" } }
+      }
+    },
+    "Switch to %@?" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ に切り替えますか？" } }
       }
     },
     "Sync now" : {
@@ -4883,6 +4998,11 @@
     "Talk to this agent directly?" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "このエージェントと直接話しますか？" } }
+      }
+    },
+    "Talk to this subagent directly?" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このサブエージェントと直接話しますか？" } }
       }
     },
     "Tap to pick up where you left off." : {
@@ -5269,6 +5389,11 @@
     "This skill takes precedence over a broader version with the same name." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "同じ名前で範囲の広い版より、このスキルが優先されます。" } }
+      }
+    },
+    "This subagent updates automatically. View the conversation that delegated this work." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "このサブエージェントは自動で更新されます。この仕事を任せた会話を見てください。" } }
       }
     },
     "This version will become available in its scope again." : {
@@ -5673,6 +5798,16 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "エージェントを見る" } }
       }
     },
+    "View subagent conversation" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントの会話を見る" } }
+      }
+    },
+    "View subagents" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "サブエージェントを見る" } }
+      }
+    },
     "View the full image" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "画像を全体で見る" } }
@@ -5967,6 +6102,11 @@
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分のワークスペース" } }
       }
     },
+    "Your workspaces" : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分のワークスペース" } }
+      }
+    },
     "Yours" : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "自分" } }
@@ -5975,6 +6115,11 @@
     "You’ll be speaking directly to %@, a delegated agent. Spoken requests may change the work it reports to its parent conversation." : {
       "localizations" : {
         "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ と直接話します。これは仕事を任されたエージェントです。話した依頼によって、親の会話へ報告する仕事が変わることがあります。" } }
+      }
+    },
+    "You’ll be speaking directly to %@, a delegated subagent. Spoken requests may change the work it reports to its parent conversation." : {
+      "localizations" : {
+        "ja" : { "stringUnit" : { "state" : "translated", "value" : "%@ と直接話します。これは仕事を任されたサブエージェントです。話した依頼によって、親の会話へ報告する仕事が変わることがあります。" } }
       }
     },
     "“%@” is not available to your account." : {

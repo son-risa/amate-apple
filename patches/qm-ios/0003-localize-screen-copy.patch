@@ -1,14 +1,18 @@
 --- a/QM/ChatView.swift
 +++ b/QM/ChatView.swift
-@@ -964,7 +964,7 @@
+@@ -867,9 +867,9 @@
    }
  
-   private var composerTextField: some View {
--    let placeholder = model.activeRunID == nil ? "Message QM" : "Queue a message"
-+    let placeholder = Bundle.main.localizedString(forKey: model.activeRunID == nil ? "Message QM" : "Queue a message", value: nil, table: nil)
-     return ComposerField(
-       text: $model.draft, focused: $composerFocused, placeholder: placeholder,
-       maxLines: verticalSizeClass == .compact ? 1 : dynamicTypeSize.isAccessibilitySize ? 3 : 8,
+   private var composerPlaceholder: String {
+-    if model.deciding { return "Sending your decision…" }
+-    if !declinedByReply.isEmpty { return "Or say what to change" }
+-    return model.activeRunID == nil ? "Message QM" : "Queue a message"
++    if model.deciding { return Bundle.main.localizedString(forKey: "Sending your decision…", value: nil, table: nil) }
++    if !declinedByReply.isEmpty { return Bundle.main.localizedString(forKey: "Or say what to change", value: nil, table: nil) }
++    return Bundle.main.localizedString(forKey: model.activeRunID == nil ? "Message QM" : "Queue a message", value: nil, table: nil)
+   }
+ 
+   private func composer(_ proxy: ScrollViewProxy, viewport: CGFloat) -> some View {
 --- a/QM/NativeApps.swift
 +++ b/QM/NativeApps.swift
 @@ -70,7 +70,7 @@
