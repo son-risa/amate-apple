@@ -171,7 +171,7 @@
      ]
     }
    ],
-   "note": "今と違う origin なら先にサインアウトする（A-002 と同じ処理）",
+   "note": "今と違う origin に替えても、前の workspace のサインインと下書きは端末に残し、通知の登録だけ外す。前の workspace から抜けるのはサインイン済みの一覧から（RD-68）",
    "at": [
     "upstream/qm-ios/QM/AppModel.swift:64"
    ]

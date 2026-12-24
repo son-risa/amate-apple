@@ -8,7 +8,7 @@
   "site/requirements/data/details.json": "5ce74006c654b82ed8219c5c12595d4a0ef45e5e52287d7017b9954c249a276c",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
-  "(outside the tree) lists[0]": "247f66238b6d31f8e6538479814fc453b8fcf40c7c792eebde05c23b00cbe322",
+  "(outside the tree) lists[0]": "f12fe917026f057c2a98d4dbf7e0980b702977f8674ce9c28dc418b3d6d388a9",
   ".vicara/ledger/promises.json": "500e98edcf59d34e790028abd944a9c83960ed25a2098b748e90cfd49da26a94"
  },
  "promises": {
@@ -56,7 +56,7 @@
   "permissions/text-selected-in-other-apps.md": "c0de54e513643112c64e018c54baa2dd25c2866212f7988d7cfd3b16a44795c3",
   "permissions/voice-calls.md": "e4cbfbeaf0c034fa749f5e0177cbc93c576753a3001bb5c8f4ad467639d572f0",
   "permissions/web-only-flag.md": "d9c96ebcc21bb33d359beedc4435e31ca2e6f0ede054d6cf918a9e3047e78bdb",
-  "permissions/workspace-origin.md": "c694980e259c9601e3a495c6485734e0a9a9578107121b70bc3e89d87621318a",
+  "permissions/workspace-origin.md": "f2d9378c127d1738ff7e3e0885d92efc9766bc6c2062cc3c4b36df79e16d5dfd",
   "screens/iphone-app.md": "805a8d1bf067ffd129a8f89d584e71cef166acc36c40f11e19750a1af8d6793f",
   "screens/mac-app.md": "df44fa2434d24189a5379df20ed694dbad092243e75a639d06e7c22a20957af1",
   "settings/OS_の許可.md": "ed0a1521121d1c7dd1fa92e62ad4fcfc177b82a1bd9e7e34e2a73d60b86247f2",
