@@ -1,0 +1,14 @@
+{
+ "mode": "list",
+ "units": [
+  {
+   "code": "^(?:(?:Amate|AmateMac|AmateDesk|patches|upstream/qm-ios/QM)/|project\\.yml$)",
+   "name": "$0",
+   "needs": {
+    "promise": {
+     "by": "targets"
+    }
+   }
+  }
+ ]
+}
