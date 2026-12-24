@@ -10,6 +10,6 @@
 - Promises: PRM-74 (RD-74)
 - Requirement detail RD-74: Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.
 - Entry 1: 部品の画面 `会話の添付を押す（SC-011）`
-  - 根拠: `upstream/qm-ios/QM/ChatView.swift:782`
+  - 根拠: `upstream/qm-ios/QM/ChatView.swift:729`
 - Entry 2: 部品の画面 `Files の行を押す（SC-038）`
   - 根拠: `upstream/qm-ios/QM/NativeFiles.swift:247`

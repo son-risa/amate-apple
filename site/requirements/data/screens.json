@@ -66,7 +66,7 @@
      "find": "      Toggle(\"Web conversations only\", isOn: $webOnly)\n      Button(\"Change workspace\") { choosingWorkspace = true }",
      "pick": 2
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:264"
+    "at": "upstream/qm-ios/QM/QMApp.swift:282"
    }
   },
   {
@@ -82,7 +82,7 @@
      "file": "upstream/qm-ios/QM/QMApp.swift",
      "find": "Button(\"Sign out\", role: .destructive) { confirmingSignOut = true }"
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:273"
+    "at": "upstream/qm-ios/QM/QMApp.swift:291"
    }
   },
   {
@@ -98,7 +98,7 @@
      "file": "upstream/qm-ios/QM/QMApp.swift",
      "find": "Picker(\"App appearance\", selection: $appearance) {"
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:265"
+    "at": "upstream/qm-ios/QM/QMApp.swift:283"
    }
   },
   {
@@ -114,7 +114,7 @@
      "file": "upstream/qm-ios/QM/QMApp.swift",
      "find": "Toggle(\"Web conversations only\", isOn: $webOnly)"
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:263"
+    "at": "upstream/qm-ios/QM/QMApp.swift:281"
    }
   },
   {
@@ -146,7 +146,7 @@
    "show_when": [
     "portal の session があるのに身元が取れない"
    ],
-   "file": "upstream/qm-ios/QM/QMApp.swift:206"
+   "file": "upstream/qm-ios/QM/QMApp.swift:224"
   },
   {
    "id": "SC-010",
@@ -162,7 +162,7 @@
      "find": "        Button(\"Change workspace\") { choosingWorkspace = true }\n      }",
      "pick": 1
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:215"
+    "at": "upstream/qm-ios/QM/QMApp.swift:233"
    }
   },
   {
@@ -306,7 +306,7 @@
      "file": "upstream/qm-ios/QM/QMApp.swift",
      "find": "NavigationLink(value: Page.search) {"
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:323"
+    "at": "upstream/qm-ios/QM/QMApp.swift:341"
    }
   },
   {
@@ -322,7 +322,7 @@
      "file": "upstream/qm-ios/QM/QMApp.swift",
      "find": "NavigationLink(\"Archived conversations\", value: Page.archived)"
     },
-    "at": "upstream/qm-ios/QM/QMApp.swift:262"
+    "at": "upstream/qm-ios/QM/QMApp.swift:280"
    }
   },
   {
@@ -336,7 +336,7 @@
     "find": "  private var archivedConversations: some View {"
    },
    "ops": [],
-   "file": "upstream/qm-ios/QM/QMApp.swift:355"
+   "file": "upstream/qm-ios/QM/QMApp.swift:373"
   },
   {
    "id": "SC-022",
@@ -732,7 +732,7 @@
    "ops": [
     "A-019"
    ],
-   "file": "upstream/qm-ios/QM/NativeVoice.swift:829"
+   "file": "upstream/qm-ios/QM/NativeVoice.swift:821"
   },
   {
    "id": "SC-048",

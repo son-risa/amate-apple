@@ -10,7 +10,7 @@
 - Requirement detail RD-72: Drafts are saved per account with complete file protection, so they cannot be read while the device is locked, and their folder is left out of device backups. A draft that cannot be read is set aside, not overwritten.
 - Entry 1: 部品の画面 `会話の入力欄（SC-011）`
   - 条件: 入力欄の文・添付・Model and effort の選びが変わるたび
-  - 根拠: `upstream/qm-ios/QM/ChatView.swift:261`
+  - 根拠: `upstream/qm-ios/QM/ChatView.swift:281`
 
 ## A-009 下書き（端末の file・D-002） × 一覧
 - Page: https://docs.amate.ai/apple/requirements/#op-A-009
@@ -21,7 +21,7 @@
 - Promises: none
 - Entry 1: 部品の画面 `会話一覧（SC-003）`
   - 条件: 文・送り待ち・添付のどれかを持ち、AMATE の一覧に無い下書きだけを、端末だけの会話として混ぜる
-  - 根拠: `upstream/qm-ios/QM/AppModel.swift:209`
+  - 根拠: `upstream/qm-ios/QM/AppModel.swift:271`
 
 ## A-010 下書き（端末の file・D-002） × 取得
 - Page: https://docs.amate.ai/apple/requirements/#op-A-010
@@ -32,4 +32,4 @@
 - Promises: PRM-93 (RD-93)
 - Requirement detail RD-93: When the agent ends its turn without a reply (finish_silently or stay_silent), the conversation shows neither the call nor its result, and the call is not counted with the tools it used. The other tools' rows stay as they are.
 - Entry 1: 部品の画面 `会話を開く（SC-011）`
-  - 根拠: `upstream/qm-ios/QM/QMApp.swift:294`
+  - 根拠: `upstream/qm-ios/QM/QMApp.swift:312`

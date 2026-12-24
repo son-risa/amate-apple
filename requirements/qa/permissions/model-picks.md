@@ -9,4 +9,4 @@
 - Promises: none
 - Entry 1: 部品の画面 `会話の Model and effort（SC-011）`
   - 条件: AMATE の runtime の設定にモデルがあるとき
-  - 根拠: `upstream/qm-ios/QM/ChatView.swift:997`
+  - 根拠: `upstream/qm-ios/QM/ChatView.swift:1027`

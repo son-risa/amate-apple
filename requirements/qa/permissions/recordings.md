@@ -11,5 +11,5 @@
 - Requirement detail RD-74: Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.
 - Entry 1: 部品の画面 `会話の入力欄のマイク（SC-011）`
   - 条件: マイクの許可（ST-012）があるとき
-  - 根拠: `upstream/qm-ios/QM/ChatView.swift:906`
+  - 根拠: `upstream/qm-ios/QM/ChatView.swift:928`
   - Settings that apply: ST-012 (OS の許可:マイク)

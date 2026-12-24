@@ -32,7 +32,7 @@
       "find": "  func request(\n",
       "pick": 1
      },
-     "at": "upstream/qm-ios/QM/APIClient.swift:68"
+     "at": "upstream/qm-ios/QM/APIClient.swift:72"
     }
    ],
    "outside": [],
@@ -226,7 +226,7 @@
      "file": "upstream/qm-ios/QM/MessageMarkdown.swift",
      "find": "\\.openURL,"
     },
-    "at": "upstream/qm-ios/QM/MessageMarkdown.swift:81"
+    "at": "upstream/qm-ios/QM/MessageMarkdown.swift:82"
    },
    {
     "entry": "マイクの許可が無いときの iOS の設定を開く案内",

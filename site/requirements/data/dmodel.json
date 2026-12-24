@@ -17,9 +17,9 @@
    "gap": [],
    "at_mark": {
     "file": "upstream/qm-ios/QM/SessionVault.swift",
-    "find": "kSecAttrService as String: \"org.qm.portal-session\""
+    "find": "private static let service = \"org.qm.portal-session\""
    },
-   "at": "upstream/qm-ios/QM/SessionVault.swift:10"
+   "at": "upstream/qm-ios/QM/SessionVault.swift:6"
   },
   {
    "id": "drafts",

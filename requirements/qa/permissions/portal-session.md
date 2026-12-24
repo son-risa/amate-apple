@@ -13,7 +13,7 @@
 - Requirement detail RD-75: The app registers the qm and qm-desktop URL schemes only to receive the answer of a sign-in or a connection it started itself in the browser sheet. A link with these schemes opened from elsewhere is not acted on, and the app declares no universal links.
 - Entry 1: 部品の画面 `サインインの画面の Sign in（SC-002）`
   - 条件: workspace の origin が決まっているとき
-  - 根拠: `upstream/qm-ios/QM/Theme.swift:200`
+  - 根拠: `upstream/qm-ios/QM/Theme.swift:196`
 
 ## A-002 portal の session（端末の Keychain の項目） × サインアウトする
 - Page: https://docs.amate.ai/apple/requirements/#op-A-002
@@ -26,8 +26,8 @@
 - Requirement detail RD-68: Signing out asks AMATE to forget this device's notification token, deletes the account's drafts and saved attachments on the device, and deletes the session from the Keychain. Changing the workspace keeps the earlier workspace's sign-in and drafts on the device and only asks that workspace to forget this device's notification token. The earlier workspace is signed out in the same way as above from the list of signed-in workspaces.
 - Entry 1: 部品の画面 `アカウントのメニューの Sign out（SC-005）の確かめの dialog`
   - Permissions: サインイン前の人 該当しない / サインインした利用者 可 / 仕組み 該当しない
-  - 根拠: `upstream/qm-ios/QM/QMApp.swift:162`
+  - 根拠: `upstream/qm-ios/QM/QMApp.swift:180`
 - Entry 2: 内部のきっかけ `AMATE の答えが 401 のとき`
   - Permissions: サインイン前の人 該当しない / サインインした利用者 該当しない / 仕組み 条件つき
   - 条件: どの要求でも、答えの status が 401 のとき
-  - 根拠: `upstream/qm-ios/QM/APIClient.swift:281`
+  - 根拠: `upstream/qm-ios/QM/APIClient.swift:285`

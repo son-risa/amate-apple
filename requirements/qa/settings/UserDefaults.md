@@ -6,7 +6,7 @@
 - Default: 読み口の行に無し（無ければ QMBaseURL）
 - Effect: アプリが呼ぶ AMATE の portal の origin
 - Applies to: ③つなぎ先 (確か)
-- Read at: `upstream/qm-ios/QM/AppModel.swift:52`
+- Read at: `upstream/qm-ios/QM/AppModel.swift:55`
 - Promises: PRM-81 (RD-81)
 - Requirement detail RD-81: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
 

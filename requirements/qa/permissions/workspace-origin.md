@@ -10,5 +10,5 @@
 - Requirement detail RD-81: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
 - Entry 1: 部品の画面 `workspace を変える画面（SC-008）`
   - 条件: https の origin（path・query・利用者の名を持たない）。Debug の build では http の localhost と私設の address も受ける（ST-003）
-  - 根拠: `upstream/qm-ios/QM/WorkspacePicker.swift:125`
+  - 根拠: `upstream/qm-ios/QM/WorkspacePicker.swift:192`
   - Settings that apply: ST-003 (build の構成（Debug・Release）)

@@ -10,4 +10,4 @@
 - Requirement detail RD-80: The app asks for permission to show notifications, and registers with APNs, only when AMATE reports that the person may receive notices (the push permission). The device's notification token is sent only to AMATE.
 - Entry 1: 内部のきっかけ `身元が取れたとき`
   - 条件: 身元の permissions に push があり、この account で初めて身元が取れたとき
-  - 根拠: `upstream/qm-ios/QM/AppModel.swift:203`
+  - 根拠: `upstream/qm-ios/QM/AppModel.swift:265`
