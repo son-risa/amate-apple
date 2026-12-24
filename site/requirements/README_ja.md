@@ -1,4 +1,4 @@
-<!-- source: README.md@fe6ff656859e -->
+<!-- source: README.md@47412c7c05a2 -->
 # amate（iPhone・Mac）の要件 7 覧
 
 amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目・外部システム・外部の物×処理・データモデル・手順）にしたデータです。amate-apple の main のコードを読んで書きました（初めは 9e44e08、広げたのは 6081ee0）。いまは次の範囲だけを行にしています。
@@ -64,7 +64,7 @@ facts の行は `requirements/facts.json` を作り直します。約束・試�
 
 CI（`.github/workflows/requirements.yml`）は `routes.ts --check`・`places.ts --check`・`check.ts` と、固定した req-tools の `qa/generate.ts --check`・`facts.ts --check`・`pages.ts` を流し、どれかが 1 で終わったら赤にします。`pages.ts` は `site/doc-sources.json`（`site/en`・`site/ja` の頁ごとに、頁が説明するコードの道を書いた対応表）を読みます。CI は対応表がすべての頁を載せ、実在する道だけを書いているかを見るだけです。頁を最後に直した後か見直した後に、その道への commit がある頁は、son-risa/req-tools の毎日の仕事が issue に出します。頁をコードと照らして直すところが無ければ、その頁の `reviewed` をそのときの commit の sha にします。`--check` は書き出さずに、今の file と作り直した結果が同じかだけを見ます。
 
-PR では、CI が req-tools の `drift.ts --pr` も `.vicara/follow.json` の設定で流します。変えたコードのうち、変異の的で結んだ約束が同じ PR で変わっていない file を並べます。いまは並べるだけで、赤にはしません。動きが変わらない直しなら、commit 文に `No-Change: <file の道>: <10 字以上の理由>` と書きます。
+PR では、CI が req-tools の `drift.ts --pr` も `.vicara/follow.json` の設定で流します。変えたコードのうち、変異の的で結んだ約束が同じ PR で変わっていない file を並べます。1 つでもあれば赤になります。動きが変わらない直しなら、commit 文に `No-Change: <file の道>: <10 字以上の理由>` と書きます。
 
 `check.ts` は次を確かめます。
 
