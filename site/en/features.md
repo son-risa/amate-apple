@@ -62,4 +62,4 @@ Inbox, Calendar and Loops appear only when your workspace allows them.
 
 - The app signs in to the AMATE portal at `https://app.amate.ai`.
 - The account menu can switch to another workspace address. It must use https.
-- Switching the workspace signs you out first.
+- Switching the workspace keeps the earlier workspace signed in, and only turns off its notifications on this device. To sign out of the earlier workspace, use the list of signed-in workspaces.
