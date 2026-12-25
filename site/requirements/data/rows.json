@@ -1611,6 +1611,210 @@
    "at": [
     "AmateMac/ScreenPicker.swift:69"
    ]
+  },
+  {
+   "id": "A-027",
+   "obj": "ほかの app の画面（AMATE Desk の一覧に載せた app・同じ Mac）",
+   "type": "取得",
+   "verb": "読む",
+   "orig": "ui__mac_desk_read",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/DeskSteps.swift",
+     "find": "  func answer(_ call: DeskToolCall, in runID: String) async -> [String: Any]? {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "AI の回の中で ui__mac_desk_read が呼ばれる",
+     "at_mark": [
+      {
+       "file": "AmateMac/QuickAsk.swift",
+       "find": "        if let desk, let call = desk.read(data, in: runID) {"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "サインインした人が入力欄から頼んだ回で、AMATE Desk が ready・止めていない・一覧に app が在り、記録が開けて満ちていないとき",
+     "at": [
+      "AmateMac/QuickAsk.swift:357"
+     ]
+    }
+   ],
+   "note": "道具は入力欄の頼みに clientTools として載せる。一歩の前と後を D-005 に書き、AMATE Desk（X-07）に頼み、答えを run の signal で返す。list はこの Mac で答え、AMATE Desk に頼まない",
+   "at": [
+    "AmateMac/DeskSteps.swift:64"
+   ]
+  },
+  {
+   "id": "A-028",
+   "obj": "AMATE Desk の一歩の記録（端末の file・D-005）",
+   "type": "更新",
+   "verb": "開いて確かめる",
+   "orig": "DeskJournal()",
+   "via": "直接",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/DeskJournal.swift",
+     "find": "  init(url: URL = DeskJournal.defaultURL, mac: ThisMac = .current) throws {"
+    }
+   ],
+   "cells": [
+    "該当しない",
+    "該当しない",
+    "条件つき"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "内部のきっかけ",
+     "name": "アプリの起動",
+     "at_mark": [
+      {
+       "file": "AmateMac/MacAppDelegate.swift",
+       "find": "          journal = try DeskJournal()"
+      }
+     ],
+     "cells": [
+      "該当しない",
+      "該当しない",
+      "条件つき"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "起動のたび。開けなければ道具を出さず、メニューに理由を出す",
+     "at": [
+      "AmateMac/MacAppDelegate.swift:51"
+     ]
+    }
+   ],
+   "note": "前の行の hash のつながりを確かめ、後の行が無いまま残った一歩に unknown の行を足す",
+   "at": [
+    "AmateMac/DeskJournal.swift:63"
+   ]
+  },
+  {
+   "id": "A-029",
+   "obj": "AMATE Desk の読む状態（同じ Mac の AMATE Desk）",
+   "type": "更新",
+   "verb": "止める",
+   "orig": "Stop AMATE Desk Reading",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/DeskLinkClient.swift",
+     "find": "  nonisolated static func stop(team: String, timeout: TimeInterval = 5) async -> Bool {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Stop AMATE Desk Reading（SC-048）",
+     "at_mark": [
+      {
+       "file": "AmateMac/AmateMacApp.swift",
+       "find": "        Button(\"Stop AMATE Desk Reading\") {"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "止めたことを確かめる試験は無い",
+     "cond": "AMATE Desk が ready のとき（サインインの有無を問わない）",
+     "at": [
+      "AmateMac/AmateMacApp.swift:92"
+     ]
+    }
+   ],
+   "note": "止めた後は、本人が AMATE Desk の側で戻すまで止まったまま",
+   "at": [
+    "AmateMac/DeskLinkClient.swift:81"
+   ]
+  },
+  {
+   "id": "A-030",
+   "obj": "AMATE Desk の状態（同じ Mac の AMATE Desk）",
+   "type": "取得",
+   "verb": "確かめる",
+   "orig": "Check AMATE Desk",
+   "via": "尋ねた人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateMac/DeskLinkClient.swift",
+     "find": "  func refresh() async {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Check AMATE Desk（SC-048）",
+     "at_mark": [
+      {
+       "file": "AmateMac/AmateMacApp.swift",
+       "find": "        Button(\"Check AMATE Desk\") { Task { await desk.refresh() } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "確かめている間は文字に替わる（サインインの有無を問わない）",
+     "at": [
+      "AmateMac/AmateMacApp.swift:87"
+     ]
+    }
+   ],
+   "note": "答えが無ければ、入っているかを LaunchServices で見分ける",
+   "at": [
+    "AmateMac/DeskLinkClient.swift:41"
+   ]
   }
  ]
 }

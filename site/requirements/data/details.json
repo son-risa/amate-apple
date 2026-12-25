@@ -270,8 +270,8 @@
     "A-026",
     "SC-051"
    ],
-   "en": "A screen picture is taken only of the window or display the person chooses in the system's picker. The app does not list or read other windows itself.",
-   "ja": "画面の写しは、OS の窓で本人が選んだ窓か画面だけを撮る。アプリが自分でほかの窓を並べたり読んだりはしない"
+   "en": "For a screen picture, the app takes only the window or display the person chooses in the system's picker; it does not list or read other windows to make one.",
+   "ja": "画面の写しは、OS の窓で本人が選んだ窓か画面だけを撮る。写しを作るためにアプリが自分でほかの窓を並べたり読んだりはしない"
   },
   {
    "id": "RD-93",
@@ -281,6 +281,237 @@
    ],
    "en": "When the agent ends its turn without a reply (finish_silently or stay_silent), the conversation shows neither the call nor its result, and the call is not counted with the tools it used. The other tools' rows stay as they are.",
    "ja": "AI が返事をせずに番を終えたとき（finish_silently・stay_silent）、会話にはその呼び出しも結果も出さず、使った道具の数にも入れない。ほかの道具の行はそのまま出す"
+  },
+  {
+   "id": "RD-94",
+   "from": [
+    "A-020",
+    "SC-049"
+   ],
+   "en": "Signing in from the welcome window opens the browser; the sign-in code it returns is redeemed for the portal_session cookie, which is kept in the Keychain, and the menu then shows the person's display name, or the user id when there is none. Cancelling the browser returns to signed out without an error; a browser failure shows its error. Started without a saved session, the app stays signed out and asks the server nothing.",
+   "ja": "歓迎の窓からのサインインはブラウザを開く。戻った code を portal_session の cookie に引き換えてキーチェーンに置き、メニューに表示名（無ければ user の id）を出す。ブラウザを閉じて取りやめたときは誤りを出さずにサインアウトの状態へ戻し、ブラウザが失敗したときはその誤りを出す。保存した session なしで起動したときは、サインアウトのままで、サーバに何も問わない"
+  },
+  {
+   "id": "RD-95",
+   "from": [
+    "A-021",
+    "X-01"
+   ],
+   "en": "A 401 from /me or from the reply stream signs the person out and deletes the session from the Keychain. Sign Out drops the session the same way and forgets the open quick conversation, so the next request starts a new one.",
+   "ja": "/me または返事の流れが 401 を返したら、サインアウトにして、キーチェーンの session を消す。サインアウトを選んだときも同じく session を捨て、開いている入力欄の会話を忘れる。次の頼みは新しい会話になる"
+  },
+  {
+   "id": "RD-96",
+   "from": [
+    "A-022",
+    "ST-014"
+   ],
+   "en": "When another app already holds the chosen shortcut, the menu says so, naming the keys and asking the person to choose another shortcut; any other registration error names the keys and the error number. Choosing a shortcut that registers clears the message.",
+   "ja": "選んだキーをほかの app がすでに使っているときは、メニューにそのキーの名を挙げて、別のキーを選ぶよう出す。それ以外の登録の誤りは、キーの名と誤りの番号を出す。登録できるキーを選び直すと、その知らせを消す"
+  },
+  {
+   "id": "RD-97",
+   "from": [
+    "A-024",
+    "SC-049",
+    "SC-050"
+   ],
+   "en": "Services > Ask AMATE always keeps the selected text for the request. Signed in, it opens the request panel; signed out, it shows the welcome window of RD-87, and the text waits for the panel that opens after signing in.",
+   "ja": "サービスの Ask AMATE は、選んだ文字を必ず頼みのために取っておく。サインインしていれば入力欄を開き、サインインしていなければ RD-87 の歓迎の窓を出して、文字はサインインの後に開く入力欄まで待たせる"
+  },
+  {
+   "id": "RD-98",
+   "from": [
+    "SC-050",
+    "X-01"
+   ],
+   "en": "A request is sent only after /me names the person; if that lookup fails, the error is shown, nothing is posted and the typed text stays. Text typed while a request is being sent stays in the field. After Start Over, an answer to the earlier request arriving late is dropped and never shown in the new conversation.",
+   "ja": "頼みは /me で本人の名を得てから送る。名を得られなければ、誤りを出し、何も送らず、打った文字を残す。送っている間に打った文字は入力欄に残す。「最初から」の後に届いた前の頼みへの返事は、新しい会話に出さずに捨てる"
+  },
+  {
+   "id": "RD-99",
+   "from": [
+    "SC-050"
+   ],
+   "en": "The reply is read from api/runs/<run id>/events, with the run id percent-escaped in the path, and grows as it streams until RUN_FINISHED; events after that are ignored. Each piece is placed by its offset counted in UTF-16 units (a surrogate pair counts as two), text already shown is not repeated, and a piece that leaves a gap is ignored. A stream that ends before RUN_FINISHED says \"The reply stopped coming. Open in Browser to see the rest.\"",
+   "ja": "返事は api/runs/<run の id>/events から読み、run の id は道の中でエスケープする。RUN_FINISHED まで流れに合わせて伸ばし、その後の出来事は無視する。各片は UTF-16 の単位で数えた位置（サロゲートペアは 2）に置き、すでに出した文字は繰り返さず、隙間のできる片は無視する。RUN_FINISHED の前に流れが切れたら「返事が途中で止まった。続きはブラウザで」と出す"
+  },
+  {
+   "id": "RD-100",
+   "from": [
+    "SC-050"
+   ],
+   "en": "How a request ended is shown under the reply. A request that needs approval, whether at sending or mid-stream, ends the reply and points to the browser. A failed or refused run shows its reason, or \"AMATE could not finish this request.\" when there is none. A stopped run keeps the part of the reply already shown and says it stopped, also when nothing was said. A request merged into one still running is shown as an error pointing to the browser, no stream is opened and the typed text stays.",
+   "ja": "頼みの終わり方は返事の下に出す。承認が要る頼みは、送ったときでも流れの途中でも返事を終え、ブラウザへ案内する。失敗・断られた run は理由を出し、理由が無ければ「この頼みを終えられなかった」と出す。止めた run は出した分の返事を残し、何も言わずに止まったときも止めたと出す。動いている頼みに合わさった頼みは、ブラウザへ案内する誤りとして出し、流れを開かず、打った文字を残す"
+  },
+  {
+   "id": "RD-101",
+   "from": [
+    "SC-050"
+   ],
+   "en": "Stop sends an abort signal for the run (POST api/runs/<run id>/signal with kind abort). Closing the panel or starting over only stops reading the stream on the Mac and sends no signal, so the run goes on.",
+   "ja": "「止める」は、その run に abort の合図を送る（POST api/runs/<run の id>/signal、kind は abort）。入力欄を閉じたり最初からやり直したりしたときは、Mac で流れを読むのをやめるだけで合図は送らず、run は続く"
+  },
+  {
+   "id": "RD-102",
+   "from": [
+    "SC-050"
+   ],
+   "en": "Open in Browser looks the conversation up by its thread in api/sessions/row and opens its page at /s/<id>. When the conversation is not listed (404), it opens the start page without showing an error.",
+   "ja": "「ブラウザで開く」は、api/sessions/row で thread から会話を探して /s/<id> の頁を開く。一覧に無い（404）ときは、誤りを出さずに始めの頁を開く"
+  },
+  {
+   "id": "RD-103",
+   "from": [
+    "A-025",
+    "SC-050"
+   ],
+   "en": "The reply is shown with its inline Markdown, keeping only https links. Copy (Shift-Command-C) is offered only once the reply has stopped coming and has text; it puts the reply's text as the panel shows it, without the Markdown marks, on the clipboard as plain text only, replacing whatever was there.",
+   "ja": "返事は行内の Markdown を効かせて出し、リンクは https のものだけ残す。「コピー」（⇧⌘C）は返事が来終わって文字があるときだけ出す。入力欄に見えるとおりの文字を Markdown の印なしで、ただの文字だけとしてクリップボードに置き、前の中身は消す"
+  },
+  {
+   "id": "RD-104",
+   "from": [
+    "A-025"
+   ],
+   "en": "Copy as Table is offered only when the reply holds a Markdown table outside code blocks (``` or ~~~). It copies only the tables, cells separated by tabs, without the text around them or the alignment row; two tables are separated by an empty line. Rows are read with or without outer pipes; short rows are padded so columns stay in line. In a cell, \\| becomes |, tabs and <br> become spaces, and Markdown marks are removed as the reply shows them.",
+   "ja": "「表でコピー」は、返事にコードの囲み（``` または ~~~）の外の Markdown の表があるときだけ出す。表だけを、セルの間をタブにして写し、周りの文と揃えの行は入れない。表が 2 つなら空の行で分ける。行は外側の | があっても無くても読み、セルの足りない行は埋めて列をそろえる。セルの中の \\| は | にし、タブと <br> は空白にし、Markdown の印は返事の見え方どおりに外す"
+  },
+  {
+   "id": "RD-105",
+   "from": [
+    "A-025"
+   ],
+   "en": "In a copied table, a cell that a spreadsheet would take as a formula, one starting with = or @, or with + or - not followed by a number, gets a leading apostrophe so it stays text. Numbers such as +1, -5, +1,000 and -12.5% are left as they are.",
+   "ja": "写した表で、表計算が式と読むセル（= または @ で始まるもの、数が続かない + または - で始まるもの）は、頭に ' を付けて文字のままにする。+1・-5・+1,000・-12.5% のような数はそのままにする"
+  },
+  {
+   "id": "RD-106",
+   "from": [
+    "A-023",
+    "A-026"
+   ],
+   "en": "Each attached image is uploaded first to api/blobs under its SHA-256, and only then is the request sent naming it. If the server reports a size other than what was sent, no request is sent, \"AMATE did not receive the whole image. Try again.\" is shown, and the images and text stay. Starting over during an upload sends no request. Send waits until images still being prepared are ready, and an image added while a request is being sent waits for the next request.",
+   "ja": "添えた画像は、まず SHA-256 で api/blobs へ上げ、その後でその画像を名指しした頼みを送る。サーバが受けた大きさが送った大きさと違えば、頼みを送らず「画像を全部は受け取れなかった。もう一度」と出し、画像と文字は残す。上げている間に最初からやり直したら頼みを送らない。用意中の画像があれば、整うまで送らない。送っている間に添えた画像は次の頼みまで待たせる"
+  },
+  {
+   "id": "RD-107",
+   "from": [
+    "A-023"
+   ],
+   "en": "Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift or Option. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image (\"This could not be attached as an image.\"), an image file that cannot be read (\"This file could not be read.\"), and a dropped item that is not an image (\"Only images can be attached.\").",
+   "ja": "入力欄の ⌘V は、Caps Lock や fn キーが付いていても画像を貼るが、Shift か Option が付けば貼らない。写した画像の file は添え、画像のデータはクリップボードに文字が無いときだけ添えるので、文字を貼れば入力欄に入る。添えられないものは知らせる。画像でないデータは「画像として添えられなかった」、読めない画像の file は「この file を読めなかった」、画像でないものを引き込んだら「画像だけ添えられる」"
+  },
+  {
+   "id": "RD-108",
+   "from": [
+    "A-026",
+    "SC-051"
+   ],
+   "en": "A picture of the screen is captured with its longest side at most 2,000 pixels and kept as a JPEG within the limits of RD-91. It is attached as screen-N.jpg, numbers not reused, counting toward the 10 files. When it cannot be taken, \"The picture of the screen could not be taken.\" is shown. A picture that arrives after the request was started over is dropped.",
+   "ja": "画面の写真は、長い辺 2,000 画素以下で撮り、RD-91 の限りの中の JPEG として持つ。screen-N.jpg の名で添え、番号は使い回さず、10 個までの数に入れる。撮れなかったときは「画面の写真を撮れなかった」と出す。最初からやり直した後に届いた写真は捨てる"
+  },
+  {
+   "id": "RD-109",
+   "from": [
+    "SC-050"
+   ],
+   "en": "The request panel is 600 points wide and takes the height of its content, rounded to a whole point, keeping its top edge in place. A change of less than half a point leaves the frame alone, and only the latest requested height is applied, after layout rather than during it.",
+   "ja": "入力欄の窓は幅 600 point で、高さは中身に合わせて整数の point に丸め、上の辺を動かさない。半 point に満たない違いでは枠を変えず、求められた高さのうち最後のものだけを、レイアウトの最中ではなくその後で当てる"
+  },
+  {
+   "id": "RD-110",
+   "from": [
+    "A-027",
+    "X-07"
+   ],
+   "en": "The Mac app offers the AMATE Desk reading tool (ui__mac_desk_read, 60-second timeout) with a request only when AMATE Desk is ready, not paused, has its settings saved and lists at least one app, and only when this Mac's journal of steps is open and not full. The tool's app argument takes only the listed apps' bundle IDs.",
+   "ja": "Mac のアプリは、AMATE Desk の読む道具（ui__mac_desk_read、60 秒で打ち切り）を、AMATE Desk が ready で、止めておらず、設定が保存され、app を 1 つ以上載せているときで、しかもこの Mac の一歩の記録が開けて満ちていないときだけ、頼みに載せる。道具の app の引数は、載せた app の bundle ID しか取らない"
+  },
+  {
+   "id": "RD-111",
+   "from": [
+    "A-027"
+   ],
+   "en": "The tool's description names this Mac by its computer name in double quotes (a double quote in the name becomes a single quote), lists each app as \"Name (bundle ID)\", tells the AI to use step list to learn which apps are running, and stays within 2,000 characters.",
+   "ja": "道具の説明は、この Mac をコンピュータ名で二重引用符に入れて名指しし（名の中の二重引用符は一重に替える）、app を「名 (bundle ID)」で並べ、動いている app を知るには step の list を使うよう AI に書き、2,000 字に収める"
+  },
+  {
+   "id": "RD-112",
+   "from": [
+    "A-027"
+   ],
+   "en": "A call's arguments must match the tool's schema: step is required and is one of list, look, scroll and choose; no other keys; a reading step names an app and list names none. Any other call is answered as refused without reaching AMATE Desk or the journal. The step's deadline is set by the Mac app, 45 seconds after the call is seen, not taken from the arguments.",
+   "ja": "呼び出しの引数は道具の schema に合わなければならない。step は必須で list・look・scroll・choose のどれか、ほかの key は不可、読む step は app を名指し、list は名指さない。それ以外の呼び出しは、AMATE Desk にも記録にも届けずに断りとして答える。一歩の期限は引数からではなく、Mac のアプリが呼び出しを見てから 45 秒と決める"
+  },
+  {
+   "id": "RD-113",
+   "from": [
+    "A-027"
+   ],
+   "en": "A call is answered only in a run whose request this Mac sent with the tool, for five minutes from sending, once per call ID, and only for the name ui__mac_desk_read. Other runs' calls are refused, a request merged into another run takes no step, and calls to the server's own tools are left alone.",
+   "ja": "呼び出しに答えるのは、この Mac が道具を載せて送った頼みの run の中だけで、送ってから 5 分まで、call ID ごとに 1 度、名が ui__mac_desk_read のものだけ。ほかの run の呼び出しは断り、ほかの run に合わさった頼みでは一歩を取らず、サーバ自身の道具の呼び出しには手を出さない"
+  },
+  {
+   "id": "RD-114",
+   "from": [
+    "A-027",
+    "X-07"
+   ],
+   "en": "Once a step in a run ends stopped, timed out or failed, or a message is inserted into the run, every later call in that run is refused without reaching AMATE Desk.",
+   "ja": "run の中の一歩が止められた・時間切れ・失敗で終わるか、run に発言が差し込まれたら、その run の後の呼び出しはすべて、AMATE Desk に届けずに断る"
+  },
+  {
+   "id": "RD-115",
+   "from": [
+    "A-027",
+    "X-01"
+   ],
+   "en": "The Mac app reads a call from the run's event stream, whether its arguments come with the start event, inside a retried call, or as argument deltas up to the end event, and sends the answer to the run's signal as a client_result carrying only the call ID and the result.",
+   "ja": "Mac のアプリは、run の出来事の流れから呼び出しを読む。引数が始まりの出来事に付くとき・やり直しの呼び出しの中にあるとき・終わりの出来事までの差分で来るときのどれでも読む。答えは、call ID と結果だけを持つ client_result として run の signal に送る"
+  },
+  {
+   "id": "RD-116",
+   "from": [
+    "A-027"
+   ],
+   "en": "Each step is written to the journal before AMATE Desk runs it and again before its answer is sent. Without a journal, or when the before line cannot be written, the call is refused and nothing runs. When the after line cannot be written, the result is withheld, the step is answered as failed and the run ends.",
+   "ja": "一歩ごとに、AMATE Desk が走らせる前と、答えを送る前に記録へ書く。記録が無いか前の行が書けなければ、呼び出しを断り何も走らせない。後の行が書けなければ、結果を返さず失敗として答え、run を終える"
+  },
+  {
+   "id": "RD-117",
+   "from": [
+    "A-028",
+    "A-027"
+   ],
+   "en": "Each journal line carries the hash of the line before it, the Mac's name and an ID for this launch. A journal whose last line is unfinished, unreadable or out of chain is not opened. At launch, a step with a before line but no after line gets an unknown line. Once the journal holds 1,000 lines, no further step is written or run.",
+   "ja": "記録の各行は、前の行の hash・Mac の名・この起動の id を持つ。最後の行が途中・読めない・つながりの切れた記録は開かない。起動のとき、前の行だけで後の行の無い一歩に unknown の行を足す。記録が 1,000 行になったら、それより後の一歩は書かず走らせない"
+  },
+  {
+   "id": "RD-118",
+   "from": [
+    "A-027"
+   ],
+   "en": "For the element a step touches, the journal keeps only its role and its first quoted name, never its value, description, placeholder or URL. When the element's ID appears on two lines, or not at all, nothing is kept.",
+   "ja": "一歩が触れた要素について、記録には役割と最初の引用の名だけを残し、値・説明・placeholder・URL は残さない。要素の id が 2 行に出るか、どこにも無ければ、何も残さない"
+  },
+  {
+   "id": "RD-119",
+   "from": [
+    "A-027"
+   ],
+   "en": "Step list is answered on this Mac without asking AMATE Desk to take a step: it names only the listed apps that are running now, and is written to the journal with no app. While AMATE Desk is paused, list is refused without reading the running apps, and the run goes on.",
+   "ja": "step の list は、AMATE Desk に一歩を頼まずにこの Mac で答える。答えには、載せた app のうちいま動いているものだけを出し、記録には app を書かない。AMATE Desk が止まっている間は、動いている app を読まずに list を断り、run は続ける"
+  },
+  {
+   "id": "RD-120",
+   "from": [
+    "A-030",
+    "SC-048",
+    "X-07"
+   ],
+   "en": "The menu bar menu shows AMATE Desk's state as not installed, installed but not answering, needs setting up (accessibility or screen recording missing), or ready; then when it was last checked and why it is not offered; then Check AMATE Desk, which shows that a check is running until every check ends, and keeps the newest answer.",
+   "ja": "メニューバーのメニューは、AMATE Desk の状態を、入っていない・入っているが答えない・設定が要る（アクセシビリティか画面収録が無い）・ready のどれかで出し、その下に最後に確かめた時刻と出せない理由、その下に Check AMATE Desk を出す。確かめている印はすべての確かめが終わるまで出し、いちばん新しい答えを残す"
   }
  ]
 }

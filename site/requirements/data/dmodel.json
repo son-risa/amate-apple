@@ -80,6 +80,26 @@
     "find": "final class TemporaryPreviewFile {"
    },
    "at": "upstream/qm-ios/QM/FilePreview.swift:174"
+  },
+  {
+   "id": "desk-journal",
+   "did": "D-005",
+   "kind": "端末の持ち物（file）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "desk-journal: Application Support の AMATE Desk Journal/steps.jsonl。一歩ごとの before・after・unknown の行（JSON Lines）。各行は前の行の hash・Mac の名・起動ごとの窓の id を持つ。1,000 行まで。木と画面の写しは書かない"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "AmateMac/DeskJournal.swift",
+    "find": "    URL.applicationSupportDirectory.appending(path: \"AMATE Desk Journal/steps.jsonl\")"
+   },
+   "at": "AmateMac/DeskJournal.swift:53"
   }
  ],
  "DMOP": {
@@ -124,6 +144,17 @@
    "o": [
     "A-017",
     "A-018"
+   ],
+   "m": [],
+   "c": 2,
+   "e": 0,
+   "x": false,
+   "u": ""
+  },
+  "desk-journal": {
+   "o": [
+    "A-027",
+    "A-028"
    ],
    "m": [],
    "c": 2,

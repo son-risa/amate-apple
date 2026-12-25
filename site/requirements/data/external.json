@@ -197,6 +197,40 @@
     }
    ],
    "outside": []
+  },
+  {
+   "id": "X-07",
+   "name": "AMATE Desk（同じ Mac の読む係の app）",
+   "kind": "外部の相手",
+   "dir": "出る",
+   "uses": [
+    "状態を聞く",
+    "一覧に載せた app を読む一歩を頼む",
+    "読むのを止める"
+   ],
+   "auth": [
+    "署名（AMATE Desk の code signing requirement を確かめる。同じ team）"
+   ],
+   "who": [
+    "本人"
+   ],
+   "settings": [],
+   "fail": {
+    "look": "断",
+    "what": "答えが無ければメニューに入っていない・答えないと出し、一歩は failed として回に返す"
+   },
+   "exits": [
+    {
+     "entry": "NSXPCConnection（Mach service <team>.jp.co.sonrisa.amate.desk）",
+     "at_mark": {
+      "file": "AmateMac/DeskLinkClient.swift",
+      "find": "    let connection = NSXPCConnection(machServiceName: DeskLink.serviceName(team: team), options: [])"
+     },
+     "at": "AmateMac/DeskLinkClient.swift:93"
+    }
+   ],
+   "outside": [],
+   "note": "AMATE Desk は同じ repo の AmateDesk/ にあるが、この 7 覧は AMATE for Mac の側から見た相手として数える"
   }
  ],
  "XO": {
