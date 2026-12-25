@@ -105,5 +105,5 @@ A word the indexes do not hold (another wording, a path name, a setting value an
 - repo: son-risa/amate-apple (the version is the commit that holds this folder)
 - seven-lists folder: site/requirements/data
 - page: https://docs.amate.ai/apple/requirements/ (each ID's "Page:" line links to its row there)
-- promises: 68 active (0 retired, 68 in all)
+- promises: 69 active (0 retired, 69 in all)
 - Details are in `source.json`.

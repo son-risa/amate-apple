@@ -79,6 +79,52 @@ final class DeskLinkClientTests: XCTestCase {
     XCTAssertEqual(client.state, .ready(ready))
   }
 
+  /// Stop AMATE Desk Reading is offered only while AMATE Desk is ready.
+  @MainActor
+  func testStopIsOfferedOnlyWhenReady() async {
+    let ready = DeskStatus(
+      linkVersion: DeskLink.version, appVersion: "0.1.0",
+      permissions: DeskPermissions(accessibility: true, screenRecording: true), runsInBackground: true)
+    let notReady = DeskStatus(
+      linkVersion: DeskLink.version, appVersion: "0.1.0",
+      permissions: DeskPermissions(accessibility: true, screenRecording: false), runsInBackground: true)
+    let unchecked = DeskLinkClient(fetch: { ready }, isInstalled: { true })
+    XCTAssertFalse(unchecked.offersStop)
+    for (status, installed, offered) in [(ready, true, true), (notReady, true, false), (nil, true, false), (nil, false, false)] {
+      let client = DeskLinkClient(fetch: { status }, isInstalled: { installed })
+      await client.refresh()
+      XCTAssertEqual(client.offersStop, offered, "\(client.state)")
+    }
+  }
+
+  /// The stop asks AMATE Desk to stop and then checks again, so the menu shows how it stands after.
+  @MainActor
+  func testStoppingAsksAMATEDeskThenChecksAgain() async {
+    let ready = DeskStatus(
+      linkVersion: DeskLink.version, appVersion: "0.1.0",
+      permissions: DeskPermissions(accessibility: true, screenRecording: true), runsInBackground: true)
+    let log = Log()
+    let client = DeskLinkClient(
+      fetch: {
+        log.add("status")
+        return ready
+      }, isInstalled: { true },
+      sendStop: {
+        log.add("stop")
+        return true
+      })
+    await client.refresh()
+    await client.stopReading()
+    XCTAssertEqual(log.entries, ["status", "stop", "status"])
+    XCTAssertNotNil(client.lastChecked)
+  }
+
+  /// Without a team there is no AMATE Desk to ask, so the stop is not confirmed.
+  func testWithoutATeamTheStopIsNotConfirmed() async {
+    let stopped = await DeskLinkClient.stop(team: "")
+    XCTAssertFalse(stopped)
+  }
+
   /// CI's unsigned build has no team, so there is no service to look up.
   func testWithoutATeamNothingIsAsked() async {
     let status = await DeskLinkClient.fetchStatus(team: "")
@@ -96,4 +142,15 @@ private final class Calls: @unchecked Sendable {
       return count
     }
   }
+}
+
+private final class Log: @unchecked Sendable {
+  private let lock = NSLock()
+  private var items: [String] = []
+
+  func add(_ item: String) {
+    lock.withLock { items.append(item) }
+  }
+
+  var entries: [String] { lock.withLock { items } }
 }

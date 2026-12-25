@@ -407,3 +407,9 @@
 - Text: AMATE Desk is ready only when the link version matches, Accessibility and Screen Recording are allowed and it is allowed to run in the background, which needs it to be in an Applications folder. Its menu says in words whether each is allowed, shows only the background line when the permissions could not be read, and shows the hint to ask for permissions only when one is missing.
 - From rows: A-036, A-037, SC-052
 - Promises: PRM-129
+
+## RD-130
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-130
+- Text: The menu bar menu offers Stop AMATE Desk Reading only while AMATE Desk is ready. Choosing it asks AMATE Desk to stop and then checks AMATE Desk again, so the menu shows how it stands after the stop. Without a team nothing is asked, and the stop is not taken as done.
+- From rows: A-029, SC-048, X-07
+- Promises: PRM-130

@@ -276,5 +276,10 @@
   "TST-333": { "name": "AmateDeskTests/DeskLinkTests/testOnlyTheApplicationsFoldersCount", "runner": "xctest-desk", "promises": ["PRM-129"] },
   "TST-334": { "name": "AmateDeskTests/PermissionLinesTests/testEachRowSaysInWordsWhetherItIsAllowed", "runner": "xctest-desk", "promises": ["PRM-129"] },
   "TST-335": { "name": "AmateDeskTests/PermissionLinesTests/testOnlyTheBackgroundRowShowsWhenThePermissionsCouldNotBeRead", "runner": "xctest-desk", "promises": ["PRM-129"] },
-  "TST-336": { "name": "AmateDeskTests/PermissionLinesTests/testTheHintShowsOnlyWhenAPermissionIsMissing", "runner": "xctest-desk", "promises": ["PRM-129"] }
+  "TST-336": { "name": "AmateDeskTests/PermissionLinesTests/testTheHintShowsOnlyWhenAPermissionIsMissing", "runner": "xctest-desk", "promises": ["PRM-129"] },
+  "TST-337": { "name": "AmateMacTests/DeskLinkClientTests/testStopIsOfferedOnlyWhenReady", "runner": "xctest-mac", "promises": ["PRM-130"] },
+  "TST-338": { "name": "AmateMacTests/DeskLinkClientTests/testStoppingAsksAMATEDeskThenChecksAgain", "runner": "xctest-mac", "promises": ["PRM-130"] },
+  "TST-339": { "name": "AmateMacTests/DeskLinkClientTests/testWithoutATeamTheStopIsNotConfirmed", "runner": "xctest-mac", "promises": ["PRM-130"] },
+  "TST-340": { "name": "AmateDeskTests/DeskLinkTests/testTheDeskRequirementIsExactlyThis", "runner": "xctest-desk", "promises": ["PRM-128"] },
+  "TST-341": { "name": "AmateDeskTests/DeskRunnerTests/testAStepRunsAtMostThirtySecondsByDefault", "runner": "xctest-desk", "promises": ["PRM-127"] }
 }
