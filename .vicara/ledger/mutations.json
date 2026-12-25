@@ -1041,5 +1041,60 @@
   "why": "許しが片方だけでも揃ったとみなす",
   "by": "ledger-2026-12-25",
   "promise": "PRM-129"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "    _ = await sendStop()\n    await refresh()\n",
+  "replace": "    _ = await sendStop()\n",
+  "expect_red": [
+   "TST-338"
+  ],
+  "why": "止めを頼んだ後の確かめ直しを消す。メニューが、止まる前の様子を出したままになる",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "if case .ready = state { return true }",
+  "replace": "if state != .notInstalled { return true }",
+  "expect_red": [
+   "TST-337"
+  ],
+  "why": "準備ができていないときや、まだ確かめていないときも、止める項目を出す",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "} ?? false",
+  "replace": "} ?? true",
+  "expect_red": [
+   "TST-339"
+  ],
+  "why": "team が無く頼めなかったときも、止めたことにする",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "longestStep: TimeInterval = 30,",
+  "replace": "longestStep: TimeInterval = 300,",
+  "expect_red": [
+   "TST-341"
+  ],
+  "why": "一歩の長さの上限の既定を 30 秒から 300 秒に延ばす",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-127"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": " and anchor apple generic and certificate leaf[subject.OU] = \"\\#(team)\"\"#",
+  "replace": " and anchor apple generic\"#",
+  "expect_red": [
+   "TST-340"
+  ],
+  "why": "AMATE が AMATE Desk の答えを読む前の署名の条件から team を外す。同じ名を名乗るほかの team の app も通る",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-128"
  }
 ]

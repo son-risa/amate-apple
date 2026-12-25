@@ -1756,13 +1756,13 @@
      "doubt": "止めたことを確かめる試験は無い",
      "cond": "AMATE Desk が ready のとき（サインインの有無を問わない）",
      "at": [
-      "AmateMac/AmateMacApp.swift:92"
+      "AmateMac/AmateMacApp.swift:91"
      ]
     }
    ],
    "note": "止めた後は、本人が AMATE Desk の側で戻すまで止まったまま",
    "at": [
-    "AmateMac/DeskLinkClient.swift:81"
+    "AmateMac/DeskLinkClient.swift:97"
    ]
   },
   {
@@ -1813,7 +1813,7 @@
    ],
    "note": "答えが無ければ、入っているかを LaunchServices で見分ける",
    "at": [
-    "AmateMac/DeskLinkClient.swift:41"
+    "AmateMac/DeskLinkClient.swift:57"
    ]
   },
   {
@@ -1840,7 +1840,7 @@
    "children": [],
    "note": "AMATE の頼みで 1 度に 1 歩だけ動く。止めた後・画面が閉じているとき・一覧に無い app・動いていない app・30 秒を超える一歩は断る。AMATE Desk 側の振る舞いで、AMATE for Mac の側の A-029・A-030 とは別",
    "at": [
-    "AmateDesk/DeskRunner.swift:70"
+    "AmateDesk/DeskRunner.swift:71"
    ]
   },
   {

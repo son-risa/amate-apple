@@ -3,11 +3,11 @@
  "repo": "son-risa/amate-apple",
  "counts": {
   "promises": {
-   "active": 68
+   "active": 69
   },
-  "tests": 272,
-  "mutations": 93,
-  "requirementDetails": 68,
+  "tests": 277,
+  "mutations": 98,
+  "requirementDetails": 69,
   "nonfunctional": 8,
   "routes": 110,
   "lists": [
@@ -524,6 +524,13 @@
    "detail": "RD-129",
    "en": "AMATE Desk is ready only when the link version matches, Accessibility and Screen Recording are allowed and it is allowed to run in the background, which needs it to be in an Applications folder. Its menu says in words whether each is allowed, shows only the background line when the permissions could not be read, and shows the hint to ask for permissions only when one is missing.",
    "ja": "AMATE Desk が ready なのは、つなぎの版が合い、アクセシビリティと画面収録が許され、背景で動くことが許されているときだけ。背景で動かすには Applications のフォルダに在る必要がある。メニューは、それぞれが許されているかを言葉で出す。許しが読めなかったときは背景の行だけを出し、許しを頼む案内は、許しが 1 つでも欠けているときだけ出す"
+  },
+  {
+   "id": "PRM-130",
+   "state": "active",
+   "detail": "RD-130",
+   "en": "The menu bar menu offers Stop AMATE Desk Reading only while AMATE Desk is ready. Choosing it asks AMATE Desk to stop and then checks AMATE Desk again, so the menu shows how it stands after the stop. Without a team nothing is asked, and the stop is not taken as done.",
+   "ja": "メニューバーのメニューは、AMATE Desk が ready のときだけ Stop AMATE Desk Reading を出す。選ぶと AMATE Desk に止めるよう頼み、その後で AMATE Desk を確かめ直して、止めた後の状態をメニューに出す。team が無いときは何も頼まず、止めたとは扱わない"
   }
  ]
 }
