@@ -748,7 +748,9 @@
    "ops": [
     "A-020",
     "A-021",
-    "A-022"
+    "A-022",
+    "A-029",
+    "A-030"
    ],
    "file": "AmateMac/AmateMacApp.swift:8"
   },

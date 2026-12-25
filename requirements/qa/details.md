@@ -182,7 +182,7 @@
 
 ## RD-92
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-92
-- Text: A screen picture is taken only of the window or display the person chooses in the system's picker. The app does not list or read other windows itself.
+- Text: For a screen picture, the app takes only the window or display the person chooses in the system's picker; it does not list or read other windows to make one.
 - From rows: A-026, SC-051
 - Promises: PRM-92
 
@@ -191,3 +191,165 @@
 - Text: When the agent ends its turn without a reply (finish_silently or stay_silent), the conversation shows neither the call nor its result, and the call is not counted with the tools it used. The other tools' rows stay as they are.
 - From rows: A-010, SC-011
 - Promises: PRM-93
+
+## RD-94
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-94
+- Text: Signing in from the welcome window opens the browser; the sign-in code it returns is redeemed for the portal_session cookie, which is kept in the Keychain, and the menu then shows the person's display name, or the user id when there is none. Cancelling the browser returns to signed out without an error; a browser failure shows its error. Started without a saved session, the app stays signed out and asks the server nothing.
+- From rows: A-020, SC-049
+- Promises: PRM-94
+
+## RD-95
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-95
+- Text: A 401 from /me or from the reply stream signs the person out and deletes the session from the Keychain. Sign Out drops the session the same way and forgets the open quick conversation, so the next request starts a new one.
+- From rows: A-021, X-01
+- Promises: PRM-95
+
+## RD-96
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-96
+- Text: When another app already holds the chosen shortcut, the menu says so, naming the keys and asking the person to choose another shortcut; any other registration error names the keys and the error number. Choosing a shortcut that registers clears the message.
+- From rows: A-022, ST-014
+- Promises: PRM-96
+
+## RD-97
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-97
+- Text: Services > Ask AMATE always keeps the selected text for the request. Signed in, it opens the request panel; signed out, it shows the welcome window of RD-87, and the text waits for the panel that opens after signing in.
+- From rows: A-024, SC-049, SC-050
+- Promises: PRM-97
+
+## RD-98
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-98
+- Text: A request is sent only after /me names the person; if that lookup fails, the error is shown, nothing is posted and the typed text stays. Text typed while a request is being sent stays in the field. After Start Over, an answer to the earlier request arriving late is dropped and never shown in the new conversation.
+- From rows: SC-050, X-01
+- Promises: PRM-98
+
+## RD-99
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-99
+- Text: The reply is read from api/runs/<run id>/events, with the run id percent-escaped in the path, and grows as it streams until RUN_FINISHED; events after that are ignored. Each piece is placed by its offset counted in UTF-16 units (a surrogate pair counts as two), text already shown is not repeated, and a piece that leaves a gap is ignored. A stream that ends before RUN_FINISHED says "The reply stopped coming. Open in Browser to see the rest."
+- From rows: SC-050
+- Promises: PRM-99
+
+## RD-100
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-100
+- Text: How a request ended is shown under the reply. A request that needs approval, whether at sending or mid-stream, ends the reply and points to the browser. A failed or refused run shows its reason, or "AMATE could not finish this request." when there is none. A stopped run keeps the part of the reply already shown and says it stopped, also when nothing was said. A request merged into one still running is shown as an error pointing to the browser, no stream is opened and the typed text stays.
+- From rows: SC-050
+- Promises: PRM-100
+
+## RD-101
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-101
+- Text: Stop sends an abort signal for the run (POST api/runs/<run id>/signal with kind abort). Closing the panel or starting over only stops reading the stream on the Mac and sends no signal, so the run goes on.
+- From rows: SC-050
+- Promises: PRM-101
+
+## RD-102
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-102
+- Text: Open in Browser looks the conversation up by its thread in api/sessions/row and opens its page at /s/<id>. When the conversation is not listed (404), it opens the start page without showing an error.
+- From rows: SC-050
+- Promises: PRM-102
+
+## RD-103
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-103
+- Text: The reply is shown with its inline Markdown, keeping only https links. Copy (Shift-Command-C) is offered only once the reply has stopped coming and has text; it puts the reply's text as the panel shows it, without the Markdown marks, on the clipboard as plain text only, replacing whatever was there.
+- From rows: A-025, SC-050
+- Promises: PRM-103
+
+## RD-104
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-104
+- Text: Copy as Table is offered only when the reply holds a Markdown table outside code blocks (``` or ~~~). It copies only the tables, cells separated by tabs, without the text around them or the alignment row; two tables are separated by an empty line. Rows are read with or without outer pipes; short rows are padded so columns stay in line. In a cell, \| becomes |, tabs and <br> become spaces, and Markdown marks are removed as the reply shows them.
+- From rows: A-025
+- Promises: PRM-104
+
+## RD-105
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-105
+- Text: In a copied table, a cell that a spreadsheet would take as a formula, one starting with = or @, or with + or - not followed by a number, gets a leading apostrophe so it stays text. Numbers such as +1, -5, +1,000 and -12.5% are left as they are.
+- From rows: A-025
+- Promises: PRM-105
+
+## RD-106
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-106
+- Text: Each attached image is uploaded first to api/blobs under its SHA-256, and only then is the request sent naming it. If the server reports a size other than what was sent, no request is sent, "AMATE did not receive the whole image. Try again." is shown, and the images and text stay. Starting over during an upload sends no request. Send waits until images still being prepared are ready, and an image added while a request is being sent waits for the next request.
+- From rows: A-023, A-026
+- Promises: PRM-106
+
+## RD-107
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-107
+- Text: Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift, Option or Control. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image ("This could not be attached as an image."), an image file that cannot be read ("This file could not be read."), and a dropped item that is not an image ("Only images can be attached.").
+- From rows: A-023
+- Promises: PRM-107
+
+## RD-108
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-108
+- Text: A picture of the screen is captured with its longest side at most 2,000 pixels and kept as a JPEG within the limits of RD-91. It is attached as screen-N.jpg, numbers not reused, counting toward the 10 files. When it cannot be taken, "The picture of the screen could not be taken." is shown. A picture that arrives after the request was started over is dropped.
+- From rows: A-026, SC-051
+- Promises: PRM-108
+
+## RD-109
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-109
+- Text: The request panel is 600 points wide and takes the height of its content, rounded to a whole point, keeping its top edge in place. A change of less than half a point leaves the frame alone, and only the latest requested height is applied, after layout rather than during it.
+- From rows: SC-050
+- Promises: PRM-109
+
+## RD-110
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-110
+- Text: The Mac app offers the AMATE Desk reading tool (ui__mac_desk_read, 60-second timeout) with a request only when AMATE Desk is ready, not paused, has its settings saved and lists at least one app, and only when this Mac's journal of steps is open and not full. The tool's app argument takes only the listed apps' bundle IDs.
+- From rows: A-027, X-07
+- Promises: PRM-110
+
+## RD-111
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-111
+- Text: The tool's description names this Mac by its computer name in double quotes (a double quote in the name becomes a single quote), lists each app as "Name (bundle ID)", tells the AI to use step list to learn which apps are running, and stays within 2,000 characters.
+- From rows: A-027
+- Promises: PRM-111
+
+## RD-112
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-112
+- Text: A call's arguments must match the tool's schema: step is required and is one of list, look, scroll and choose; no other keys; a reading step names an app and list names none. Any other call is answered as refused without reaching AMATE Desk or the journal. The step's deadline is set by the Mac app, 45 seconds after the call is seen, not taken from the arguments.
+- From rows: A-027
+- Promises: PRM-112
+
+## RD-113
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-113
+- Text: A call is answered only in a run whose request this Mac sent with the tool, for five minutes from sending, once per call ID, and only for the name ui__mac_desk_read. Other runs' calls are refused, a request merged into another run takes no step, and calls to the server's own tools are left alone.
+- From rows: A-027
+- Promises: PRM-113
+
+## RD-114
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-114
+- Text: Once a step in a run ends stopped, timed out or failed, or a message is inserted into the run, every later call in that run is refused without reaching AMATE Desk.
+- From rows: A-027, X-07
+- Promises: PRM-114
+
+## RD-115
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-115
+- Text: The Mac app reads a call from the run's event stream, whether its arguments come with the start event, inside a retried call, or as argument deltas up to the end event, and sends the answer to the run's signal as a client_result carrying only the call ID and the result.
+- From rows: A-027, X-01
+- Promises: PRM-115
+
+## RD-116
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-116
+- Text: Each step is written to the journal before AMATE Desk runs it and again before its answer is sent. Without a journal, or when the before line cannot be written, the call is refused and nothing runs. When the after line cannot be written, the result is withheld, the step is answered as failed and the run ends.
+- From rows: A-027
+- Promises: PRM-116
+
+## RD-117
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-117
+- Text: Each journal line carries the hash of the line before it, the Mac's name and an ID for this launch. A journal whose last line is unfinished, unreadable or out of chain is not opened. At launch, a step with a before line but no after line gets an unknown line. Once the journal holds 1,000 lines, no further step is written or run.
+- From rows: A-028, A-027
+- Promises: PRM-117
+
+## RD-118
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-118
+- Text: For the element a step touches, the journal keeps only its role and its first quoted name, never its value, description, placeholder or URL. When the element's ID appears on two lines, or not at all, nothing is kept.
+- From rows: A-027
+- Promises: PRM-118
+
+## RD-119
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-119
+- Text: Step list is answered on this Mac without asking AMATE Desk to take a step: it names only the listed apps that are running now, and is written to the journal with no app. While AMATE Desk is paused, list is refused without reading the running apps, and the run goes on.
+- From rows: A-027
+- Promises: PRM-119
+
+## RD-120
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-120
+- Text: The menu bar menu shows AMATE Desk's state as not installed, installed but not answering, needs setting up (accessibility or screen recording missing), or ready; then when it was last checked and why it is not offered; then Check AMATE Desk, which shows that a check is running until every check ends, and keeps the newest answer.
+- From rows: A-030, SC-048, X-07
+- Promises: PRM-120

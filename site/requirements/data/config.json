@@ -121,6 +121,10 @@
   "見た目の選び（端末の UserDefaults の appearance）": "appearance",
   "通知の許可（端末の OS の許可）": "notification-permission",
   "録音（端末の一時 file・D-004）": "recordings",
+  "AMATE Desk の一歩の記録（端末の file・D-005）": "desk-journal",
+  "AMATE Desk の状態（同じ Mac の AMATE Desk）": "desk-status",
+  "AMATE Desk の読む状態（同じ Mac の AMATE Desk）": "desk-read-status",
+  "ほかの app の画面（AMATE Desk の一覧に載せた app・同じ Mac）": "desk-listed-apps",
   "Mac のアプリ": "mac-app",
   "iPhone のアプリ": "iphone-app"
  }
