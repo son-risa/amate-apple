@@ -1753,7 +1753,7 @@
      "show": [],
      "deny": "",
      "showDeny": false,
-     "doubt": "止めたことを確かめる試験は無い",
+     "doubt": "本物の AMATE Desk が止まることを確かめる試験は無い（止めを頼んで確かめ直すことは TST-337〜339 が見る）",
      "cond": "AMATE Desk が ready のとき（サインインの有無を問わない）",
      "at": [
       "AmateMac/AmateMacApp.swift:91"
