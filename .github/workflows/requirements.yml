@@ -78,7 +78,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           repository: son-risa/req-tools
-          ref: bb630514ef69c8dbd09f797bfefd1c669a65c252
+          ref: a3f72322728e4cee2db3f4d1692982defa2e748e
           path: .req-tools-drift
           persist-credentials: false
       - name: Unnamed tests and routes stay under the cap
