@@ -881,5 +881,165 @@
   "why": "入っていないことを見分けない",
   "by": "ledger-2026-12-25",
   "promise": "PRM-120"
+ },
+ {
+  "file": "AmateDesk/DeskProcess.swift",
+  "find": "case .serve: [\"serve\"]",
+  "replace": "case .serve: [\"act\", \"--prompt\"]",
+  "expect_red": [
+   "TST-258",
+   "TST-259",
+   "TST-260"
+  ],
+  "why": "読む以外の命令と --prompt を desk に渡す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-121"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "case \"Row\", \"Cell\", \"DisclosureTriangle\": true",
+  "replace": "case \"Row\", \"Cell\", \"DisclosureTriangle\", \"Button\": true",
+  "expect_red": [
+   "TST-262",
+   "TST-267"
+  ],
+  "why": "button を選べるようにする",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-122"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "guard !found.holdsControl else { return .failure(.holdsControl) }",
+  "replace": "",
+  "expect_red": [
+   "TST-270",
+   "TST-272",
+   "TST-273",
+   "TST-274",
+   "TST-275",
+   "TST-276"
+  ],
+  "why": "操作部品を持つ行・深すぎる行・中を省いた行も選べる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-122"
+ },
+ {
+  "file": "AmateDesk/AppList.swift",
+  "find": "    \"com.apple.finder\",\n",
+  "replace": "",
+  "expect_red": [
+   "TST-282",
+   "TST-285",
+   "TST-288"
+  ],
+  "why": "Finder を決して載せない app から外す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-123"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "$0.bundleURL.flatMap { realPath($0.path) } == wanted",
+  "replace": "($0.bundleURL.flatMap { realPath($0.path) } ?? wanted) != \"\"",
+  "expect_red": [
+   "TST-295"
+  ],
+  "why": "一覧の在処以外で動く同じ bundle ID の app も数える",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-123"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "    stops += 1\n    end(.stopped)\n",
+  "replace": "    stops += 1\n",
+  "expect_red": [
+   "TST-300",
+   "TST-301",
+   "TST-303"
+  ],
+  "why": "止めても動いている一歩を終えない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-124"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "if stops == stopsBefore {",
+  "replace": "if stops >= stopsBefore {",
+  "expect_red": [
+   "TST-302",
+   "TST-308"
+  ],
+  "why": "resume の書き込み中に来た止めを resume が消す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-124"
+ },
+ {
+  "file": "AmateDesk/DeskIndicator.swift",
+  "find": "panel.sharingType = .none",
+  "replace": "panel.sharingType = .readOnly",
+  "expect_red": [
+   "TST-312"
+  ],
+  "why": "印の窓が画面の絵に写る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-125"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "onActivity(context.settings.apps.entry(for: request.app)?.name ?? request.app)",
+  "replace": "onActivity(request.app)",
+  "expect_red": [
+   "TST-311"
+  ],
+  "why": "読んでいる app の名でなく bundle ID を出す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-125"
+ },
+ {
+  "file": "AmateDesk/AppList.swift",
+  "find": "else { return DeskSettings(paused: true) }",
+  "replace": "else { return DeskSettings() }",
+  "expect_red": [
+   "TST-313",
+   "TST-315",
+   "TST-317"
+  ],
+  "why": "読めない設定を、止めた印の無い空として始める",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-126"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "min(request.deadline, now.addingTimeInterval(longest))",
+  "replace": "request.deadline",
+  "expect_red": [
+   "TST-321",
+   "TST-322"
+  ],
+  "why": "期限を longestStep で切らない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-127"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": "#\"entitlement[\"com.apple.developer.team-identifier\"] = \"\\#(team)\") or \"#",
+  "replace": "#\"entitlement[\"com.apple.developer.team-identifier\"] exists) or \"#",
+  "expect_red": [
+   "TST-329"
+  ],
+  "why": "App Store・TestFlight の枝で team を問わない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-128"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": "accessibility && screenRecording",
+  "replace": "accessibility || screenRecording",
+  "expect_red": [
+   "TST-332",
+   "TST-336"
+  ],
+  "why": "許しが片方だけでも揃ったとみなす",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-129"
  }
 ]

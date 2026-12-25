@@ -4,9 +4,9 @@
   "cmd は xctest-tap.sh（xcodebuild の単体試験を tap に訳す）。2026-12-08 の試しで決めた",
   "xctest-tap.sh は 2026-12-09 から毎回 xcodegen で project を作り直す（project.yml を壊す的を build に届かせるため）。run 48137871615（12-09、的 0〜39）で 1 本 44.9〜130.7 秒、40 本で 49 分。timeout_s 900 は 1 本の上限",
   "xcuitest: UI 試験 testRemovedConversation（PRM-83、TST-75）だけを走らせる（2026-12-09）。cmd は xcuitest-tap.sh で、偽の workspace（scripts/fake-qm-server.py）を port 8765 で回ごとに起こして止める。8765 は試験に書き込まれているので、的を並べない（-j 1。MAYNAE_MUT_JOBS を置かず、--production も使わない）。timeout_s は xctest と同じ 900。どの assert で落ちたかは LEDGER_UI_ERRORS の file に残す（tap には混ぜない）",
-  "xctest-mac: Mac の単体試験（AmateMacTests、scheme AmateMac）。2026-12-10 に PRM-87〜91 を結ぶため足した。cmd は xctest-mac-tap.sh。この Mac（8GB）では xcodebuild を走らせないので、M5 で 1 回走らせるまで試していない。的はまだ無い",
-  "xctest-mac は 2026-12-15 に M5（vicara、日本語の macOS）で初めて走らせた。tap の形は出た（# tests 155）。言語の指定が無く 13 本が訳の文で落ちたので -testLanguage en -testRegion US を足した。足した後も QuickAskTests/testThePanelSettlesAtItsContentHeightWithNoBandAboveTheField は画面のあるこの Mac で 3 回とも落ちる（CI では通る）。この試験を的に結ぶときは先に調べる",
-  "xctest-desk: AMATE Desk の単体試験（AmateDeskTests、scheme AmateDesk）。2026-12-25 に PRM-121〜129 を結ぶため足した。cmd は xctest-desk-tap.sh で、ci.yml の desk の段と同じく先に scripts/build-desk.sh で Rust の本体を作る。まだ 1 回も走らせていない。的を結ぶ前に M5 で slot.ts を通して 1 回走らせ、tap の形と本数（93）を確かめる"
+  "xctest-mac: Mac の単体試験（AmateMacTests、scheme AmateMac）。2026-12-10 に PRM-87〜91 を結ぶため足した。cmd は xctest-mac-tap.sh。8GB の Mac では xcodebuild を走らせないので、M5 で走らせる",
+  "xctest-mac は 2026-12-15 に M5（vicara、日本語の macOS）で初めて走らせた。tap の形は出た（# tests 155）。言語の指定が無く 13 本が訳の文で落ちたので -testLanguage en -testRegion US を足した。足した後も QuickAskTests/testThePanelSettlesAtItsContentHeightWithNoBandAboveTheField はこの日 3 回とも落ちたが、試験に Retina の 0.5 ポイントのずれを許す直しが入った後、2026-12-25 に同じ M5 で壊さずに 3 回走らせて 3 回とも 155 件すべて通った（1 回 20〜34 秒）",
+  "xctest-desk: AMATE Desk の単体試験（AmateDeskTests、scheme AmateDesk）。2026-12-25 に PRM-121〜129 を結ぶため足した。cmd は xctest-desk-tap.sh で、ci.yml の desk の段と同じく先に scripts/build-desk.sh で Rust の本体を作る。2026-12-26 に M5 で初めて走らせ、壊さずに 2 回とも 93 件すべて通った（63 秒・18 秒）。cargo が PATH に要る"
  ],
  "xctest": {
   "cmd": [
