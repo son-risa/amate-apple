@@ -811,6 +811,82 @@
     "入力欄の窓のボタンを押したとき。見せたい窓だけを本人が選ぶ"
    ],
    "file": "AmateMac/ScreenPicker.swift:7"
+  },
+  {
+   "id": "SC-052",
+   "kind": "画面",
+   "surface": "AMATE Desk のアプリ",
+   "name": "AMATE Desk のメニューバーのメニュー（AMATE Desk 自身の根）",
+   "parent": null,
+   "root": true,
+   "file_mark": {
+    "file": "AmateDesk/AmateDeskApp.swift",
+    "find": "    MenuBarExtra(\"AMATE Desk\", systemImage: \"macwindow\") {"
+   },
+   "ops": [
+    "A-034",
+    "A-035",
+    "A-036",
+    "A-037"
+   ],
+   "file": "AmateDesk/AmateDeskApp.swift:9"
+  },
+  {
+   "id": "SC-053",
+   "kind": "画面",
+   "surface": "AMATE Desk のアプリ",
+   "name": "Apps AMATE May Read の窓（AMATE Desk 自身）",
+   "parent": "SC-052",
+   "file_mark": {
+    "file": "AmateDesk/AppsView.swift",
+    "find": "struct AppsView: View {"
+   },
+   "ops": [
+    "A-032",
+    "A-033",
+    "A-035"
+   ],
+   "show_when": [
+    "メニューの Apps AMATE May Read… を使ったとき"
+   ],
+   "file": "AmateDesk/AppsView.swift:6"
+  },
+  {
+   "id": "SC-054",
+   "kind": "画面",
+   "surface": "AMATE Desk のアプリ",
+   "name": "app を選ぶ画面と注意（AMATE Desk 自身）",
+   "parent": "SC-053",
+   "file_mark": {
+    "file": "AmateDesk/AppsView.swift",
+    "find": "    let panel = NSOpenPanel()"
+   },
+   "ops": [
+    "A-032"
+   ],
+   "show_when": [
+    "Add App… を使ったとき。ブラウザ・メール・メッセージなどは注意が付く"
+   ],
+   "file": "AmateDesk/AppsView.swift:54"
+  },
+  {
+   "id": "SC-055",
+   "kind": "画面",
+   "surface": "AMATE Desk のアプリ",
+   "name": "AMATE が読んでいる間の窓（AMATE Desk 自身）",
+   "parent": null,
+   "root": true,
+   "file_mark": {
+    "file": "AmateDesk/DeskIndicator.swift",
+    "find": "final class DeskIndicator {"
+   },
+   "ops": [
+    "A-034"
+   ],
+   "show_when": [
+    "一歩が動いている間（画面の写しには入らない）"
+   ],
+   "file": "AmateDesk/DeskIndicator.swift:9"
   }
  ],
  "CHECK": {}

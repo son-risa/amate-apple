@@ -100,6 +100,26 @@
     "find": "    URL.applicationSupportDirectory.appending(path: \"AMATE Desk Journal/steps.jsonl\")"
    },
    "at": "AmateMac/DeskJournal.swift:53"
+  },
+  {
+   "id": "desk-settings",
+   "did": "D-006",
+   "kind": "端末の持ち物（file）",
+   "ncol": 0,
+   "pk": [],
+   "ms": [],
+   "rels": [],
+   "skip": [],
+   "src": [
+    "desk-settings: Application Support の AMATE Desk/settings.json（AMATE Desk 自身の file）。読んでよい app の一覧（apps）と止めた印（paused）。書くときは settings.json.lock を取る。読めなければ止めた印を付けて空で始め、壊れていれば .damaged へ避ける"
+   ],
+   "pg": [],
+   "gap": [],
+   "at_mark": {
+    "file": "AmateDesk/AppList.swift",
+    "find": "    URL.applicationSupportDirectory.appending(path: \"AMATE Desk/settings.json\")"
+   },
+   "at": "AmateDesk/AppList.swift:107"
   }
  ],
  "DMOP": {
@@ -158,6 +178,21 @@
    ],
    "m": [],
    "c": 2,
+   "e": 0,
+   "x": false,
+   "u": ""
+  },
+  "desk-settings": {
+   "o": [
+    "A-031",
+    "A-032",
+    "A-033",
+    "A-034",
+    "A-035",
+    "A-036"
+   ],
+   "m": [],
+   "c": 6,
    "e": 0,
    "x": false,
    "u": ""

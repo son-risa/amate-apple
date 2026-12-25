@@ -126,6 +126,11 @@
   "AMATE Desk の読む状態（同じ Mac の AMATE Desk）": "desk-read-status",
   "ほかの app の画面（AMATE Desk の一覧に載せた app・同じ Mac）": "desk-listed-apps",
   "Mac のアプリ": "mac-app",
-  "iPhone のアプリ": "iphone-app"
+  "iPhone のアプリ": "iphone-app",
+  "AMATE Desk の読む一歩（AMATE Desk 自身・一覧の app）": "desk-own-read-step",
+  "AMATE Desk の読んでよい app の一覧（AMATE Desk 自身）": "desk-own-listed-apps",
+  "AMATE Desk の読む状態（AMATE Desk 自身）": "desk-own-read-state",
+  "AMATE Desk の状態（AMATE Desk 自身）": "desk-own-status",
+  "AMATE Desk の許し（AMATE Desk 自身）": "desk-own-permissions"
  }
 }
