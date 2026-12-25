@@ -1,0 +1,24 @@
+--- a/QM/AppModel.swift
++++ b/QM/AppModel.swift
+@@ -75,18 +75,9 @@
+     defaults.set(url.absoluteString, forKey: "workspaceOrigin")
+   }
+ 
+-  func openWorkspaceLink(_ link: URL) {
+-    guard link.scheme == "qm", link.host == "workspace" else { return }
+-    guard link.path.isEmpty, link.fragment == nil,
+-      let items = URLComponents(url: link, resolvingAgainstBaseURL: false)?.queryItems,
+-      items.count == 1, items[0].name == "origin",
+-      let origin = items[0].value.flatMap(Self.workspaceURL)
+-    else {
+-      error = "This link doesn’t point to a valid QM workspace."
+-      return
+-    }
+-    linkedWorkspace = origin == client?.baseURL ? nil : origin
+-  }
++  /// AMATE: a link opened from elsewhere never points the app at another workspace, with or
++  /// without a confirmation. The app talks only to its own server (RD-75).
++  func openWorkspaceLink(_ link: URL) {}
+ 
+   func confirmLinkedWorkspace() -> Bool {
+     guard let origin = linkedWorkspace else { return false }

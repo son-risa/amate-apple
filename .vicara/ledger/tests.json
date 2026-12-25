@@ -44,6 +44,7 @@
   "TST-101": { "name": "AmateTests/TemporaryFileTests/testPreviewCopyIsRemovedWhenReleased", "runner": "xctest", "promises": ["PRM-74"] },
   "TST-102": { "name": "AmateTests/URLSchemeTests/testOnlyTheQMSchemesAreRegistered", "runner": "xctest", "promises": ["PRM-75"] },
   "TST-103": { "name": "AmateTests/URLSchemeTests/testTheAppDelegateDoesNotTakeLinks", "runner": "xctest", "promises": ["PRM-75"] },
+  "TST-257": { "name": "AmateTests/URLSchemeTests/testAWorkspaceLinkFromElsewhereChangesNothing", "runner": "xctest", "promises": ["PRM-75"] },
   "TST-104": { "name": "AmateTests/AppConnectionTests/testOnlyComposioHTTPSPagesAreOpened", "runner": "xctest", "promises": ["PRM-76"] },
   "TST-105": { "name": "AmateTests/ConnectionAnswerTests/testTheAnswerReturnsToTheWorkspacesOwnPages", "runner": "xctest", "promises": ["PRM-76"] },
   "TST-106": { "name": "AmateTests/ConnectionAnswerTests/testAnAnswerWithAnotherStateIsRefused", "runner": "xctest", "promises": ["PRM-76"] },
