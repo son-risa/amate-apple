@@ -835,6 +835,6 @@
     "from": ["A-029", "SC-048", "X-07"],
     "check": "AmateMacTests/DeskLinkClientTests/testStoppingAsksAMATEDeskThenChecksAgain",
     "break": "DeskLinkClient.offersStop が ready 以外でも真になるか、stopReading が止めを頼まないか頼んだ後で確かめ直さないか、team が無いのに止めたと扱うと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "cdb863b", "date": "2026-12-26", "subject": "branch desk-stop-tests: the menu's stop (A-029) moved into DeskLinkClient and was tested; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "cdb863b", "date": "2026-12-25", "subject": "branch desk-stop-tests: the menu's stop (A-029) moved into DeskLinkClient and was tested; the merge commit comes later" }
   }
 }
