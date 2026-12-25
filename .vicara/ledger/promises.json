@@ -834,7 +834,7 @@
     "category": "見せ方",
     "from": ["A-029", "SC-048", "X-07"],
     "check": "AmateMacTests/DeskLinkClientTests/testStoppingAsksAMATEDeskThenChecksAgain",
-    "break": "DeskLinkClient.offersStop が ready 以外でも真になるか、stopReading が止めを頼まないか頼んだ後で確かめ直さないか、team が無いのに止めたと扱うと赤になる",
+    "break": "stopReading が止めを頼まないか、頼んだ後で確かめ直さないと赤になる（offersStop が ready 以外でも真になるのは TST-337、team が無いのに止めたと扱うのは TST-339 が赤にする）",
     "origin": { "repo": "son-risa/amate-apple", "commit": "cdb863b", "date": "2026-12-25", "subject": "branch desk-stop-tests: the menu's stop (A-029) moved into DeskLinkClient and was tested; the merge commit comes later" }
   }
 }
