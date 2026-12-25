@@ -226,7 +226,7 @@
       "file": "AmateMac/DeskLinkClient.swift",
       "find": "    let connection = NSXPCConnection(machServiceName: DeskLink.serviceName(team: team), options: [])"
      },
-     "at": "AmateMac/DeskLinkClient.swift:93"
+     "at": "AmateMac/DeskLinkClient.swift:109"
     }
    ],
    "outside": [],

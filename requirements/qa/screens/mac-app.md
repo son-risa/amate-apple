@@ -5,9 +5,10 @@
 - Kind: 画面. Parent: none (root)
 - Operations: A-020 (Mac の portal の session（端末の Keychain の項目） / サインインする), A-021 (Mac の portal の session（端末の Keychain の項目） / サインアウトする), A-022 (入力欄を開くキー（端末の UserDefaults の quickAskShortcut） / 変える), A-029 (AMATE Desk の読む状態（同じ Mac の AMATE Desk） / 止める), A-030 (AMATE Desk の状態（同じ Mac の AMATE Desk） / 確かめる)
 - Source: `AmateMac/AmateMacApp.swift:8`
-- Promises: PRM-86 (RD-86), PRM-120 (RD-120)
+- Promises: PRM-86 (RD-86), PRM-120 (RD-120), PRM-130 (RD-130)
 - Requirement detail RD-86: On Mac, the app lives in the menu bar and has no Dock icon. Its menu shows the signed-in name and lets the person open the request panel, sign out and quit.
 - Requirement detail RD-120: The menu bar menu shows AMATE Desk's state as not installed, installed but not answering, needs setting up (accessibility or screen recording missing), or ready; then when it was last checked and why it is not offered; then Check AMATE Desk, which shows that a check is running until every check ends, and keeps the newest answer.
+- Requirement detail RD-130: The menu bar menu offers Stop AMATE Desk Reading only while AMATE Desk is ready. Choosing it asks AMATE Desk to stop and then checks AMATE Desk again, so the menu shows how it stands after the stop. Without a team nothing is asked, and the stop is not taken as done.
 
 ## SC-049 開き直しの窓
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-049
