@@ -8,7 +8,7 @@
   "site/requirements/data/details.json": "62f76619f801a830ae83c43cc7b7f6a2db6d2770942aea8a17cb06aab6ecf405",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
-  "(outside the tree) lists[0]": "9ff9eee6fd462cd8ab0d8268508b230d88a266717148e94ab14e416312d94c48",
+  "(outside the tree) lists[0]": "18830e5ac526d4f2a2ce8731cf22795a962739685088efaf65e536675963a28f",
   ".vicara/ledger/promises.json": "bb87b6e667f8c06974bbe639ec40e4ff177985e914a2c6786b0dfb12885cb527"
  },
  "promises": {
@@ -51,7 +51,7 @@
   "permissions/desk-own-read-state.md": "cc15ff7f10991381b6d2734a32fc7c78047e193db2880d23bc468e20214e4407",
   "permissions/desk-own-read-step.md": "b702e9aa81e733bed5b860aeec4cc067ea03d1408c368849f4a81e492c69dbd8",
   "permissions/desk-own-status.md": "1423ef6b036c1882f36b5e2bc29a4b4f9309595953923adedaa5c839c82ccd4c",
-  "permissions/desk-read-status.md": "37b8e769dc32d5801f1caef5f7bd0df490f5a169832c2c80329e5d77d5e4d0dc",
+  "permissions/desk-read-status.md": "cc291f02db3bb6f5b320c194263f7a4d522110c56f29d095ba6360827170a81b",
   "permissions/desk-status.md": "48ea9c37c3b59e18a1469e6bbf9ac50ecbfcb5750ed492183042c8ac02e5720b",
   "permissions/drafts.md": "fa15cd1f250c4c787d93ccc5c07a2f4180179b08d29b4e7363072a85010931dc",
   "permissions/file-copies.md": "eca5d78f220580cbd86880d3402afc90c30a79b09fccfc697158d0912f69b59f",

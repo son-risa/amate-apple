@@ -11,4 +11,4 @@
 - Entry 1: 部品の画面 `メニューの Stop AMATE Desk Reading（SC-048）`
   - 条件: AMATE Desk が ready のとき（サインインの有無を問わない）
   - 根拠: `AmateMac/AmateMacApp.swift:91`
-  - 疑い・残り: 止めたことを確かめる試験は無い
+  - 疑い・残り: 本物の AMATE Desk が止まることを確かめる試験は無い（止めを頼んで確かめ直すことは TST-337〜339 が見る）
