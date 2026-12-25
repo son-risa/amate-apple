@@ -716,5 +716,113 @@
     "check": "AmateMacTests/DeskLinkClientTests/testNoAnswerSaysWhetherAMATEDeskIsInstalled",
     "break": "DeskLinkClient.refresh で答えの無いときに入っているかを見分けないか、古い答えで新しい答えを上書きするか、AccountMenu.items の並びを変えると赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "093b48f", "date": "2026-12-25", "subject": "branch bind-mac-tests: the Mac tests (115) were sorted into RD-94..120; the merge commit comes later" }
+  },
+  "PRM-121": {
+    "detail": "RD-121",
+    "text_sha256": "f8ef5a851238227cc5229e46ba9c29357dd1fcd969e66729410a6589232de2b7",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "遠隔操作",
+    "from": ["A-031", "D-006"],
+    "check": "AmateDeskTests/DeskProcessTests/testEveryCommandOnlyReads",
+    "break": "DeskCommand に permissions と serve 以外の命令を足すか、--prompt や Input Monitoring を使う引数を渡すと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-122": {
+    "detail": "RD-122",
+    "text_sha256": "ef8eccd892d4ff479cec4cf25c0d25310c38de5b6617973a9a73d74163373411",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "遠隔操作",
+    "from": ["A-031"],
+    "check": "AmateDeskTests/ReadPlanTests/testAChoiceClicksOnlyRowsCellsTabsAndDisclosureTriangles",
+    "break": "ReadPlan が、操作部品や値を持つ行・web ページの中の行・深すぎる行・中を省いた行を選べるようにするか、見る・スクロール・選ぶ以外の命令を足すと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-123": {
+    "detail": "RD-123",
+    "text_sha256": "1cd0fe31e8f55bd1fb50446910e0796ca04c76d413d377adbbea95cbc80a7f37",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "認可",
+    "from": ["A-031", "A-032", "D-006"],
+    "check": "AmateDeskTests/AppListTests/testTheseAppsCanNeverBeListed",
+    "break": "AppList の決して載せない app の集合から Finder・Terminal・パスワードの app・AMATE 自身を外すか、注意が要る app を注意なしで載せるか、ReadPlan が一覧の在処以外で動く app を読むと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-124": {
+    "detail": "RD-124",
+    "text_sha256": "48efff5530a79357dbc37422ee68123d2bc8c2495fa232db4930e1ce277ee669",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "遠隔操作",
+    "from": ["A-034", "A-035", "D-006"],
+    "check": "AmateDeskTests/DeskRunnerTests/testStoppingEndsTheStepAndPausesUntilResumed",
+    "break": "DeskRunner.stop が一歩を終えずに止めた印を付けるか、保存できないときに印を落とすか、鍵を待つか、ほかの書き手の変更を上書きするか、DeskModel.resume 以外から印を外せるようにすると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-125": {
+    "detail": "RD-125",
+    "text_sha256": "775b317f3dabe5a9a9be7619662f81e34a2e1b0d3528b6b7a82a151f0d23cf18",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["A-031", "SC-055"],
+    "check": "AmateDeskTests/DeskScreensTests/testTheIndicatorStaysOutOfScreenPictures",
+    "break": "DeskIndicator の窓の sharingType を .none から変えるか、読んでいる app の名を出さないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-126": {
+    "detail": "RD-126",
+    "text_sha256": "d032d4f08ded6c99382e354ab85f6392d662924b5c6b23a1b9474eb39341816e",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "保存先",
+    "from": ["A-033", "A-034", "D-006"],
+    "check": "AmateDeskTests/DeskScreensTests/testADamagedSettingsFileIsKeptAside",
+    "break": "DeskSettings が壊れた file を .damaged へ避けず、止めた印の無い空で始めるか、保存できなかった外す変更を元に戻さないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-127": {
+    "detail": "RD-127",
+    "text_sha256": "cd7681bc81711b94fdce2a97449fee667ce56a2031cc36777f8e22e7de973818",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "遠隔操作",
+    "from": ["A-031"],
+    "check": "AmateDeskTests/DeskRunnerTests/testAFarDeadlineIsCutToTheLongestStep",
+    "break": "DeskRunner が期限を longestStep で切らないか、一度に 2 歩動かすか、送った接続が閉じても止めないか、別の一歩への答えを取るか、画面が閉じていても始めると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-128": {
+    "detail": "RD-128",
+    "text_sha256": "7cd2a6df97c67383cdbd0747183a5cce0fc63b6be6c40341ce94c12004297844",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "認可",
+    "from": ["A-031", "A-036"],
+    "check": "AmateDeskTests/DeskLinkTests/testTheAMATERequirementIsExactlyThis",
+    "break": "DeskLink の amateRequirement・deskRequirement の署名の条件（同じ team）を緩めるか、service 名を app group の外に置くか、team が無いのに待ち受けると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+  },
+  "PRM-129": {
+    "detail": "RD-129",
+    "text_sha256": "9475a02523c673ef175c91bcdfb23136be2060a61ab16edaee052efe8b87fcb2",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "常駐",
+    "from": ["A-036", "A-037", "SC-052"],
+    "check": "AmateDeskTests/DeskLinkTests/testReadyNeedsEveryPermissionAndTheBackground",
+    "break": "DeskLink.isReady が許しの 1 つか版の食い違いを見逃すか、PermissionLines が許しの行の言葉や案内の出る条件を変えるか、BackgroundAgent.isInApplications の判定を変えると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   }
 }

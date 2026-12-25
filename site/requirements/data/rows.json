@@ -1815,6 +1815,431 @@
    "at": [
     "AmateMac/DeskLinkClient.swift:41"
    ]
+  },
+  {
+   "id": "A-031",
+   "obj": "AMATE Desk の読む一歩（AMATE Desk 自身・一覧の app）",
+   "type": "取得",
+   "verb": "読む・スクロール・選ぶ",
+   "orig": "observe / act",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskRunner.swift",
+     "find": "  func run(_ request: DeskReadRequest, sender: UUID = UUID()) async -> DeskRunResult {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [],
+   "note": "AMATE の頼みで 1 度に 1 歩だけ動く。止めた後・画面が閉じているとき・一覧に無い app・動いていない app・30 秒を超える一歩は断る。AMATE Desk 側の振る舞いで、AMATE for Mac の側の A-029・A-030 とは別",
+   "at": [
+    "AmateDesk/DeskRunner.swift:70"
+   ]
+  },
+  {
+   "id": "A-032",
+   "obj": "AMATE Desk の読んでよい app の一覧（AMATE Desk 自身）",
+   "type": "更新",
+   "verb": "足す",
+   "orig": "Add App…",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskModel.swift",
+     "find": "  func add(_ entry: AppList.Entry) async {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "Apps AMATE May Read の Add App…（SC-053）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AppsView.swift",
+       "find": "        Button(\"Add App…\") { choose() }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "app だけ選べる。決して載せない app は断り、ブラウザ・メール・メッセージなどは注意を出してから",
+     "at": [
+      "AmateDesk/AppsView.swift:28"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "Add <app> Anyway の注意（SC-054）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AppsView.swift",
+       "find": "      Button(\"Add \\(entry.name) Anyway\") { Task { await model.add(entry) } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "ブラウザ・メール・メッセージなどを足すとき",
+     "at": [
+      "AmateDesk/AppsView.swift:44"
+     ]
+    }
+   ],
+   "note": "同じ app をもう一度足すと、前の行を新しい在処で置き換える",
+   "at": [
+    "AmateDesk/DeskModel.swift:57"
+   ]
+  },
+  {
+   "id": "A-033",
+   "obj": "AMATE Desk の読んでよい app の一覧（AMATE Desk 自身）",
+   "type": "更新",
+   "verb": "外す",
+   "orig": "Remove from List",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskModel.swift",
+     "find": "  func remove(bundleID: String) async {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "Apps AMATE May Read の Remove from List（SC-053）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AppsView.swift",
+       "find": "            Button(\"Remove from List\") { Task { await model.remove(bundleID: entry.bundleID) } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "",
+     "at": [
+      "AmateDesk/AppsView.swift:22"
+     ]
+    }
+   ],
+   "note": "保存できなければ file を読み直し、The change could not be saved. を出す",
+   "at": [
+    "AmateDesk/DeskModel.swift:61"
+   ]
+  },
+  {
+   "id": "A-034",
+   "obj": "AMATE Desk の読む状態（AMATE Desk 自身）",
+   "type": "更新",
+   "verb": "止める",
+   "orig": "Stop Reading",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/AmateDeskApp.swift",
+     "find": "  static func stop(runner: DeskRunner?, model: DeskModel) async {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "読んでいる間の窓の Stop Reading（SC-055）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/DeskIndicator.swift",
+       "find": "      Button(\"Stop Reading\", action: stop)"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "一歩が動いている間だけ。隠す設定は無い",
+     "at": [
+      "AmateDesk/DeskIndicator.swift:55"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Stop Reading（SC-052）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AmateDeskApp.swift",
+       "find": "        Button(\"Stop Reading \\(reading) (\\(DeskStopKey.label))\") { delegate.stopStep() }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "一歩が動いている間だけ。キーを置けなければ、キーの表示は付かない",
+     "at": [
+      "AmateDesk/AmateDeskApp.swift:119"
+     ]
+    }
+   ],
+   "note": "⌃⌥⌘. でも止まる。止めた印は、file に書けなくてもこの起動の間は保つ",
+   "at": [
+    "AmateDesk/AmateDeskApp.swift:68"
+   ]
+  },
+  {
+   "id": "A-035",
+   "obj": "AMATE Desk の読む状態（AMATE Desk 自身）",
+   "type": "更新",
+   "verb": "戻す",
+   "orig": "Resume",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskModel.swift",
+     "find": "  func resume() async {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "Apps AMATE May Read の Resume（SC-053）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AppsView.swift",
+       "find": "          Button(\"Resume\") { Task { await model.resume() } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "止めた後だけ",
+     "at": [
+      "AmateDesk/AppsView.swift:31"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Resume（SC-052）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AmateDeskApp.swift",
+       "find": "      Button(\"Resume\") { Task { await model.resume() } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "止めた後だけ",
+     "at": [
+      "AmateDesk/AmateDeskApp.swift:126"
+     ]
+    }
+   ],
+   "note": "戻せるのは AMATE Desk 自身の窓とメニューだけ。AMATE の側からは戻せない",
+   "at": [
+    "AmateDesk/DeskModel.swift:66"
+   ]
+  },
+  {
+   "id": "A-036",
+   "obj": "AMATE Desk の状態（AMATE Desk 自身）",
+   "type": "取得",
+   "verb": "答える",
+   "orig": "status",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskModel.swift",
+     "find": "  func status() async -> DeskStatus {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Check Again（SC-052）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AmateDeskApp.swift",
+       "find": "    Button(\"Check Again\") { Task { await model.refresh() } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "",
+     "at": [
+      "AmateDesk/AmateDeskApp.swift:138"
+     ]
+    }
+   ],
+   "note": "版・許し（Accessibility・Screen Recording）・背景で動くか・止めた印・一覧を返す。AMATE 側の A-030 が聞く",
+   "at": [
+    "AmateDesk/DeskModel.swift:123"
+   ]
+  },
+  {
+   "id": "A-037",
+   "obj": "AMATE Desk の許し（AMATE Desk 自身）",
+   "type": "更新",
+   "verb": "頼む・背景を許す",
+   "orig": "Ask for Permissions… / Allow in the Background",
+   "via": "本人",
+   "mid": "",
+   "status": "",
+   "at_mark": [
+    {
+     "file": "AmateDesk/DeskModel.swift",
+     "find": "  func allowInBackground() {"
+    }
+   ],
+   "cells": [
+    "可",
+    "可",
+    "該当しない"
+   ],
+   "deny": "",
+   "children": [
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Ask for Permissions…（SC-052）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AmateDeskApp.swift",
+       "find": "    Button(\"Ask for Permissions…\") { Task { await model.askForPermissions() } }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "",
+     "at": [
+      "AmateDesk/AmateDeskApp.swift:133"
+     ]
+    },
+    {
+     "kind": "部品の画面",
+     "name": "メニューの Allow in the Background（SC-052）",
+     "at_mark": [
+      {
+       "file": "AmateDesk/AmateDeskApp.swift",
+       "find": "      Button(\"Allow in the Background\") { model.allowInBackground() }"
+      }
+     ],
+     "cells": [
+      "可",
+      "可",
+      "該当しない"
+     ],
+     "show": [],
+     "deny": "",
+     "showDeny": false,
+     "doubt": "",
+     "cond": "背景で動くことが許されていないとき",
+     "at": [
+      "AmateDesk/AmateDeskApp.swift:136"
+     ]
+    }
+   ],
+   "note": "背景で動かすには、AMATE Desk が Applications（/Applications か ~/Applications）にあること",
+   "at": [
+    "AmateDesk/DeskModel.swift:142"
+   ]
   }
  ]
 }

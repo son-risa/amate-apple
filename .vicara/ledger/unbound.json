@@ -11,7 +11,21 @@
     "AmateMacTests/MacBundleTests/testTheAppIsTranslatedIntoJapanese": "2026-12-25: 訳があるかの確かめで、訳の床は非機能要件として扱う（rules.md）。RD の材料ではない",
     "AmateMacTests/MacAppDelegateTests/testTheWelcomeTextIsInJapanese": "2026-12-25: 歓迎の窓の文が日本語に訳されているかの確かめで、言葉・訳の有無は非機能要件として扱う",
     "AmateMacTests/MacAppDelegateTests/testLaunchingAsTheTestHostShowsNothingAndStaysOffline": "2026-12-25: 試験の host として起動したときだけの振る舞いで、使う人への約束ではない（試験の土台の守り）",
-    "AmateMacTests/DeskLinkClientTests/testWithoutATeamNothingIsAsked": "2026-12-25: 署名の無い build（CI）では team が空なので XPC を探さない、という作りの都合を確かめる試験。利用者に見える振る舞いの約束にはならない"
+    "AmateMacTests/DeskLinkClientTests/testWithoutATeamNothingIsAsked": "2026-12-25: 署名の無い build（CI）では team が空なので XPC を探さない、という作りの都合を確かめる試験。利用者に見える振る舞いの約束にはならない",
+    "AmateDeskTests/AppListTests/testAddingAnAppAgainKeepsTheNewPath": "2026-12-25: 一覧の帳簿の扱い（同じ app を足し直すと新しい在処が残る）で、読む範囲の約束は RD-123 の試験が受け持つ",
+    "AmateDeskTests/DeskLinkTests/testTheStatusReplyRoundTrips": "2026-12-25: 状態の答えの符号化と復号が往復するかの確かめで、振る舞いの約束を述べない",
+    "AmateDeskTests/DeskLinkTests/testAnOlderStatusIsStillRead": "2026-12-25: 古い形の状態の答えも読めるかの互換の確かめで、利用者への約束ではない",
+    "AmateDeskTests/DeskLinkTests/testTheStatusReplyIsSent": "2026-12-25: 状態の答えが送られる配線の確かめ。答えの中身を述べる約束は無い（RD-129 は用意ができたかだけ）",
+    "AmateDeskTests/DeskLinkTests/testTheAgentPropertyListIsInTheApp": "2026-12-25: 常駐の設定 file が app に入っているかの包みの確かめで、振る舞いの約束を述べない",
+    "AmateDeskTests/DeskProcessTests/testDeskIsInTheApp": "2026-12-25: AMATE Desk が app に入っているかの包みの確かめで、振る舞いの約束を述べない",
+    "AmateDeskTests/DeskProcessTests/testDeskReportsItsPermissions": "2026-12-25: 許しの答えの形だけを見る。許しの読み方を述べる約束は無い",
+    "AmateDeskTests/DeskProcessTests/testAMissingDeskIsReported": "2026-12-25: AMATE Desk が無いときの誤りの伝わり方の配線。見せ方を述べる約束は無い",
+    "AmateDeskTests/DeskProcessTests/testThePermissionsReplyIsRead": "2026-12-25: 許しの答えを読む解析の確かめで、振る舞いの約束を述べない",
+    "AmateDeskTests/DeskProcessTests/testAnotherReplyIsRefused": "2026-12-25: 違う形の答えを断る解析の確かめで、振る舞いの約束を述べない",
+    "AmateDeskTests/DeskRunnerTests/testADeskThatEndedIsStartedAgain": "2026-12-25: 終わった AMATE Desk を起こし直す配線で、利用者への約束ではない",
+    "AmateDeskTests/DeskScreensTests/testAnAppIsListedWithItsBundleIDAndPath": "2026-12-25: 選んだ app を bundle ID と在処に写す作りの確かめで、載せてよい app の約束は RD-123 の試験が受け持つ",
+    "AmateDeskTests/PermissionLinesTests/testTheRowsHaveJapanese": "2026-12-25: 許しの行の訳があるかの確かめで、言葉・訳の有無は非機能要件として扱う（rules.md）",
+    "AmateDeskTests/ReadPlanTests/testTheRolesAreReadFromTheTree": "2026-12-25: 画面の木から役割を読む解析の確かめで、選べる行の約束は RD-122 の試験が受け持つ"
   },
   "routes": {
     "/api/approvals/:id": "2026-12-25: 上流の写しだけ（_why の「上流の道」）",
