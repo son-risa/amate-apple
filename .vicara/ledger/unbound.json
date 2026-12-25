@@ -5,7 +5,12 @@
     "外した試験・経路が amate-apple から消えたら、drift.ts が食い違い（赤）として出す。ここからも消す"
   ],
   "tests": {
-    "AmateUITests/AmateScreensUITests/testTourAmateScreens": "2026-12-07: 巡回は画面が開くことだけを見る。画面の英語の上限は CI の照らし（NF-4）が受け持ち、この試験が言い表す要件詳細が無い"
+    "AmateUITests/AmateScreensUITests/testTourAmateScreens": "2026-12-07: 巡回は画面が開くことだけを見る。画面の英語の上限は CI の照らし（NF-4）が受け持ち、この試験が言い表す要件詳細が無い",
+    "AmateMacTests/KeychainProbeTests/testRecordDataProtectionKeychainWrite": "2026-12-25: OSStatus を記録するだけの調べで、失敗しない。振る舞いの約束を述べない",
+    "AmateMacTests/MacBundleTests/testTheAppIsTranslatedIntoJapanese": "2026-12-25: 訳があるかの確かめで、訳の床は非機能要件として扱う（rules.md）。RD の材料ではない",
+    "AmateMacTests/MacAppDelegateTests/testTheWelcomeTextIsInJapanese": "2026-12-25: 歓迎の窓の文が日本語に訳されているかの確かめで、言葉・訳の有無は非機能要件として扱う",
+    "AmateMacTests/MacAppDelegateTests/testLaunchingAsTheTestHostShowsNothingAndStaysOffline": "2026-12-25: 試験の host として起動したときだけの振る舞いで、使う人への約束ではない（試験の土台の守り）",
+    "AmateMacTests/DeskLinkClientTests/testWithoutATeamNothingIsAsked": "2026-12-25: 署名の無い build（CI）では team が空なので XPC を探さない、という作りの都合を確かめる試験。利用者に見える振る舞いの約束にはならない"
   },
   "routes": {}
 }

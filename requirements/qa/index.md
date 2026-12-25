@@ -4,11 +4,11 @@ This file and every path it points to are relative to this folder. The answering
 
 ## Which file to read for which question
 
-- `permissions/<object>.md` (26 operations): objects × operations × permissions. "Who can do this operation?" Look the object up in "Object index" below. Permission columns: サインイン前の人, サインインした利用者, 仕組み.
+- `permissions/<object>.md` (30 operations): objects × operations × permissions. "Who can do this operation?" Look the object up in "Object index" below. Permission columns: サインイン前の人, サインインした利用者, 仕組み.
 - `screens/<surface>.md` (51 rows): screens and menus. "Where do I do it from?"
 - `settings/<name head>.md` (14 rows): settings. "What is this setting?", "What is the default?", "Which entries does it affect?" Look the name up in "Settings index" below.
-- `external/<id>.md` (6 external systems, 114 external objects × operations): "Which outside systems does it connect to?", "What does it do there?", "What happens when one fails?"
-- `data/<table>.md` (4 tables): "Where is it recorded?", "Which operations read or write this table?"
+- `external/<id>.md` (7 external systems, 114 external objects × operations): "Which outside systems does it connect to?", "What does it do there?", "What happens when one fails?"
+- `data/<table>.md` (5 tables): "Where is it recorded?", "Which operations read or write this table?"
 - `steps.md`: "To make something possible, who does what, in order?" Answer only for the goals written there.
 - `details.md`: rules a test can turn red, and the promises that guard them. "Is this behavior guaranteed?"
 - `nonfunctional.md`: non-functional requirements (uptime, speed, security and so on).
@@ -40,6 +40,10 @@ A word the indexes do not hold (another wording, a path name, a setting value an
 | ほかの app で選んだ文字（サービスの Ask AMATE） | `permissions/text-selected-in-other-apps.md` | A-024 受け取る | `サービスの Ask AMATE（OS のメニュー）` |
 | クリップボードの文字（答え・答えの表） | `permissions/clipboard-text.md` | A-025 答えを写す | `答えの下の Copy・⇧⌘C（SC-050）`, `答えの下の Copy as Table（SC-050）` |
 | 画面の写し（本人が選んだ窓か画面） | `permissions/screen-captures.md` | A-026 撮る | `入力欄の窓のボタン（SC-050）`, `画面を選ぶ OS の窓（SC-051）` |
+| ほかの app の画面（AMATE Desk の一覧に載せた app・同じ Mac） | `permissions/desk-listed-apps.md` | A-027 読む | `AI の回の中で ui__mac_desk_read が呼ばれる` |
+| AMATE Desk の一歩の記録（端末の file・D-005） | `permissions/desk-journal.md` | A-028 開いて確かめる | `アプリの起動` |
+| AMATE Desk の読む状態（同じ Mac の AMATE Desk） | `permissions/desk-read-status.md` | A-029 止める | `メニューの Stop AMATE Desk Reading（SC-048）` |
+| AMATE Desk の状態（同じ Mac の AMATE Desk） | `permissions/desk-status.md` | A-030 確かめる | `メニューの Check AMATE Desk（SC-048）` |
 
 ## Screen index
 
@@ -77,6 +81,7 @@ A word the indexes do not hold (another wording, a path name, a setting value an
 | X-04 | OpenAI（声の通話） | `external/X-04.md` |
 | X-05 | composio（接続アプリと Slack の認可） | `external/X-05.md` |
 | X-06 | 接続アプリの logo の配信元 | `external/X-06.md` |
+| X-07 | AMATE Desk（同じ Mac の読む係の app） | `external/X-07.md` |
 
 ## Data model index
 
@@ -86,11 +91,12 @@ A word the indexes do not hold (another wording, a path name, a setting value an
 | D-002 | drafts | `data/drafts.md` |
 | D-003 | attachments | `data/attachments.md` |
 | D-004 | temporary-files | `data/temporary-files.md` |
+| D-005 | desk-journal | `data/desk-journal.md` |
 
 ## Source
 
 - repo: son-risa/amate-apple (the version is the commit that holds this folder)
 - seven-lists folder: site/requirements/data
 - page: https://docs.amate.ai/apple/requirements/ (each ID's "Page:" line links to its row there)
-- promises: 32 active (0 retired, 32 in all)
+- promises: 59 active (0 retired, 59 in all)
 - Details are in `source.json`.

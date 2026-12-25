@@ -62,5 +62,6 @@
 - Effect: 入力欄を開くキー。⌥⌘A・⌃⌥⌘A・⌥Space から選ぶ（Mac）
 - Applies to: ①入口 (確か)
 - Read at: `AmateMac/HotKey.swift:51`
-- Promises: PRM-88 (RD-88)
+- Promises: PRM-88 (RD-88), PRM-96 (RD-96)
 - Requirement detail RD-88: While the person is signed in, a shortcut, Option-Command-A unless the person picks another, opens the request panel in front of any app. Signed out, it shows the small window of RD-87 instead. The shortcut needs no Accessibility or Input Monitoring permission.
+- Requirement detail RD-96: When another app already holds the chosen shortcut, the menu says so, naming the keys and asking the person to choose another shortcut; any other registration error names the keys and the error number. Choosing a shortcut that registers clears the message.
