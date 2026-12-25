@@ -31,6 +31,13 @@ final class DeskLinkTests: XCTestCase {
         + #"certificate leaf[subject.OU] = "ABCDE12345")"#)
   }
 
+  /// Compared whole: AMATE asks for exactly this before it reads AMATE Desk's reply.
+  func testTheDeskRequirementIsExactlyThis() {
+    XCTAssertEqual(
+      DeskLink.deskRequirement(team: team),
+      #"identifier "jp.co.sonrisa.amate.desk" and anchor apple generic and certificate leaf[subject.OU] = "ABCDE12345""#)
+  }
+
   func testEachRequirementNamesItsApp() {
     XCTAssertTrue(DeskLink.amateRequirement(team: team).hasPrefix(#"identifier "jp.co.sonrisa.amate" "#))
     XCTAssertTrue(DeskLink.deskRequirement(team: team).hasPrefix(#"identifier "jp.co.sonrisa.amate.desk" "#))

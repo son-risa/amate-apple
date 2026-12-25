@@ -10,7 +10,8 @@ actor DeskRunner {
   private let isLocked: @Sendable () -> Bool
   private let bundleID: @Sendable (String) -> String?
   private let isRunning: @Sendable (String, String) -> Bool
-  private let longestStep: TimeInterval
+  /// The longest a step may run, whatever deadline the request asks for.
+  let longestStep: TimeInterval
   /// Told the listed app's name when a step starts, and nil when it ends, for the indicator.
   private let onActivity: @Sendable (String?) -> Void
   /// Told when a stop pauses AMATE Desk, whoever stopped it, so the menu can offer Resume.

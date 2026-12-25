@@ -296,6 +296,11 @@ final class DeskRunnerTests: XCTestCase {
     }
   }
 
+  /// By default no step runs longer than 30 seconds, whatever deadline the request asks for.
+  func testAStepRunsAtMostThirtySecondsByDefault() {
+    XCTAssertEqual(DeskRunner().longestStep, 30)
+  }
+
   func testAFarDeadlineIsCutToTheLongestStep() {
     let now = Date()
     let far = DeskReadRequest(

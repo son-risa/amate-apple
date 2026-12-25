@@ -27,13 +27,29 @@ final class DeskLinkClient {
   private(set) var lastChecked: Date?
   private let fetch: @Sendable () async -> DeskStatus?
   private let isInstalled: @MainActor () -> Bool
+  private let sendStop: @Sendable () async -> Bool
 
   init(
     fetch: @escaping @Sendable () async -> DeskStatus? = { await DeskLinkClient.fetchStatus(team: DeskLink.team) },
-    isInstalled: @escaping @MainActor () -> Bool = { DeskLinkClient.deskIsInstalled() }
+    isInstalled: @escaping @MainActor () -> Bool = { DeskLinkClient.deskIsInstalled() },
+    sendStop: @escaping @Sendable () async -> Bool = { await DeskLinkClient.stop(team: DeskLink.team) }
   ) {
     self.fetch = fetch
     self.isInstalled = isInstalled
+    self.sendStop = sendStop
+  }
+
+  /// The menu offers Stop AMATE Desk Reading only while AMATE Desk is ready.
+  var offersStop: Bool {
+    if case .ready = state { return true }
+    return false
+  }
+
+  /// The menu's Stop AMATE Desk Reading: asks AMATE Desk to stop, then checks again so the menu shows
+  /// how AMATE Desk stands after it. AMATE Desk stays paused until the person resumes it there.
+  func stopReading() async {
+    _ = await sendStop()
+    await refresh()
   }
 
   /// Checks may overlap (the menu's button and a request's declaration). Each shows its answer unless
