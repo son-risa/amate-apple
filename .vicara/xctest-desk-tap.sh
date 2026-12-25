@@ -6,8 +6,7 @@
 # targets side by side (-j 1).
 # Only a run that finished (an "Executed N tests" line right after the end of the whole bundle) prints "# tests N" and
 # "# fail M". A run whose build failed prints nothing, and ratchet reads it as died.
-# Not run yet (2026-12-25): this Mac has 8GB and does not run xcodebuild. Run it once on the M5 (through slot.ts) before
-# binding mutation targets to the Desk promises.
+# Run it on the M5 (through slot.ts), not on a Mac with 8GB. It needs cargo on the PATH.
 set -uo pipefail
 # Re-apply the patches to the upstream copy, rebuild the Desk binary and regenerate the project every time, so a target
 # that breaks project.yml or the Rust side reaches the build (see xctest-mac-tap.sh).

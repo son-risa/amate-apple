@@ -505,5 +505,596 @@
   "why": "一覧から前の workspace を抜けても、その account の下書きと保存した添付を消さない",
   "by": "ledger-2026-12-24",
   "promise": "PRM-68"
+ },
+ {
+  "file": "project.yml",
+  "find": "INFOPLIST_KEY_LSUIElement: YES\n        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO",
+  "replace": "INFOPLIST_KEY_LSUIElement: NO\n        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO",
+  "expect_red": [
+   "TST-138"
+  ],
+  "why": "Mac のアプリが Dock に出る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-86"
+ },
+ {
+  "file": "AmateMac/MacAppDelegate.swift",
+  "find": "    showWelcome()\n    return false",
+  "replace": "    return false",
+  "expect_red": [
+   "TST-125"
+  ],
+  "why": "開き直しても小さな窓を出さない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-87"
+ },
+ {
+  "file": "AmateMac/MacAppDelegate.swift",
+  "find": "      showQuickAsk()\n    } else {\n      showWelcome()",
+  "replace": "      showQuickAsk()\n    } else {\n      showQuickAsk()",
+  "expect_red": [
+   "TST-128"
+  ],
+  "why": "サインインしていなくても入力欄を開く",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-88"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "let thread = self.thread ?? .new(user: user)",
+  "replace": "let thread = ThreadAddress.new(user: user)",
+  "expect_red": [
+   "TST-130"
+  ],
+  "why": "続きの文にも新しい threadRef を振る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-89"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "String(localized: \"Attached \\(count) characters of selected text.\")",
+  "replace": "String(localized: \"Attached \\(count) characters of selected text.\") + sentSelection.text",
+  "expect_red": [
+   "TST-132"
+  ],
+  "why": "選んだ文字を頼みの text にも入れる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-90"
+ },
+ {
+  "file": "AmateMac/ImageShrink.swift",
+  "find": "size > maximumFileBytes {",
+  "replace": "size > maximumFileBytes * 2 {",
+  "expect_red": [
+   "TST-135"
+  ],
+  "why": "大きすぎる file を読んでしまう",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-91"
+ },
+ {
+  "file": "AmateMac/ScreenPicker.swift",
+  "find": "[.singleWindow, .singleDisplay]",
+  "replace": "[.singleWindow, .singleDisplay, .multipleWindows]",
+  "expect_red": [
+   "TST-142"
+  ],
+  "why": "複数の窓をまとめて選べる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-92"
+ },
+ {
+  "file": "upstream/qm-ios/QM/SignIn.swift",
+  "find": "try client.saveSession(session)",
+  "replace": "_ = session",
+  "expect_red": [
+   "TST-149"
+  ],
+  "why": "引き換えた session をキーチェーンに置かない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-94"
+ },
+ {
+  "file": "upstream/qm-ios/QM/APIClient.swift",
+  "find": "if persistSession { signOut() }",
+  "replace": "if persistSession { token = nil }",
+  "expect_red": [
+   "TST-154"
+  ],
+  "why": "401 でキーチェーンの項目を残す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-95"
+ },
+ {
+  "file": "AmateMac/HotKey.swift",
+  "find": "case OSStatus(noErr): nil",
+  "replace": "case OSStatus(noErr), OSStatus(eventHotKeyExistsErr): nil",
+  "expect_red": [
+   "TST-158"
+  ],
+  "why": "ほかの app が使うキーの知らせを出さない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-96"
+ },
+ {
+  "file": "AmateMac/MacAppDelegate.swift",
+  "find": "    attachSelection(text)\n    ask()",
+  "replace": "    if case .signedIn = account.status { attachSelection(text) }\n    ask()",
+  "expect_red": [
+   "TST-159"
+  ],
+  "why": "サインインしていないと選んだ文字を捨てる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-97"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "body: body)\n      guard current == generation else { return }",
+  "replace": "body: body)",
+  "expect_red": [
+   "TST-162"
+  ],
+  "why": "最初からやり直した後の返事を書き込む",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-98"
+ },
+ {
+  "file": "AmateMac/RunEvents.swift",
+  "find": "incoming.dropFirst(overlap)",
+  "replace": "incoming.dropFirst(0)",
+  "expect_red": [
+   "TST-164"
+  ],
+  "why": "重なりを切らずに足す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-99"
+ },
+ {
+  "file": "AmateMac/RunEvents.swift",
+  "find": "result.reason ?? ",
+  "replace": "",
+  "expect_red": [
+   "TST-170"
+  ],
+  "why": "理由を捨てて決まり文句を出す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-100"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "[\"kind\": \"abort\"]",
+  "replace": "[\"kind\": \"interrupt\"]",
+  "expect_red": [
+   "TST-174"
+  ],
+  "why": "止める合図が abort でない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-101"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "if sessionID == nil, let thread {",
+  "replace": "if sessionID == nil, let thread, thread.user.isEmpty {",
+  "expect_red": [
+   "TST-176"
+  ],
+  "why": "会話を探さず始めの頁を開く",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-102"
+ },
+ {
+  "file": "AmateMac/QuickAskView.swift",
+  "find": "pasteboard.clearContents()",
+  "replace": "pasteboard.addTypes([.string], owner: nil)",
+  "expect_red": [
+   "TST-182"
+  ],
+  "why": "前の中身を消さずに足す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-103"
+ },
+ {
+  "file": "AmateMac/ReplyTable.swift",
+  "find": "var rows = [header.map(cell)]",
+  "replace": "var rows = [[lines[0]], header.map(cell)]",
+  "expect_red": [
+   "TST-185"
+  ],
+  "why": "表の外の文を行として写す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-104"
+ },
+ {
+  "file": "AmateMac/ReplyTable.swift",
+  "find": "case \"=\", \"@\":\n      return \"'\" + cell",
+  "replace": "case \"=\", \"@\":\n      return cell",
+  "expect_red": [
+   "TST-192"
+  ],
+  "why": "= と @ のセルを式のまま写す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-105"
+ },
+ {
+  "file": "AmateMac/BlobUpload.swift",
+  "find": "guard blob.sizeBytes == data.count else {",
+  "replace": "guard blob.sizeBytes <= data.count else {",
+  "expect_red": [
+   "TST-194"
+  ],
+  "why": "欠けて届いた画像でも頼みを送る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-106"
+ },
+ {
+  "file": "AmateMac/QuickAskPanel.swift",
+  "find": "if types.contains(.string) { return .nothing }",
+  "replace": "if types.isEmpty { return .nothing }",
+  "expect_red": [
+   "TST-200"
+  ],
+  "why": "文字があっても画像を添える",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-107"
+ },
+ {
+  "file": "AmateMac/ScreenPicker.swift",
+  "find": "let fit = min(1, CGFloat(ImageShrink.longestSide) / max(width, height, 1))",
+  "replace": "let fit = CGFloat(1)",
+  "expect_red": [
+   "TST-204"
+  ],
+  "why": "画面の画素のまま撮る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-108"
+ },
+ {
+  "file": "AmateMac/QuickAskPanel.swift",
+  "find": "    requestedHeight = height\n    guard !scheduled else { return }",
+  "replace": "    requestedHeight = height\n    fit(height: height)\n    guard !scheduled else { return }",
+  "expect_red": [
+   "TST-209"
+  ],
+  "why": "呼ばれた最中に枠を変える",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-109"
+ },
+ {
+  "file": "AmateMac/DeskTool.swift",
+  "find": "!status.paused, !status.pauseNotSaved, !status.listedApps.isEmpty",
+  "replace": "!status.pauseNotSaved, !status.listedApps.isEmpty",
+  "expect_red": [
+   "TST-211"
+  ],
+  "why": "止めていても道具を載せる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-110"
+ },
+ {
+  "file": "AmateMac/DeskTool.swift",
+  "find": "quotable(mac)",
+  "replace": "mac",
+  "expect_red": [
+   "TST-213"
+  ],
+  "why": "Mac の名の引用符を替えずに入れる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-111"
+ },
+ {
+  "file": "AmateMac/DeskTool.swift",
+  "find": "Set(object.keys).isSubset(of: known),",
+  "replace": "!known.isEmpty,",
+  "expect_red": [
+   "TST-216"
+  ],
+  "why": "知らない key のある呼び出しを通す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-112"
+ },
+ {
+  "file": "AmateMac/DeskRunTable.swift",
+  "find": "guard var run = runs[runID] else { return .notSentHere }",
+  "replace": "var run = runs[runID] ?? Run(sent: instant)",
+  "expect_red": [
+   "TST-220"
+  ],
+  "why": "ここで送っていない run にも答える",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-113"
+ },
+ {
+  "file": "AmateMac/DeskRunTable.swift",
+  "find": "outcome == .stopped || ",
+  "replace": "",
+  "expect_red": [
+   "TST-226",
+   "TST-228"
+  ],
+  "why": "止められた一歩の後も走らせる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-114"
+ },
+ {
+  "file": "AmateMac/QuickAsk.swift",
+  "find": "try? await signal(runID, body)",
+  "replace": "_ = body",
+  "expect_red": [
+   "TST-231"
+  ],
+  "why": "答えを run の signal に送らない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-115"
+ },
+ {
+  "file": "AmateMac/DeskSteps.swift",
+  "find": "      try journal.after(result, runID: runID, callID: call.callID)",
+  "replace": "      let done = result\n      Task { try? journal.after(done, runID: runID, callID: call.callID) }",
+  "expect_red": [
+   "TST-235"
+  ],
+  "why": "後の行を書く前に答えを返す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-116"
+ },
+ {
+  "file": "AmateMac/DeskJournal.swift",
+  "find": "entry.previous = lastHash",
+  "replace": "entry.previous = \"\"",
+  "expect_red": [
+   "TST-239"
+  ],
+  "why": "前の行の hash を持たない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-117"
+ },
+ {
+  "file": "AmateMac/DeskSteps.swift",
+  "find": "return \"\\(role) \\\"\\(rest.dropFirst(2)[..<close].prefix(80))\\\"\"",
+  "replace": "return String(text)",
+  "expect_red": [
+   "TST-244",
+   "TST-245"
+  ],
+  "why": "値・説明・URL も記録に残す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-118"
+ },
+ {
+  "file": "AmateMac/DeskTool.swift",
+  "find": "([\"Listed apps running now:\"] + lines)",
+  "replace": "([\"Listed apps running now:\"] + lines + bundleIDs)",
+  "expect_red": [
+   "TST-247"
+  ],
+  "why": "載せていない app も返す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-119"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "status == nil && !isInstalled() ? .notInstalled : Self.state(for: status)",
+  "replace": "Self.state(for: status)",
+  "expect_red": [
+   "TST-250"
+  ],
+  "why": "入っていないことを見分けない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-120"
+ },
+ {
+  "file": "AmateDesk/DeskProcess.swift",
+  "find": "case .serve: [\"serve\"]",
+  "replace": "case .serve: [\"act\", \"--prompt\"]",
+  "expect_red": [
+   "TST-258",
+   "TST-259",
+   "TST-260"
+  ],
+  "why": "読む以外の命令と --prompt を desk に渡す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-121"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "case \"Row\", \"Cell\", \"DisclosureTriangle\": true",
+  "replace": "case \"Row\", \"Cell\", \"DisclosureTriangle\", \"Button\": true",
+  "expect_red": [
+   "TST-262",
+   "TST-267"
+  ],
+  "why": "button を選べるようにする",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-122"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "guard !found.holdsControl else { return .failure(.holdsControl) }",
+  "replace": "",
+  "expect_red": [
+   "TST-270",
+   "TST-272",
+   "TST-273",
+   "TST-274",
+   "TST-275",
+   "TST-276"
+  ],
+  "why": "操作部品を持つ行・深すぎる行・中を省いた行も選べる",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-122"
+ },
+ {
+  "file": "AmateDesk/AppList.swift",
+  "find": "    \"com.apple.finder\",\n",
+  "replace": "",
+  "expect_red": [
+   "TST-282",
+   "TST-285",
+   "TST-288"
+  ],
+  "why": "Finder を決して載せない app から外す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-123"
+ },
+ {
+  "file": "AmateDesk/ReadPlan.swift",
+  "find": "$0.bundleURL.flatMap { realPath($0.path) } == wanted",
+  "replace": "($0.bundleURL.flatMap { realPath($0.path) } ?? wanted) != \"\"",
+  "expect_red": [
+   "TST-295"
+  ],
+  "why": "一覧の在処以外で動く同じ bundle ID の app も数える",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-123"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "    stops += 1\n    end(.stopped)\n",
+  "replace": "    stops += 1\n",
+  "expect_red": [
+   "TST-300",
+   "TST-301",
+   "TST-303"
+  ],
+  "why": "止めても動いている一歩を終えない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-124"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "if stops == stopsBefore {",
+  "replace": "if stops >= stopsBefore {",
+  "expect_red": [
+   "TST-302",
+   "TST-308"
+  ],
+  "why": "resume の書き込み中に来た止めを resume が消す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-124"
+ },
+ {
+  "file": "AmateDesk/DeskIndicator.swift",
+  "find": "panel.sharingType = .none",
+  "replace": "panel.sharingType = .readOnly",
+  "expect_red": [
+   "TST-312"
+  ],
+  "why": "印の窓が画面の絵に写る",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-125"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "onActivity(context.settings.apps.entry(for: request.app)?.name ?? request.app)",
+  "replace": "onActivity(request.app)",
+  "expect_red": [
+   "TST-311"
+  ],
+  "why": "読んでいる app の名でなく bundle ID を出す",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-125"
+ },
+ {
+  "file": "AmateDesk/AppList.swift",
+  "find": "else { return DeskSettings(paused: true) }",
+  "replace": "else { return DeskSettings() }",
+  "expect_red": [
+   "TST-313",
+   "TST-315",
+   "TST-317"
+  ],
+  "why": "読めない設定を、止めた印の無い空として始める",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-126"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "min(request.deadline, now.addingTimeInterval(longest))",
+  "replace": "request.deadline",
+  "expect_red": [
+   "TST-321",
+   "TST-322"
+  ],
+  "why": "期限を longestStep で切らない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-127"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": "#\"entitlement[\"com.apple.developer.team-identifier\"] = \"\\#(team)\") or \"#",
+  "replace": "#\"entitlement[\"com.apple.developer.team-identifier\"] exists) or \"#",
+  "expect_red": [
+   "TST-329"
+  ],
+  "why": "App Store・TestFlight の枝で team を問わない",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-128"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": "accessibility && screenRecording",
+  "replace": "accessibility || screenRecording",
+  "expect_red": [
+   "TST-332",
+   "TST-336"
+  ],
+  "why": "許しが片方だけでも揃ったとみなす",
+  "by": "ledger-2026-12-25",
+  "promise": "PRM-129"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "    _ = await sendStop()\n    await refresh()\n",
+  "replace": "    _ = await sendStop()\n",
+  "expect_red": [
+   "TST-338"
+  ],
+  "why": "止めを頼んだ後の確かめ直しを消す。メニューが、止まる前の様子を出したままになる",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "if case .ready = state { return true }",
+  "replace": "if state != .notInstalled { return true }",
+  "expect_red": [
+   "TST-337"
+  ],
+  "why": "準備ができていないときや、まだ確かめていないときも、止める項目を出す",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateMac/DeskLinkClient.swift",
+  "find": "} ?? false",
+  "replace": "} ?? true",
+  "expect_red": [
+   "TST-339"
+  ],
+  "why": "team が無く頼めなかったときも、止めたことにする",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-130"
+ },
+ {
+  "file": "AmateDesk/DeskRunner.swift",
+  "find": "longestStep: TimeInterval = 30,",
+  "replace": "longestStep: TimeInterval = 300,",
+  "expect_red": [
+   "TST-341"
+  ],
+  "why": "一歩の長さの上限の既定を 30 秒から 300 秒に延ばす",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-127"
+ },
+ {
+  "file": "Shared/DeskLink.swift",
+  "find": " and anchor apple generic and certificate leaf[subject.OU] = \"\\#(team)\"\"#",
+  "replace": " and anchor apple generic\"#",
+  "expect_red": [
+   "TST-340"
+  ],
+  "why": "AMATE が AMATE Desk の答えを読む前の署名の条件から team を外す。同じ名を名乗るほかの team の app も通る",
+  "by": "ledger-2026-12-26",
+  "promise": "PRM-128"
  }
 ]
