@@ -1,0 +1,87 @@
+name: Mutation tests
+# Breaks the product code one target at a time (.vicara/ledger/mutations.json) and checks that the
+# named tests turn red. A target that stays green fails its shard. Results are kept as artifacts; the
+# ledger has no result field, so a conversation changes the ledger only when a target stays green.
+# Manual for now: a weekly schedule is added after the first run of each runner looks right.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Which tests
+        type: choice
+        options: [xctest-desk, xctest-mac, xctest, xcuitest]
+        default: xctest-desk
+permissions:
+  contents: read
+concurrency:
+  group: mutation
+  cancel-in-progress: false
+jobs:
+  mutate:
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      RUNNER_KIND: ${{ inputs.runner || 'xctest-desk' }}
+      SHARD: ${{ matrix.shard }}
+      SHARDS: 3
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      # The mutation runner, pinned to a commit of the public vicara repo.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: son-risa/vicara
+          ref: 9d94a3f87e6bce5974399297213314185bb97205
+          path: .vicara-tools
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: brew install xcodegen
+      - name: Pick this shard's targets
+        run: |
+          mv .vicara-tools "$RUNNER_TEMP/vicara"
+          python3 - <<'PY'
+          import json, os, re
+          tests = {}
+          def walk(x):
+              if isinstance(x, dict):
+                  for k, v in x.items():
+                      if re.fullmatch(r"TST-\d+", k): tests[k] = v
+                      else: walk(v)
+          walk(json.load(open(".vicara/ledger/tests.json")))
+          kind, shard, shards = os.environ["RUNNER_KIND"], int(os.environ["SHARD"]), int(os.environ["SHARDS"])
+          muts = json.load(open(".vicara/ledger/mutations.json"))
+          # A target belongs to a runner when every test it expects to turn red runs there.
+          mine = [i for i, m in enumerate(muts) if {tests[t]["runner"] for t in m["expect_red"]} == {kind}]
+          # No target at all means a renamed runner, not a pass.
+          if not mine: raise SystemExit(f"no target for {kind}")
+          picked = mine[shard::shards]
+          open(os.environ["RUNNER_TEMP"] + "/targets.txt", "w").write(" ".join(map(str, picked)))
+          print(f"{kind}: {len(picked)} of {len(mine)} targets")
+          PY
+      - name: Break the code and expect red
+        run: |
+          targets=$(cat "$RUNNER_TEMP/targets.txt")
+          [ -n "$targets" ] || { echo "no targets in this shard"; exit 0; }
+          set -o pipefail
+          rc=0
+          node "$RUNNER_TEMP/vicara/packages/core/bin/run-mutation.ts" --repo "$PWD" $targets \
+            --baseline -j 1 --result-json "$RUNNER_TEMP/result.json" 2>&1 | tee "$RUNNER_TEMP/run.txt" || rc=$?
+          # The summary is written even when a target stays green, so the red run says which.
+          tail -3 "$RUNNER_TEMP/run.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: mutation-${{ env.RUNNER_KIND }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/result.json
+            ${{ runner.temp }}/run.txt
+          if-no-files-found: ignore
