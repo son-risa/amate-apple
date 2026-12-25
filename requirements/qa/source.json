@@ -5,11 +5,11 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "cc5afb8c1320a7cf370bbcfe54e1adba54b93cec8dba698fb5a5b252f1657484",
-  "site/requirements/data/details.json": "917a08476c25092e4693785073721fe73d1f7d3874ddae78381cdae930e8731e",
+  "site/requirements/data/details.json": "491d774ddb80b7ee53ccdc225b0be586c70f6a7cee81542815d63403f4b97c15",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
   "(outside the tree) lists[0]": "b205bd1c6ffe68d1ebc8b0819a6e91597a4351f17e57e9d3476a5819ba669db3",
-  ".vicara/ledger/promises.json": "b68412db160b2a13c5e90138a36d08206a8c1cc1a6da3d93b926b68ea07f5884"
+  ".vicara/ledger/promises.json": "e8b8d187b376f68824e305017461a2264cc31adcabb42f4208ee6ca99ddbaa51"
  },
  "promises": {
   "active": 59,
@@ -28,7 +28,7 @@
   "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "48c26b364490b00721c0903c0a7d3545e2cda6a82d44164d17715859c755c83b",
+  "details.md": "ce019fcbe9b3883447d4534e7481b6547047406d99a3fc3fd6e47d8b00a0e7af",
   "external/X-01.md": "dab08ef61192f820d9fe1f2f871864089391c447e8aacdbf2d081f123168ab41",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "0a99b08b7a7ad1777ac41fce7818e8bb8e83426b590b65d62e05a6676f7b95f8",
@@ -41,7 +41,7 @@
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
   "permissions/appearance.md": "f02374dba4aeec8d1cd4a19da1330d94afb23b2d6e8920d90d40194ba3a61915",
   "permissions/attachments.md": "e6071d41a8bfa0177b83e4217534c14ee4db09f76eee6a1ae694621d6e996c84",
-  "permissions/clipboard-and-dropped-images.md": "e433c28b5389b341877b6773dd9bcd0b5538b06c3d92d5c636b883253bb6fd82",
+  "permissions/clipboard-and-dropped-images.md": "a3dcc335846ab3d368c1b9d4e0e0750f0276a3f7f9b0afca7bfff151421bf3f4",
   "permissions/clipboard-text.md": "9b2b0c0621bd9b7a35dd8d3359a399e67a2ce4bf357b45808d339bfe7bfbca37",
   "permissions/desk-journal.md": "55175ad0e8a782a8a9fb9baa818c5de1100a7d16b9255b803ae56b4e7695686a",
   "permissions/desk-listed-apps.md": "24aa80197da4cb7664319db6b25936ef5e19666ff9e4b7227c09d88e32314faf",

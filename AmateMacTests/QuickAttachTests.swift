@@ -371,6 +371,7 @@ final class QuickAttachTests: XCTestCase {
     XCTAssertTrue(QuickAskPanel.isPaste(try key([.command, .function])))
     XCTAssertFalse(QuickAskPanel.isPaste(try key([.command, .shift])))
     XCTAssertFalse(QuickAskPanel.isPaste(try key([.command, .option])))
+    XCTAssertFalse(QuickAskPanel.isPaste(try key([.command, .control])))
     XCTAssertFalse(QuickAskPanel.isPaste(try key([])))
   }
 

@@ -368,8 +368,8 @@
    "id": "PRM-107",
    "state": "active",
    "detail": "RD-107",
-   "en": "Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift or Option. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image (\"This could not be attached as an image.\"), an image file that cannot be read (\"This file could not be read.\"), and a dropped item that is not an image (\"Only images can be attached.\").",
-   "ja": "入力欄の ⌘V は、Caps Lock や fn キーが付いていても画像を貼るが、Shift か Option が付けば貼らない。写した画像の file は添え、画像のデータはクリップボードに文字が無いときだけ添えるので、文字を貼れば入力欄に入る。添えられないものは知らせる。画像でないデータは「画像として添えられなかった」、読めない画像の file は「この file を読めなかった」、画像でないものを引き込んだら「画像だけ添えられる」"
+   "en": "Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift, Option or Control. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image (\"This could not be attached as an image.\"), an image file that cannot be read (\"This file could not be read.\"), and a dropped item that is not an image (\"Only images can be attached.\").",
+   "ja": "入力欄の ⌘V は、Caps Lock や fn キーが付いていても画像を貼るが、Shift・Option・Control のどれかが付けば貼らない。写した画像の file は添え、画像のデータはクリップボードに文字が無いときだけ添えるので、文字を貼れば入力欄に入る。添えられないものは知らせる。画像でないデータは「画像として添えられなかった」、読めない画像の file は「この file を読めなかった」、画像でないものを引き込んだら「画像だけ添えられる」"
   },
   {
    "id": "PRM-108",

@@ -272,7 +272,7 @@
 
 ## RD-107
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-107
-- Text: Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift or Option. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image ("This could not be attached as an image."), an image file that cannot be read ("This file could not be read."), and a dropped item that is not an image ("Only images can be attached.").
+- Text: Command-V in the panel pastes images whatever Caps Lock or the function key add, but not with Shift, Option or Control. It attaches copied image files, and image data only when the clipboard holds no text, so pasting text still goes to the field. What cannot be attached is said: data that is not an image ("This could not be attached as an image."), an image file that cannot be read ("This file could not be read."), and a dropped item that is not an image ("Only images can be attached.").
 - From rows: A-023
 - Promises: PRM-107
 
