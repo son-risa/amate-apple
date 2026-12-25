@@ -353,3 +353,57 @@
 - Text: The menu bar menu shows AMATE Desk's state as not installed, installed but not answering, needs setting up (accessibility or screen recording missing), or ready; then when it was last checked and why it is not offered; then Check AMATE Desk, which shows that a check is running until every check ends, and keeps the newest answer.
 - From rows: A-030, SC-048, X-07
 - Promises: PRM-120
+
+## RD-121
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-121
+- Text: AMATE Desk starts its desk program only with the commands permissions and serve, so everything it runs only reads. It never asks the program to prompt for permissions and does not use Input Monitoring.
+- From rows: A-031, D-006
+- Promises: PRM-121
+
+## RD-122
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-122
+- Text: AMATE Desk takes only three kinds of step: a look, a scroll, or a choice followed by a look. Each step needs its fields and an element from the latest look, and a look always returns the whole tree. A scroll applies only to a container; a choice applies only to a row, cell, tab or disclosure triangle, and is refused when the row is inside a web page, too deep, partly left out, holds a control or anything but text and pictures, or takes a value itself. An ID that appears on two lines is neither chosen nor scrolled, and a line break in the path stays inside the one command line.
+- From rows: A-031
+- Promises: PRM-122
+
+## RD-123
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-123
+- Text: AMATE Desk reads only an app on the person's list, and only while that app runs from its listed path with the bundle ID it has now. AMATE itself, AMATE Desk, Finder, Terminal, password managers and similar apps can never be listed. Browsers, Mail, Messages and similar apps are listed only after a warning. An app without a bundle ID cannot be listed. Without a settings file nothing is listed and nothing is paused.
+- From rows: A-031, A-032, D-006
+- Promises: PRM-123
+
+## RD-124
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-124
+- Text: Control-Option-Command-period, the Stop Reading button of the indicator and the Stop Reading item of the Desk menu all end the running step and pause AMATE Desk. The pause holds in memory even when it cannot be saved, and a stop neither waits for the settings file's lock nor overwrites another writer's change. The pause ends only from the AMATE Desk window or menu, and a stop that comes during a resume keeps the pause. The stop key needs no Accessibility or Input Monitoring; if it cannot be set, the menu does not show it.
+- From rows: A-034, A-035, D-006
+- Promises: PRM-124
+
+## RD-125
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-125
+- Text: While AMATE Desk reads an app, a small window in the top right corner says AMATE is reading that app and offers Stop Reading; it goes away when the step ends. It has no setting to hide it and is left out of screen pictures.
+- From rows: A-031, SC-055
+- Promises: PRM-125
+
+## RD-126
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-126
+- Text: A settings file that cannot be read or is damaged counts as paused with nothing listed. A damaged file is moved aside as .damaged before the next change, and a file that cannot be read for permission is left where it is and the change fails. A removal from the list that cannot be saved is undone in the window and the person is told that the change could not be saved.
+- From rows: A-033, A-034, D-006
+- Promises: PRM-126
+
+## RD-127
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-127
+- Text: AMATE Desk runs one step at a time. A step ends when its deadline comes, and the deadline is cut to at most 30 seconds from the start. It also ends when the connection that sent it closes, but not when another connection closes. A step is refused when it starts past its deadline or while the screen is locked. A reply meant for another step is never taken.
+- From rows: A-031
+- Promises: PRM-127
+
+## RD-128
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-128
+- Text: AMATE Desk accepts a connection only from AMATE signed by the same team, and AMATE accepts only AMATE Desk signed by the same team. The service sits in the app group of AMATE, and without a team there is no listener at all.
+- From rows: A-031, A-036
+- Promises: PRM-128
+
+## RD-129
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-129
+- Text: AMATE Desk is ready only when the link version matches, Accessibility and Screen Recording are allowed and it is allowed to run in the background, which needs it to be in an Applications folder. Its menu says in words whether each is allowed, shows only the background line when the permissions could not be read, and shows the hint to ask for permissions only when one is missing.
+- From rows: A-036, A-037, SC-052
+- Promises: PRM-129

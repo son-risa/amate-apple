@@ -727,7 +727,7 @@
     "from": ["A-031", "D-006"],
     "check": "AmateDeskTests/DeskProcessTests/testEveryCommandOnlyReads",
     "break": "DeskCommand に permissions と serve 以外の命令を足すか、--prompt や Input Monitoring を使う引数を渡すと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-122": {
     "detail": "RD-122",
@@ -739,7 +739,7 @@
     "from": ["A-031"],
     "check": "AmateDeskTests/ReadPlanTests/testAChoiceClicksOnlyRowsCellsTabsAndDisclosureTriangles",
     "break": "ReadPlan が、操作部品や値を持つ行・web ページの中の行・深すぎる行・中を省いた行を選べるようにするか、見る・スクロール・選ぶ以外の命令を足すと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-123": {
     "detail": "RD-123",
@@ -751,7 +751,7 @@
     "from": ["A-031", "A-032", "D-006"],
     "check": "AmateDeskTests/AppListTests/testTheseAppsCanNeverBeListed",
     "break": "AppList の決して載せない app の集合から Finder・Terminal・パスワードの app・AMATE 自身を外すか、注意が要る app を注意なしで載せるか、ReadPlan が一覧の在処以外で動く app を読むと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-124": {
     "detail": "RD-124",
@@ -763,7 +763,7 @@
     "from": ["A-034", "A-035", "D-006"],
     "check": "AmateDeskTests/DeskRunnerTests/testStoppingEndsTheStepAndPausesUntilResumed",
     "break": "DeskRunner.stop が一歩を終えずに止めた印を付けるか、保存できないときに印を落とすか、鍵を待つか、ほかの書き手の変更を上書きするか、DeskModel.resume 以外から印を外せるようにすると赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-125": {
     "detail": "RD-125",
@@ -775,7 +775,7 @@
     "from": ["A-031", "SC-055"],
     "check": "AmateDeskTests/DeskScreensTests/testTheIndicatorStaysOutOfScreenPictures",
     "break": "DeskIndicator の窓の sharingType を .none から変えるか、読んでいる app の名を出さないと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-126": {
     "detail": "RD-126",
@@ -787,7 +787,7 @@
     "from": ["A-033", "A-034", "D-006"],
     "check": "AmateDeskTests/DeskScreensTests/testADamagedSettingsFileIsKeptAside",
     "break": "DeskSettings が壊れた file を .damaged へ避けず、止めた印の無い空で始めるか、保存できなかった外す変更を元に戻さないと赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-127": {
     "detail": "RD-127",
@@ -799,7 +799,7 @@
     "from": ["A-031"],
     "check": "AmateDeskTests/DeskRunnerTests/testAFarDeadlineIsCutToTheLongestStep",
     "break": "DeskRunner が期限を longestStep で切らないか、一度に 2 歩動かすか、送った接続が閉じても止めないか、別の一歩への答えを取るか、画面が閉じていても始めると赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-128": {
     "detail": "RD-128",
@@ -811,7 +811,7 @@
     "from": ["A-031", "A-036"],
     "check": "AmateDeskTests/DeskLinkTests/testTheAMATERequirementIsExactlyThis",
     "break": "DeskLink の amateRequirement・deskRequirement の署名の条件（同じ team）を緩めるか、service 名を app group の外に置くか、team が無いのに待ち受けると赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   },
   "PRM-129": {
     "detail": "RD-129",
@@ -823,6 +823,6 @@
     "from": ["A-036", "A-037", "SC-052"],
     "check": "AmateDeskTests/DeskLinkTests/testReadyNeedsEveryPermissionAndTheBackground",
     "break": "DeskLink.isReady が許しの 1 つか版の食い違いを見逃すか、PermissionLines が許しの行の言葉や案内の出る条件を変えるか、BackgroundAgent.isInApplications の判定を変えると赤になる",
-    "origin": { "repo": "son-risa/amate-apple", "commit": "9a3258a", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
+    "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
   }
 }
