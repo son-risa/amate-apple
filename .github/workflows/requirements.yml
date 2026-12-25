@@ -71,3 +71,19 @@ jobs:
         run: |
           set -o pipefail
           node .req-tools/drift.ts --pr "origin/${GITHUB_BASE_REF}" --root . | tee -a "$GITHUB_STEP_SUMMARY"
+      # 名の無い試験（台帳の tests.json にも unbound.json にも無い試験）や結ばれていない道が増えたら赤にする。上限は req-tools の
+      # systems/amate-apple/drift.json の unboundMax。上の --pr はコードと約束の組だけを見るので、試験を足しただけの PR はここで止める。
+      # 上の .req-tools は QA の資料の hash のために版を固定しているので、照らしは別の場所に取り出す。
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        if: ${{ !cancelled() }}
+        with:
+          repository: son-risa/req-tools
+          ref: bb630514ef69c8dbd09f797bfefd1c669a65c252
+          path: .req-tools-drift
+          persist-credentials: false
+      - name: Unnamed tests and routes stay under the cap
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          node .req-tools-drift/drift.ts --config .req-tools-drift/systems/amate-apple/drift.json --ledger .vicara/ledger --root . \
+            | tee -a "$GITHUB_STEP_SUMMARY"
