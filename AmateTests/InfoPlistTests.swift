@@ -30,6 +30,26 @@ final class URLSchemeTests: XCTestCase {
       delegate.responds(
         to: #selector(UIApplicationDelegate.application(_:continue:restorationHandler:))))
   }
+
+  /// Upstream's RootView passes every opened link to openWorkspaceLink, which would offer to
+  /// switch to the link's origin (patches/qm-ios/0015 turns it off).
+  func testAWorkspaceLinkFromElsewhereChangesNothing() throws {
+    let defaults = UserDefaults(suiteName: "workspace-link-\(UUID().uuidString)")!
+    let model = AppModel(defaults: defaults, configuredURL: "https://qm.example")
+    let client = try XCTUnwrap(model.client)
+    for link in [
+      "qm://workspace?origin=https%3A%2F%2Fother.example",
+      "qm://workspace?origin=https://other.example",
+      "qm://workspace?origin=not%20a%20url",
+    ] {
+      model.openWorkspaceLink(try XCTUnwrap(URL(string: link)))
+      XCTAssertNil(model.linkedWorkspace, link)
+      XCTAssertNil(model.error, link)
+      XCTAssertFalse(model.confirmLinkedWorkspace(), link)
+      XCTAssertTrue(model.client === client, link)
+      XCTAssertNil(defaults.string(forKey: "workspaceOrigin"), link)
+    }
+  }
 }
 
 /// No App Transport Security exception (RD-82).
