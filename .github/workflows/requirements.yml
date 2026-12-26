@@ -35,7 +35,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           repository: son-risa/req-tools
-          ref: b9986a74e40e7fcf4d461732b263d431308d7b41
+          ref: 4b0353f27db6d90a6e5186ff5247e7844186f66f
           path: .req-tools
           persist-credentials: false
       - name: QA files match the seven lists and the ledger
@@ -78,7 +78,7 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           repository: son-risa/req-tools
-          ref: b9986a74e40e7fcf4d461732b263d431308d7b41
+          ref: 4b0353f27db6d90a6e5186ff5247e7844186f66f
           path: .req-tools-drift
           persist-credentials: false
       - name: Unnamed tests and routes stay under the cap
