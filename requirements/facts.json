@@ -3,11 +3,11 @@
  "repo": "son-risa/amate-apple",
  "counts": {
   "promises": {
-   "active": 74
+   "active": 76
   },
-  "tests": 284,
-  "mutations": 108,
-  "requirementDetails": 74,
+  "tests": 289,
+  "mutations": 113,
+  "requirementDetails": 76,
   "nonfunctional": 8,
   "routes": 110,
   "lists": [
@@ -566,6 +566,20 @@
    "detail": "RD-135",
    "en": "The model picks are kept on the device per workspace address. Picks saved for one address come back for that address and do not appear for another.",
    "ja": "モデルの選びは workspace の origin ごとに端末へ残す。ある origin で保存した選びはその origin で戻り、別の origin には出ない"
+  },
+  {
+   "id": "PRM-136",
+   "state": "active",
+   "detail": "RD-136",
+   "en": "The More screen shows ten tiles to everyone: Talk to QM, Contexts, Files, Crons, Webhooks, Keychain, Apps, Memory, Skills and Settings. Inbox and Calendar are added only for a person with the inbox permission, and Loops only for one with the loops permission. The tiles sit under Your work, Automations and Tools and settings, in that order.",
+   "ja": "More の画面は、誰にでも 10 のタイル（Talk to QM・Contexts・Files・Crons・Webhooks・Keychain・Apps・Memory・Skills・Settings）を出す。Inbox と Calendar は inbox の権限がある人にだけ、Loops は loops の権限がある人にだけ足す。タイルは Your work・Automations・Tools and settings の順の見出しの下に並ぶ"
+  },
+  {
+   "id": "PRM-137",
+   "state": "active",
+   "detail": "RD-137",
+   "en": "A Debug build registers the device for the APNs development environment and a Release build for production. The environment is sent with the device token when the app registers for notices.",
+   "ja": "Debug の build は APNs の development の環境に、Release の build は production の環境に端末を登録する。環境は、通知を受ける登録のときに端末の token と一緒に送る"
   }
  ]
 }

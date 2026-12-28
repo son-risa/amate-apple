@@ -5,15 +5,15 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "42c39ebe3c8b92d40d59322ad53516464e2c9e60f0ceaea53d29403f7ab6ce31",
-  "site/requirements/data/details.json": "651aef58819cf0d7ccf508673812a91a15dd572b21ca21cb67c562bd1c0f6c47",
+  "site/requirements/data/details.json": "6dfba90c1a8760aedf77b29530a0b044dcba5d784627db42d7b05ed3a0669011",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
   "site/requirements/data/no_detail.json": "89f3fb64cbba91d3ca68bab56dfd0fce12c7d277b51c77656d9b8eb864ebdcfa",
   "(outside the tree) lists[0]": "18830e5ac526d4f2a2ce8731cf22795a962739685088efaf65e536675963a28f",
-  ".vicara/ledger/promises.json": "9ae1e1149d5ad0d0bd35a1a8229f7c5c0571f31c9cd2c7039a841e7df822fcbc"
+  ".vicara/ledger/promises.json": "d8230c8f121dd6478071588502f7a5d82c6be4fc1cf534d569e398906ecdfb47"
  },
  "promises": {
-  "active": 74,
+  "active": 76,
   "retired": 0
  },
  "tool": {
@@ -30,7 +30,7 @@
   "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "debd8841b31738101324125aea9aa488f4d9f2a0e5590dd427e17adf94409dcd",
+  "details.md": "96c51df8f9cac7ceecebf1cc766f1c1ecfd6791f56a682a158363307eaed2bb5",
   "external/X-01.md": "dab08ef61192f820d9fe1f2f871864089391c447e8aacdbf2d081f123168ab41",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "0a99b08b7a7ad1777ac41fce7818e8bb8e83426b590b65d62e05a6676f7b95f8",
@@ -38,7 +38,7 @@
   "external/X-05.md": "385cbdcc63d4b64fad698ce8d4f2517238911216786604500e25b1cc473df0b5",
   "external/X-06.md": "bfb87e02dd6ea3619ca3cbb03398f4a4a873d620b00a75ef4f64259f50564d0b",
   "external/X-07.md": "8500dd538ff3e1dc3c3b05f80af154261b9dd88fad665fd060fbe4a602a9692a",
-  "index.md": "95fb5fd3f04858f026ba6f2bd382d143710cf4bb9522a55bf243f0979541e943",
+  "index.md": "f968896de27674ef9d36ac5818bd10b3988c9cfa5e659f582750a9650296b511",
   "legend.md": "9b65795454f68a189a7715fef9a3b806baa5e13ef8593066ab655f61bce03d52",
   "no-detail.md": "1bdcd69ed4eebc8c216216ffbf09dcb66d7ae5e561d7b83e949d64c4a8dea43d",
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
@@ -72,12 +72,12 @@
   "permissions/web-only-flag.md": "911fcc78fe3eb63b566ed0ccb47a2181e2e13c0c7f62659139a945f4c9812b03",
   "permissions/workspace-origin.md": "f2d9378c127d1738ff7e3e0885d92efc9766bc6c2062cc3c4b36df79e16d5dfd",
   "screens/AMATE_Desk_のアプリ.md": "7e263c03b22f2dcbf408aa65cc2f9d25d9897de3fe3b3f42c6b1dbdd09628728",
-  "screens/iphone-app.md": "d844734496ea010ad638d55dcb82ff45bf4a05b80fd7fd370e9d00dfe57fdb06",
+  "screens/iphone-app.md": "ec19a7c02b7b011df9d41af2b63941e782f2264ba3752aaca7e35cf573c3781c",
   "screens/mac-app.md": "302b20cda446b044dde54f78def4efe8b32451aa675809f56275583bb122a6b7",
   "settings/OS_の許可.md": "ed0a1521121d1c7dd1fa92e62ad4fcfc177b82a1bd9e7e34e2a73d60b86247f2",
   "settings/UserDefaults.md": "2224987d5535d0748061a47acd69fea63aea22569be72a5e32cec4bb8111516f",
   "settings/other.md": "f5c28a122dfe4b363649a329cc620e0089268b9ebb1c011c3288ee94022b7923",
-  "settings/project.yml.md": "cd83b654f338dd3d7324f9fc61c6d79eabd14ca45bf1158f36dace8c6597ab19",
+  "settings/project.yml.md": "09da9343a95cdf924b37573d0a42029d6e20cbcc7ec412cfd01073ad54330ac2",
   "settings/xcconfig.md": "026d2e4c20a12028ad333f22787c61ffffeda5970540d29d83a6fd7260986f57",
   "steps.md": "f511e9217e094252dddef778f1eade9a1c3ee20b38ec864565ef1d9d8a19cd07"
  }

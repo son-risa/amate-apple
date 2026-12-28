@@ -443,3 +443,15 @@
 - Text: The model picks are kept on the device per workspace address. Picks saved for one address come back for that address and do not appear for another.
 - From rows: ST-010, A-015
 - Promises: PRM-135
+
+## RD-136
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-136
+- Text: The More screen shows ten tiles to everyone: Talk to QM, Contexts, Files, Crons, Webhooks, Keychain, Apps, Memory, Skills and Settings. Inbox and Calendar are added only for a person with the inbox permission, and Loops only for one with the loops permission. The tiles sit under Your work, Automations and Tools and settings, in that order.
+- From rows: SC-017, SC-022, SC-023, SC-024, SC-025, SC-026, SC-027, SC-028, SC-029, SC-030, SC-031, SC-032, SC-033, SC-034, SC-035, SC-036, SC-041
+- Promises: PRM-136
+
+## RD-137
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-137
+- Text: A Debug build registers the device for the APNs development environment and a Release build for production. The environment is sent with the device token when the app registers for notices.
+- From rows: ST-002
+- Promises: PRM-137

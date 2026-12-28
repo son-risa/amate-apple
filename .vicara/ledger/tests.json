@@ -288,5 +288,10 @@
   "TST-345": { "name": "AmateTests/WebOnlySettingTests/testWebOnlyNarrowsTheListAndTheRequest", "runner": "xctest", "promises": ["PRM-133"] },
   "TST-346": { "name": "AmateTests/ImportedThemeSettingTests/testAnInstalledThemeIsReadBackAndRemovingItDeletesIt", "runner": "xctest", "promises": ["PRM-134"] },
   "TST-347": { "name": "AmateTests/ImportedThemeSettingTests/testAValueThatCannotBeReadIsNoTheme", "runner": "xctest", "promises": ["PRM-134"] },
-  "TST-348": { "name": "AmateTests/ModelPicksSettingTests/testPicksComeBackForTheirAddressOnly", "runner": "xctest", "promises": ["PRM-135"] }
+  "TST-348": { "name": "AmateTests/ModelPicksSettingTests/testPicksComeBackForTheirAddressOnly", "runner": "xctest", "promises": ["PRM-135"] },
+  "TST-349": { "name": "AmateTests/MoreTilesTests/testWithoutPermissionsOnlyTheCommonTilesShow", "runner": "xctest", "promises": ["PRM-136"] },
+  "TST-350": { "name": "AmateTests/MoreTilesTests/testInboxAndCalendarNeedTheInboxPermission", "runner": "xctest", "promises": ["PRM-136"] },
+  "TST-351": { "name": "AmateTests/MoreTilesTests/testLoopsNeedsTheLoopsPermission", "runner": "xctest", "promises": ["PRM-136"] },
+  "TST-352": { "name": "AmateTests/MoreTilesTests/testTilesAreGroupedInSectionOrder", "runner": "xctest", "promises": ["PRM-136"] },
+  "TST-353": { "name": "AmateTests/NoticeRegistrationTests/testADebugBuildRegistersForTheDevelopmentEnvironment", "runner": "xctest", "promises": ["PRM-137"] }
 }
