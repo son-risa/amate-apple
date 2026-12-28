@@ -1,75 +1,120 @@
 name: Mutation tests
-# Breaks the product code one target at a time (.vicara/ledger/mutations.json) and checks that the
-# named tests turn red. A target that stays green fails its shard. Results are kept as artifacts; the
-# ledger has no result field, so a conversation changes the ledger only when a target stays green.
-# Manual for now: a weekly schedule is added after the first run of each runner looks right.
+# Breaks the product code at targets in .vicara/ledger/mutations.json, one at a time, and checks that the tests the target names turn red.
+# Every day the decide job picks what to run with mutation-due.ts: every target (a full run) when 10% or more of them changed since the
+# last full run, when 7 days passed and one changed, or when there is no full run to compare with; else only the changed ones (a
+# partial run); else nothing. Started by hand, it is always a full run.
+# One shard runs targets of every runner kind (xctest, xctest-mac, xctest-desk, xcuitest): run-mutation.ts reads each target's runner
+# from .vicara/ledger/runners.json, so every shard gets xcodegen, Rust for AMATE Desk and an iPhone simulator.
+# After a full run the merge job puts the shards together into mutation_results.json (an artifact). The propose job then opens a
+# pull request that copies it into .vicara/ledger/; only that job can write, and never to main. A partial run writes nothing.
+# The run is red when a target survives or cannot be judged.
 on:
   workflow_dispatch:
-    inputs:
-      runner:
-        description: Which tests
-        type: choice
-        options: [xctest-desk, xctest-mac, xctest, xcuitest]
-        default: xctest-desk
+  schedule:
+    # 02:37 in Japan, when no one is merging.
+    - cron: "37 17 * * *"
 permissions:
   contents: read
 concurrency:
   group: mutation
   cancel-in-progress: false
+env:
+  # The commit of the public vicara repository that holds run-mutation.ts, mutation-results.ts and mutation-due.ts.
+  VICARA: 21d1b1908fb64de8fede4cf9b41d0ea7defe342b
 jobs:
-  mutate:
-    runs-on: macos-26
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        shard: [0, 1, 2]
-    env:
-      RUNNER_KIND: ${{ inputs.runner || 'xctest-desk' }}
-      SHARD: ${{ matrix.shard }}
-      SHARDS: 3
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mode: ${{ steps.due.outputs.mode }}
+      count: ${{ steps.due.outputs.count }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
+          path: repo
+          fetch-depth: 0
           persist-credentials: false
-      # The mutation runner, pinned to a commit of the public vicara repo.
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
           repository: son-risa/vicara
-          ref: 9d94a3f87e6bce5974399297213314185bb97205
-          path: .vicara-tools
+          ref: ${{ env.VICARA }}
+          path: vicara
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-      - run: brew install xcodegen
-      - name: Pick this shard's targets
+      # Exit code 2 means mutation-due.ts could not decide and wrote nothing: the run stops red.
+      - name: Decide what to run
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
-          mv .vicara-tools "$RUNNER_TEMP/vicara"
-          python3 - <<'PY'
-          import json, os, re
-          tests = {}
-          def walk(x):
-              if isinstance(x, dict):
-                  for k, v in x.items():
-                      if re.fullmatch(r"TST-\d+", k): tests[k] = v
-                      else: walk(v)
-          walk(json.load(open(".vicara/ledger/tests.json")))
-          kind, shard, shards = os.environ["RUNNER_KIND"], int(os.environ["SHARD"]), int(os.environ["SHARDS"])
-          muts = json.load(open(".vicara/ledger/mutations.json"))
-          # A target belongs to a runner when every test it expects to turn red runs there.
-          mine = [i for i, m in enumerate(muts) if {tests[t]["runner"] for t in m["expect_red"]} == {kind}]
-          # No target at all means a renamed runner, not a pass.
-          if not mine: raise SystemExit(f"no target for {kind}")
-          picked = mine[shard::shards]
-          open(os.environ["RUNNER_TEMP"] + "/targets.txt", "w").write(" ".join(map(str, picked)))
-          print(f"{kind}: {len(picked)} of {len(mine)} targets")
-          PY
+          # Without pipefail, tee would hide exit code 2 and the run would end green with nothing run.
+          set -o pipefail
+          mkdir out
+          if [ "$EVENT" = workflow_dispatch ]; then
+            node vicara/packages/core/bin/mutation-results.ts pick --repo repo --shard 1/1 --out "$PWD/out/keys.txt"
+            printf 'mode=full\ncount=%s\n' "$(wc -l < out/keys.txt)" >> "$GITHUB_OUTPUT"
+          else
+            node vicara/packages/core/bin/mutation-due.ts --repo repo --out "$PWD/out/keys.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: keys
+          path: out/keys.txt
+  shard:
+    needs: decide
+    if: ${{ needs.decide.outputs.mode == 'full' || needs.decide.outputs.mode == 'partial' }}
+    runs-on: macos-26
+    # Measured on 2026-12-28 (run 52205434878): 230 to 470 seconds a target, 80 to 120 minutes for 15. A full run gives a shard about 25.
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      # The account runs at most 5 macOS jobs at a time; leave room for ci.yml.
+      max-parallel: 3
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      # The two checkouts sit side by side: a file added inside the target repository would be an uncommitted change,
+      # and the results could then not say which commit they ran on.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          path: repo
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: son-risa/vicara
+          ref: ${{ env.VICARA }}
+          path: vicara
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: keys
+          path: picked
+      # Shard n takes every 4th key of the decide job's list, starting at line n. A shard with no key does nothing.
+      - name: Take this shard's keys
+        id: keys
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir out
+          awk -v s="$SHARD" '(NR - s) % 4 == 0' picked/keys.txt > out/keys.txt
+          if [ -s out/keys.txt ]; then echo "any=yes" >> "$GITHUB_OUTPUT"; else echo "shard $SHARD: no target" >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: ${{ steps.keys.outputs.any == 'yes' }}
+        run: brew install xcodegen
+      # AMATE Desk's tests build its Rust program first (scripts/build-desk.sh), as ci.yml's desk job does.
+      - if: ${{ steps.keys.outputs.any == 'yes' }}
+        run: |
+          cargo --version
+          rustc --version
       # xctest and xcuitest run on a simulator named by SIM_ID. Device names change with each
       # image, so take whichever iPhone simulator is there (the same pick as ci.yml).
       - name: Pick a simulator
-        if: ${{ env.RUNNER_KIND == 'xctest' || env.RUNNER_KIND == 'xcuitest' }}
+        if: ${{ steps.keys.outputs.any == 'yes' }}
         run: |
           id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid // empty')
           if [ -z "$id" ]; then
@@ -78,22 +123,105 @@ jobs:
             exit 1
           fi
           echo "SIM_ID=$id" >> "$GITHUB_ENV"
+      # One target at a time (-j 1): xcuitest's fake workspace listens on a fixed port.
       - name: Break the code and expect red
+        if: ${{ steps.keys.outputs.any == 'yes' }}
+        env:
+          SHARD: ${{ matrix.shard }}
+          MODE: ${{ needs.decide.outputs.mode }}
         run: |
-          targets=$(cat "$RUNNER_TEMP/targets.txt")
-          [ -n "$targets" ] || { echo "no targets in this shard"; exit 0; }
           set -o pipefail
           rc=0
-          node "$RUNNER_TEMP/vicara/packages/core/bin/run-mutation.ts" --repo "$PWD" $targets \
-            --baseline -j 1 --result-json "$RUNNER_TEMP/result.json" 2>&1 | tee "$RUNNER_TEMP/run.txt" || rc=$?
-          # The summary is written even when a target stays green, so the red run says which.
-          tail -3 "$RUNNER_TEMP/run.txt" >> "$GITHUB_STEP_SUMMARY"
+          node vicara/packages/core/bin/run-mutation.ts --repo repo --only-keys "$PWD/out/keys.txt" --baseline -j 1 \
+            --result-json "$PWD/out/result-$SHARD.json" 2>&1 | tee "out/run-$SHARD.txt" || rc=$?
+          tail -3 "out/run-$SHARD.txt" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$rc" -gt 1 ] || [ ! -f "out/result-$SHARD.json" ]; then echo "no results (exit code $rc)"; exit 1; fi
+          # 1 means a target did not turn red. After a full run the merge job reports it; a partial run has no merge job.
+          if [ "$rc" -eq 1 ] && [ "$MODE" = partial ]; then echo "a target did not turn red"; exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            out/result-*.json
+            out/run-*.txt
+          if-no-files-found: ignore
+  merge:
+    needs: [decide, shard]
+    if: ${{ !cancelled() && needs.decide.outputs.mode == 'full' && needs.shard.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          path: repo
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          repository: son-risa/vicara
+          ref: ${{ env.VICARA }}
+          path: vicara
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - name: Put the shards together
+        run: |
+          rc=0
+          node vicara/packages/core/bin/mutation-results.ts merge --repo repo --out "$PWD/mutation_results.json" --tool "$VICARA" --os macos \
+            --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" shards/result-*.json > merged.txt 2>&1 || rc=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < merged.txt
           exit "$rc"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: ${{ !cancelled() }}
         with:
-          name: mutation-${{ env.RUNNER_KIND }}-${{ matrix.shard }}
-          path: |
-            ${{ runner.temp }}/result.json
-            ${{ runner.temp }}/run.txt
+          name: mutation-results
+          path: mutation_results.json
           if-no-files-found: ignore
+  # Opens the results pull request. The only job here that can write: it copies one file to a new branch and never touches main.
+  # A pull request opened with the workflow's token starts no checks, so this job starts the checks a ledger change needs on the branch.
+  # It keeps one results pull request open: older ones it opened are closed, and their branches deleted.
+  propose:
+    needs: merge
+    # Also when a target survived (the merge job is red then): the pull request records it; a person decides before merging.
+    if: ${{ !cancelled() && needs.merge.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mutation-results
+          path: results
+      - name: Open the results pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MERGED: ${{ needs.merge.result }}
+        run: |
+          cp results/mutation_results.json .vicara/ledger/mutation_results.json
+          git add -N .vicara/ledger/mutation_results.json
+          if git diff --quiet -- .vicara/ledger/mutation_results.json; then echo "no change to the results" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          branch="mutation-results/run-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add .vicara/ledger/mutation_results.json
+          git commit -q -m "Record the mutation run $GITHUB_RUN_ID"
+          git push -q origin "$branch"
+          if [ "$MERGED" = success ]; then verdict="Every target turned red."; else verdict="A target survived or could not be judged: read the run before merging."; fi
+          for n in $(gh pr list --state open --author "app/github-actions" --json number,headRefName --jq '.[] | select(.headRefName | startswith("mutation-results/run-")) | .number'); do
+            gh pr close "$n" --delete-branch --comment "Replaced by the results of run $GITHUB_RUN_ID."
+          done
+          gh pr create --base main --head "$branch" --title "Record the mutation run $GITHUB_RUN_ID" \
+            --body "Copies mutation_results.json from $RUN_URL into .vicara/ledger/. $verdict"
+          for wf in requirements.yml ledger.yml; do gh workflow run "$wf" --ref "$branch"; done

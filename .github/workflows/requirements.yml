@@ -1,6 +1,8 @@
 name: Requirements
 
 on:
+  # The mutation workflow starts this on its results branch: a pull request opened with the workflow's token starts no checks.
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
