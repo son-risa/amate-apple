@@ -12,3 +12,4 @@
 - SC-045: Upstream as is. Patch 0003 changes only the wording.
 - ST-008: An entry for the UI tests inside #if DEBUG only; it is not in a Release build (Amate/AmateApp.swift).
 - T-01-1: Setup outside the app. The steps after it belong to T-01-2 (A-001).
+- T-02-1: Setup outside the app. The 2 MB limit is checked when the file is chosen in T-02-2 (A-013, RD-140).

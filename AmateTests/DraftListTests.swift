@@ -80,50 +80,50 @@ final class ThemeFileSizeTests: XCTestCase {
 }
 
 #if os(iOS)
-  /// Reopening the app asks the workspace only when a sign-in is saved; when the workspace cannot
-  /// be reached the sign-in is kept and the error shows, and a later retry clears it (RD-139).
-  @MainActor
-  final class RestoreTests: XCTestCase {
-    private func model(_ server: NativeRouteProtocol.Server) -> AppModel {
-      AppModel(
-        defaults: UserDefaults(suiteName: "restore-\(server.host)")!,
-        configuredURL: "https://\(server.host)", configuration: server.configuration)
-    }
-
-    func testWithoutASavedSignInNothingIsAsked() async throws {
-      let server = NativeRouteProtocol.Server()
-      let model = model(server)
-      let client = try XCTUnwrap(model.client)
-      XCTAssertFalse(client.hasSession)
-
-      await model.restore()
-
-      XCTAssertTrue(server.calls.isEmpty)
-      XCTAssertNil(model.error)
-    }
-
-    func testAnUnreachableWorkspaceKeepsTheSignInUntilARetryWorks() async throws {
-      let server = NativeRouteProtocol.Server()
-      server.reply("GET /me", status: 503, "{}")
-      server.reply("GET /api/sessions", #"{"sessions":[]}"#)
-      server.reply("GET /api/contexts", #"{"contexts":[]}"#)
-      let model = model(server)
-      let client = try XCTUnwrap(model.client)
-      try client.saveSession("restore-session")
-      defer { model.signOut() }
-
-      await model.restore()
-
-      XCTAssertNotNil(model.error)
-      XCTAssertTrue(client.hasSession)
-      XCTAssertNil(model.identity)
-
-      server.reply("GET /me", #"{"user":"alice"}"#)
-      await model.restore()
-
-      XCTAssertNil(model.error)
-      XCTAssertEqual(model.identity?.user, "alice")
-      XCTAssertEqual(server.calls(to: "GET /me").count, 2)
-    }
+/// Reopening the app asks the workspace only when a sign-in is saved; when the workspace cannot
+/// be reached the sign-in is kept and the error shows, and a later retry clears it (RD-139).
+@MainActor
+final class RestoreTests: XCTestCase {
+  private func model(_ server: NativeRouteProtocol.Server) -> AppModel {
+    AppModel(
+      defaults: UserDefaults(suiteName: "restore-\(server.host)")!,
+      configuredURL: "https://\(server.host)", configuration: server.configuration)
   }
+
+  func testWithoutASavedSignInNothingIsAsked() async throws {
+    let server = NativeRouteProtocol.Server()
+    let model = model(server)
+    let client = try XCTUnwrap(model.client)
+    XCTAssertFalse(client.hasSession)
+
+    await model.restore()
+
+    XCTAssertTrue(server.calls.isEmpty)
+    XCTAssertNil(model.error)
+  }
+
+  func testAnUnreachableWorkspaceKeepsTheSignInUntilARetryWorks() async throws {
+    let server = NativeRouteProtocol.Server()
+    server.reply("GET /me", status: 503, "{}")
+    server.reply("GET /api/sessions", #"{"sessions":[]}"#)
+    server.reply("GET /api/contexts", #"{"contexts":[]}"#)
+    let model = model(server)
+    let client = try XCTUnwrap(model.client)
+    try client.saveSession("restore-session")
+    defer { model.signOut() }
+
+    await model.restore()
+
+    XCTAssertNotNil(model.error)
+    XCTAssertTrue(client.hasSession)
+    XCTAssertNil(model.identity)
+
+    server.reply("GET /me", #"{"user":"alice"}"#)
+    await model.restore()
+
+    XCTAssertNil(model.error)
+    XCTAssertEqual(model.identity?.user, "alice")
+    XCTAssertEqual(server.calls(to: "GET /me").count, 2)
+  }
+}
 #endif

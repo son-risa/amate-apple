@@ -18,7 +18,8 @@
 - Permissions: サインイン前の人 口無し / サインインした利用者 可 / 仕組み 該当しない
 - Screens: SC-003 (会話一覧)
 - Note: 下書きの文の頭 80 字を会話の名にする
-- Promises: none
+- Promises: PRM-138 (RD-138)
+- Requirement detail RD-138: The conversation list shows the workspace's conversations together with the drafts on the device whose thread the workspace does not list, newest activity first, with a draft that has no activity yet at the top. A draft with no text, no pending message and no attachment is not listed, and a listed draft is titled with the first 80 characters of its text.
 - Entry 1: 部品の画面 `会話一覧（SC-003）`
   - 条件: 文・送り待ち・添付のどれかを持ち、AMATE の一覧に無い下書きだけを、端末だけの会話として混ぜる
   - 根拠: `upstream/qm-ios/QM/AppModel.swift:271`

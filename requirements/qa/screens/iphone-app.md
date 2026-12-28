@@ -21,7 +21,8 @@
 - Shown when: 身元が取れた
 - Operations: A-005 (Web の会話だけの印（端末の UserDefaults の webOnly） / 更新), A-009 (下書き（端末の file・D-002） / 一覧)
 - Source: `upstream/qm-ios/QM/QMApp.swift:45`
-- Promises: none
+- Promises: PRM-138 (RD-138)
+- Requirement detail RD-138: The conversation list shows the workspace's conversations together with the drafts on the device whose thread the workspace does not list, newest activity first, with a draft that has no activity yet at the top. A draft with no text, no pending message and no attachment is not listed, and a listed draft is titled with the first 80 characters of its text.
 
 ## SC-004 アカウントのメニュー: workspace を変える
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-004
@@ -63,7 +64,8 @@
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Shown when: portal の session があるのに身元が取れない
 - Source: `upstream/qm-ios/QM/QMApp.swift:224`
-- Promises: none
+- Promises: PRM-139 (RD-139)
+- Requirement detail RD-139: Reopening the app asks the workspace only when a sign-in is saved. When the workspace cannot be reached, the saved sign-in is kept and the could-not-connect view shows the error; a later retry that reaches the workspace clears it.
 
 ## SC-010 接続できない表示: workspace を変える
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-010

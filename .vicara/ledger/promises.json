@@ -920,5 +920,41 @@
     "check": "AmateTests/NoticeRegistrationTests/testADebugBuildRegistersForTheDevelopmentEnvironment",
     "break": "Debug の build の QMAPSEnvironment が development でなくなる（project.yml の APS_ENVIRONMENT が変わる）、または端末の登録で environment を送らないと赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "c436958", "date": "2026-12-29", "subject": "branch holes-tiles-aps: RD-136 and RD-137 with tests; the merge commit comes later" }
+  },
+  "PRM-138": {
+    "detail": "RD-138",
+    "text_sha256": "6468e5e3cf0f8a28e9ef8472891ca8de28aff59f8d0304059a27b378a662f84b",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["A-009", "SC-003"],
+    "check": "AmateTests/DraftListTests/testDraftsJoinTheListUnlessTheWorkspaceHasTheSameThread",
+    "break": "workspace に同じ thread がある下書きを重ねて載せる、並びが新しい順でない、動きの無い下書きが先頭に来ない、空の下書きを載せる、題が先頭 80 字でないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "e93615d", "date": "2026-12-29", "subject": "branch holes-drafts-restore: RD-138 to RD-140 with tests; the merge commit comes later" }
+  },
+  "PRM-139": {
+    "detail": "RD-139",
+    "text_sha256": "32121821e9b441aefd666c14d5bede0e9e1e3c804da3eca189c8257d33e5e275",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "照合",
+    "from": ["SC-009"],
+    "check": "AmateTests/RestoreTests/testWithoutASavedSignInNothingIsAsked",
+    "break": "サインインが保存されていないのに workspace に問い合わせる、届かないときにサインインを消す、やり直しで届いても誤りが残ると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "e93615d", "date": "2026-12-29", "subject": "branch holes-drafts-restore: RD-138 to RD-140 with tests; the merge commit comes later" }
+  },
+  "PRM-140": {
+    "detail": "RD-140",
+    "text_sha256": "9e05c0f040f51d4feb83a308f0d3d2b9d2398e859f880dc910d2a108557bc8bd",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "照合",
+    "from": ["A-013"],
+    "check": "AmateTests/ThemeFileSizeTests/testALargerThemeIsRefused",
+    "break": "ちょうど 2 MB の配色を断る、または 2 MB を超える配色を読むと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "e93615d", "date": "2026-12-29", "subject": "branch holes-drafts-restore: RD-138 to RD-140 with tests; the merge commit comes later" }
   }
 }
