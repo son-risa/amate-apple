@@ -66,6 +66,18 @@ jobs:
           open(os.environ["RUNNER_TEMP"] + "/targets.txt", "w").write(" ".join(map(str, picked)))
           print(f"{kind}: {len(picked)} of {len(mine)} targets")
           PY
+      # xctest and xcuitest run on a simulator named by SIM_ID. Device names change with each
+      # image, so take whichever iPhone simulator is there (the same pick as ci.yml).
+      - name: Pick a simulator
+        if: ${{ env.RUNNER_KIND == 'xctest' || env.RUNNER_KIND == 'xcuitest' }}
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid // empty')
+          if [ -z "$id" ]; then
+            xcrun simctl list
+            echo "No iPhone simulator on this runner" >&2
+            exit 1
+          fi
+          echo "SIM_ID=$id" >> "$GITHUB_ENV"
       - name: Break the code and expect red
         run: |
           targets=$(cat "$RUNNER_TEMP/targets.txt")
