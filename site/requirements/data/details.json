@@ -705,7 +705,7 @@
   {
    "id": "RD-140",
    "from": [
-    "T-02-1"
+    "A-013"
    ],
    "en": "A theme file of up to 2 MB is read. A larger file is refused with the message \"Choose a theme file smaller than 2 MB.\"",
    "ja": "配色の file は 2 MB までなら読む。それより大きい file は「Choose a theme file smaller than 2 MB.」と知らせて断る"
