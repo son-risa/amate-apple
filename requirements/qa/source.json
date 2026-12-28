@@ -5,14 +5,14 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "42c39ebe3c8b92d40d59322ad53516464e2c9e60f0ceaea53d29403f7ab6ce31",
-  "site/requirements/data/details.json": "62f76619f801a830ae83c43cc7b7f6a2db6d2770942aea8a17cb06aab6ecf405",
+  "site/requirements/data/details.json": "75c56f2b40fa020670270eec653b38a721d72bb1dbe7a2f87bfaed247d4dc400",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
   "(outside the tree) lists[0]": "18830e5ac526d4f2a2ce8731cf22795a962739685088efaf65e536675963a28f",
-  ".vicara/ledger/promises.json": "bb87b6e667f8c06974bbe639ec40e4ff177985e914a2c6786b0dfb12885cb527"
+  ".vicara/ledger/promises.json": "c3aa9de94ffa11b27ae03c48ce4d1a3a927b95e8de3bd0fec56469b55edd8ee9"
  },
  "promises": {
-  "active": 69,
+  "active": 74,
   "retired": 0
  },
  "tool": {
@@ -29,7 +29,7 @@
   "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "8b9fbd09220e20e2a54efed54fef1dc4d1f17a925f1e35ff3b8866ff67461965",
+  "details.md": "4f68daac067f84af0306c2a565d5d04f57155c40b7ee66399ae873adddef971e",
   "external/X-01.md": "dab08ef61192f820d9fe1f2f871864089391c447e8aacdbf2d081f123168ab41",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "0a99b08b7a7ad1777ac41fce7818e8bb8e83426b590b65d62e05a6676f7b95f8",
@@ -37,10 +37,10 @@
   "external/X-05.md": "385cbdcc63d4b64fad698ce8d4f2517238911216786604500e25b1cc473df0b5",
   "external/X-06.md": "bfb87e02dd6ea3619ca3cbb03398f4a4a873d620b00a75ef4f64259f50564d0b",
   "external/X-07.md": "8500dd538ff3e1dc3c3b05f80af154261b9dd88fad665fd060fbe4a602a9692a",
-  "index.md": "847a4c7d419e73825e6452b93faabb1718c335e86e7f5bda1f4684b042c7116b",
+  "index.md": "8c9cc7b8e7faba431a62a7024e26fde39ad34e0a78aff93aacda270ec0b4e84d",
   "legend.md": "9b65795454f68a189a7715fef9a3b806baa5e13ef8593066ab655f61bce03d52",
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
-  "permissions/appearance.md": "f02374dba4aeec8d1cd4a19da1330d94afb23b2d6e8920d90d40194ba3a61915",
+  "permissions/appearance.md": "9338479ac71cba01c13b0e8bc1ba6453120d955291bd8979c71f3e7c2a001fde",
   "permissions/attachments.md": "e6071d41a8bfa0177b83e4217534c14ee4db09f76eee6a1ae694621d6e996c84",
   "permissions/clipboard-and-dropped-images.md": "a3dcc335846ab3d368c1b9d4e0e0750f0276a3f7f9b0afca7bfff151421bf3f4",
   "permissions/clipboard-text.md": "9b2b0c0621bd9b7a35dd8d3359a399e67a2ce4bf357b45808d339bfe7bfbca37",
@@ -55,9 +55,9 @@
   "permissions/desk-status.md": "48ea9c37c3b59e18a1469e6bbf9ac50ecbfcb5750ed492183042c8ac02e5720b",
   "permissions/drafts.md": "fa15cd1f250c4c787d93ccc5c07a2f4180179b08d29b4e7363072a85010931dc",
   "permissions/file-copies.md": "eca5d78f220580cbd86880d3402afc90c30a79b09fccfc697158d0912f69b59f",
-  "permissions/imported-theme.md": "c96487ecde0e0ab51ec0f2fc95b331367d9462924eec1824844845603755e44c",
+  "permissions/imported-theme.md": "a5587e850a81f29192d81b8c56052335719ea01956b69bab838960004f4ecc41",
   "permissions/mac-portal-session.md": "98f9d40befb8b463c2ad436ed3f922c56abaa55a3135da20093d81d60496362c",
-  "permissions/model-picks.md": "8b540337157c64aa5cb7ba16be994fe9002ecfc17da5fae7455872644a615023",
+  "permissions/model-picks.md": "473ea814e188057c600fbc60a555bb14c2d8b1e6a56ae4a830acbca67511178a",
   "permissions/notification-permission.md": "efce628c669d0d1549c453024528dd4fdc546068a31ab9853d3230475d9616c0",
   "permissions/notifications-presentation.md": "f642fcc0d9cb67816ddfe5195b823328db3c6cb18492205790e3f4f49fc90618",
   "permissions/notifications-tap-to-open.md": "6692244e41a19184a1a2bf5b781a73844c45900f2fba3d65bcbcc84ef42c8fa0",
@@ -67,16 +67,16 @@
   "permissions/screen-captures.md": "ff2390f9443f49e79c87daa521f2a927f1fdf6cd3a4a591f757eec4285483072",
   "permissions/text-selected-in-other-apps.md": "cb33771f500f5cedbac82064c9c9bfe755791a07f464139c0fc4c4c255b13f52",
   "permissions/voice-calls.md": "e4cbfbeaf0c034fa749f5e0177cbc93c576753a3001bb5c8f4ad467639d572f0",
-  "permissions/web-only-flag.md": "d9c96ebcc21bb33d359beedc4435e31ca2e6f0ede054d6cf918a9e3047e78bdb",
+  "permissions/web-only-flag.md": "911fcc78fe3eb63b566ed0ccb47a2181e2e13c0c7f62659139a945f4c9812b03",
   "permissions/workspace-origin.md": "f2d9378c127d1738ff7e3e0885d92efc9766bc6c2062cc3c4b36df79e16d5dfd",
   "screens/AMATE_Desk_のアプリ.md": "13f63741d0853a42e9686e285d2aa9a3a3fd9f88727a20ac22464e3690071b4b",
   "screens/iphone-app.md": "805a8d1bf067ffd129a8f89d584e71cef166acc36c40f11e19750a1af8d6793f",
   "screens/mac-app.md": "302b20cda446b044dde54f78def4efe8b32451aa675809f56275583bb122a6b7",
   "settings/OS_の許可.md": "ed0a1521121d1c7dd1fa92e62ad4fcfc177b82a1bd9e7e34e2a73d60b86247f2",
-  "settings/UserDefaults.md": "0c75996d4640fd32250113d92c326fa545f2ee669e96394585b832be2c398f23",
+  "settings/UserDefaults.md": "2224987d5535d0748061a47acd69fea63aea22569be72a5e32cec4bb8111516f",
   "settings/other.md": "f5c28a122dfe4b363649a329cc620e0089268b9ebb1c011c3288ee94022b7923",
   "settings/project.yml.md": "cd83b654f338dd3d7324f9fc61c6d79eabd14ca45bf1158f36dace8c6597ab19",
-  "settings/xcconfig.md": "b2b658f6d384eb2f2d7d4baf4f407b7c93aa1370a5befe2642aa65714492f019",
+  "settings/xcconfig.md": "026d2e4c20a12028ad333f22787c61ffffeda5970540d29d83a6fd7260986f57",
   "steps.md": "f511e9217e094252dddef778f1eade9a1c3ee20b38ec864565ef1d9d8a19cd07"
  }
 }

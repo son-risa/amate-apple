@@ -7,4 +7,5 @@
 - Effect: 端末に workspace の origin が無いときに、アプリが AMATE の portal として呼ぶ origin。Info.plist の QMBaseURL に入る
 - Applies to: ③つなぎ先 (確か)
 - Read at: `upstream/qm-ios/QM/AppModel.swift:56`
-- Promises: none
+- Promises: PRM-131 (RD-131)
+- Requirement detail RD-131: When the device holds no workspace address of its own, AMATE calls https://app.amate.ai, the address the build setting gives. An address the person chose is used instead.

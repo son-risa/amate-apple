@@ -413,3 +413,33 @@
 - Text: The menu bar menu offers Stop AMATE Desk Reading only while AMATE Desk is ready. Choosing it asks AMATE Desk to stop and then checks AMATE Desk again, so the menu shows how it stands after the stop. Without a team nothing is asked, and the stop is not taken as done.
 - From rows: A-029, SC-048, X-07
 - Promises: PRM-130
+
+## RD-131
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-131
+- Text: When the device holds no workspace address of its own, AMATE calls https://app.amate.ai, the address the build setting gives. An address the person chose is used instead.
+- From rows: ST-001
+- Promises: PRM-131
+
+## RD-132
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-132
+- Text: The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.
+- From rows: ST-005, A-004
+- Promises: PRM-132
+
+## RD-133
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-133
+- Text: With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.
+- From rows: ST-006, A-005
+- Promises: PRM-133
+
+## RD-134
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-134
+- Text: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
+- From rows: ST-009, A-013
+- Promises: PRM-134
+
+## RD-135
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-135
+- Text: The model picks are kept on the device per workspace address. Picks saved for one address come back for that address and do not appear for another.
+- From rows: ST-010, A-015
+- Promises: PRM-135

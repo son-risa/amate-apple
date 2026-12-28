@@ -17,7 +17,8 @@
 - Effect: 画面の明暗（system・light・dark・取り込んだ配色）
 - Applies to: ②結果 (確か)
 - Read at: `upstream/qm-ios/QM/QMApp.swift:27`
-- Promises: none
+- Promises: PRM-132 (RD-132)
+- Requirement detail RD-132: The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.
 
 ## ST-006 UserDefaults:webOnly
 - Page: https://docs.amate.ai/apple/requirements/#st-ST-006
@@ -26,7 +27,8 @@
 - Effect: 会話一覧に Web の会話だけを出す（一覧の要求に surface=web を付ける）
 - Applies to: ②結果 (確か)
 - Read at: `upstream/qm-ios/QM/QMApp.swift:28`
-- Promises: none
+- Promises: PRM-133 (RD-133)
+- Requirement detail RD-133: With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.
 
 ## ST-008 UserDefaults:AmateUITestSession
 - Page: https://docs.amate.ai/apple/requirements/#st-ST-008
@@ -44,7 +46,8 @@
 - Effect: 取り込んだ配色。見た目（ST-005）が custom のとき画面の色になる
 - Applies to: ②結果 (確か)
 - Read at: `upstream/qm-ios/QM/NativeTheme.swift:121`
-- Promises: none
+- Promises: PRM-134 (RD-134)
+- Requirement detail RD-134: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
 
 ## ST-010 UserDefaults:model-picks
 - Page: https://docs.amate.ai/apple/requirements/#st-ST-010
@@ -53,7 +56,8 @@
 - Effect: 会話の Model and effort に出すモデル・effort・fast の組。鍵は model-picks:<workspace の origin> で、origin ごとに分かれる
 - Applies to: ②結果 (確か)
 - Read at: `upstream/qm-ios/QM/ModelPicks.swift:16`
-- Promises: none
+- Promises: PRM-135 (RD-135)
+- Requirement detail RD-135: The model picks are kept on the device per workspace address. Picks saved for one address come back for that address and do not appear for another.
 
 ## ST-014 UserDefaults:quickAskShortcut
 - Page: https://docs.amate.ai/apple/requirements/#st-ST-014
