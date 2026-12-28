@@ -12,7 +12,8 @@
 - Shown when: portal の session が無い
 - Operations: A-001 (portal の session（端末の Keychain の項目） / サインインする)
 - Source: `upstream/qm-ios/QM/Theme.swift:162`
-- Promises: none
+- Promises: PRM-69 (RD-69)
+- Requirement detail RD-69: Sign-in opens the workspace's sign-in page in a private browser session, so after signing out a passkey is asked for again instead of the browser's earlier sign-in being reused. The app takes the answer only from qm-desktop://auth/callback with exactly one state equal to the one it sent and exactly one non-empty code, and turns the code into a session with its own PKCE verifier (S256).
 
 ## SC-003 会話一覧
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-003
@@ -26,7 +27,8 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-004
 - Kind: メニュー. Parent: SC-003 (会話一覧)
 - Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:282)
-- Promises: none
+- Promises: PRM-81 (RD-81)
+- Requirement detail RD-81: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
 
 ## SC-005 アカウントのメニュー: サインアウト
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-005
@@ -38,20 +40,23 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-006
 - Kind: メニュー. Parent: SC-003 (会話一覧)
 - Destination: 操作 A-004 (upstream/qm-ios/QM/QMApp.swift:283)
-- Promises: none
+- Promises: PRM-132 (RD-132)
+- Requirement detail RD-132: The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.
 
 ## SC-007 アカウントのメニュー: Web の会話だけ
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-007
 - Kind: メニュー. Parent: SC-003 (会話一覧)
 - Destination: 操作 A-005 (upstream/qm-ios/QM/QMApp.swift:281)
-- Promises: none
+- Promises: PRM-133 (RD-133)
+- Requirement detail RD-133: With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.
 
 ## SC-008 workspace を変える画面
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-008
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Operations: A-003 (workspace の origin（端末の UserDefaults の workspaceOrigin） / workspace を変える)
 - Source: `upstream/qm-ios/QM/WorkspacePicker.swift:3`
-- Promises: none
+- Promises: PRM-81 (RD-81)
+- Requirement detail RD-81: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
 
 ## SC-009 workspace に接続できない表示
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-009
@@ -64,7 +69,8 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-010
 - Kind: メニュー. Parent: SC-009 (workspace に接続できない表示)
 - Destination: 移る SC-008 (upstream/qm-ios/QM/QMApp.swift:233)
-- Promises: none
+- Promises: PRM-81 (RD-81)
+- Requirement detail RD-81: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
 
 ## SC-011 会話（新しい会話も同じ画面）
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-011
@@ -98,7 +104,8 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-015
 - Kind: メニュー. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Destination: 移る SC-047 (upstream/qm-ios/QM/ShellNav.swift:60)
-- Promises: none
+- Promises: PRM-79 (RD-79)
+- Requirement detail RD-79: A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).
 
 ## SC-016 下の帯: More
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-016
@@ -239,7 +246,8 @@
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Operations: A-018 (file の写し（端末の一時 file・D-004） / 見る)
 - Source: `upstream/qm-ios/QM/NativeFiles.swift:273`
-- Promises: none
+- Promises: PRM-74 (RD-74)
+- Requirement detail RD-74: Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.
 
 ## SC-039 Crons
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-039
@@ -264,13 +272,16 @@
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-042
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Source: `upstream/qm-ios/QM/NativeKeychain.swift:145`
-- Promises: none
+- Promises: PRM-76 (RD-76)
+- Requirement detail RD-76: To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).
 
 ## SC-043 Apps
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-043
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Source: `upstream/qm-ios/QM/NativeApps.swift:53`
-- Promises: none
+- Promises: PRM-76 (RD-76), PRM-78 (RD-78)
+- Requirement detail RD-76: To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).
+- Requirement detail RD-78: The logos of apps that can be connected are fetched straight from the device, only from https://logos.composio.dev/api/<name> and without the portal session. Any other logo address is not fetched.
 
 ## SC-044 Memory
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-044
@@ -289,11 +300,16 @@
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Operations: A-004 (見た目の選び（端末の UserDefaults の appearance） / 更新), A-005 (Web の会話だけの印（端末の UserDefaults の webOnly） / 更新), A-013 (取り込んだ配色（端末の UserDefaults の importedTheme） / 取り込む), A-014 (取り込んだ配色（端末の UserDefaults の importedTheme） / 削除)
 - Source: `upstream/qm-ios/QM/NativeSettings.swift:107`
-- Promises: none
+- Promises: PRM-132 (RD-132), PRM-133 (RD-133), PRM-134 (RD-134)
+- Requirement detail RD-132: The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.
+- Requirement detail RD-133: With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.
+- Requirement detail RD-134: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
 
 ## SC-047 Talk to QM（声の通話）
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-047
 - Kind: 画面. Parent: SC-001 (根（会話一覧と右の面を引き出しで持つ）)
 - Operations: A-019 (声の通話（端末の OS の通話） / 話す)
 - Source: `upstream/qm-ios/QM/NativeVoice.swift:821`
-- Promises: none
+- Promises: PRM-79 (RD-79), PRM-85 (RD-85)
+- Requirement detail RD-79: A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).
+- Requirement detail RD-85: The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.

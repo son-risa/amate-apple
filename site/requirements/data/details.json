@@ -66,7 +66,8 @@
    "id": "RD-69",
    "from": [
     "A-001",
-    "X-02"
+    "X-02",
+    "SC-002"
    ],
    "en": "Sign-in opens the workspace's sign-in page in a private browser session, so after signing out a passkey is asked for again instead of the browser's earlier sign-in being reused. The app takes the answer only from qm-desktop://auth/callback with exactly one state equal to the one it sent and exactly one non-empty code, and turns the code into a session with its own PKCE verifier (S256).",
    "ja": "サインインは、workspace のサインインの頁を private のブラウザの session で開く。サインアウトの後は、ブラウザの前のサインインを使い回さず、passkey をもう一度求める。答えは qm-desktop://auth/callback からだけ受け、state が送ったものと等しくちょうど 1 つ、code が空でなくちょうど 1 つのときだけ、自分の PKCE の verifier（S256）で code を session に換える"
@@ -112,7 +113,8 @@
    "from": [
     "D-004",
     "A-017",
-    "A-018"
+    "A-018",
+    "SC-038"
    ],
    "en": "Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.",
    "ja": "音声入力の録音と、preview で開いた file の写しは、完全な file の保護を付けた一時 file にする。録音は文字にし終えたか取り消したときに、preview の写しは preview を閉じたときに消す"
@@ -129,7 +131,9 @@
   {
    "id": "RD-76",
    "from": [
-    "X-05"
+    "X-05",
+    "SC-042",
+    "SC-043"
    ],
    "en": "To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).",
    "ja": "アプリや Slack をつなぐとき、アプリが開くのは connect.composio.dev か app.composio.dev の HTTPS の認可の頁だけ。答えは qm://connection/callback から、送った state のものだけを受け、戻る先は workspace の自分の頁（/・/settings・/keychain・会話）だけ"
@@ -146,7 +150,8 @@
   {
    "id": "RD-78",
    "from": [
-    "X-06"
+    "X-06",
+    "SC-043"
    ],
    "en": "The logos of apps that can be connected are fetched straight from the device, only from https://logos.composio.dev/api/<name> and without the portal session. Any other logo address is not fetched.",
    "ja": "つなげるアプリの logo は端末から直接取りに行く。取るのは https://logos.composio.dev/api/<名> からだけで、portal の session は付けない。ほかの address の logo は取らない"
@@ -155,7 +160,9 @@
    "id": "RD-79",
    "from": [
     "A-019",
-    "X-04"
+    "X-04",
+    "SC-015",
+    "SC-047"
    ],
    "en": "A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).",
    "ja": "声の通話では、マイクの音を端末から WebRTC で直接 OpenAI へ送る。アプリは OpenAI の鍵を持たず、つなぐための申し出と答えは AMATE が受け渡す（/api/voice/sessions）"
@@ -173,7 +180,10 @@
    "id": "RD-81",
    "from": [
     "A-003",
-    "ST-004"
+    "ST-004",
+    "SC-004",
+    "SC-008",
+    "SC-010"
    ],
    "en": "A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.",
    "ja": "workspace の address は、道・user 名・password・query・fragment の無い HTTPS の origin でなければならない。HTTP は開発用の build でだけ、手元と私設の network の host に限って受ける"
@@ -208,7 +218,8 @@
   {
    "id": "RD-85",
    "from": [
-    "A-019"
+    "A-019",
+    "SC-047"
    ],
    "en": "The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.",
    "ja": "アプリが申告する background の動きは audio と voip だけ。声の通話を、アプリが裏にある間も CallKit の通話として続けるのに要る"
@@ -535,7 +546,9 @@
    "from": [
     "A-031",
     "A-032",
-    "D-006"
+    "D-006",
+    "SC-053",
+    "SC-054"
    ],
    "en": "AMATE Desk reads only an app on the person's list, and only while that app runs from its listed path with the bundle ID it has now. AMATE itself, AMATE Desk, Finder, Terminal, password managers and similar apps can never be listed. Browsers, Mail, Messages and similar apps are listed only after a warning. An app without a bundle ID cannot be listed. Without a settings file nothing is listed and nothing is paused.",
    "ja": "AMATE Desk が読むのは、本人の一覧に載せた app だけで、その app が一覧の在処から動いていて、いまの bundle ID が一覧と同じときに限る。AMATE 自身・AMATE Desk・Finder・Terminal・パスワードの app などは、決して一覧に載せない。ブラウザ・メール・メッセージなどは、注意を出してからでなければ載せない。bundle ID が無い app は載せない。設定の file が無ければ、何も載せず、止めてもいない"
@@ -618,7 +631,9 @@
    "id": "RD-132",
    "from": [
     "ST-005",
-    "A-004"
+    "A-004",
+    "SC-006",
+    "SC-046"
    ],
    "en": "The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.",
    "ja": "取り込んだ配色を画面に使うのは、見た目の設定が custom のときだけ。system・light・dark や未設定のときは、配色が端末に残っていても使わない"
@@ -627,7 +642,9 @@
    "id": "RD-133",
    "from": [
     "ST-006",
-    "A-005"
+    "A-005",
+    "SC-007",
+    "SC-046"
    ],
    "en": "With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.",
    "ja": "Web だけを出す設定が入っているとき、会話一覧は Web の会話だけを出し、一覧の要求に surface=web を付ける。切れているときは全部を出し、surface を付けない"
@@ -636,7 +653,8 @@
    "id": "RD-134",
    "from": [
     "ST-009",
-    "A-013"
+    "A-013",
+    "SC-046"
    ],
    "en": "An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.",
    "ja": "取り込んだ配色は端末に残り、次に起動したとき読み戻される。外すと消える。読めない値が残っていても、配色は無いものとして扱う"

@@ -5,11 +5,11 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "42c39ebe3c8b92d40d59322ad53516464e2c9e60f0ceaea53d29403f7ab6ce31",
-  "site/requirements/data/details.json": "75c56f2b40fa020670270eec653b38a721d72bb1dbe7a2f87bfaed247d4dc400",
+  "site/requirements/data/details.json": "651aef58819cf0d7ccf508673812a91a15dd572b21ca21cb67c562bd1c0f6c47",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
   "(outside the tree) lists[0]": "18830e5ac526d4f2a2ce8731cf22795a962739685088efaf65e536675963a28f",
-  ".vicara/ledger/promises.json": "c3aa9de94ffa11b27ae03c48ce4d1a3a927b95e8de3bd0fec56469b55edd8ee9"
+  ".vicara/ledger/promises.json": "9ae1e1149d5ad0d0bd35a1a8229f7c5c0571f31c9cd2c7039a841e7df822fcbc"
  },
  "promises": {
   "active": 74,
@@ -29,7 +29,7 @@
   "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "4f68daac067f84af0306c2a565d5d04f57155c40b7ee66399ae873adddef971e",
+  "details.md": "debd8841b31738101324125aea9aa488f4d9f2a0e5590dd427e17adf94409dcd",
   "external/X-01.md": "dab08ef61192f820d9fe1f2f871864089391c447e8aacdbf2d081f123168ab41",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "0a99b08b7a7ad1777ac41fce7818e8bb8e83426b590b65d62e05a6676f7b95f8",
@@ -69,8 +69,8 @@
   "permissions/voice-calls.md": "e4cbfbeaf0c034fa749f5e0177cbc93c576753a3001bb5c8f4ad467639d572f0",
   "permissions/web-only-flag.md": "911fcc78fe3eb63b566ed0ccb47a2181e2e13c0c7f62659139a945f4c9812b03",
   "permissions/workspace-origin.md": "f2d9378c127d1738ff7e3e0885d92efc9766bc6c2062cc3c4b36df79e16d5dfd",
-  "screens/AMATE_Desk_のアプリ.md": "13f63741d0853a42e9686e285d2aa9a3a3fd9f88727a20ac22464e3690071b4b",
-  "screens/iphone-app.md": "805a8d1bf067ffd129a8f89d584e71cef166acc36c40f11e19750a1af8d6793f",
+  "screens/AMATE_Desk_のアプリ.md": "7e263c03b22f2dcbf408aa65cc2f9d25d9897de3fe3b3f42c6b1dbdd09628728",
+  "screens/iphone-app.md": "d844734496ea010ad638d55dcb82ff45bf4a05b80fd7fd370e9d00dfe57fdb06",
   "screens/mac-app.md": "302b20cda446b044dde54f78def4efe8b32451aa675809f56275583bb122a6b7",
   "settings/OS_の許可.md": "ed0a1521121d1c7dd1fa92e62ad4fcfc177b82a1bd9e7e34e2a73d60b86247f2",
   "settings/UserDefaults.md": "2224987d5535d0748061a47acd69fea63aea22569be72a5e32cec4bb8111516f",
