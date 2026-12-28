@@ -6,6 +6,8 @@ name: ledger
 # no promise is deleted, and a retired promise stays retired. Changing the ledger is still allowed;
 # the job writes a notice listing what changed, so the change is read before merging.
 on:
+  # The mutation workflow starts this on its results branch: a pull request opened with the workflow's token starts no checks.
+  workflow_dispatch:
   pull_request:
     paths:
       - ".vicara/**"
