@@ -12,6 +12,7 @@ This file and every path it points to are relative to this folder. The answering
 - `steps.md`: "To make something possible, who does what, in order?" Answer only for the goals written there.
 - `details.md`: rules a test can turn red, and the promises that guard them. "Is this behavior guaranteed?"
 - `nonfunctional.md`: non-functional requirements (uptime, speed, security and so on).
+- `no-detail.md`: rows decided to have no requirement detail, and why.
 - `legend.md`: read only when unsure what a mark or a field means.
 
 ## Object index

@@ -1,0 +1,19 @@
+{
+ "_why": "Rows that get no requirement detail on purpose, each with the reason. The req-tools hole count (links.ts --holes) reads this file through the settled entry of systems/amate-apple/links.json and counts these rows as decided, not as holes.",
+ "ND": [
+  {"id": "SC-001", "en": "Layout and moves only. Patch 0001 only removes @main; patch 0008 only hands SC-012 a way to open the conversation list. The entry from a notice is RD-77.", "ja": "配置と移動だけ。patch 0001 は @main を外すだけ、0008 は SC-012 に一覧を開く手を渡すだけ。知らせからの入口は RD-77"},
+  {"id": "SC-013", "en": "A move only. The list it opens, SC-003, is on the NF-4 tour of the screens.", "ja": "移動だけ。開く先の SC-003 は NF-4 の巡回に入る"},
+  {"id": "SC-014", "en": "A move only.", "ja": "移動だけ"},
+  {"id": "SC-016", "en": "A move only.", "ja": "移動だけ"},
+  {"id": "SC-019", "en": "A move that only opens search.", "ja": "検索を開くだけの移動"},
+  {"id": "SC-020", "en": "Only opens SC-021.", "ja": "SC-021 を開くだけ"},
+  {"id": "SC-021", "en": "Upstream as is: it only filters on archived == true.", "ja": "上流のまま（archived == true で絞るだけ）"},
+  {"id": "SC-037", "en": "Upstream as is. Patches 0003 and 0014 change only the wording, which NF-1 and NF-3 watch.", "ja": "上流のまま。patch は文言（0003・0014）だけで、文言は NF-1・NF-3 が見る"},
+  {"id": "SC-039", "en": "Upstream as is. Patches 0003 and 0004 change only the wording.", "ja": "上流のまま。patch は文言（0003・0004）だけ"},
+  {"id": "SC-040", "en": "Upstream as is. Patch 0004 changes only the wording.", "ja": "上流のまま。patch は文言（0004）だけ"},
+  {"id": "SC-044", "en": "Upstream as is. AMATE changes nothing here.", "ja": "上流のまま。AMATE の変更なし"},
+  {"id": "SC-045", "en": "Upstream as is. Patch 0003 changes only the wording.", "ja": "上流のまま。patch は文言（0003）だけ"},
+  {"id": "ST-008", "en": "An entry for the UI tests inside #if DEBUG only; it is not in a Release build (Amate/AmateApp.swift).", "ja": "#if DEBUG だけの UI 試験の入口で、Release に入らない（Amate/AmateApp.swift）"},
+  {"id": "T-01-1", "en": "Setup outside the app. The steps after it belong to T-01-2 (A-001).", "ja": "アプリの外の準備。その後の手順は T-01-2（A-001）が持つ"}
+ ]
+}
