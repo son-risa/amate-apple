@@ -896,5 +896,29 @@
     "check": "AmateTests/ModelPicksSettingTests/testPicksComeBackForTheirAddressOnly",
     "break": "選びの鍵から origin が外れて別の origin にも出る、または保存されないと赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
+  },
+  "PRM-136": {
+    "detail": "RD-136",
+    "text_sha256": "dd18cb2860d00c43dc5348a840e1c00be06d78d96ef1c86c81edb96b1498bfc9",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "認可",
+    "from": ["SC-017", "SC-022", "SC-023", "SC-024", "SC-025", "SC-026", "SC-027", "SC-028", "SC-029", "SC-030", "SC-031", "SC-032", "SC-033", "SC-034", "SC-035", "SC-036", "SC-041"],
+    "check": "AmateTests/MoreTilesTests/testInboxAndCalendarNeedTheInboxPermission",
+    "break": "inbox の権限が無い人にも Inbox・Calendar のタイルを出す、または権限のある人に出さないと赤になる。Loops の権限は TST-351、見出しの順は TST-352、誰にでも出る 10 枚は TST-349 が赤にする",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "c436958", "date": "2026-12-29", "subject": "branch holes-tiles-aps: RD-136 and RD-137 with tests; the merge commit comes later" }
+  },
+  "PRM-137": {
+    "detail": "RD-137",
+    "text_sha256": "b0a9a592a7a8ac1534787be83ead318f6ebc6fcaf65bccaddd6156fcb171bab3",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "通知",
+    "from": ["ST-002"],
+    "check": "AmateTests/NoticeRegistrationTests/testADebugBuildRegistersForTheDevelopmentEnvironment",
+    "break": "Debug の build の QMAPSEnvironment が development でなくなる（project.yml の APS_ENVIRONMENT が変わる）、または端末の登録で environment を送らないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "c436958", "date": "2026-12-29", "subject": "branch holes-tiles-aps: RD-136 and RD-137 with tests; the merge commit comes later" }
   }
 }

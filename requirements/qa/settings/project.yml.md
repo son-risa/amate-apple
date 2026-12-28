@@ -7,4 +7,5 @@
 - Effect: APNs の環境。entitlements の aps-environment と Info.plist の QMAPSEnvironment に入り、端末の登録のときに AMATE へ送る
 - Applies to: ③つなぎ先 (確か)
 - Read at: `upstream/qm-ios/QM/PushNotifications.swift:70`
-- Promises: none
+- Promises: PRM-137 (RD-137)
+- Requirement detail RD-137: A Debug build registers the device for the APNs development environment and a Release build for production. The environment is sent with the device token when the app registers for notices.
