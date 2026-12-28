@@ -836,5 +836,65 @@
     "check": "AmateMacTests/DeskLinkClientTests/testStoppingAsksAMATEDeskThenChecksAgain",
     "break": "stopReading が止めを頼まないか、頼んだ後で確かめ直さないと赤になる（offersStop が ready 以外でも真になるのは TST-337、team が無いのに止めたと扱うのは TST-339 が赤にする）",
     "origin": { "repo": "son-risa/amate-apple", "commit": "cdb863b", "date": "2026-12-25", "subject": "branch desk-stop-tests: the menu's stop (A-029) moved into DeskLinkClient and was tested; the merge commit comes later" }
+  },
+  "PRM-131": {
+    "detail": "RD-131",
+    "text_sha256": "3b00386e995464563aa5d7a75432d6e05bc4874d370eb6d5d2704eb5b122e116",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "保存先",
+    "from": ["ST-001"],
+    "check": "AmateTests/WorkspaceOriginSettingTests/testWithoutAChosenAddressTheBuildSettingIsCalled",
+    "break": "端末に origin が無いときの既定が app.amate.ai でなくなる（Configuration.xcconfig の値が変わる、または AppModel が Info.plist の QMBaseURL を読まない）と赤になる。選んだ origin を優先しないのは TST-343 が赤にする",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
+  },
+  "PRM-132": {
+    "detail": "RD-132",
+    "text_sha256": "53311660fceb60738dea64a4e17b9b20f78c9ad4e678bcaa8f9e3aab42af3d35",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["ST-005", "A-004"],
+    "check": "AmateTests/AppearanceSettingTests/testOnlyCustomAppliesTheImportedPalette",
+    "break": "appearance が custom 以外でも取り込んだ配色を使う、または custom でも使わないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
+  },
+  "PRM-133": {
+    "detail": "RD-133",
+    "text_sha256": "9a1de9354101926758727ca90b50dd8023029317f295290bd08657cde9f36f94",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["ST-006", "A-005"],
+    "check": "AmateTests/WebOnlySettingTests/testWebOnlyNarrowsTheListAndTheRequest",
+    "break": "Web だけの設定で Web 以外を出す、要求に surface=web を付けない、切った後も付け続けると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
+  },
+  "PRM-134": {
+    "detail": "RD-134",
+    "text_sha256": "b970e49121477e5ba2470c0c185b57f4ad5f46795cb1dffc7cb400ca06e38738",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "保存先",
+    "from": ["ST-009", "A-013"],
+    "check": "AmateTests/ImportedThemeSettingTests/testAnInstalledThemeIsReadBackAndRemovingItDeletesIt",
+    "break": "取り込んだ配色が importedTheme の鍵に残らない、外しても消えない、次の起動で読み戻せないと赤になる（読めない値を配色なしとして扱うのは TST-347 が赤にする）",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
+  },
+  "PRM-135": {
+    "detail": "RD-135",
+    "text_sha256": "6ce8141b46483002a8be93658668c4838e46fcdc4208c76b8ce910f7a2ff40c8",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "保存先",
+    "from": ["ST-010", "A-015"],
+    "check": "AmateTests/ModelPicksSettingTests/testPicksComeBackForTheirAddressOnly",
+    "break": "選びの鍵から origin が外れて別の origin にも出る、または保存されないと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
   }
 }

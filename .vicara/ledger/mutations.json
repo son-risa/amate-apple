@@ -1096,5 +1096,15 @@
   "why": "AMATE が AMATE Desk の答えを読む前の署名の条件から team を外す。同じ名を名乗るほかの team の app も通る",
   "by": "ledger-2026-12-26",
   "promise": "PRM-128"
- }
+ },
+ {"file": "Configuration.xcconfig", "find": "app.amate.ai", "replace": "app.amate.example", "expect_red": ["TST-342"], "why": "build の既定の workspace を別の host に替える", "by": "ledger-2026-12-28", "promise": "PRM-131"},
+ {"file": "upstream/qm-ios/QM/AppModel.swift", "find": "forInfoDictionaryKey: \"QMBaseURL\"", "replace": "forInfoDictionaryKey: \"QMBaseURLX\"", "expect_red": ["TST-342"], "why": "既定の origin を Info.plist から読まず、client が作られない", "by": "ledger-2026-12-28", "promise": "PRM-131"},
+ {"file": "upstream/qm-ios/QM/NativeTheme.swift", "find": "var active: NativeThemePalette? { enabled ? palette : nil }", "replace": "var active: NativeThemePalette? { palette }", "expect_red": ["TST-344"], "why": "custom でなくても取り込んだ配色を使う", "by": "ledger-2026-12-28", "promise": "PRM-132"},
+ {"file": "upstream/qm-ios/QM/NativeTheme.swift", "find": "forKey: \"appearance\") == \"custom\"", "replace": "forKey: \"appearance\") != \"custom\"", "expect_red": ["TST-344"], "why": "custom のときだけ配色を使う向きが逆になる", "by": "ledger-2026-12-28", "promise": "PRM-132"},
+ {"file": "upstream/qm-ios/QM/AppModel.swift", "find": "(!webOnly || $0.surface == \"web\")", "replace": "(!webOnly || $0.surface != \"web\")", "expect_red": ["TST-345"], "why": "Web だけの一覧が Web 以外を出す", "by": "ledger-2026-12-28", "promise": "PRM-133"},
+ {"file": "upstream/qm-ios/QM/AppModel.swift", "find": "URLQueryItem(name: \"surface\", value: \"web\")", "replace": "URLQueryItem(name: \"surface\", value: \"all\")", "expect_red": ["TST-345"], "why": "一覧の要求に surface=web を付けない", "by": "ledger-2026-12-28", "promise": "PRM-133"},
+ {"file": "upstream/qm-ios/QM/NativeTheme.swift", "find": "UserDefaults.standard.set(try JSONEncoder().encode(value), forKey: \"importedTheme\")", "replace": "UserDefaults.standard.set(try JSONEncoder().encode(value), forKey: \"importedThemeX\")", "expect_red": ["TST-346"], "why": "取り込んだ配色を読む鍵と別の鍵に保存し、次の起動で読み戻せない", "by": "ledger-2026-12-28", "promise": "PRM-134"},
+ {"file": "upstream/qm-ios/QM/NativeTheme.swift", "find": "UserDefaults.standard.removeObject(forKey: \"importedTheme\")", "replace": "UserDefaults.standard.removeObject(forKey: \"importedThemeX\")", "expect_red": ["TST-346"], "why": "外しても端末に配色が残り、次の起動で戻ってくる", "by": "ledger-2026-12-28", "promise": "PRM-134"},
+ {"file": "upstream/qm-ios/QM/ModelPicks.swift", "find": "key = \"model-picks:\" + client.baseURL.absoluteString", "replace": "key = \"model-picks:\"", "expect_red": ["TST-348"], "why": "選びの鍵から origin を外し、別の workspace にも同じ選びが出る", "by": "ledger-2026-12-28", "promise": "PRM-135"},
+ {"file": "upstream/qm-ios/QM/ModelPicks.swift", "find": "UserDefaults.standard.set(try JSONEncoder().encode(next), forKey: key)", "replace": "_ = try JSONEncoder().encode(next)", "expect_red": ["TST-348"], "why": "選びを端末に書かない", "by": "ledger-2026-12-28", "promise": "PRM-135"}
 ]

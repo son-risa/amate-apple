@@ -281,5 +281,12 @@
   "TST-338": { "name": "AmateMacTests/DeskLinkClientTests/testStoppingAsksAMATEDeskThenChecksAgain", "runner": "xctest-mac", "promises": ["PRM-130"] },
   "TST-339": { "name": "AmateMacTests/DeskLinkClientTests/testWithoutATeamTheStopIsNotConfirmed", "runner": "xctest-mac", "promises": ["PRM-130"] },
   "TST-340": { "name": "AmateDeskTests/DeskLinkTests/testTheDeskRequirementIsExactlyThis", "runner": "xctest-desk", "promises": ["PRM-128"] },
-  "TST-341": { "name": "AmateDeskTests/DeskRunnerTests/testAStepRunsAtMostThirtySecondsByDefault", "runner": "xctest-desk", "promises": ["PRM-127"] }
+  "TST-341": { "name": "AmateDeskTests/DeskRunnerTests/testAStepRunsAtMostThirtySecondsByDefault", "runner": "xctest-desk", "promises": ["PRM-127"] },
+  "TST-342": { "name": "AmateTests/WorkspaceOriginSettingTests/testWithoutAChosenAddressTheBuildSettingIsCalled", "runner": "xctest", "promises": ["PRM-131"] },
+  "TST-343": { "name": "AmateTests/WorkspaceOriginSettingTests/testAChosenAddressIsUsedInstead", "runner": "xctest", "promises": ["PRM-131"] },
+  "TST-344": { "name": "AmateTests/AppearanceSettingTests/testOnlyCustomAppliesTheImportedPalette", "runner": "xctest", "promises": ["PRM-132"] },
+  "TST-345": { "name": "AmateTests/WebOnlySettingTests/testWebOnlyNarrowsTheListAndTheRequest", "runner": "xctest", "promises": ["PRM-133"] },
+  "TST-346": { "name": "AmateTests/ImportedThemeSettingTests/testAnInstalledThemeIsReadBackAndRemovingItDeletesIt", "runner": "xctest", "promises": ["PRM-134"] },
+  "TST-347": { "name": "AmateTests/ImportedThemeSettingTests/testAValueThatCannotBeReadIsNoTheme", "runner": "xctest", "promises": ["PRM-134"] },
+  "TST-348": { "name": "AmateTests/ModelPicksSettingTests/testPicksComeBackForTheirAddressOnly", "runner": "xctest", "promises": ["PRM-135"] }
 }

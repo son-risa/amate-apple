@@ -3,11 +3,11 @@
  "repo": "son-risa/amate-apple",
  "counts": {
   "promises": {
-   "active": 69
+   "active": 74
   },
-  "tests": 277,
-  "mutations": 98,
-  "requirementDetails": 69,
+  "tests": 284,
+  "mutations": 108,
+  "requirementDetails": 74,
   "nonfunctional": 8,
   "routes": 110,
   "lists": [
@@ -531,6 +531,41 @@
    "detail": "RD-130",
    "en": "The menu bar menu offers Stop AMATE Desk Reading only while AMATE Desk is ready. Choosing it asks AMATE Desk to stop and then checks AMATE Desk again, so the menu shows how it stands after the stop. Without a team nothing is asked, and the stop is not taken as done.",
    "ja": "メニューバーのメニューは、AMATE Desk が ready のときだけ Stop AMATE Desk Reading を出す。選ぶと AMATE Desk に止めるよう頼み、その後で AMATE Desk を確かめ直して、止めた後の状態をメニューに出す。team が無いときは何も頼まず、止めたとは扱わない"
+  },
+  {
+   "id": "PRM-131",
+   "state": "active",
+   "detail": "RD-131",
+   "en": "When the device holds no workspace address of its own, AMATE calls https://app.amate.ai, the address the build setting gives. An address the person chose is used instead.",
+   "ja": "端末に workspace の origin が無いとき、AMATE は build の設定が与える https://app.amate.ai を呼ぶ。人が選んだ origin があれば、そちらを使う"
+  },
+  {
+   "id": "PRM-132",
+   "state": "active",
+   "detail": "RD-132",
+   "en": "The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.",
+   "ja": "取り込んだ配色を画面に使うのは、見た目の設定が custom のときだけ。system・light・dark や未設定のときは、配色が端末に残っていても使わない"
+  },
+  {
+   "id": "PRM-133",
+   "state": "active",
+   "detail": "RD-133",
+   "en": "With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.",
+   "ja": "Web だけを出す設定が入っているとき、会話一覧は Web の会話だけを出し、一覧の要求に surface=web を付ける。切れているときは全部を出し、surface を付けない"
+  },
+  {
+   "id": "PRM-134",
+   "state": "active",
+   "detail": "RD-134",
+   "en": "An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.",
+   "ja": "取り込んだ配色は端末に残り、次に起動したとき読み戻される。外すと消える。読めない値が残っていても、配色は無いものとして扱う"
+  },
+  {
+   "id": "PRM-135",
+   "state": "active",
+   "detail": "RD-135",
+   "en": "The model picks are kept on the device per workspace address. Picks saved for one address come back for that address and do not appear for another.",
+   "ja": "モデルの選びは workspace の origin ごとに端末へ残す。ある origin で保存した選びはその origin で戻り、別の origin には出ない"
   }
  ]
 }
