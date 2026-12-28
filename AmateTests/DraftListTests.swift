@@ -60,7 +60,7 @@ final class ThemeFileSizeTests: XCTestCase {
   private let message = "Choose a theme file smaller than 2 MB."
 
   private func theme(bytes: Int) -> Data {
-    var data = Data(#"{"name":"Padded","colors":{"editor.background":"#101010"}}"#.utf8)
+    var data = Data(##"{"name":"Padded","colors":{"editor.background":"#101010"}}"##.utf8)
     data.append(Data(repeating: UInt8(ascii: " "), count: bytes - data.count))
     return data
   }
@@ -84,7 +84,7 @@ final class ThemeFileSizeTests: XCTestCase {
 /// be reached the sign-in is kept and the error shows, and a later retry clears it (RD-139).
 @MainActor
 final class RestoreTests: XCTestCase {
-  private func model(_ server: NativeRouteProtocol.Server) -> AppModel {
+  private func makeModel(_ server: NativeRouteProtocol.Server) -> AppModel {
     AppModel(
       defaults: UserDefaults(suiteName: "restore-\(server.host)")!,
       configuredURL: "https://\(server.host)", configuration: server.configuration)
@@ -92,7 +92,7 @@ final class RestoreTests: XCTestCase {
 
   func testWithoutASavedSignInNothingIsAsked() async throws {
     let server = NativeRouteProtocol.Server()
-    let model = model(server)
+    let model = makeModel(server)
     let client = try XCTUnwrap(model.client)
     XCTAssertFalse(client.hasSession)
 
@@ -107,7 +107,7 @@ final class RestoreTests: XCTestCase {
     server.reply("GET /me", status: 503, "{}")
     server.reply("GET /api/sessions", #"{"sessions":[]}"#)
     server.reply("GET /api/contexts", #"{"contexts":[]}"#)
-    let model = model(server)
+    let model = makeModel(server)
     let client = try XCTUnwrap(model.client)
     try client.saveSession("restore-session")
     defer { model.signOut() }
