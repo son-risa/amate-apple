@@ -76,6 +76,21 @@ final class NoticeRegistrationTests: XCTestCase {
     XCTAssertEqual(calls.first?.json["token"] as? String, "0a1b")
   }
 
+  /// A Debug build, which the tests run, sends development as the APNs environment (RD-137).
+  func testADebugBuildRegistersForTheDevelopmentEnvironment() async throws {
+    XCTAssertEqual(
+      Bundle.main.object(forInfoDictionaryKey: "QMAPSEnvironment") as? String, "development")
+    let server = NativeRouteProtocol.Server()
+    server.reply("PUT /api/push/device", #"{"ok":true}"#)
+    let model = try workspaceModel(server, permissions: ["push"])
+    defer { model.signOut() }
+
+    await model.registerPushDevice("0a1b")
+
+    let calls = server.calls(to: "PUT /api/push/device")
+    XCTAssertEqual(calls.first?.json["environment"] as? String, "development")
+  }
+
   /// Loading a person without the push permission does not start asking for notice permission.
   /// The case with the permission is not run here: it would raise the system prompt.
   func testLoadingWithoutThePushPermissionDoesNotAskForNotices() async throws {
