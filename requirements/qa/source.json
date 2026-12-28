@@ -8,7 +8,7 @@
   "site/requirements/data/details.json": "651aef58819cf0d7ccf508673812a91a15dd572b21ca21cb67c562bd1c0f6c47",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
   "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
-  "site/requirements/data/no_detail.json": "97165622f664c142c3d7fca30273c2c00ddc1355c7e40ff30b56134d3cb70663",
+  "site/requirements/data/no_detail.json": "89f3fb64cbba91d3ca68bab56dfd0fce12c7d277b51c77656d9b8eb864ebdcfa",
   "(outside the tree) lists[0]": "18830e5ac526d4f2a2ce8731cf22795a962739685088efaf65e536675963a28f",
   ".vicara/ledger/promises.json": "9ae1e1149d5ad0d0bd35a1a8229f7c5c0571f31c9cd2c7039a841e7df822fcbc"
  },
@@ -40,7 +40,7 @@
   "external/X-07.md": "8500dd538ff3e1dc3c3b05f80af154261b9dd88fad665fd060fbe4a602a9692a",
   "index.md": "95fb5fd3f04858f026ba6f2bd382d143710cf4bb9522a55bf243f0979541e943",
   "legend.md": "9b65795454f68a189a7715fef9a3b806baa5e13ef8593066ab655f61bce03d52",
-  "no-detail.md": "46b3f1e3908184e8d6014cbf8ed9191d4b9f71477880f2864eb1c1712c29e1c1",
+  "no-detail.md": "1bdcd69ed4eebc8c216216ffbf09dcb66d7ae5e561d7b83e949d64c4a8dea43d",
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
   "permissions/appearance.md": "9338479ac71cba01c13b0e8bc1ba6453120d955291bd8979c71f3e7c2a001fde",
   "permissions/attachments.md": "e6071d41a8bfa0177b83e4217534c14ee4db09f76eee6a1ae694621d6e996c84",
