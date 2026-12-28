@@ -45,7 +45,7 @@
 ## RD-69
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-69
 - Text: Sign-in opens the workspace's sign-in page in a private browser session, so after signing out a passkey is asked for again instead of the browser's earlier sign-in being reused. The app takes the answer only from qm-desktop://auth/callback with exactly one state equal to the one it sent and exactly one non-empty code, and turns the code into a session with its own PKCE verifier (S256).
-- From rows: A-001, X-02
+- From rows: A-001, X-02, SC-002
 - Promises: PRM-69
 
 ## RD-70
@@ -75,7 +75,7 @@
 ## RD-74
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-74
 - Text: Dictation recordings and copies of files opened for preview are temporary files with complete file protection. A recording is deleted once it has been turned into text or is cancelled, and a preview copy is deleted when the preview closes.
-- From rows: D-004, A-017, A-018
+- From rows: D-004, A-017, A-018, SC-038
 - Promises: PRM-74
 
 ## RD-75
@@ -87,7 +87,7 @@
 ## RD-76
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-76
 - Text: To connect an app or Slack, the app opens only HTTPS authorization pages on connect.composio.dev or app.composio.dev. It takes the answer only from qm://connection/callback with the state it sent, and returns only to the workspace's own pages (/, /settings, /keychain or a conversation).
-- From rows: X-05
+- From rows: X-05, SC-042, SC-043
 - Promises: PRM-76
 
 ## RD-77
@@ -99,13 +99,13 @@
 ## RD-78
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-78
 - Text: The logos of apps that can be connected are fetched straight from the device, only from https://logos.composio.dev/api/<name> and without the portal session. Any other logo address is not fetched.
-- From rows: X-06
+- From rows: X-06, SC-043
 - Promises: PRM-78
 
 ## RD-79
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-79
 - Text: A live voice call sends the microphone audio from the device straight to OpenAI over WebRTC. The app holds no OpenAI key: AMATE passes on the connection offer and answer (/api/voice/sessions).
-- From rows: A-019, X-04
+- From rows: A-019, X-04, SC-015, SC-047
 - Promises: PRM-79
 
 ## RD-80
@@ -117,7 +117,7 @@
 ## RD-81
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-81
 - Text: A workspace address must be an HTTPS origin with no path, user name, password, query or fragment. Plain HTTP is accepted only in development builds, and only for local and private-network hosts.
-- From rows: A-003, ST-004
+- From rows: A-003, ST-004, SC-004, SC-008, SC-010
 - Promises: PRM-81
 
 ## RD-82
@@ -141,7 +141,7 @@
 ## RD-85
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-85
 - Text: The app declares background modes only for audio and voip, which a live voice call needs to keep running as a CallKit call while the app is in the background.
-- From rows: A-019
+- From rows: A-019, SC-047
 - Promises: PRM-85
 
 ## RD-86
@@ -369,7 +369,7 @@
 ## RD-123
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-123
 - Text: AMATE Desk reads only an app on the person's list, and only while that app runs from its listed path with the bundle ID it has now. AMATE itself, AMATE Desk, Finder, Terminal, password managers and similar apps can never be listed. Browsers, Mail, Messages and similar apps are listed only after a warning. An app without a bundle ID cannot be listed. Without a settings file nothing is listed and nothing is paused.
-- From rows: A-031, A-032, D-006
+- From rows: A-031, A-032, D-006, SC-053, SC-054
 - Promises: PRM-123
 
 ## RD-124
@@ -423,19 +423,19 @@
 ## RD-132
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-132
 - Text: The imported colors are applied only while the appearance setting is custom. With system, light, dark or nothing set, no imported palette is applied even when one is kept on the device.
-- From rows: ST-005, A-004
+- From rows: ST-005, A-004, SC-006, SC-046
 - Promises: PRM-132
 
 ## RD-133
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-133
 - Text: With Web only on, the conversation list shows only Web conversations and the list request carries surface=web. With it off, all conversations show and the request carries no surface.
-- From rows: ST-006, A-005
+- From rows: ST-006, A-005, SC-007, SC-046
 - Promises: PRM-133
 
 ## RD-134
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-134
 - Text: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
-- From rows: ST-009, A-013
+- From rows: ST-009, A-013, SC-046
 - Promises: PRM-134
 
 ## RD-135

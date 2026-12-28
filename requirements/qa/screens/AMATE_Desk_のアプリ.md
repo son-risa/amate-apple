@@ -15,6 +15,7 @@
 - Operations: A-032 (AMATE Desk の読んでよい app の一覧（AMATE Desk 自身） / 足す), A-033 (AMATE Desk の読んでよい app の一覧（AMATE Desk 自身） / 外す), A-035 (AMATE Desk の読む状態（AMATE Desk 自身） / 戻す)
 - Source: `AmateDesk/AppsView.swift:6`
 - Promises: none
+- Requirement detail RD-123: AMATE Desk reads only an app on the person's list, and only while that app runs from its listed path with the bundle ID it has now. AMATE itself, AMATE Desk, Finder, Terminal, password managers and similar apps can never be listed. Browsers, Mail, Messages and similar apps are listed only after a warning. An app without a bundle ID cannot be listed. Without a settings file nothing is listed and nothing is paused.
 
 ## SC-054 app を選ぶ画面と注意（AMATE Desk 自身）
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-054
@@ -23,6 +24,7 @@
 - Operations: A-032 (AMATE Desk の読んでよい app の一覧（AMATE Desk 自身） / 足す)
 - Source: `AmateDesk/AppsView.swift:54`
 - Promises: none
+- Requirement detail RD-123: AMATE Desk reads only an app on the person's list, and only while that app runs from its listed path with the bundle ID it has now. AMATE itself, AMATE Desk, Finder, Terminal, password managers and similar apps can never be listed. Browsers, Mail, Messages and similar apps are listed only after a warning. An app without a bundle ID cannot be listed. Without a settings file nothing is listed and nothing is paused.
 
 ## SC-055 AMATE が読んでいる間の窓（AMATE Desk 自身）
 - Page: https://docs.amate.ai/apple/requirements/#sc-SC-055
