@@ -99,7 +99,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "照合",
-    "from": ["A-001", "X-02"],
+    "from": ["A-001", "X-02", "SC-002"],
     "check": "AmateTests/SignInTests/testSignInUsesAPrivateBrowserSession",
     "break": "サインインの答えで state を比べない、または state・code が 2 つあっても先頭を使う",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -159,7 +159,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "保存先",
-    "from": ["D-004", "A-017", "A-018"],
+    "from": ["D-004", "A-017", "A-018", "SC-038"],
     "check": "AmateTests/TemporaryFileTests/testRecordingIsRemovedWhenCancelled",
     "break": "音声入力の録音の一時 file を、文字にし終えた後も消さない",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -183,7 +183,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "照合",
-    "from": ["X-05"],
+    "from": ["X-05", "SC-042", "SC-043"],
     "check": "AmateTests/AppConnectionTests/testOnlyComposioHTTPSPagesAreOpened",
     "break": "接続の答えで state を比べない、または connect.composio.dev・app.composio.dev 以外の頁も開く",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -207,7 +207,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "漏らさない",
-    "from": ["X-06"],
+    "from": ["X-06", "SC-043"],
     "check": "AmateTests/AppLogoTests/testOnlyLogosFromTheLogoServiceAreFetched",
     "break": "logo を取る要求に portal の session を付ける、または logos.composio.dev 以外の address からも取る",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -219,7 +219,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "漏らさない",
-    "from": ["A-019", "X-04"],
+    "from": ["A-019", "X-04", "SC-015", "SC-047"],
     "check": "AmateTests/VoiceKeyTests/testInfoPlistHoldsNoOpenAIKey",
     "break": "声の通話の鍵をアプリの設定に置き、端末から OpenAI に直接つなぐ申し出を作る",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -243,7 +243,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "照合",
-    "from": ["A-003", "ST-004"],
+    "from": ["A-003", "ST-004", "SC-004", "SC-008", "SC-010"],
     "check": "AmateTests/WorkspaceAddressTests/testAddressesWithAPathOrSignInDetailsAreRefused",
     "break": "AppModel.allowedURL が Release の build でも http の origin を受ける、または道の付いた address を受ける",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -291,7 +291,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "常駐",
-    "from": ["A-019"],
+    "from": ["A-019", "SC-047"],
     "check": "AmateTests/BackgroundModeTests/testOnlyAudioAndVoip",
     "break": "UIBackgroundModes に fetch や remote-notification を足す",
     "origin": { "repo": "son-risa/amate-apple", "commit": "14b7147", "date": "2026-12-07", "subject": "RD-66〜85 を足した requirements-step3 の head（amate-apple #40。約束が入った commit ではない）" }
@@ -748,7 +748,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "認可",
-    "from": ["A-031", "A-032", "D-006"],
+    "from": ["A-031", "A-032", "D-006", "SC-053", "SC-054"],
     "check": "AmateDeskTests/AppListTests/testTheseAppsCanNeverBeListed",
     "break": "AppList の決して載せない app の集合から Finder・Terminal・パスワードの app・AMATE 自身を外すか、注意が要る app を注意なしで載せるか、ReadPlan が一覧の在処以外で動く app を読むと赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "eb0a2b1", "date": "2026-12-25", "subject": "branch desk-promises: the AMATE Desk tests (93) were sorted into RD-121..129; the merge commit comes later" }
@@ -856,7 +856,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "見せ方",
-    "from": ["ST-005", "A-004"],
+    "from": ["ST-005", "A-004", "SC-006", "SC-046"],
     "check": "AmateTests/AppearanceSettingTests/testOnlyCustomAppliesTheImportedPalette",
     "break": "appearance が custom 以外でも取り込んだ配色を使う、または custom でも使わないと赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
@@ -868,7 +868,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "見せ方",
-    "from": ["ST-006", "A-005"],
+    "from": ["ST-006", "A-005", "SC-007", "SC-046"],
     "check": "AmateTests/WebOnlySettingTests/testWebOnlyNarrowsTheListAndTheRequest",
     "break": "Web だけの設定で Web 以外を出す、要求に surface=web を付けない、切った後も付け続けると赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
@@ -880,7 +880,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "保存先",
-    "from": ["ST-009", "A-013"],
+    "from": ["ST-009", "A-013", "SC-046"],
     "check": "AmateTests/ImportedThemeSettingTests/testAnInstalledThemeIsReadBackAndRemovingItDeletesIt",
     "break": "取り込んだ配色が importedTheme の鍵に残らない、外しても消えない、次の起動で読み戻せないと赤になる（読めない値を配色なしとして扱うのは TST-347 が赤にする）",
     "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }
