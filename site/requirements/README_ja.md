@@ -26,6 +26,7 @@ amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目�
 - `lists.ts`: 6 つの file を、頁を作る台本に渡す 1 つの JSON にまとめる。出力は commit しない
 - `details.ts`・`nonfunctional.ts`: サイトに写すときに、頁に要件詳細と非機能要件の切り替えを足す
 - `routes.md`・`data/xops.json`: `routes.ts` が作る（手で直さない）
+- `data/upstream-routes.json`: `routes.md` の道を、AMATE の道の表（son-risa/amate の `deploy/layers/amate/six-lists/links/route-promises.json`）から、それを支える AMATE の約束とともに写したもの。写した AMATE の commit も持つ。`upstream.ts` が作る（`node site/requirements/upstream.ts <route-promises.json> <amate の commit>`。手で直さない）。req-tools の `links.ts` が `upstream` として読み、AMATE の約束が支える道は、このアプリの穴ではなく AMATE の約束として数える。新しい AMATE を取り込んだら写し直す
 
 ## 在処は目印から作る
 

@@ -25,6 +25,7 @@ The screens beyond the tiles (detail, create, edit and so on) are not yet made i
 - `lists.ts`: Combines the 6 files into one JSON to pass to the page script. The output is not committed
 - `details.ts`, `nonfunctional.ts`: When copying to the site, add the requirement details and non-functional requirements views to the page
 - `routes.md`, `data/xops.json`: Built by `routes.ts` (do not edit by hand)
+- `data/upstream-routes.json`: The routes of `routes.md` as AMATE's route table holds them (`deploy/layers/amate/six-lists/links/route-promises.json` in son-risa/amate), with the AMATE promises behind each, and the AMATE commit it was copied from. Built by `upstream.ts` (`node site/requirements/upstream.ts <route-promises.json> <amate commit>`; do not edit by hand). req-tools `links.ts` reads it as `upstream`, so a route held by an AMATE promise is counted as AMATE's promise, not as a hole of this app. Copy it again after taking in a newer AMATE
 
 ## Locations are built from markers
 

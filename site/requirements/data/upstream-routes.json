@@ -1,0 +1,957 @@
+{
+  "source": {
+    "repo": "son-risa/amate",
+    "commit": "93b6015811432a1d30ae58395bf5d9cb77677354"
+  },
+  "routes": {
+    "DELETE /api/crons/:id": {
+      "promises": [
+        "PRM-566",
+        "PRM-2124"
+      ]
+    },
+    "DELETE /api/keychain/credentials/:id": {
+      "promises": [
+        "PRM-749"
+      ]
+    },
+    "DELETE /api/loops/:id": {
+      "promises": [
+        "PRM-530",
+        "PRM-531",
+        "PRM-532",
+        "PRM-533",
+        "PRM-1528",
+        "PRM-2115"
+      ]
+    },
+    "DELETE /api/memory": {
+      "promises": [
+        "PRM-146",
+        "PRM-1021"
+      ]
+    },
+    "DELETE /api/push/device": {
+      "promises": [
+        "PRM-1208"
+      ]
+    },
+    "DELETE /api/skills/:id": {
+      "promises": [
+        "PRM-233",
+        "PRM-234",
+        "PRM-235",
+        "PRM-236"
+      ]
+    },
+    "GET /api/apps": {
+      "promises": [
+        "PRM-14",
+        "PRM-198",
+        "PRM-218",
+        "PRM-370",
+        "PRM-371",
+        "PRM-405",
+        "PRM-493",
+        "PRM-2126"
+      ]
+    },
+    "GET /api/apps/:id": {
+      "promises": [
+        "PRM-15",
+        "PRM-217",
+        "PRM-218",
+        "PRM-370",
+        "PRM-371",
+        "PRM-372",
+        "PRM-2126"
+      ]
+    },
+    "GET /api/channel-header-pin": {
+      "promises": [
+        "PRM-467",
+        "PRM-1027"
+      ]
+    },
+    "GET /api/composio/connections": {
+      "promises": [
+        "PRM-476",
+        "PRM-2042"
+      ]
+    },
+    "GET /api/composio/slack": {
+      "promises": [
+        "PRM-482"
+      ]
+    },
+    "GET /api/composio/toolkits": {
+      "promises": [
+        "PRM-476",
+        "PRM-477"
+      ]
+    },
+    "GET /api/connectors": {
+      "promises": [
+        "PRM-500"
+      ]
+    },
+    "GET /api/contexts": {
+      "promises": [
+        "PRM-520"
+      ]
+    },
+    "GET /api/contexts/:scope/ambient-policy": {
+      "promises": [
+        "PRM-198"
+      ]
+    },
+    "GET /api/crons": {
+      "promises": [
+        "PRM-405",
+        "PRM-566",
+        "PRM-567",
+        "PRM-2123",
+        "PRM-2124"
+      ]
+    },
+    "GET /api/crons/:id/runs": {
+      "promises": [
+        "PRM-1258",
+        "PRM-1259",
+        "PRM-1260",
+        "PRM-2124"
+      ]
+    },
+    "GET /api/dictation": {
+      "promises": [
+        "PRM-1209",
+        "PRM-1210",
+        "PRM-1211",
+        "PRM-1217"
+      ]
+    },
+    "GET /api/directory/resolve": {
+      "promises": [
+        "PRM-599"
+      ]
+    },
+    "GET /api/files": {
+      "promises": [
+        "PRM-163",
+        "PRM-402",
+        "PRM-1521",
+        "PRM-1522"
+      ]
+    },
+    "GET /api/files/:id/content": {
+      "promises": [
+        "PRM-160",
+        "PRM-163",
+        "PRM-401",
+        "PRM-911"
+      ]
+    },
+    "GET /api/inbox": {
+      "promises": [
+        "PRM-23",
+        "PRM-133",
+        "PRM-134",
+        "PRM-314",
+        "PRM-316",
+        "PRM-497",
+        "PRM-1300",
+        "PRM-1523",
+        "PRM-1524",
+        "PRM-1525"
+      ]
+    },
+    "GET /api/inbox/sent": {
+      "promises": [
+        "PRM-310",
+        "PRM-2116"
+      ]
+    },
+    "GET /api/inbox/sent/:messageId": {
+      "promises": [
+        "PRM-317",
+        "PRM-318",
+        "PRM-2116"
+      ]
+    },
+    "GET /api/keychain/overview": {
+      "promises": [
+        "PRM-987"
+      ]
+    },
+    "GET /api/loops": {
+      "promises": [
+        "PRM-530",
+        "PRM-531",
+        "PRM-532",
+        "PRM-533"
+      ]
+    },
+    "GET /api/loops/:id": {
+      "promises": [
+        "PRM-530",
+        "PRM-531",
+        "PRM-532",
+        "PRM-533"
+      ]
+    },
+    "GET /api/loops/:id/ingestion": {
+      "promises": [
+        "PRM-741"
+      ]
+    },
+    "GET /api/loops/:id/items/:itemId": {
+      "promises": [
+        "PRM-1261",
+        "PRM-2113"
+      ]
+    },
+    "GET /api/loops/:id/items/:itemId/image": {
+      "promises": [
+        "PRM-309",
+        "PRM-330"
+      ]
+    },
+    "GET /api/memory": {
+      "promises": [
+        "PRM-146",
+        "PRM-149",
+        "PRM-198",
+        "PRM-303",
+        "PRM-417",
+        "PRM-1924",
+        "PRM-1925",
+        "PRM-1928",
+        "PRM-1931",
+        "PRM-1932",
+        "PRM-1934",
+        "PRM-1935"
+      ]
+    },
+    "GET /api/playgrounds/:id": {
+      "promises": [
+        "PRM-903",
+        "PRM-911",
+        "PRM-2112"
+      ]
+    },
+    "GET /api/resources/search": {
+      "promises": [
+        "PRM-1257"
+      ]
+    },
+    "GET /api/runs/:id": {
+      "promises": [
+        "PRM-1022",
+        "PRM-1781",
+        "PRM-1782",
+        "PRM-1783"
+      ]
+    },
+    "GET /api/runs/:id/events": {
+      "promises": [
+        "PRM-502",
+        "PRM-1788",
+        "PRM-1789",
+        "PRM-1790",
+        "PRM-1791"
+      ]
+    },
+    "GET /api/runs/active": {
+      "promises": [
+        "PRM-1022"
+      ]
+    },
+    "GET /api/runtime-config": {
+      "promises": [
+        "PRM-587",
+        "PRM-588",
+        "PRM-2137"
+      ]
+    },
+    "GET /api/search": {
+      "promises": [
+        "PRM-122",
+        "PRM-123",
+        "PRM-506",
+        "PRM-517",
+        "PRM-1111",
+        "PRM-1289"
+      ]
+    },
+    "GET /api/sessions": {
+      "promises": [
+        "PRM-122",
+        "PRM-123",
+        "PRM-506",
+        "PRM-517",
+        "PRM-1111",
+        "PRM-1289"
+      ]
+    },
+    "GET /api/sessions/:id": {
+      "promises": [
+        "PRM-67",
+        "PRM-121",
+        "PRM-123",
+        "PRM-204",
+        "PRM-266",
+        "PRM-405",
+        "PRM-541",
+        "PRM-1289"
+      ]
+    },
+    "GET /api/sessions/:id/approvals": {
+      "promises": [
+        "PRM-115",
+        "PRM-1731",
+        "PRM-1732",
+        "PRM-1733"
+      ]
+    },
+    "GET /api/sessions/:id/background": {
+      "promises": [
+        "PRM-123",
+        "PRM-198",
+        "PRM-287",
+        "PRM-2021"
+      ]
+    },
+    "GET /api/sessions/:id/background/:pid/output": {
+      "promises": [
+        "PRM-157",
+        "PRM-198",
+        "PRM-287",
+        "PRM-2022"
+      ]
+    },
+    "GET /api/sessions/:id/children": {
+      "promises": [
+        "PRM-506",
+        "PRM-2098"
+      ]
+    },
+    "GET /api/sessions/:id/items/:seq": {
+      "promises": [
+        "PRM-123",
+        "PRM-2099"
+      ]
+    },
+    "GET /api/sessions/:id/side-chats": {
+      "promises": [
+        "PRM-516"
+      ]
+    },
+    "GET /api/sessions/:id/swarm": {
+      "promises": [
+        "PRM-852"
+      ]
+    },
+    "GET /api/sessions/row": {
+      "promises": [
+        "PRM-506",
+        "PRM-508",
+        "PRM-1289"
+      ]
+    },
+    "GET /api/skills": {
+      "promises": [
+        "PRM-66",
+        "PRM-230",
+        "PRM-232",
+        "PRM-233",
+        "PRM-236",
+        "PRM-920"
+      ]
+    },
+    "GET /api/skills/:id": {
+      "promises": [
+        "PRM-229",
+        "PRM-232",
+        "PRM-238",
+        "PRM-240",
+        "PRM-1319"
+      ]
+    },
+    "GET /api/ui-state": {
+      "promises": [
+        "PRM-511",
+        "PRM-512"
+      ]
+    },
+    "GET /api/user-model-auth/status": {
+      "promises": [
+        "PRM-331",
+        "PRM-456",
+        "PRM-457"
+      ]
+    },
+    "GET /api/voice": {
+      "promises": [
+        "PRM-1209",
+        "PRM-1210",
+        "PRM-1211",
+        "PRM-1217"
+      ]
+    },
+    "GET /api/webhooks": {
+      "promises": [
+        "PRM-198",
+        "PRM-493",
+        "PRM-581",
+        "PRM-1018",
+        "PRM-1752"
+      ]
+    },
+    "GET /api/webhooks/:id/events": {
+      "promises": [
+        "PRM-541"
+      ]
+    },
+    "GET /auth/desktop": {
+      "promises": [
+        "PRM-418"
+      ]
+    },
+    "GET /me": {
+      "promises": [
+        "PRM-333",
+        "PRM-804",
+        "PRM-805"
+      ]
+    },
+    "PATCH /api/crons/:id": {
+      "promises": [
+        "PRM-566",
+        "PRM-2124"
+      ]
+    },
+    "PATCH /api/loops/:id": {
+      "promises": [
+        "PRM-139",
+        "PRM-530",
+        "PRM-531",
+        "PRM-532",
+        "PRM-533",
+        "PRM-538",
+        "PRM-539",
+        "PRM-1528",
+        "PRM-2015"
+      ]
+    },
+    "PATCH /api/loops/:id/ingestion/:sourceId": {
+      "promises": [
+        "PRM-498",
+        "PRM-2019"
+      ]
+    },
+    "PATCH /api/memory": {
+      "promises": [
+        "PRM-146",
+        "PRM-198",
+        "PRM-499"
+      ]
+    },
+    "PATCH /api/runs/:id/input": {
+      "promises": [
+        "PRM-1022"
+      ]
+    },
+    "POST /api/approvals/:requestId": {
+      "promises": [
+        "PRM-341",
+        "PRM-363",
+        "PRM-907"
+      ]
+    },
+    "POST /api/apps/:id/archive": {
+      "promises": [
+        "PRM-220",
+        "PRM-227",
+        "PRM-228",
+        "PRM-1527",
+        "PRM-2126"
+      ]
+    },
+    "POST /api/apps/:id/display-name": {
+      "promises": [
+        "PRM-220",
+        "PRM-1527"
+      ]
+    },
+    "POST /api/apps/:id/embed-ancestors": {
+      "promises": [
+        "PRM-226",
+        "PRM-851",
+        "PRM-1527"
+      ]
+    },
+    "POST /api/apps/:id/name": {
+      "promises": [
+        "PRM-220",
+        "PRM-1527"
+      ]
+    },
+    "POST /api/apps/:id/restore": {
+      "promises": [
+        "PRM-220",
+        "PRM-227",
+        "PRM-228",
+        "PRM-1527",
+        "PRM-2126"
+      ]
+    },
+    "POST /api/blobs": {
+      "promises": [
+        "PRM-336",
+        "PRM-908"
+      ]
+    },
+    "POST /api/composio/authorize": {
+      "promises": [
+        "PRM-479",
+        "PRM-480",
+        "PRM-623",
+        "PRM-2044"
+      ]
+    },
+    "POST /api/composio/disconnect": {
+      "promises": [
+        "PRM-481",
+        "PRM-623",
+        "PRM-2043"
+      ]
+    },
+    "POST /api/composio/slack/authorize": {
+      "promises": [
+        "PRM-1154",
+        "PRM-1155",
+        "PRM-2046"
+      ]
+    },
+    "POST /api/composio/slack/complete": {
+      "promises": [
+        "PRM-850",
+        "PRM-2047"
+      ]
+    },
+    "POST /api/composio/slack/reply": {
+      "promises": [
+        "PRM-474",
+        "PRM-2048"
+      ]
+    },
+    "POST /api/composio/slack/reply-status": {
+      "promises": [
+        "PRM-1152",
+        "PRM-1153"
+      ]
+    },
+    "POST /api/connectors/:provider/start": {
+      "promises": [
+        "PRM-120",
+        "PRM-332",
+        "PRM-339",
+        "PRM-954"
+      ]
+    },
+    "POST /api/connectors/revoke": {
+      "promises": [
+        "PRM-500"
+      ]
+    },
+    "POST /api/crons/:id/run": {
+      "promises": [
+        "PRM-59",
+        "PRM-144",
+        "PRM-349",
+        "PRM-566",
+        "PRM-567",
+        "PRM-1302",
+        "PRM-1303"
+      ]
+    },
+    "POST /api/dictation": {
+      "promises": [
+        "PRM-1209",
+        "PRM-1212",
+        "PRM-1213",
+        "PRM-2040"
+      ]
+    },
+    "POST /api/files/upload": {
+      "promises": [
+        "PRM-160",
+        "PRM-748",
+        "PRM-1521"
+      ]
+    },
+    "POST /api/inbox/selection": {
+      "promises": [
+        "PRM-55",
+        "PRM-316"
+      ]
+    },
+    "POST /api/inbox/sent-chat": {
+      "promises": [
+        "PRM-135",
+        "PRM-848",
+        "PRM-1300"
+      ]
+    },
+    "POST /api/inbox/sync-cron": {
+      "promises": [
+        "PRM-1110",
+        "PRM-1300",
+        "PRM-1523",
+        "PRM-1524",
+        "PRM-1525"
+      ]
+    },
+    "POST /api/keychain/approvals/:id": {
+      "promises": [
+        "PRM-2",
+        "PRM-112",
+        "PRM-114",
+        "PRM-115"
+      ]
+    },
+    "POST /api/keychain/drops": {
+      "promises": [
+        "PRM-744"
+      ]
+    },
+    "POST /api/keychain/grants/:id/revoke": {
+      "promises": [
+        "PRM-1180",
+        "PRM-1181"
+      ]
+    },
+    "POST /api/loops": {
+      "promises": [
+        "PRM-743",
+        "PRM-1528"
+      ]
+    },
+    "POST /api/loops/:id/autopilot": {
+      "promises": [
+        "PRM-139",
+        "PRM-140",
+        "PRM-534",
+        "PRM-535",
+        "PRM-1528",
+        "PRM-2018"
+      ]
+    },
+    "POST /api/loops/:id/fire": {
+      "promises": [
+        "PRM-59",
+        "PRM-139",
+        "PRM-144",
+        "PRM-349",
+        "PRM-988",
+        "PRM-1302",
+        "PRM-1303",
+        "PRM-1528"
+      ]
+    },
+    "POST /api/loops/:id/ingestion": {
+      "promises": [
+        "PRM-1026",
+        "PRM-2019"
+      ]
+    },
+    "POST /api/loops/:id/items/:itemId/action": {
+      "promises": [
+        "PRM-135",
+        "PRM-138",
+        "PRM-140",
+        "PRM-141",
+        "PRM-142",
+        "PRM-311",
+        "PRM-323",
+        "PRM-1298",
+        "PRM-1299"
+      ]
+    },
+    "POST /api/loops/:id/items/:itemId/followup": {
+      "promises": [
+        "PRM-136",
+        "PRM-137",
+        "PRM-1487"
+      ]
+    },
+    "POST /api/loops/:id/outputs/:outputId/decide": {
+      "promises": [
+        "PRM-137",
+        "PRM-138",
+        "PRM-140",
+        "PRM-536",
+        "PRM-537",
+        "PRM-1528",
+        "PRM-2020"
+      ]
+    },
+    "POST /api/loops/:id/triage/preview": {
+      "promises": [
+        "PRM-1026",
+        "PRM-2006"
+      ]
+    },
+    "POST /api/runs/:id/signal": {
+      "promises": [
+        "PRM-83",
+        "PRM-127",
+        "PRM-128"
+      ]
+    },
+    "POST /api/runs/:id/withdraw": {
+      "promises": [
+        "PRM-1022",
+        "PRM-1318"
+      ]
+    },
+    "POST /api/sessions": {
+      "promises": [
+        "PRM-1021",
+        "PRM-1670"
+      ]
+    },
+    "POST /api/sessions/:id": {
+      "promises": [
+        "PRM-123",
+        "PRM-266",
+        "PRM-2109"
+      ]
+    },
+    "POST /api/sessions/:id/detach": {
+      "promises": [
+        "PRM-509",
+        "PRM-2023"
+      ]
+    },
+    "POST /api/sessions/:id/expand": {
+      "promises": [
+        "PRM-517"
+      ]
+    },
+    "POST /api/sessions/:id/fork": {
+      "promises": [
+        "PRM-1186",
+        "PRM-1187"
+      ]
+    },
+    "POST /api/sessions/:id/goal/cancel": {
+      "promises": [
+        "PRM-507"
+      ]
+    },
+    "POST /api/sessions/:id/share": {
+      "promises": [
+        "PRM-126",
+        "PRM-2026",
+        "PRM-2065",
+        "PRM-2066"
+      ]
+    },
+    "POST /api/sessions/:id/swarm": {
+      "promises": [
+        "PRM-276",
+        "PRM-278",
+        "PRM-279",
+        "PRM-357",
+        "PRM-1108",
+        "PRM-2052"
+      ]
+    },
+    "POST /api/skills": {
+      "promises": [
+        "PRM-198",
+        "PRM-232",
+        "PRM-233",
+        "PRM-234",
+        "PRM-235",
+        "PRM-236",
+        "PRM-925"
+      ]
+    },
+    "POST /api/skills/:id/restore": {
+      "promises": [
+        "PRM-232",
+        "PRM-236"
+      ]
+    },
+    "POST /api/suggested-activities": {
+      "promises": [
+        "PRM-510",
+        "PRM-1010"
+      ]
+    },
+    "POST /api/suggested-activities/dismiss": {
+      "promises": [
+        "PRM-1021"
+      ]
+    },
+    "POST /api/turn": {
+      "promises": [
+        "PRM-124",
+        "PRM-129",
+        "PRM-131",
+        "PRM-909",
+        "PRM-910",
+        "PRM-1009",
+        "PRM-1289",
+        "PRM-1485",
+        "PRM-2137"
+      ]
+    },
+    "POST /api/user-model-auth/account": {
+      "promises": [
+        "PRM-515"
+      ]
+    },
+    "POST /api/user-model-auth/api-key": {
+      "promises": [
+        "PRM-1021",
+        "PRM-2039"
+      ]
+    },
+    "POST /api/user-model-auth/chatgpt/poll": {
+      "promises": [
+        "PRM-457",
+        "PRM-1021",
+        "PRM-2037"
+      ]
+    },
+    "POST /api/user-model-auth/chatgpt/start": {
+      "promises": [
+        "PRM-1384",
+        "PRM-2037"
+      ]
+    },
+    "POST /api/user-model-auth/claude/complete": {
+      "promises": [
+        "PRM-455",
+        "PRM-456",
+        "PRM-1021",
+        "PRM-2038"
+      ]
+    },
+    "POST /api/user-model-auth/claude/start": {
+      "promises": [
+        "PRM-455",
+        "PRM-1021"
+      ]
+    },
+    "POST /api/user-model-auth/disconnect": {
+      "promises": [
+        "PRM-1021"
+      ]
+    },
+    "POST /api/voice/sessions": {
+      "promises": [
+        "PRM-1210",
+        "PRM-1214",
+        "PRM-1215",
+        "PRM-2041"
+      ]
+    },
+    "POST /api/webhooks": {
+      "promises": [
+        "PRM-198",
+        "PRM-417",
+        "PRM-493",
+        "PRM-541",
+        "PRM-581",
+        "PRM-582"
+      ]
+    },
+    "POST /api/webhooks/:id/disable": {
+      "promises": [
+        "PRM-111",
+        "PRM-198",
+        "PRM-493",
+        "PRM-582",
+        "PRM-583",
+        "PRM-1484",
+        "PRM-1752"
+      ]
+    },
+    "POST /api/webhooks/:id/enable": {
+      "promises": [
+        "PRM-111",
+        "PRM-198",
+        "PRM-493",
+        "PRM-582",
+        "PRM-583",
+        "PRM-1484",
+        "PRM-1752"
+      ]
+    },
+    "POST /auth/desktop": {
+      "promises": [
+        "PRM-418"
+      ]
+    },
+    "POST /auth/desktop/redeem": {
+      "promises": [
+        "PRM-418"
+      ]
+    },
+    "PUT /api/channel-header-pin": {
+      "promises": [
+        "PRM-467",
+        "PRM-1027"
+      ]
+    },
+    "PUT /api/contexts/:scope/ambient-policy": {
+      "promises": [
+        "PRM-496",
+        "PRM-2014"
+      ]
+    },
+    "PUT /api/files/:id/content": {
+      "promises": [
+        "PRM-1107"
+      ]
+    },
+    "PUT /api/push/device": {
+      "promises": [
+        "PRM-1207"
+      ]
+    },
+    "PUT /api/runtime-config": {
+      "promises": [
+        "PRM-74",
+        "PRM-587",
+        "PRM-588",
+        "PRM-1669"
+      ]
+    },
+    "PUT /api/skills/:id": {
+      "promises": [
+        "PRM-232",
+        "PRM-233",
+        "PRM-234",
+        "PRM-235",
+        "PRM-236",
+        "PRM-927"
+      ]
+    },
+    "PUT /api/ui-state": {
+      "promises": [
+        "PRM-511",
+        "PRM-512"
+      ]
+    },
+    "PUT /api/voice": {
+      "promises": [
+        "PRM-1216"
+      ]
+    }
+  }
+}
