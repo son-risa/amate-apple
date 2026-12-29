@@ -7,13 +7,13 @@
 # The names and results come from the result bundle (.xcresult), read by scripts/xcresult-tap.py, not from xcodebuild's output: the app
 # writes to that stream too, and a line it cuts into loses a test without a word (the likely cause of the 82 of 83 tests listed twice in run 52576873377 of 2026-12-30).
 # When the bundle cannot be read or the build failed, it says why on stderr, prints no tap and exits 1: ratchet stops if that was the
-# baseline, and reads a target as not judged (never as red).
+# baseline, and reads a target as died, not judged (never as red).
 # Run it on the M5 (through slot.ts), not on a Mac with 8GB. It needs cargo on the PATH.
 set -uo pipefail
 # Re-apply the patches to the upstream copy, rebuild the Desk binary and regenerate the project every time, so a target
 # that breaks project.yml or the Rust side reaches the build (see xctest-mac-tap.sh).
 scripts/prepare-qm.sh >&2 && scripts/build-desk.sh >&2 && xcodegen generate >&2 || exit 1
-out=$(mktemp -d) || exit 1
+out=$(mktemp -d "${TMPDIR:-/tmp}/xcresult.XXXXXX") || exit 1
 trap 'rm -rf "$out"' EXIT
 xcodebuild test -project Amate.xcodeproj -scheme AmateDesk -onlyUsePackageVersionsFromResolvedFile \
   -destination 'platform=macOS,arch=arm64' -derivedDataPath "${LEDGER_DERIVED_DATA:-$PWD/../amate-apple-desk-dd}" -resultBundlePath "$out/run.xcresult" -only-testing:AmateDeskTests \

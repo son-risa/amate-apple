@@ -5,7 +5,7 @@
 # 的を並べて走らせない（-j 1）。server は回ごとに起こし直し、終わりに止める（会話の状態を前の回から持ち越さない）。
 # 試験の名と結果は、xcodebuild の画面の字でなく結果の束（.xcresult）から scripts/xcresult-tap.py が読む。画面の字にはアプリの出力も混ざり、
 # 行が割れると試験が黙って 1 本減る（2026-12-30 の走行 52576873377 で 83 本が 82 本に 2 回減った。原因は行の割れと見ている）。読めない回・build が落ちた回は
-# 理由を stderr に書き、tap を何も出さず 1 で終わる。ratchet は土台ならそこで止まり、的なら「判定できず」と読む（赤とは数えない）。
+# 理由を stderr に書き、tap を何も出さず 1 で終わる。ratchet は土台ならそこで止まり、的なら died（判定できず）と読む（赤とは数えない）。
 # どの assert で落ちたかは tap に混ぜず、LEDGER_UI_ERRORS があればその file に、回ごとの見出しと xcodebuild の「<file>.swift:<行>: error: 」の行を足す。
 set -uo pipefail
 : "${SIM_ID:?SIM_ID が要る}"
@@ -16,7 +16,7 @@ if curl -sf --max-time 2 "http://localhost:$port/me" > /dev/null 2>&1; then
   exit 1
 fi
 scripts/prepare-qm.sh >&2 && xcodegen generate >&2 || exit 1
-out=$(mktemp -d) || exit 1
+out=$(mktemp -d "${TMPDIR:-/tmp}/xcresult.XXXXXX") || exit 1
 log=${LEDGER_FAKE_LOG:-$PWD/../fake-qm-server.log}
 python3 scripts/fake-qm-server.py --port "$port" --log "$log" > /dev/null 2>&1 &
 server=$!
