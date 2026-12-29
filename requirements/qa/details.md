@@ -435,7 +435,7 @@
 ## RD-134
 - Page: https://docs.amate.ai/apple/requirements/#rd-RD-134
 - Text: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
-- From rows: ST-009, A-013, SC-046
+- From rows: ST-009, A-013, A-014, SC-046
 - Promises: PRM-134
 
 ## RD-135

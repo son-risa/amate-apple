@@ -11,6 +11,13 @@
   {"id": "SC-040", "en": "Upstream as is. Patch 0004 changes only the wording.", "ja": "上流のまま。patch は文言（0004）だけ"},
   {"id": "SC-044", "en": "Upstream as is. AMATE changes nothing here.", "ja": "上流のまま。AMATE の変更なし"},
   {"id": "SC-045", "en": "Upstream as is. Patch 0003 changes only the wording.", "ja": "上流のまま。patch は文言（0003）だけ"},
+  {"id": "SC-001", "en": "A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details RD-138 and RD-139 hold; patch 0001 only removes the upstream @main.", "ja": "入れ物だけ。会話一覧と右の面を持つ。何を出すかは SC-002・SC-003・SC-009 が決め、その要件詳細は RD-138・RD-139。patch 0001 は上流の @main を外すだけ"},
+  {"id": "SC-005", "en": "Only starts A-002 (sign out), whose behaviour RD-67 and RD-68 hold.", "ja": "A-002（サインアウト）を始めるだけ。振る舞いは RD-67・RD-68"},
+  {"id": "SC-021", "en": "Upstream as is. No patch touches the archived conversations view.", "ja": "上流のまま。アーカイブした会話の画面に触れる patch は無い"},
+  {"id": "XO-009", "en": "Upstream as is. Patches 0003 and 0004 change only the wording in NativeApps.swift. What the server does with the request belongs to AMATE, outside this app.", "ja": "上流のまま。NativeApps.swift の patch（0003・0004）は文言だけ。要求を受けた後は AMATE の側で、このアプリの外"},
+  {"id": "XO-108", "en": "Upstream as is. No patch touches NativeKeychain.swift. The app calls the URL only when it is the same origin's /drop/<id>/form; what the server does belongs to AMATE, outside this app.", "ja": "上流のまま。NativeKeychain.swift に触れる patch は無い。同じ origin の /drop/<id>/form のときだけ呼ぶ。受けた後は AMATE の側で、このアプリの外"},
+  {"id": "XO-111", "en": "Upstream as is. No patch touches ConnectionAuthorization.swift; the consent belongs to the other service.", "ja": "上流のまま。ConnectionAuthorization.swift に触れる patch は無い。同意は相手の側"},
+  {"id": "XO-112", "en": "Upstream as is. Patch 0003 changes only the wording in NativeConnectionRow.swift; the logo is only shown.", "ja": "上流のまま。NativeConnectionRow.swift の patch（0003）は文言だけ。logo は出すだけ"},
   {"id": "ST-008", "en": "An entry for the UI tests inside #if DEBUG only; it is not in a Release build (Amate/AmateApp.swift).", "ja": "#if DEBUG だけの UI 試験の入口で、Release に入らない（Amate/AmateApp.swift）"},
   {"id": "T-01-1", "en": "Setup outside the app. The steps after it belong to T-01-2 (A-001).", "ja": "アプリの外の準備。その後の手順は T-01-2（A-001）が持つ"},
   {"id": "T-02-1", "en": "Setup outside the app. The 2 MB limit is checked when the file is chosen in T-02-2 (A-013, RD-140).", "ja": "アプリの外の準備。2 MB の上限は T-02-2 で file を選んだときに確かめる（A-013、RD-140）"}

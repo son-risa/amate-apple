@@ -5,12 +5,12 @@
  "ledger": ".vicara/ledger",
  "inputs": {
   "site/requirements/data/config.json": "42c39ebe3c8b92d40d59322ad53516464e2c9e60f0ceaea53d29403f7ab6ce31",
-  "site/requirements/data/details.json": "6b647fb7c1e3dcaafeebd35ffe98064fc05117e04469e0531c51aa8805628b4b",
+  "site/requirements/data/details.json": "4bc5322ed757445d0cba473ef8169f426facaae173dc50135c1b401c272a22b6",
   "site/requirements/data/steps.json": "5a6286a83e64b7dca3f9209a4a88fc59f6c9bf5fee3cfd3f1e09fa5dcc74fa27",
-  "site/requirements/data/nonfunctional.json": "5fab1f0cb9cf08f6f1533b3b594ed76187b32e6bab0efa03f873f07be8a63af5",
-  "site/requirements/data/no_detail.json": "9129041eacc8d4738acef43ae1bff1d8f365a4b6bf3bf93aaf8567233116e598",
+  "site/requirements/data/nonfunctional.json": "bd6fa4096c08685b555862b064d4eae5ebcff7f8cc861d3d64d63b6e53f0f304",
+  "site/requirements/data/no_detail.json": "687654edf0389f987d8f1cce901bd412649ece3116123fca2c4b9382ac855a92",
   "(outside the tree) lists[0]": "e61fb02730bc4e15e9eae824bcaa3b229bedbe9bbc9ade46b41470a91b89b0c6",
-  ".vicara/ledger/promises.json": "c1add4788816c75fa20f2c5283e14ea4948f1011761121c9d30a7587d8bb3881"
+  ".vicara/ledger/promises.json": "cad6b05ddf7049b12f465616e4fd5144f86d586f2f833f4199238dc3b97249b0"
  },
  "promises": {
   "active": 79,
@@ -30,7 +30,7 @@
   "data/drafts.md": "e89a97d57a740ab61b0a49ea500716a93e1fc064d0aad8015ec8bcfe66e8fbd9",
   "data/portal-session.md": "d0e590758a270f5b696a9ce520b64b46ebece69273267dd60beeb08afd5964b9",
   "data/temporary-files.md": "1bbc510db3b748bd0aa52b3b0b5ba8168ca699273432cee2743f9bd7b9805fde",
-  "details.md": "26ac9de2582e84bd4a72ea86bafb5c83a4f7a853defbaf6553b50f39d03a0cb7",
+  "details.md": "67acafbe18b07314d03ed12b3ece7aa7c38f82459df7207ccba7e96f4f13a669",
   "external/X-01.md": "38105729afbdcbb763769bdadfa9e0364c9b85352ba01cf1c7001c10c73cd891",
   "external/X-02.md": "5009c23a72865cd9a66aad2ed32cf13566b7a8f7f67598f6ed3f41d08414e48b",
   "external/X-03.md": "fe910c91164a4f7d37642d778ebf77f9a20d2c132088c2f7291d5c7f5478d1f0",
@@ -40,7 +40,7 @@
   "external/X-07.md": "8500dd538ff3e1dc3c3b05f80af154261b9dd88fad665fd060fbe4a602a9692a",
   "index.md": "1ca61ba49833d62bc041a8c9ac062aae624147511d63fa4cb3974e4c8c8f2f9c",
   "legend.md": "9b65795454f68a189a7715fef9a3b806baa5e13ef8593066ab655f61bce03d52",
-  "no-detail.md": "037914e659eebabcd6735b6a8858e4408e7a655660a375cd39279256ba74d4a8",
+  "no-detail.md": "28366acbac9bcdf71a041bc11c099e0153cba6dbd75437fce2bb300df1ed6dda",
   "nonfunctional.md": "f7e4709b707201cedf0683b18a3194b1920fc4103153837afbdf9e506f8efee2",
   "permissions/appearance.md": "9338479ac71cba01c13b0e8bc1ba6453120d955291bd8979c71f3e7c2a001fde",
   "permissions/attachments.md": "e6071d41a8bfa0177b83e4217534c14ee4db09f76eee6a1ae694621d6e996c84",
@@ -57,7 +57,7 @@
   "permissions/desk-status.md": "48ea9c37c3b59e18a1469e6bbf9ac50ecbfcb5750ed492183042c8ac02e5720b",
   "permissions/drafts.md": "15bd053439422f51cd49446982ff97c41df3a7182f9473ac45d87697a2f82be0",
   "permissions/file-copies.md": "eca5d78f220580cbd86880d3402afc90c30a79b09fccfc697158d0912f69b59f",
-  "permissions/imported-theme.md": "65e04eb82dd5e1305877cd48d336a2c7d1ae8617cfa20017f5090cf8b446f8ed",
+  "permissions/imported-theme.md": "9b6b48df8dbcbcf78f612312ca0f318ffb5bd54310cc557dfadf63c265fe1d1b",
   "permissions/mac-portal-session.md": "98f9d40befb8b463c2ad436ed3f922c56abaa55a3135da20093d81d60496362c",
   "permissions/model-picks.md": "473ea814e188057c600fbc60a555bb14c2d8b1e6a56ae4a830acbca67511178a",
   "permissions/notification-permission.md": "efce628c669d0d1549c453024528dd4fdc546068a31ab9853d3230475d9616c0",
