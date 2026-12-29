@@ -114,5 +114,15 @@
     "find": "let target = try Self.redemption(result.url, base: client.baseURL)"
    }
   }
+ ],
+ "replaced": [
+  {
+   "path": "/api/apps/:id/:id",
+   "mark": {
+    "file": "upstream/qm-ios/QM/NativeApps.swift",
+    "find": "\"api/apps/\\(app.id.apiComponent)/\\(action)\""
+   },
+   "note": "mutate(action): the actions are listed in extra (display-name, embed-ancestors, archive, name, restore)"
+  }
  ]
 }

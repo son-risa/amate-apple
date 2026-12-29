@@ -7,7 +7,7 @@ This file and every path it points to are relative to this folder. The answering
 - `permissions/<object>.md` (37 operations): objects × operations × permissions. "Who can do this operation?" Look the object up in "Object index" below. Permission columns: サインイン前の人, サインインした利用者, 仕組み.
 - `screens/<surface>.md` (55 rows): screens and menus. "Where do I do it from?"
 - `settings/<name head>.md` (14 rows): settings. "What is this setting?", "What is the default?", "Which entries does it affect?" Look the name up in "Settings index" below.
-- `external/<id>.md` (7 external systems, 114 external objects × operations): "Which outside systems does it connect to?", "What does it do there?", "What happens when one fails?"
+- `external/<id>.md` (7 external systems, 113 external objects × operations): "Which outside systems does it connect to?", "What does it do there?", "What happens when one fails?"
 - `data/<table>.md` (6 tables): "Where is it recorded?", "Which operations read or write this table?"
 - `steps.md`: "To make something possible, who does what, in order?" Answer only for the goals written there.
 - `details.md`: rules a test can turn red, and the promises that guard them. "Is this behavior guaranteed?"
