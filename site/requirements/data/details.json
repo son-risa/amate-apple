@@ -654,6 +654,7 @@
    "from": [
     "ST-009",
     "A-013",
+    "A-014",
     "SC-046"
    ],
    "en": "An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.",

@@ -38,8 +38,8 @@
    "ja": "iOS 18 以降の iPhone と、macOS 15 以降の Mac で動く。iPad は対象にしない。",
    "verify": [
     {
-     "how": "manual",
-     "ref": "project.yml"
+     "how": "ci",
+     "ref": ".github/workflows/requirements.yml#lists"
     }
    ],
    "links": [
@@ -154,12 +154,8 @@
    "ja": "アプリが OS に申告するもの: マイクとカメラを使うこと（RD-84）、APNs の通知、background の audio と voip（RD-85）、qm と qm-desktop の URL scheme（RD-75）、OS の持つもののほかに暗号を使わないこと、privacy manifest（アプリ自身の設定のために UserDefaults を使う（理由 CA92.1）。追跡はしない）。Mac では、Dock に出さずメニューバーから動くこと、選んだ文字を渡すサービスの項目 Ask AMATE、App Sandbox の中で外への通信だけを許すこと。",
    "verify": [
     {
-     "how": "manual",
-     "ref": "project.yml"
-    },
-    {
-     "how": "manual",
-     "ref": "upstream/qm-ios/QM/PrivacyInfo.xcprivacy"
+     "how": "ci",
+     "ref": ".github/workflows/requirements.yml#lists"
     }
    ],
    "links": [

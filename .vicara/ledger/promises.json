@@ -880,7 +880,7 @@
     "kind": "expert",
     "source": "expert",
     "category": "保存先",
-    "from": ["ST-009", "A-013", "SC-046"],
+    "from": ["ST-009", "A-013", "A-014", "SC-046"],
     "check": "AmateTests/ImportedThemeSettingTests/testAnInstalledThemeIsReadBackAndRemovingItDeletesIt",
     "break": "取り込んだ配色が importedTheme の鍵に残らない、外しても消えない、次の起動で読み戻せないと赤になる（読めない値を配色なしとして扱うのは TST-347 が赤にする）",
     "origin": { "repo": "son-risa/amate-apple", "commit": "7405e79", "date": "2026-12-28", "subject": "branch holes-settings-trial: ST-001, 005, 006, 009, 010 got rules and tests; the merge commit comes later" }

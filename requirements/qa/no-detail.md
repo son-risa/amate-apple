@@ -10,6 +10,13 @@
 - SC-040: Upstream as is. Patch 0004 changes only the wording.
 - SC-044: Upstream as is. AMATE changes nothing here.
 - SC-045: Upstream as is. Patch 0003 changes only the wording.
+- SC-001: A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details are RD-69, RD-138 and RD-139; patch 0001 removes the upstream @main App and its QMAppDelegate, whose work moves to Amate/AmateApp.swift and Amate/AppDelegate.swift.
+- SC-005: Only starts A-002 (sign out), whose behaviour RD-67 and RD-68 hold.
+- SC-021: Upstream as is. No patch touches the archived conversations view.
+- XO-009: Upstream as is. Patches 0003 and 0004 change only the wording in NativeApps.swift. What the server does with the request belongs to AMATE, outside this app.
+- XO-108: Upstream as is. No patch touches NativeKeychain.swift. The app calls the URL only when it is the same origin's /drop/<id>/form; what the server does belongs to AMATE, outside this app.
+- XO-111: Upstream as is. No patch touches ConnectionAuthorization.swift; the consent belongs to the other service.
+- XO-112: Upstream as is. Patch 0003 changes only the wording in NativeConnectionRow.swift; the logo is only shown.
 - ST-008: An entry for the UI tests inside #if DEBUG only; it is not in a Release build (Amate/AmateApp.swift).
 - T-01-1: Setup outside the app. The steps after it belong to T-01-2 (A-001).
 - T-02-1: Setup outside the app. The 2 MB limit is checked when the file is chosen in T-02-2 (A-013, RD-140).

@@ -18,7 +18,8 @@
 - Type: 削除. Operation: (none). Original name: Remove imported theme. Via: 尋ねた人
 - Permissions: サインイン前の人 口無し / サインインした利用者 可 / 仕組み 該当しない
 - Screens: SC-046 (設定)
-- Promises: none
+- Promises: PRM-134 (RD-134)
+- Requirement detail RD-134: An imported theme is kept on the device and read back on the next start. Removing it deletes it, and a stored value that cannot be read counts as no theme.
 - Entry 1: 部品の画面 `設定の Remove imported theme（SC-046）`
   - 条件: 取り込んだ配色があるとき。見た目が custom なら system に戻す
   - 根拠: `upstream/qm-ios/QM/NativeTheme.swift:153`
