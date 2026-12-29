@@ -455,3 +455,21 @@
 - Text: A Debug build registers the device for the APNs development environment and a Release build for production. The environment is sent with the device token when the app registers for notices.
 - From rows: ST-002
 - Promises: PRM-137
+
+## RD-138
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-138
+- Text: The conversation list shows the workspace's conversations together with the drafts on the device whose thread the workspace does not list, newest activity first, with a draft that has no activity yet at the top. A draft with no text, no pending message and no attachment is not listed, and a listed draft is titled with the first 80 characters of its text.
+- From rows: A-009, SC-003
+- Promises: PRM-138
+
+## RD-139
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-139
+- Text: Reopening the app asks the workspace only when a sign-in is saved. When the workspace cannot be reached, the saved sign-in is kept and the could-not-connect view shows the error; a later retry that reaches the workspace clears it.
+- From rows: SC-009
+- Promises: PRM-139
+
+## RD-140
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-140
+- Text: A theme file of up to 2 MB is read. A larger file is refused with the message "Choose a theme file smaller than 2 MB."
+- From rows: A-013
+- Promises: PRM-140

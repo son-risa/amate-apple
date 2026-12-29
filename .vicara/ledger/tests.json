@@ -293,5 +293,12 @@
   "TST-350": { "name": "AmateTests/MoreTilesTests/testInboxAndCalendarNeedTheInboxPermission", "runner": "xctest", "promises": ["PRM-136"] },
   "TST-351": { "name": "AmateTests/MoreTilesTests/testLoopsNeedsTheLoopsPermission", "runner": "xctest", "promises": ["PRM-136"] },
   "TST-352": { "name": "AmateTests/MoreTilesTests/testTilesAreGroupedInSectionOrder", "runner": "xctest", "promises": ["PRM-136"] },
-  "TST-353": { "name": "AmateTests/NoticeRegistrationTests/testADebugBuildRegistersForTheDevelopmentEnvironment", "runner": "xctest", "promises": ["PRM-137"] }
+  "TST-353": { "name": "AmateTests/NoticeRegistrationTests/testADebugBuildRegistersForTheDevelopmentEnvironment", "runner": "xctest", "promises": ["PRM-137"] },
+  "TST-354": { "name": "AmateTests/DraftListTests/testDraftsJoinTheListUnlessTheWorkspaceHasTheSameThread", "runner": "xctest", "promises": ["PRM-138"] },
+  "TST-355": { "name": "AmateTests/DraftListTests/testADraftWithoutActivityComesFirst", "runner": "xctest", "promises": ["PRM-138"] },
+  "TST-356": { "name": "AmateTests/DraftListTests/testAnEmptyDraftIsNotListedAndTheTitleIsTheFirstEightyCharacters", "runner": "xctest", "promises": ["PRM-138"] },
+  "TST-357": { "name": "AmateTests/RestoreTests/testWithoutASavedSignInNothingIsAsked", "runner": "xctest", "promises": ["PRM-139"] },
+  "TST-358": { "name": "AmateTests/RestoreTests/testAnUnreachableWorkspaceKeepsTheSignInUntilARetryWorks", "runner": "xctest", "promises": ["PRM-139"] },
+  "TST-359": { "name": "AmateTests/ThemeFileSizeTests/testAThemeOfExactlyTwoMegabytesIsRead", "runner": "xctest", "promises": ["PRM-140"] },
+  "TST-360": { "name": "AmateTests/ThemeFileSizeTests/testALargerThemeIsRefused", "runner": "xctest", "promises": ["PRM-140"] }
 }

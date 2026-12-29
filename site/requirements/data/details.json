@@ -684,6 +684,31 @@
    ],
    "en": "A Debug build registers the device for the APNs development environment and a Release build for production. The environment is sent with the device token when the app registers for notices.",
    "ja": "Debug の build は APNs の development の環境に、Release の build は production の環境に端末を登録する。環境は、通知を受ける登録のときに端末の token と一緒に送る"
+  },
+  {
+   "id": "RD-138",
+   "from": [
+    "A-009",
+    "SC-003"
+   ],
+   "en": "The conversation list shows the workspace's conversations together with the drafts on the device whose thread the workspace does not list, newest activity first, with a draft that has no activity yet at the top. A draft with no text, no pending message and no attachment is not listed, and a listed draft is titled with the first 80 characters of its text.",
+   "ja": "会話の一覧は、workspace の会話に、workspace に同じ thread が無い端末の下書きを加え、新しい動きの順に並べる。まだ動きの無い下書きは先頭に置く。文も送りかけの発言も添付も無い下書きは載せず、載せる下書きの題は文の先頭 80 字にする"
+  },
+  {
+   "id": "RD-139",
+   "from": [
+    "SC-009"
+   ],
+   "en": "Reopening the app asks the workspace only when a sign-in is saved. When the workspace cannot be reached, the saved sign-in is kept and the could-not-connect view shows the error; a later retry that reaches the workspace clears it.",
+   "ja": "アプリを開き直したときは、サインインが保存されているときだけ workspace に問い合わせる。workspace に届かないときは保存したサインインを残し、接続できない表示に誤りを出す。後でやり直して届けば、誤りは消える"
+  },
+  {
+   "id": "RD-140",
+   "from": [
+    "A-013"
+   ],
+   "en": "A theme file of up to 2 MB is read. A larger file is refused with the message \"Choose a theme file smaller than 2 MB.\"",
+   "ja": "配色の file は 2 MB までなら読む。それより大きい file は「Choose a theme file smaller than 2 MB.」と知らせて断る"
   }
  ]
 }
