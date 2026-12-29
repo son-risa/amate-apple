@@ -9,7 +9,7 @@
   "mutations": 120,
   "requirementDetails": 79,
   "nonfunctional": 8,
-  "routes": 110,
+  "routes": 109,
   "lists": [
    {
     "key": "ROWS[]",
@@ -34,7 +34,7 @@
    {
     "key": "XOR[]",
     "name": "外部の物×処理",
-    "rows": 114
+    "rows": 113
    },
    {
     "key": "DMR[]",

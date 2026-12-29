@@ -8,7 +8,6 @@
 | `/api/approvals/:id` | upstream/qm-ios/QM/RunActions.swift:20 |
 | `/api/apps` | upstream/qm-ios/QM/NativeApps.swift:119 |
 | `/api/apps/:id` | upstream/qm-ios/QM/NativeApps.swift:273, upstream/qm-ios/QM/SearchView.swift:307 |
-| `/api/apps/:id/:id` | upstream/qm-ios/QM/NativeApps.swift:291 |
 | `/api/apps/:id/archive` | upstream/qm-ios/QM/NativeApps.swift:261 |
 | `/api/apps/:id/display-name` | upstream/qm-ios/QM/NativeApps.swift:232 |
 | `/api/apps/:id/embed-ancestors` | upstream/qm-ios/QM/NativeApps.swift:239 |

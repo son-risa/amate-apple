@@ -40,10 +40,6 @@
    "note": "登録は permissions に push があり、通知の許可（A-016）が下りたとき。サインアウトのとき登録を外す（A-002）"
   },
   {
-   "path": "/api/apps/:id/:id",
-   "note": "末尾の段は変数（action）。display-name・embed-ancestors・name・archive・restore を別の行に書いた"
-  },
-  {
    "path": "/drop/:id",
    "gate": "AMATE が返した URL が同じ origin の /drop/<id>/form のときだけ呼ぶ",
    "note": "道はサーバが返す（目録には呼ぶ所を目印で書いた）"

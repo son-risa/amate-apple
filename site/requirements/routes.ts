@@ -6,6 +6,7 @@
 //   - 文字列の literal で "api/" か "auth/" で始まるもの、または client の fetch・request などの最初の引数の literal
 //     （補間 \(…) は :id にする。補間が `条件 ? "a" : "b"` なら a と b の 2 本にする）
 //   - 変数に足して組む道（path + "/ingestion" など）は literal から拾えないので、data/routes-extra.json に目印で書く
+//     （末尾が変数の literal を extra で書き分けたときは、その literal を replaced に目印で書いて外す）
 // 呼ぶ所の行をパッチが変えるときは止める（在処が作ったアプリの行とずれるため）。
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -119,8 +120,18 @@ export function collect(patched: Map<string, Set<number>>): Map<string, string[]
       }
     }
   }
-  const extra: Array<{ path: string; mark: Mark }> = JSON.parse(readFileSync(join(DATA, "routes-extra.json"), "utf8")).extra;
+  const data = JSON.parse(readFileSync(join(DATA, "routes-extra.json"), "utf8"));
+  const extra: Array<{ path: string; mark: Mark }> = data.extra;
   for (const x of extra) sites.push({ path: x.path, at: resolveMark(x.mark, patched, `routes-extra ${x.path}`) });
+  // A literal whose last segment is a variable (mutate(action) and the like) reads as ":id".
+  // When extra lists each real route it builds, drop the literal's own site.
+  const replaced: Array<{ path: string; mark: Mark }> = data.replaced ?? [];
+  for (const r of replaced) {
+    const at = resolveMark(r.mark, patched, `routes-extra replaced ${r.path}`);
+    const i = sites.findIndex((s) => s.path === r.path && s.at === at);
+    if (i === -1) throw new Stop(`routes-extra replaced: ${r.path} is not read at ${at}`);
+    sites.splice(i, 1);
+  }
   const byPath = new Map<string, string[]>();
   for (const s of sites) byPath.set(s.path, [...new Set([...(byPath.get(s.path) ?? []), s.at])]);
   return new Map([...byPath].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));

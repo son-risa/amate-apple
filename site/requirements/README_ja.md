@@ -41,7 +41,7 @@ amate の要件を 7 つの一覧（物×処理×権限・画面・設定項目�
 
 ## 経路の目録と外部の物×処理
 
-`routes.ts` は、上流の写しと `Amate/` の Swift から、AMATE の portal に出す要求の道（`api/`・`auth/` で始まる文字列と、fetch などの最初の引数）を拾います。文字列の補間は `:id` に直し、`条件 ? "a" : "b"` は 2 本にします。`data/routes-extra.json` の道を足して `routes.md` の目録を書き、目録の道ごとに外部の物×処理の行を 1 本ずつ作って `data/xops.json` に書きます。method はコードから決めきれないので、目録の鍵は道だけです。共通の値は `XOR_COMMON` に 1 回だけ書きます。`OPEXT`（操作 → 外部システム）と `XS_PARENTS`（外部システム → 操作）は `a_ops` から導きます。
+`routes.ts` は、上流の写しと `Amate/` の Swift から、AMATE の portal に出す要求の道（`api/`・`auth/` で始まる文字列と、fetch などの最初の引数）を拾います。文字列の補間は `:id` に直し、`条件 ? "a" : "b"` は 2 本にします。`data/routes-extra.json` の道を足し、その `replaced` に書いた literal（`mutate(action)` のように末尾が変数で、組む道を `extra` に書き分けた物）を外して `routes.md` の目録を書き、目録の道ごとに外部の物×処理の行を 1 本ずつ作って `data/xops.json` に書きます。method はコードから決めきれないので、目録の鍵は道だけです。共通の値は `XOR_COMMON` に 1 回だけ書きます。`OPEXT`（操作 → 外部システム）と `XS_PARENTS`（外部システム → 操作）は `a_ops` から導きます。
 
 ## 作り直しと確かめ
 
