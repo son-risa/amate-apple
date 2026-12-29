@@ -10,7 +10,7 @@
 - SC-040: Upstream as is. Patch 0004 changes only the wording.
 - SC-044: Upstream as is. AMATE changes nothing here.
 - SC-045: Upstream as is. Patch 0003 changes only the wording.
-- SC-001: A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details RD-138 and RD-139 hold; patch 0001 only removes the upstream @main.
+- SC-001: A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details are RD-69, RD-138 and RD-139; patch 0001 removes the upstream @main App and its QMAppDelegate, whose work moves to Amate/AmateApp.swift and Amate/AppDelegate.swift.
 - SC-005: Only starts A-002 (sign out), whose behaviour RD-67 and RD-68 hold.
 - SC-021: Upstream as is. No patch touches the archived conversations view.
 - XO-009: Upstream as is. Patches 0003 and 0004 change only the wording in NativeApps.swift. What the server does with the request belongs to AMATE, outside this app.

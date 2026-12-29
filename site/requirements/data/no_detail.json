@@ -11,7 +11,7 @@
   {"id": "SC-040", "en": "Upstream as is. Patch 0004 changes only the wording.", "ja": "上流のまま。patch は文言（0004）だけ"},
   {"id": "SC-044", "en": "Upstream as is. AMATE changes nothing here.", "ja": "上流のまま。AMATE の変更なし"},
   {"id": "SC-045", "en": "Upstream as is. Patch 0003 changes only the wording.", "ja": "上流のまま。patch は文言（0003）だけ"},
-  {"id": "SC-001", "en": "A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details RD-138 and RD-139 hold; patch 0001 only removes the upstream @main.", "ja": "入れ物だけ。会話一覧と右の面を持つ。何を出すかは SC-002・SC-003・SC-009 が決め、その要件詳細は RD-138・RD-139。patch 0001 は上流の @main を外すだけ"},
+  {"id": "SC-001", "en": "A container only: it holds the conversation list and the side panel. What it shows is decided by SC-002, SC-003 and SC-009, whose details are RD-69, RD-138 and RD-139; patch 0001 removes the upstream @main App and its QMAppDelegate, whose work moves to Amate/AmateApp.swift and Amate/AppDelegate.swift.", "ja": "入れ物だけ。会話一覧と右の面を持つ。何を出すかは SC-002・SC-003・SC-009 が決め、その要件詳細は RD-69・RD-138・RD-139。patch 0001 は上流の @main の App と QMAppDelegate を外し、その役目は Amate/AmateApp.swift と Amate/AppDelegate.swift へ移る"},
   {"id": "SC-005", "en": "Only starts A-002 (sign out), whose behaviour RD-67 and RD-68 hold.", "ja": "A-002（サインアウト）を始めるだけ。振る舞いは RD-67・RD-68"},
   {"id": "SC-021", "en": "Upstream as is. No patch touches the archived conversations view.", "ja": "上流のまま。アーカイブした会話の画面に触れる patch は無い"},
   {"id": "XO-009", "en": "Upstream as is. Patches 0003 and 0004 change only the wording in NativeApps.swift. What the server does with the request belongs to AMATE, outside this app.", "ja": "上流のまま。NativeApps.swift の patch（0003・0004）は文言だけ。要求を受けた後は AMATE の側で、このアプリの外"},
