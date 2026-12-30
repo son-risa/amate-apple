@@ -956,5 +956,41 @@
     "check": "AmateTests/ThemeFileSizeTests/testALargerThemeIsRefused",
     "break": "ちょうど 2 MB の配色を断る、または 2 MB を超える配色を読むと赤になる",
     "origin": { "repo": "son-risa/amate-apple", "commit": "e93615d", "date": "2026-12-29", "subject": "branch holes-drafts-restore: RD-138 to RD-140 with tests; the merge commit comes later" }
+  },
+  "PRM-141": {
+    "detail": "RD-141",
+    "text_sha256": "410a603447a2f204a43bd444c78b3f0dcbf53d77f337f0e13ff359b501aad6e6",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "保存先",
+    "from": ["A-020", "A-021", "D-001"],
+    "check": "AmateMacTests/SessionKeychainTests/testTheSessionIsSavedInTheDataProtectionKeychain",
+    "break": "セッションの保存・読み出しの問い合わせが data protection keychain を指さない、または workspace の一覧だけ別の keychain を読むと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "3151fe0", "date": "2026-12-30", "subject": "branch ledger-drift-1230: RD-141 to RD-143 with tests; the merge commit comes later" }
+  },
+  "PRM-142": {
+    "detail": "RD-142",
+    "text_sha256": "51a708dc92a1904efb4656678ca5a10626883d4a80dcb60d2eef5ba32b272548",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "見せ方",
+    "from": ["A-026", "SC-051"],
+    "check": "AmateMacTests/QuickAttachTests/testThePanelStepsAsideWhileThePickerIsOpenAndComesBackWithThePicture",
+    "break": "選ぶ窓が開いている間に依頼の窓が退かない、選び終わり・取り消しのどちらかで戻らない、選ぶ窓が開いている間の 2 度目の求めが働くと赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "3151fe0", "date": "2026-12-30", "subject": "branch ledger-drift-1230: RD-141 to RD-143 with tests; the merge commit comes later" }
+  },
+  "PRM-143": {
+    "detail": "RD-143",
+    "text_sha256": "7beffafdaace6f656a8766eb79863d244ff89f55955274afe3493cd5ab7de29f",
+    "state": "active",
+    "kind": "expert",
+    "source": "expert",
+    "category": "配布",
+    "from": ["A-031", "D-006"],
+    "check": "AmateDeskTests/DeskSigningTests/testTheAppCarriesOnlyTheAppGroupEntitlement",
+    "break": "AMATE Desk に App Group 以外の entitlement を足す、アプリか desk の署名から hardened runtime を外す、desk に entitlement を付けると赤になる",
+    "origin": { "repo": "son-risa/amate-apple", "commit": "3151fe0", "date": "2026-12-30", "subject": "branch ledger-drift-1230: RD-141 to RD-143 with tests; the merge commit comes later" }
   }
 }

@@ -300,5 +300,15 @@
   "TST-357": { "name": "AmateTests/RestoreTests/testWithoutASavedSignInNothingIsAsked", "runner": "xctest", "promises": ["PRM-139"] },
   "TST-358": { "name": "AmateTests/RestoreTests/testAnUnreachableWorkspaceKeepsTheSignInUntilARetryWorks", "runner": "xctest", "promises": ["PRM-139"] },
   "TST-359": { "name": "AmateTests/ThemeFileSizeTests/testAThemeOfExactlyTwoMegabytesIsRead", "runner": "xctest", "promises": ["PRM-140"] },
-  "TST-360": { "name": "AmateTests/ThemeFileSizeTests/testALargerThemeIsRefused", "runner": "xctest", "promises": ["PRM-140"] }
+  "TST-360": { "name": "AmateTests/ThemeFileSizeTests/testALargerThemeIsRefused", "runner": "xctest", "promises": ["PRM-140"] },
+  "TST-361": { "name": "AmateMacTests/SessionKeychainTests/testTheSessionIsSavedInTheDataProtectionKeychain", "runner": "xctest-mac", "promises": ["PRM-141"] },
+  "TST-362": { "name": "AmateMacTests/SessionKeychainTests/testTheListOfWorkspacesIsReadFromTheDataProtectionKeychain", "runner": "xctest-mac", "promises": ["PRM-141"] },
+  "TST-363": { "name": "AmateMacTests/SessionKeychainTests/testTheListAndTheItemsNameTheSameKeychain", "runner": "xctest-mac", "promises": ["PRM-141"] },
+  "TST-364": { "name": "AmateMacTests/SessionKeychainTests/testTheFileBasedKeychainIsUsedOnlyWhenAskedFor", "runner": "xctest-mac", "promises": ["PRM-141"] },
+  "TST-365": { "name": "AmateMacTests/QuickAttachTests/testThePanelStepsAsideWhileThePickerIsOpenAndComesBackWithThePicture", "runner": "xctest-mac", "promises": ["PRM-142"] },
+  "TST-366": { "name": "AmateMacTests/QuickAttachTests/testThePanelComesBackWhenThePickerIsCancelled", "runner": "xctest-mac", "promises": ["PRM-142"] },
+  "TST-367": { "name": "AmateMacTests/QuickAttachTests/testAskingForAScreenPictureWhileThePickerIsOpenDoesNothing", "runner": "xctest-mac", "promises": ["PRM-142"] },
+  "TST-368": { "name": "AmateDeskTests/DeskSigningTests/testTheAppCarriesOnlyTheAppGroupEntitlement", "runner": "xctest-desk", "promises": ["PRM-143"] },
+  "TST-369": { "name": "AmateDeskTests/DeskSigningTests/testTheAppRunsWithTheHardenedRuntime", "runner": "xctest-desk", "promises": ["PRM-143"] },
+  "TST-370": { "name": "AmateDeskTests/DeskSigningTests/testDeskIsSignedWithTheHardenedRuntimeAndNoEntitlements", "runner": "xctest-desk", "promises": ["PRM-143"] }
 }
