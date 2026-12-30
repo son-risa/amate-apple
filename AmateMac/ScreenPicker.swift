@@ -28,7 +28,8 @@ final class ScreenPicker: NSObject, SCContentSharingPickerObserver, ScreenPickin
     picker.present()
   }
 
-  /// One window or one display, never AMATE's own windows.  nonisolated static func configuration(excluding own: String?) -> SCContentSharingPickerConfiguration {
+  /// One window or one display, never AMATE's own windows.
+  nonisolated static func configuration(excluding own: String?) -> SCContentSharingPickerConfiguration {
     var configuration = SCContentSharingPickerConfiguration()
     configuration.allowedPickerModes = [.singleWindow, .singleDisplay]
     if let own { configuration.excludedBundleIDs = [own] }
