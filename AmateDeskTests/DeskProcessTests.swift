@@ -102,8 +102,9 @@ final class DeskSigningTests: XCTestCase {
     let target = try deskTarget()
     let keys = target.split(separator: "\n")
       .map { $0.trimmingCharacters(in: .whitespaces) }
-      .filter { $0.hasPrefix("com.apple.") && $0.hasSuffix(":") }
-    XCTAssertEqual(keys, ["com.apple.security.application-groups:"])
+      .filter { $0.hasPrefix("com.apple.") }
+      .map { String($0.prefix { $0 != ":" }) }
+    XCTAssertEqual(keys, ["com.apple.security.application-groups"])
   }
 
   func testTheAppRunsWithTheHardenedRuntime() throws {

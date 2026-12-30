@@ -10,7 +10,7 @@
   "site/requirements/data/nonfunctional.json": "bd6fa4096c08685b555862b064d4eae5ebcff7f8cc861d3d64d63b6e53f0f304",
   "site/requirements/data/no_detail.json": "515d4f57bdf9126c7c22997be32cd811140625f7b0455f7754caf1a5a904fb2a",
   "(outside the tree) lists[0]": "65e3b406f8ac93541078bd8110cc6e45c2c158225f2c34bf68f1c028450f7a04",
-  ".vicara/ledger/promises.json": "283dffbed64fa95e7426df35e240f6d77c364e90b9f1aced4e40eec382b70274"
+  ".vicara/ledger/promises.json": "74e274237afffc62e41204cad9da8e507f8f38b0539284e42dd3bb63f5fe96db"
  },
  "promises": {
   "active": 82,

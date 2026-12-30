@@ -966,7 +966,7 @@
     "category": "保存先",
     "from": ["A-020", "A-021", "D-001"],
     "check": "AmateMacTests/SessionKeychainTests/testTheSessionIsSavedInTheDataProtectionKeychain",
-    "break": "セッションの保存・読み出しの問い合わせが data protection keychain を指さない、または workspace の一覧だけ別の keychain を読むと赤になる",
+    "break": "セッションの保存・読み出しの問い合わせが data protection keychain を指さない、または workspace の一覧だけ別の keychain を読むと赤になる。アプリの既定が data protection keychain であることは、CI が AMATE_FILE_KEYCHAIN を付けて作るため試験では見ず、ci.yml の Release の設定の確かめ（Release に AMATE_FILE_KEYCHAIN が無い）が守る",
     "origin": { "repo": "son-risa/amate-apple", "commit": "3151fe0", "date": "2026-12-30", "subject": "branch ledger-drift-1230: RD-141 to RD-143 with tests; the merge commit comes later" }
   },
   "PRM-142": {
