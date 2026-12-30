@@ -1609,7 +1609,7 @@
    ],
    "note": "照らし合わせたい画面を見せるため。選んだ窓か画面を 1 回だけ、長い辺 2,000 画素以下で撮り、添付にする。AMATE の窓は選び手に出さず、入力欄は選んでいる間隠す（RD-92）",
    "at": [
-    "AmateMac/ScreenPicker.swift:75"
+    "AmateMac/ScreenPicker.swift:76"
    ]
   },
   {
