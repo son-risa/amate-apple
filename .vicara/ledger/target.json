@@ -8,8 +8,8 @@
   "name": "amate-apple",
   "synced": {
     "repo": "son-risa/amate-apple",
-    "commit": "ebb4d221c4556f8399b58bcdeb0dd13ba83110d0",
-    "date": "2026-12-09",
-    "subject": "#41 の merge（RD-66〜82・84・85 の単体試験を足した時の main）。試験を TST-76〜124 として PRM-66〜82・84・85 に結んだ"
+    "commit": "3d5e48406fff4b837a2ab35e300d0280e460f31d",
+    "date": "2026-12-30",
+    "subject": "branch ledger-drift-1230: RD-141〜143 の試験と継ぎ目。main（75b9830）までの穴 3 件（Mac の keychain・画面を選ぶ窓・AMATE Desk の署名）を PRM-141〜143 で埋め、台帳を合わせた（12-30）。merge の commit は後"
   }
 }

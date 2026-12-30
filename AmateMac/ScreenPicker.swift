@@ -1,10 +1,17 @@
 import AppKit
 import ScreenCaptureKit
 
+/// What the request panel needs of the screen picker, so a test can stand in for the system's picker.
+@MainActor
+protocol ScreenPicking: AnyObject {
+  var isPicking: Bool { get }
+  func pick(_ deliver: @escaping (Result<Data, AttachRefusal>?) -> Void)
+}
+
 /// Takes one picture of a window or display chosen in the system's content picker. The person
 /// chooses exactly what is captured; AMATE does not list or read other windows itself.
 @MainActor
-final class ScreenPicker: NSObject, SCContentSharingPickerObserver {
+final class ScreenPicker: NSObject, SCContentSharingPickerObserver, ScreenPicking {
   /// Nil when the person cancelled.
   private var deliver: ((Result<Data, AttachRefusal>?) -> Void)?
   private(set) var isPicking = false

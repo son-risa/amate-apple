@@ -473,3 +473,21 @@
 - Text: A theme file of up to 2 MB is read. A larger file is refused with the message "Choose a theme file smaller than 2 MB."
 - From rows: A-013
 - Promises: PRM-140
+
+## RD-141
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-141
+- Text: On the Mac, the portal session and the list of signed-in workspaces are saved in and read from the data protection keychain, not the file-based keychain.
+- From rows: A-020, A-021, D-001
+- Promises: PRM-141
+
+## RD-142
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-142
+- Text: While the screen picker is open, the request panel steps aside, so it neither covers the picker nor shows in a picture of the screen, and it comes back however the picker ends, cancelling included. Asking for a screen picture again while the picker is open does nothing.
+- From rows: A-026, SC-051
+- Promises: PRM-142
+
+## RD-143
+- Page: https://docs.amate.ai/apple/requirements/#rd-RD-143
+- Text: AMATE Desk carries no entitlement other than the App Group, and the desk program it runs carries none. Both run with the hardened runtime, so the microphone and camera stay closed.
+- From rows: A-031, D-006
+- Promises: PRM-143

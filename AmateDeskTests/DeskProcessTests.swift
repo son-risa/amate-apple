@@ -78,3 +78,42 @@ final class DeskProcessTests: XCTestCase {
     XCTAssertThrowsError(try DeskProcess.decodePermissions(Data("not json".utf8)))
   }
 }
+
+/// AMATE Desk and its desk process carry no entitlement other than the App Group, and run with the
+/// hardened runtime (RD-143). The built app's signature is checked by scripts/check-desk-app.py in
+/// the release workflow; these read the files the signature comes from, because the Debug build
+/// the unit tests run in has no hardened runtime.
+final class DeskSigningTests: XCTestCase {
+  private func repoFile(_ path: String) throws -> String {
+    let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    return try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
+  }
+
+  /// The AmateDesk target's section of project.yml, up to the next target.
+  private func deskTarget() throws -> String {
+    let project = try repoFile("project.yml")
+    let start = try XCTUnwrap(project.range(of: "\n  AmateDesk:\n"))
+    let rest = project[start.upperBound...]
+    let end = rest.range(of: "\n  AmateDeskTests:\n")?.lowerBound ?? rest.endIndex
+    return String(rest[..<end])
+  }
+
+  func testTheAppCarriesOnlyTheAppGroupEntitlement() throws {
+    let target = try deskTarget()
+    let keys = target.split(separator: "\n")
+      .map { $0.trimmingCharacters(in: .whitespaces) }
+      .filter { $0.hasPrefix("com.apple.") }
+      .map { String($0.prefix { $0 != ":" }) }
+    XCTAssertEqual(keys, ["com.apple.security.application-groups"])
+  }
+
+  func testTheAppRunsWithTheHardenedRuntime() throws {
+    XCTAssertTrue(try deskTarget().contains("ENABLE_HARDENED_RUNTIME: YES"))
+  }
+
+  func testDeskIsSignedWithTheHardenedRuntimeAndNoEntitlements() throws {
+    let script = try repoFile("scripts/embed-desk.sh")
+    XCTAssertTrue(script.contains("--options runtime"))
+    XCTAssertFalse(script.contains("--entitlements"))
+  }
+}

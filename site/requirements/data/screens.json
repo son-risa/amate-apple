@@ -810,7 +810,7 @@
    "show_when": [
     "入力欄の窓のボタンを押したとき。見せたい窓だけを本人が選ぶ"
    ],
-   "file": "AmateMac/ScreenPicker.swift:7"
+   "file": "AmateMac/ScreenPicker.swift:14"
   },
   {
    "id": "SC-052",

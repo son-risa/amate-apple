@@ -221,6 +221,53 @@ final class QuickAttachTests: XCTestCase {
     XCTAssertNil(quickAsk.failure)
   }
 
+  /// While the screen picker is open the panel steps aside, and it comes back with the picture (RD-142).
+  func testThePanelStepsAsideWhileThePickerIsOpenAndComesBackWithThePicture() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let picker = FakeScreenPicker()
+    let window = QuickAskWindow(quickAsk: quickAsk, screenPicker: picker)
+    window.show()
+    defer { window.close() }
+    XCTAssertTrue(window.isPanelVisible)
+    window.addScreen()
+    XCTAssertFalse(window.isPanelVisible)
+    XCTAssertEqual(quickAsk.preparingImages, 1)
+    picker.end(.success(Data("jpeg".utf8)))
+    XCTAssertTrue(window.isPanelVisible)
+    XCTAssertEqual(quickAsk.attachments.map { $0.name }, ["screen-1.jpg"])
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+  }
+
+  func testThePanelComesBackWhenThePickerIsCancelled() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let picker = FakeScreenPicker()
+    let window = QuickAskWindow(quickAsk: quickAsk, screenPicker: picker)
+    window.show()
+    defer { window.close() }
+    window.addScreen()
+    XCTAssertFalse(window.isPanelVisible)
+    picker.end(nil)
+    XCTAssertTrue(window.isPanelVisible)
+    XCTAssertTrue(quickAsk.attachments.isEmpty)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+  }
+
+  func testAskingForAScreenPictureWhileThePickerIsOpenDoesNothing() throws {
+    let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
+    let picker = FakeScreenPicker()
+    let window = QuickAskWindow(quickAsk: quickAsk, screenPicker: picker)
+    window.show()
+    defer { window.close() }
+    window.addScreen()
+    window.addScreen()
+    XCTAssertEqual(picker.opened, 1)
+    XCTAssertEqual(quickAsk.preparingImages, 1)
+    XCTAssertFalse(window.isPanelVisible)
+    picker.end(nil)
+    XCTAssertEqual(quickAsk.preparingImages, 0)
+    XCTAssertTrue(window.isPanelVisible)
+  }
+
   func testDataThatIsNotAnImageIsNotAttached() async throws {
     XCTAssertThrowsError(try ImageShrink.jpeg(from: Data("not an image".utf8)))
     let quickAsk = try makeQuickAsk(NativeRouteProtocol.Server())
@@ -486,6 +533,28 @@ final class QuickAttachTests: XCTestCase {
     signedIn.askAbout("Second")
     XCTAssertEqual([shown.texts.count, asked.texts.count], [1, 1])
     XCTAssertEqual(attached.texts, ["First", "Second"])
+  }
+}
+
+/// Stands in for the system's content picker: it is open from `pick` until the test ends it.
+@MainActor
+private final class FakeScreenPicker: ScreenPicking {
+  private(set) var isPicking = false
+  private(set) var opened = 0
+  private var deliver: ((Result<Data, AttachRefusal>?) -> Void)?
+
+  func pick(_ deliver: @escaping (Result<Data, AttachRefusal>?) -> Void) {
+    guard !isPicking else { return }
+    isPicking = true
+    opened += 1
+    self.deliver = deliver
+  }
+
+  func end(_ result: Result<Data, AttachRefusal>?) {
+    isPicking = false
+    let deliver = self.deliver
+    self.deliver = nil
+    deliver?(result)
   }
 }
 

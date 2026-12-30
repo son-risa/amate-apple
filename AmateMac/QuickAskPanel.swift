@@ -65,12 +65,16 @@ final class QuickAskWindow: NSObject, NSWindowDelegate {
   /// Opens the welcome window, set once that window exists.
   var showWelcome: () -> Void = {}
   private var panel: QuickAskPanel?
-  private let screenPicker = ScreenPicker()
+  private let screenPicker: any ScreenPicking
   /// Text from Services, attached when the panel next shows (after signing in, if need be).
   private var pendingSelection: String?
 
-  init(quickAsk: QuickAsk) {
+  /// Whether the panel is on screen.
+  var isPanelVisible: Bool { panel?.isVisible ?? false }
+
+  init(quickAsk: QuickAsk, screenPicker: any ScreenPicking = ScreenPicker()) {
     self.quickAsk = quickAsk
+    self.screenPicker = screenPicker
     super.init()
     quickAsk.onSignedOut = { [weak self] in
       self?.close()

@@ -44,7 +44,8 @@
 - Kind: 画面. Parent: SC-050 (一言で頼む入力欄)
 - Shown when: 入力欄の窓のボタンを押したとき。見せたい窓だけを本人が選ぶ
 - Operations: A-026 (画面の写し（本人が選んだ窓か画面） / 撮る)
-- Source: `AmateMac/ScreenPicker.swift:7`
-- Promises: PRM-92 (RD-92), PRM-108 (RD-108)
+- Source: `AmateMac/ScreenPicker.swift:14`
+- Promises: PRM-92 (RD-92), PRM-108 (RD-108), PRM-142 (RD-142)
 - Requirement detail RD-92: For a screen picture, the app takes only the window or display the person chooses in the system's picker; it does not list or read other windows to make one.
 - Requirement detail RD-108: A picture of the screen is captured with its longest side at most 2,000 pixels and kept as a JPEG within the limits of RD-91. It is attached as screen-N.jpg, numbers not reused, counting toward the 10 files. When it cannot be taken, "The picture of the screen could not be taken." is shown. A picture that arrives after the request was started over is dropped.
+- Requirement detail RD-142: While the screen picker is open, the request panel steps aside, so it neither covers the picker nor shows in a picture of the screen, and it comes back however the picker ends, cancelling included. Asking for a screen picture again while the picker is open does nothing.

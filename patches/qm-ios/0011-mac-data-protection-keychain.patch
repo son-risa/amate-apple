@@ -1,33 +1,48 @@
 --- a/QM/SessionVault.swift
 +++ b/QM/SessionVault.swift
-@@ -6,20 +6,28 @@
+@@ -5,21 +5,42 @@
+   let account: String
    private static let service = "org.qm.portal-session"
- 
+
++  // AMATE: the Mac keeps the session in the data protection keychain. CI's ad-hoc test build
++  // (AMATE_FILE_KEYCHAIN) has no application identifier for it and uses the file-based keychain.
++  #if os(macOS) && !AMATE_FILE_KEYCHAIN
++  static let usesDataProtectionKeychain = true
++  #else
++  static let usesDataProtectionKeychain = false
++  #endif
++
    private var query: [String: Any] {
 -    [
++    keychainQuery(dataProtection: Self.usesDataProtectionKeychain)
++  }
++
++  func keychainQuery(dataProtection: Bool) -> [String: Any] {
 +    var query: [String: Any] = [
        kSecClass as String: kSecClassGenericPassword,
        kSecAttrService as String: Self.service,
        kSecAttrAccount as String: account,
      ]
-+    #if os(macOS) && !AMATE_FILE_KEYCHAIN
-+    query[kSecUseDataProtectionKeychain as String] = true
-+    #endif
++    if dataProtection { query[kSecUseDataProtectionKeychain as String] = true }
 +    return query
    }
- 
-   static func accounts() -> [String] {
+
+-  static func accounts() -> [String] {
 -    let request: [String: Any] = [
++  /// AMATE: lists from the same keychain the items are saved in.
++  static func accountsRequest(dataProtection: Bool = usesDataProtectionKeychain) -> [String: Any] {
 +    var request: [String: Any] = [
        kSecClass as String: kSecClassGenericPassword,
        kSecAttrService as String: service,
        kSecReturnAttributes as String: true,
        kSecMatchLimit as String: kSecMatchLimitAll,
      ]
-+    // AMATE: list from the same keychain the items are saved in.
-+    #if os(macOS) && !AMATE_FILE_KEYCHAIN
-+    request[kSecUseDataProtectionKeychain as String] = true
-+    #endif
++    if dataProtection { request[kSecUseDataProtectionKeychain as String] = true }
++    return request
++  }
++
++  static func accounts() -> [String] {
++    let request = accountsRequest()
      var result: CFTypeRef?
      let status = SecItemCopyMatching(request as CFDictionary, &result)
      guard status == errSecSuccess, let items = result as? [[String: Any]] else {
