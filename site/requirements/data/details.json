@@ -710,6 +710,34 @@
    ],
    "en": "A theme file of up to 2 MB is read. A larger file is refused with the message \"Choose a theme file smaller than 2 MB.\"",
    "ja": "配色の file は 2 MB までなら読む。それより大きい file は「Choose a theme file smaller than 2 MB.」と知らせて断る"
+  },
+  {
+   "id": "RD-141",
+   "from": [
+    "A-020",
+    "A-021",
+    "D-001"
+   ],
+   "en": "On the Mac, the portal session and the list of signed-in workspaces are saved in and read from the data protection keychain, not the file-based keychain.",
+   "ja": "Mac では、portal の session とサインインした workspace の一覧を、ファイル式の keychain ではなく data protection keychain に保存し、そこから読む"
+  },
+  {
+   "id": "RD-142",
+   "from": [
+    "A-026",
+    "SC-051"
+   ],
+   "en": "While the screen picker is open, the request panel steps aside, so it neither covers the picker nor shows in a picture of the screen, and it comes back however the picker ends, cancelling included. Asking for a screen picture again while the picker is open does nothing.",
+   "ja": "画面を選ぶ窓が開いている間、頼みの panel は脇へ退き、選ぶ窓を覆わず、画面の写しにも写らない。選ぶ窓がどう終わっても、取り消しでも、panel は戻る。選ぶ窓が開いている間にもう一度画面の写しを頼んでも、何も起こらない"
+  },
+  {
+   "id": "RD-143",
+   "from": [
+    "A-031",
+    "D-006"
+   ],
+   "en": "AMATE Desk carries no entitlement other than the App Group, and the desk program it runs carries none. Both run with the hardened runtime, so the microphone and camera stay closed.",
+   "ja": "AMATE Desk は App Group 以外の entitlement を持たず、動かす desk のプログラムは entitlement を持たない。どちらも hardened runtime で動くので、マイクとカメラは閉じたままになる"
   }
  ]
 }
